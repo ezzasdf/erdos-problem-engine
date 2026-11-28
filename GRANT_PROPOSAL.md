@@ -158,13 +158,23 @@ To ensure rigorous project execution while managing research risk, deliverables 
     1. **Obligation 1: Real Dilates to Infinite Trajectories (Arithmetic Reduction):**
        - Formalize the exact arithmetic identity $\frac{Mx}{2} = Q(z) + c_0 + \sum_{m=1}^\infty d_m 3^{-m}$.
        - Prove that $x = \sum_{j=1}^\infty (2 z_j) 3^{-j} \in C(1, M) \iff z_1 = \dots = z_{W-1} = 0$, $c_0 = 0$, and there exists an infinite bounded carry trajectory $(c_m)_{m=0}^\infty \in [0, u^*]^\mathbb{N}$ satisfying $u_m + c_m = d_m + 3 c_{m-1}$ with target $d_m \in \{0, 1\}$.
-    2. **Obligation 2: Infinite Trajectories to Finite Carry Walks (Automaton Reachability):**
-       - Define the finite carry automaton $\mathcal{A}_M = (V, \Sigma_{\text{in}}, \delta, v_0)$ where $V = [0, u^*]$, $v_0 = 0$, and transitions require $u(z) + c_{\text{in}} = d + 3 c_{\text{out}}$.
-       - Prove the *Admissibility Projection Equivalence*: an initial prefix $w = (z_1, \dots, z_L) \in \{0, 1\}^L$ (with $z_1 = \dots = z_{W-1} = 0$) extends to an infinite trajectory in $C(1, M)$ if and only if there exists a length-$L$ directed walk in $\mathcal{A}_M$ starting at $c_0 = 0$ whose terminal carry $c_L$ has at least one infinite valid continuation in the automaton graph.
-    3. **Obligation 3: Finite Prefix Growth to Hausdorff Dimension (Geometric Covering Bound):**
-       - Formalize the geometric covering bridge: distinct length-$L$ binary words $w \in \mathcal{W}_L$ define disjoint ternary cylinders of width $3^{-L}$ separated by at least $3^{-L}$ on the real line.
-       - By Obligation 2, the number of non-empty length-$L$ cylinders $|\mathcal{W}_L|$ is bounded by the walk count $N_0(L)$ of the transition matrix $A_M$.
-       - Apply transfer-matrix growth $N_0(L) \le C L^{r-1} \lambda_0^L$ to bound the $s$-dimensional Hausdorff outer measure $\mathcal{H}^s(C(1, M)) \le \liminf_{L \to \infty} N_0(L) (3^{-L})^s = 0$ for all $s > \log_3 \lambda_0$, establishing the unconditional upper bound $\dimH C(1, M) \le \log_3 \lambda_0$.
+    2. **Obligation 2: Infinite Trajectories to Augmented Finite Carry Automata (Memory & Reachability):**
+       - *Augmented Finite State Space:* Because the raw sum $u_m = \sum_{i=0}^{W-1} t_i z_{m+i}$ depends on a sliding window of $W$ binary input digits, the standard forward automaton state at step $m$ must maintain the incoming carry and the preceding $W-1$ digit lookahead buffer:
+         $$S_m = \big(c_m, (z_{m+1}, \dots, z_{m+W-1})\big) \in V = [0, u^*] \times \{0, 1\}^{W-1}.$$
+         The state space is strictly finite with $|V| = (u^* + 1) \cdot 2^{W-1}$ states.
+       - *Forward Transition Relation:* Reading the next incoming input digit $z_{m+W} \in \{0, 1\}$, a forward transition from state $S_{m-1} = (c_{m-1}, (z_m, \dots, z_{m+W-2}))$ to $S_m = (c_m, (z_{m+1}, \dots, z_{m+W-1}))$ is valid if and only if there exists a target digit $d_m \in \{0, 1\}$ satisfying the exact forward carry conservation equation:
+         $$u_m + c_m = d_m + 3 c_{m-1}, \quad \text{where } u_m = \sum_{i=0}^{W-1} t_i z_{m+i}.$$
+         Here $c_{\text{prev}} = c_{m-1}$ is the carry from the preceding step, $c_{\text{next}} = c_m$ is the new carry state, and consecutive window buffers shift consistently.
+       - *Initial State & Forward Reachability:* Initial state $S_0 = (c_0, (z_1, \dots, z_{W-1})) = (0, (0, \dots, 0))$ enforces both $c_0 = 0$ and the mandatory prefix constraint $z_1 = \dots = z_{W-1} = 0$ ($Q(z) = 0$).
+       - *Admissibility Projection Equivalence:* Prove that a prefix $w = (z_1, \dots, z_L) \in \{0, 1\}^L$ extends to an infinite trajectory in $C(1, M)$ if and only if there exists a length-$L$ directed walk in $\mathcal{A}_M$ starting at $S_0$ whose terminal state $S_L$ has at least one infinite valid continuation in the automaton graph.
+    3. **Obligation 3: Finite Prefix Growth to Hausdorff Dimension (Multiplicities & Geometric Covering):**
+       - *Transition Matrix with Multiplicities:* Define the adjacency matrix $A_M \in \mathbb{N}^{V \times V}$ where entry $(A_M)_{u, v}$ counts the exact number of distinct labeled transitions (input/target digit pairs $(z_{m+W}, d_m)$) connecting state $u$ to state $v$.
+       - *Prefix Projection Bound:* Since every valid length-$L$ prefix corresponds to at least one valid walk in $\mathcal{A}_M$ (with degenerate/multiple walks only increasing the walk count), the number of non-empty length-$L$ cylinders satisfies:
+         $$|\mathcal{W}_L| \le N_0(L) = \sum_{v \in V} (A_M^L)_{S_0, v} \le C L^{r-1} \lambda_0^L,$$
+         where $\lambda_0 = \rho(A_M)$ is the spectral radius of $A_M$ restricted to the $S_0$-reachable recurrent component.
+       - *Geometric Cylinder Separation & Dimension Bound:* Because distinct binary prefixes $w \in \mathcal{W}_L$ define disjoint ternary Cantor cylinders of diameter $\le 3^{-L}$ separated by at least $3^{-L}$ on $\mathbb{R}$, the collection $\{ \pi([w]) : w \in \mathcal{W}_L \}$ forms a valid $3^{-L}$-covering. Applying the matrix growth bound:
+         $$\mathcal{H}^s(C(1, M)) \le \liminf_{L \to \infty} |\mathcal{W}_L| (3^{-L})^s \le \liminf_{L \to \infty} C L^{r-1} 3^{(\log_3 \lambda_0 - s)L} = 0 \quad \text{for all } s > \log_3 \lambda_0,$$
+         establishing the rigorous Hausdorff-dimension upper bound $\dimH C(1, M) \le \log_3 \lambda_0$.
   - **Transfer-Matrix Spectral Path Bounds & Dimension Boundary Cases:**
     - For a finite-dimensional non-negative adjacency matrix $A \in \mathbb{N}^{V \times V}$ on the zero-reachable component with spectral radius $\rho(A) = \lambda_0$:
     - **Acyclic Case ($\lambda_0 = 0$):** If the zero-reachable graph is acyclic, $A$ is nilpotent ($A^{|V|} = 0$) and contains no infinite directed walks. Under the representation correspondence, every point in $C(1, M)$ requires an infinite admissible walk, so $C(1, M) = \emptyset$ is strictly empty. Under the standard geometric measure convention $\dimH \emptyset = -\infty$ (or $0$ under non-negative conventions), the dimension is non-positive.
