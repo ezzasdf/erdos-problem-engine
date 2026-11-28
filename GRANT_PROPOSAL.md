@@ -9,7 +9,7 @@
 - Dynamical Systems / SFT Paper: [10.5281/zenodo.24595631](https://doi.org/10.5281/zenodo.24595631)
 - Number Theory / Repunit Dynamics Paper: [10.5281/zenodo.24609635](https://doi.org/10.5281/zenodo.24609635)
 **Funding Request:** **$45,000** (6-Month Full-Time Research Grant)  
-**Target Grant Programs:** Manifund / ACX Grants, Protocol Labs Public Goods, Renaissance Philanthropy, Ethereum Foundation
+**Target Grant Programs:** Manifund / ACX Grants, Survival and Flourishing Fund (SFF), Renaissance Philanthropy, Ethereum Foundation Academic Grants
 
 ---
 
@@ -131,14 +131,20 @@ To ensure rigorous project execution while managing research risk, deliverables 
     - Thus the discrete carry space $[0, u^*]$ is strictly forward-invariant, rigorously proving the automaton is finite with at most $u^* + 1$ states.
   - **Ternary Arithmetic Instantiation ($b = 3$, $a_{\max} = 1$):**
     - Instantiate the general carry bound on ternary Cantor multiplier sets $C(1, M) = \Sigma \cap M^{-1}\Sigma$.
+    - **Exact Arithmetic Representation & Dilate Formulation:**
+      * Every point $x \in \Sigma$ has a unique base-$3$ expansion $x = \sum_{m=1}^\infty (2 z_m) 3^{-m}$ with binary indicator digits $z_m \in \{0, 1\}$.
+      * Testing membership $M x \in \Sigma$ (where $\Sigma$ has ternary digits in $\{0, 2\}$) is equivalent to examining the half-dilate $y = \frac{M x}{2} = \sum_{m=1}^\infty d_m 3^{-m}$, which must have target canonical ternary digits $d_m \in \{0, 1\}$ and vanishing integer part $\lfloor M x / 2 \rfloor = 0$.
+      * With $M = \sum_{i=0}^{W-1} t_i 3^i$ ($t_i \in \{0, 1, 2\}$), the uncarried raw digit sum at position $m \ge 1$ is the finite convolution:
+        $$u_m = \sum_{i=0}^{W-1} t_i z_{m+i}, \quad \text{so that } \frac{M x}{2} = \sum_{m=1}^\infty u_m 3^{-m}.$$
+        Here, dividing the Cantor digits $2 z_m$ by 2 precisely leaves the indicator values $z_{m+i} \in \{0, 1\}$ acting against multiplier coefficients $t_i$, so $u_m \in \{0, \dots, \sum t_i\}$ (with $a_{\max} = 1$).
     - **Explicit Representation Theorem Formulation (Planned WP3 Formalization):**
       * *Admissible Finite Words:* Let $\mathcal{W}_L \subset \{0, 1\}^L$ denote the set of length-$L$ binary words $w = (z_1, \dots, z_L)$ such that the cylinder set $[w]$ has at least one valid infinite extension $z \in \{0, 1\}^\mathbb{N}$ with $\pi(z) \in C(1, M)$.
-      * *Finite Carry Walks:* For multiplier $M = \sum_{i=0}^{W-1} t_i 3^i$ with base-$3$ digits $t_i \in \{0, 1, 2\}$, a carry walk of length $L$ over binary input sequence $z_m \in \{0, 1\}$ (corresponding to Cantor input digits $2 z_m \in \{0, 2\}$) is a sequence of carry states $(c_0, c_1, \dots, c_L)$ in $[0, u^*]$ satisfying the local base-$3$ convolution recurrence:
-        $$\sum_{i=0}^{W-1} t_i z_{m+i} + c_m = d_m + 3 c_{m-1}, \quad \text{with target Cantor digits } d_m \in \{0, 1\},$$
-        for all $m \in \{1, \dots, L\}$, where boundary terms with $m+i > L$ are constrained by the existence of a valid infinite continuation.
+      * *Finite Carry Walks:* A carry walk of length $L$ over binary input sequence $z_m \in \{0, 1\}$ is a sequence of carry states $(c_0, c_1, \dots, c_L)$ in $[0, u^*]$ satisfying the local base-$3$ carry conservation recurrence:
+        $$u_m + c_m = d_m + 3 c_{m-1}, \quad \text{where } u_m = \sum_{i=0}^{W-1} t_i z_{m+i} \text{ and } d_m \in \{0, 1\},$$
+        for all $m \in \{1, \dots, L\}$. In this fractional indexing convention, carry $c_m$ propagates from position $m+1$ into position $m$, and $c_{m-1}$ is the outgoing carry from position $m$ to position $m-1$ (toward the more significant fractional digit). Boundary terms with $m+i > L$ are constrained by the existence of a valid infinite continuation.
       * *Boundary Conditions & Orientation Bridge:*
-        - Most significant boundary (fractional index 0): $c_0 = 0$, enforcing the vanishing integer part $\lfloor M x \rfloor = 0$.
-        - Least significant boundary (index $L$): incoming carry $c_L \in [0, u^*]$ must be extendable to an infinite valid carry walk $(c_m)_{m=L}^\infty$.
+        - Most significant boundary (position 1): requires outgoing carry $c_0 = 0$, enforcing the vanishing integer part $\lfloor M x / 2 \rfloor = 0$.
+        - Least significant boundary (position $L$): incoming carry $c_L \in [0, u^*]$ must be extendable to an infinite valid carry walk $(c_m)_{m=L}^\infty$.
       * *Existential Representation Correspondence:* The formal theorem proves that length-$L$ cylinder admissibility is equivalent to the existence of an extendable carry walk:
         $$w \in \mathcal{W}_L \iff \exists \text{ a valid carry walk } (c_0, c_1, \dots, c_L) \text{ with } c_0 = 0 \text{ projecting to } w \text{ that admits an infinite extension}.$$
         This equivalence provides the exact bridge needed to bound non-empty cylinder counts without requiring an over-constrained one-to-one uniqueness between individual walks and prefixes.
