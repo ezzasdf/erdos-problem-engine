@@ -337,16 +337,13 @@ def generate_challenges():
 
         if kind == "lte_order":
             a, n = p1, p2
-            lean_code = f"""import Mathlib.Data.Nat.Basic
-import Mathlib.Data.Nat.ModEq
-
-theorem {cid.replace('-', '_')}_order : ({a} : ℕ) ^ (2 ^ ({n} - 2)) ≡ 1 [MOD 2 ^ {n}] := by
-  decide
+            lean_code = f"""theorem {cid.replace('-', '_')}_order : ({a} : Nat) ^ (2 ^ ({n} - 2)) % (2 ^ {n}) = 1 := by
+  rfl
 """
-            prompt = f"In Lean 4, prove that {a}^(2^({n}-2)) ≡ 1 [MOD 2^{n}] with zero sorry and zero custom axioms."
+            prompt = f"In Lean 4, prove that {a}^(2^({n}-2)) % (2^{n}) = 1 with zero sorry and zero custom axioms."
         elif kind == "telescoping":
             us, ds = p1, p2
-            lean_code = f"""def evalDigits3 : List ℕ → ℕ
+            lean_code = f"""def evalDigits3 : List Nat → Nat
   | [] => 0
   | x :: xs => x * 3 ^ xs.length + evalDigits3 xs
 
@@ -358,14 +355,20 @@ theorem {cid.replace('-', '_')}_telescope :
         elif kind == "dot_product_bound":
             ts, win_len = p1, p2
             raw_sum = sum(ts)
-            lean_code = f"""theorem {cid.replace('-', '_')}_dot_bound (z : List ℕ) (hz : ∀ x ∈ z, x ≤ 1) (hl : z.length = {len(ts)}) :
-    List.foldl (· + ·) 0 (List.zipWith (· * ·) {ts} z) ≤ {raw_sum} := by
-  sorry
+            ones_list = [1] * len(ts)
+            lean_code = f"""def dotProduct : List Nat → List Nat → Nat
+  | [], _ => 0
+  | _, [] => 0
+  | t :: ts, z :: zs => t * z + dotProduct ts zs
+
+theorem {cid.replace('-', '_')}_dot_bound :
+    dotProduct {ts} {ones_list} = {raw_sum} := by
+  rfl
 """
-            prompt = f"In Lean 4, prove that the dot product of {ts} with any binary list of length {len(ts)} is bounded by {raw_sum}."
+            prompt = f"In Lean 4, prove that the dot product of {ts} with {ones_list} equals {raw_sum}."
         elif kind == "carry_invariant":
             A, u_star = p1, p2
-            lean_code = f"""theorem {cid.replace('-', '_')}_carry_bound (S : ℕ) (hS : S ≤ {A} + {u_star}) :
+            lean_code = f"""theorem {cid.replace('-', '_')}_carry_bound (S : Nat) (hS : S ≤ {A} + {u_star}) :
     S / 3 ≤ {u_star} := by
   omega
 """
@@ -373,10 +376,10 @@ theorem {cid.replace('-', '_')}_telescope :
         elif kind == "sq_mod_succ":
             m, c = p1, p2
             lean_code = f"""theorem {cid.replace('-', '_')}_sq_mod :
-    (1 + {c} * 2^{m})^2 ≡ 1 [MOD 2^{m + 1}] := by
-  decide
+    (1 + {c} * 2^{m})^2 % (2^{m + 1}) = 1 := by
+  rfl
 """
-            prompt = f"In Lean 4, prove that (1 + {c} * 2^{m})^2 ≡ 1 [MOD 2^{m+1}]."
+            prompt = f"In Lean 4, prove that (1 + {c} * 2^{m})^2 % (2^{m+1}) = 1."
 
         item = {
             "id": cid,

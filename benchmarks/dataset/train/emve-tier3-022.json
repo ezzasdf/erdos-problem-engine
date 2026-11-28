@@ -10,6 +10,6 @@
     "p1": 3,
     "p2": 1
   },
-  "reference_proof_lean": "theorem emve_tier3_022_sq_mod :\n    (1 + 1 * 2^3)^2 \u2261 1 [MOD 2^4] := by\n  decide\n",
-  "prompt": "In Lean 4, prove that (1 + 1 * 2^3)^2 \u2261 1 [MOD 2^4]."
+  "reference_proof_lean": "theorem emve_tier3_022_sq_mod :\n    (1 + 1 * 2^3)^2 % (2^4) = 1 := by\n  rfl\n",
+  "prompt": "In Lean 4, prove that (1 + 1 * 2^3)^2 % (2^4) = 1."
 }

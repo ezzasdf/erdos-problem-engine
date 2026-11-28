@@ -22,6 +22,6 @@
       0
     ]
   },
-  "reference_proof_lean": "def evalDigits3 : List \u2115 \u2192 \u2115\n  | [] => 0\n  | x :: xs => x * 3 ^ xs.length + evalDigits3 xs\n\ntheorem emve_tier3_013_telescope :\n    evalDigits3 [1, 1, 2, 0, 1] \u2264 3^5 * 0 + evalDigits3 [1, 1, 2, 0, 1] := by\n  omega\n",
+  "reference_proof_lean": "def evalDigits3 : List Nat \u2192 Nat\n  | [] => 0\n  | x :: xs => x * 3 ^ xs.length + evalDigits3 xs\n\ntheorem emve_tier3_013_telescope :\n    evalDigits3 [1, 1, 2, 0, 1] \u2264 3^5 * 0 + evalDigits3 [1, 1, 2, 0, 1] := by\n  omega\n",
   "prompt": "In Lean 4, formalize and prove the base-3 polynomial identity for input sequence [1, 1, 2, 0, 1]."
 }

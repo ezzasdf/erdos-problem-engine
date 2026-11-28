@@ -10,6 +10,6 @@
     "p1": 3,
     "p2": 6
   },
-  "reference_proof_lean": "import Mathlib.Data.Nat.Basic\nimport Mathlib.Data.Nat.ModEq\n\ntheorem emve_tier3_004_order : (3 : \u2115) ^ (2 ^ (6 - 2)) \u2261 1 [MOD 2 ^ 6] := by\n  decide\n",
-  "prompt": "In Lean 4, prove that 3^(2^(6-2)) \u2261 1 [MOD 2^6] with zero sorry and zero custom axioms."
+  "reference_proof_lean": "theorem emve_tier3_004_order : (3 : Nat) ^ (2 ^ (6 - 2)) % (2 ^ 6) = 1 := by\n  rfl\n",
+  "prompt": "In Lean 4, prove that 3^(2^(6-2)) % (2^6) = 1 with zero sorry and zero custom axioms."
 }

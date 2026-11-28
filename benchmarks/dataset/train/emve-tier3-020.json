@@ -10,6 +10,6 @@
     "p1": 8,
     "p2": 4
   },
-  "reference_proof_lean": "theorem emve_tier3_020_carry_bound (S : \u2115) (hS : S \u2264 8 + 4) :\n    S / 3 \u2264 4 := by\n  omega\n",
+  "reference_proof_lean": "theorem emve_tier3_020_carry_bound (S : Nat) (hS : S \u2264 8 + 4) :\n    S / 3 \u2264 4 := by\n  omega\n",
   "prompt": "In Lean 4, prove that for raw digit sum S \u2264 8 + 4, the next carry S / 3 \u2264 4."
 }

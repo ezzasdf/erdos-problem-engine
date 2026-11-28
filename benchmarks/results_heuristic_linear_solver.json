@@ -1,0 +1,1527 @@
+{
+  "timestamp": "2026-11-28T21:09:21Z",
+  "total_evaluated": 100,
+  "split": "all",
+  "tier_filter": "all",
+  "overall_pass@1": 1.0,
+  "overall_pass@3": 1.0,
+  "tier_breakdown": {
+    "1": {
+      "total": 40,
+      "pass1": 40,
+      "pass3": 40
+    },
+    "2": {
+      "total": 35,
+      "pass1": 35,
+      "pass3": 35
+    },
+    "3": {
+      "total": 25,
+      "pass1": 25,
+      "pass3": 25
+    }
+  },
+  "results": [
+    {
+      "id": "emve-tier1-001",
+      "name": "witness_verification_f2_1_3",
+      "tier": 1,
+      "split": "train",
+      "trials": 3,
+      "successes": 3,
+      "pass@1": 1.0,
+      "pass@k": 1.0,
+      "logs": [
+        "Verified (0 sorry, kernel accepted)",
+        "Verified (0 sorry, kernel accepted)",
+        "Verified (0 sorry, kernel accepted)"
+      ]
+    },
+    {
+      "id": "emve-tier1-002",
+      "name": "witness_verification_f2_2_3",
+      "tier": 1,
+      "split": "train",
+      "trials": 3,
+      "successes": 3,
+      "pass@1": 1.0,
+      "pass@k": 1.0,
+      "logs": [
+        "Verified (0 sorry, kernel accepted)",
+        "Verified (0 sorry, kernel accepted)",
+        "Verified (0 sorry, kernel accepted)"
+      ]
+    },
+    {
+      "id": "emve-tier1-003",
+      "name": "witness_verification_f2_1_4",
+      "tier": 1,
+      "split": "held_out",
+      "trials": 3,
+      "successes": 3,
+      "pass@1": 1.0,
+      "pass@k": 1.0,
+      "logs": [
+        "Verified (0 sorry, kernel accepted)",
+        "Verified (0 sorry, kernel accepted)",
+        "Verified (0 sorry, kernel accepted)"
+      ]
+    },
+    {
+      "id": "emve-tier1-004",
+      "name": "witness_verification_f2_3_4",
+      "tier": 1,
+      "split": "train",
+      "trials": 3,
+      "successes": 3,
+      "pass@1": 1.0,
+      "pass@k": 1.0,
+      "logs": [
+        "Verified (0 sorry, kernel accepted)",
+        "Verified (0 sorry, kernel accepted)",
+        "Verified (0 sorry, kernel accepted)"
+      ]
+    },
+    {
+      "id": "emve-tier1-005",
+      "name": "witness_verification_f2_1_5",
+      "tier": 1,
+      "split": "train",
+      "trials": 3,
+      "successes": 3,
+      "pass@1": 1.0,
+      "pass@k": 1.0,
+      "logs": [
+        "Verified (0 sorry, kernel accepted)",
+        "Verified (0 sorry, kernel accepted)",
+        "Verified (0 sorry, kernel accepted)"
+      ]
+    },
+    {
+      "id": "emve-tier1-006",
+      "name": "witness_verification_f2_2_5",
+      "tier": 1,
+      "split": "held_out",
+      "trials": 3,
+      "successes": 3,
+      "pass@1": 1.0,
+      "pass@k": 1.0,
+      "logs": [
+        "Verified (0 sorry, kernel accepted)",
+        "Verified (0 sorry, kernel accepted)",
+        "Verified (0 sorry, kernel accepted)"
+      ]
+    },
+    {
+      "id": "emve-tier1-007",
+      "name": "witness_verification_f2_3_5",
+      "tier": 1,
+      "split": "train",
+      "trials": 3,
+      "successes": 3,
+      "pass@1": 1.0,
+      "pass@k": 1.0,
+      "logs": [
+        "Verified (0 sorry, kernel accepted)",
+        "Verified (0 sorry, kernel accepted)",
+        "Verified (0 sorry, kernel accepted)"
+      ]
+    },
+    {
+      "id": "emve-tier1-008",
+      "name": "witness_verification_f2_4_5",
+      "tier": 1,
+      "split": "train",
+      "trials": 3,
+      "successes": 3,
+      "pass@1": 1.0,
+      "pass@k": 1.0,
+      "logs": [
+        "Verified (0 sorry, kernel accepted)",
+        "Verified (0 sorry, kernel accepted)",
+        "Verified (0 sorry, kernel accepted)"
+      ]
+    },
+    {
+      "id": "emve-tier1-009",
+      "name": "witness_verification_M_2",
+      "tier": 1,
+      "split": "held_out",
+      "trials": 3,
+      "successes": 3,
+      "pass@1": 1.0,
+      "pass@k": 1.0,
+      "logs": [
+        "Verified (0 sorry, kernel accepted)",
+        "Verified (0 sorry, kernel accepted)",
+        "Verified (0 sorry, kernel accepted)"
+      ]
+    },
+    {
+      "id": "emve-tier1-010",
+      "name": "witness_verification_M_5",
+      "tier": 1,
+      "split": "train",
+      "trials": 3,
+      "successes": 3,
+      "pass@1": 1.0,
+      "pass@k": 1.0,
+      "logs": [
+        "Verified (0 sorry, kernel accepted)",
+        "Verified (0 sorry, kernel accepted)",
+        "Verified (0 sorry, kernel accepted)"
+      ]
+    },
+    {
+      "id": "emve-tier1-011",
+      "name": "witness_verification_M_8",
+      "tier": 1,
+      "split": "train",
+      "trials": 3,
+      "successes": 3,
+      "pass@1": 1.0,
+      "pass@k": 1.0,
+      "logs": [
+        "Verified (0 sorry, kernel accepted)",
+        "Verified (0 sorry, kernel accepted)",
+        "Verified (0 sorry, kernel accepted)"
+      ]
+    },
+    {
+      "id": "emve-tier1-012",
+      "name": "witness_verification_M_11",
+      "tier": 1,
+      "split": "held_out",
+      "trials": 3,
+      "successes": 3,
+      "pass@1": 1.0,
+      "pass@k": 1.0,
+      "logs": [
+        "Verified (0 sorry, kernel accepted)",
+        "Verified (0 sorry, kernel accepted)",
+        "Verified (0 sorry, kernel accepted)"
+      ]
+    },
+    {
+      "id": "emve-tier1-013",
+      "name": "witness_verification_M_14",
+      "tier": 1,
+      "split": "train",
+      "trials": 3,
+      "successes": 3,
+      "pass@1": 1.0,
+      "pass@k": 1.0,
+      "logs": [
+        "Verified (0 sorry, kernel accepted)",
+        "Verified (0 sorry, kernel accepted)",
+        "Verified (0 sorry, kernel accepted)"
+      ]
+    },
+    {
+      "id": "emve-tier1-014",
+      "name": "witness_verification_M_16",
+      "tier": 1,
+      "split": "train",
+      "trials": 3,
+      "successes": 3,
+      "pass@1": 1.0,
+      "pass@k": 1.0,
+      "logs": [
+        "Verified (0 sorry, kernel accepted)",
+        "Verified (0 sorry, kernel accepted)",
+        "Verified (0 sorry, kernel accepted)"
+      ]
+    },
+    {
+      "id": "emve-tier1-015",
+      "name": "witness_verification_M_17",
+      "tier": 1,
+      "split": "held_out",
+      "trials": 3,
+      "successes": 3,
+      "pass@1": 1.0,
+      "pass@k": 1.0,
+      "logs": [
+        "Verified (0 sorry, kernel accepted)",
+        "Verified (0 sorry, kernel accepted)",
+        "Verified (0 sorry, kernel accepted)"
+      ]
+    },
+    {
+      "id": "emve-tier1-016",
+      "name": "witness_verification_M_19",
+      "tier": 1,
+      "split": "train",
+      "trials": 3,
+      "successes": 3,
+      "pass@1": 1.0,
+      "pass@k": 1.0,
+      "logs": [
+        "Verified (0 sorry, kernel accepted)",
+        "Verified (0 sorry, kernel accepted)",
+        "Verified (0 sorry, kernel accepted)"
+      ]
+    },
+    {
+      "id": "emve-tier1-017",
+      "name": "witness_verification_M_20",
+      "tier": 1,
+      "split": "train",
+      "trials": 3,
+      "successes": 3,
+      "pass@1": 1.0,
+      "pass@k": 1.0,
+      "logs": [
+        "Verified (0 sorry, kernel accepted)",
+        "Verified (0 sorry, kernel accepted)",
+        "Verified (0 sorry, kernel accepted)"
+      ]
+    },
+    {
+      "id": "emve-tier1-018",
+      "name": "witness_verification_M_22",
+      "tier": 1,
+      "split": "held_out",
+      "trials": 3,
+      "successes": 3,
+      "pass@1": 1.0,
+      "pass@k": 1.0,
+      "logs": [
+        "Verified (0 sorry, kernel accepted)",
+        "Verified (0 sorry, kernel accepted)",
+        "Verified (0 sorry, kernel accepted)"
+      ]
+    },
+    {
+      "id": "emve-tier1-019",
+      "name": "witness_verification_M_23",
+      "tier": 1,
+      "split": "train",
+      "trials": 3,
+      "successes": 3,
+      "pass@1": 1.0,
+      "pass@k": 1.0,
+      "logs": [
+        "Verified (0 sorry, kernel accepted)",
+        "Verified (0 sorry, kernel accepted)",
+        "Verified (0 sorry, kernel accepted)"
+      ]
+    },
+    {
+      "id": "emve-tier1-020",
+      "name": "witness_verification_M_25",
+      "tier": 1,
+      "split": "train",
+      "trials": 3,
+      "successes": 3,
+      "pass@1": 1.0,
+      "pass@k": 1.0,
+      "logs": [
+        "Verified (0 sorry, kernel accepted)",
+        "Verified (0 sorry, kernel accepted)",
+        "Verified (0 sorry, kernel accepted)"
+      ]
+    },
+    {
+      "id": "emve-tier1-021",
+      "name": "witness_verification_M_26",
+      "tier": 1,
+      "split": "held_out",
+      "trials": 3,
+      "successes": 3,
+      "pass@1": 1.0,
+      "pass@k": 1.0,
+      "logs": [
+        "Verified (0 sorry, kernel accepted)",
+        "Verified (0 sorry, kernel accepted)",
+        "Verified (0 sorry, kernel accepted)"
+      ]
+    },
+    {
+      "id": "emve-tier1-022",
+      "name": "witness_verification_M_29",
+      "tier": 1,
+      "split": "train",
+      "trials": 3,
+      "successes": 3,
+      "pass@1": 1.0,
+      "pass@k": 1.0,
+      "logs": [
+        "Verified (0 sorry, kernel accepted)",
+        "Verified (0 sorry, kernel accepted)",
+        "Verified (0 sorry, kernel accepted)"
+      ]
+    },
+    {
+      "id": "emve-tier1-023",
+      "name": "witness_verification_M_31",
+      "tier": 1,
+      "split": "train",
+      "trials": 3,
+      "successes": 3,
+      "pass@1": 1.0,
+      "pass@k": 1.0,
+      "logs": [
+        "Verified (0 sorry, kernel accepted)",
+        "Verified (0 sorry, kernel accepted)",
+        "Verified (0 sorry, kernel accepted)"
+      ]
+    },
+    {
+      "id": "emve-tier1-024",
+      "name": "witness_verification_M_32",
+      "tier": 1,
+      "split": "held_out",
+      "trials": 3,
+      "successes": 3,
+      "pass@1": 1.0,
+      "pass@k": 1.0,
+      "logs": [
+        "Verified (0 sorry, kernel accepted)",
+        "Verified (0 sorry, kernel accepted)",
+        "Verified (0 sorry, kernel accepted)"
+      ]
+    },
+    {
+      "id": "emve-tier1-025",
+      "name": "witness_verification_M_34",
+      "tier": 1,
+      "split": "train",
+      "trials": 3,
+      "successes": 3,
+      "pass@1": 1.0,
+      "pass@k": 1.0,
+      "logs": [
+        "Verified (0 sorry, kernel accepted)",
+        "Verified (0 sorry, kernel accepted)",
+        "Verified (0 sorry, kernel accepted)"
+      ]
+    },
+    {
+      "id": "emve-tier1-026",
+      "name": "witness_verification_M_35",
+      "tier": 1,
+      "split": "train",
+      "trials": 3,
+      "successes": 3,
+      "pass@1": 1.0,
+      "pass@k": 1.0,
+      "logs": [
+        "Verified (0 sorry, kernel accepted)",
+        "Verified (0 sorry, kernel accepted)",
+        "Verified (0 sorry, kernel accepted)"
+      ]
+    },
+    {
+      "id": "emve-tier1-027",
+      "name": "witness_verification_M_37",
+      "tier": 1,
+      "split": "held_out",
+      "trials": 3,
+      "successes": 3,
+      "pass@1": 1.0,
+      "pass@k": 1.0,
+      "logs": [
+        "Verified (0 sorry, kernel accepted)",
+        "Verified (0 sorry, kernel accepted)",
+        "Verified (0 sorry, kernel accepted)"
+      ]
+    },
+    {
+      "id": "emve-tier1-028",
+      "name": "witness_verification_M_38",
+      "tier": 1,
+      "split": "train",
+      "trials": 3,
+      "successes": 3,
+      "pass@1": 1.0,
+      "pass@k": 1.0,
+      "logs": [
+        "Verified (0 sorry, kernel accepted)",
+        "Verified (0 sorry, kernel accepted)",
+        "Verified (0 sorry, kernel accepted)"
+      ]
+    },
+    {
+      "id": "emve-tier1-029",
+      "name": "witness_verification_M_40",
+      "tier": 1,
+      "split": "train",
+      "trials": 3,
+      "successes": 3,
+      "pass@1": 1.0,
+      "pass@k": 1.0,
+      "logs": [
+        "Verified (0 sorry, kernel accepted)",
+        "Verified (0 sorry, kernel accepted)",
+        "Verified (0 sorry, kernel accepted)"
+      ]
+    },
+    {
+      "id": "emve-tier1-030",
+      "name": "witness_verification_M_41",
+      "tier": 1,
+      "split": "held_out",
+      "trials": 3,
+      "successes": 3,
+      "pass@1": 1.0,
+      "pass@k": 1.0,
+      "logs": [
+        "Verified (0 sorry, kernel accepted)",
+        "Verified (0 sorry, kernel accepted)",
+        "Verified (0 sorry, kernel accepted)"
+      ]
+    },
+    {
+      "id": "emve-tier1-031",
+      "name": "witness_verification_M_43",
+      "tier": 1,
+      "split": "train",
+      "trials": 3,
+      "successes": 3,
+      "pass@1": 1.0,
+      "pass@k": 1.0,
+      "logs": [
+        "Verified (0 sorry, kernel accepted)",
+        "Verified (0 sorry, kernel accepted)",
+        "Verified (0 sorry, kernel accepted)"
+      ]
+    },
+    {
+      "id": "emve-tier1-032",
+      "name": "witness_verification_M_44",
+      "tier": 1,
+      "split": "train",
+      "trials": 3,
+      "successes": 3,
+      "pass@1": 1.0,
+      "pass@k": 1.0,
+      "logs": [
+        "Verified (0 sorry, kernel accepted)",
+        "Verified (0 sorry, kernel accepted)",
+        "Verified (0 sorry, kernel accepted)"
+      ]
+    },
+    {
+      "id": "emve-tier1-033",
+      "name": "witness_verification_M_46",
+      "tier": 1,
+      "split": "held_out",
+      "trials": 3,
+      "successes": 3,
+      "pass@1": 1.0,
+      "pass@k": 1.0,
+      "logs": [
+        "Verified (0 sorry, kernel accepted)",
+        "Verified (0 sorry, kernel accepted)",
+        "Verified (0 sorry, kernel accepted)"
+      ]
+    },
+    {
+      "id": "emve-tier1-034",
+      "name": "witness_verification_M_47",
+      "tier": 1,
+      "split": "train",
+      "trials": 3,
+      "successes": 3,
+      "pass@1": 1.0,
+      "pass@k": 1.0,
+      "logs": [
+        "Verified (0 sorry, kernel accepted)",
+        "Verified (0 sorry, kernel accepted)",
+        "Verified (0 sorry, kernel accepted)"
+      ]
+    },
+    {
+      "id": "emve-tier1-035",
+      "name": "witness_verification_M_50",
+      "tier": 1,
+      "split": "train",
+      "trials": 3,
+      "successes": 3,
+      "pass@1": 1.0,
+      "pass@k": 1.0,
+      "logs": [
+        "Verified (0 sorry, kernel accepted)",
+        "Verified (0 sorry, kernel accepted)",
+        "Verified (0 sorry, kernel accepted)"
+      ]
+    },
+    {
+      "id": "emve-tier1-036",
+      "name": "witness_verification_M_52",
+      "tier": 1,
+      "split": "held_out",
+      "trials": 3,
+      "successes": 3,
+      "pass@1": 1.0,
+      "pass@k": 1.0,
+      "logs": [
+        "Verified (0 sorry, kernel accepted)",
+        "Verified (0 sorry, kernel accepted)",
+        "Verified (0 sorry, kernel accepted)"
+      ]
+    },
+    {
+      "id": "emve-tier1-037",
+      "name": "witness_verification_M_53",
+      "tier": 1,
+      "split": "train",
+      "trials": 3,
+      "successes": 3,
+      "pass@1": 1.0,
+      "pass@k": 1.0,
+      "logs": [
+        "Verified (0 sorry, kernel accepted)",
+        "Verified (0 sorry, kernel accepted)",
+        "Verified (0 sorry, kernel accepted)"
+      ]
+    },
+    {
+      "id": "emve-tier1-038",
+      "name": "witness_verification_M_55",
+      "tier": 1,
+      "split": "train",
+      "trials": 3,
+      "successes": 3,
+      "pass@1": 1.0,
+      "pass@k": 1.0,
+      "logs": [
+        "Verified (0 sorry, kernel accepted)",
+        "Verified (0 sorry, kernel accepted)",
+        "Verified (0 sorry, kernel accepted)"
+      ]
+    },
+    {
+      "id": "emve-tier1-039",
+      "name": "witness_verification_M_56",
+      "tier": 1,
+      "split": "train",
+      "trials": 3,
+      "successes": 3,
+      "pass@1": 1.0,
+      "pass@k": 1.0,
+      "logs": [
+        "Verified (0 sorry, kernel accepted)",
+        "Verified (0 sorry, kernel accepted)",
+        "Verified (0 sorry, kernel accepted)"
+      ]
+    },
+    {
+      "id": "emve-tier1-040",
+      "name": "witness_verification_M_58",
+      "tier": 1,
+      "split": "train",
+      "trials": 3,
+      "successes": 3,
+      "pass@1": 1.0,
+      "pass@k": 1.0,
+      "logs": [
+        "Verified (0 sorry, kernel accepted)",
+        "Verified (0 sorry, kernel accepted)",
+        "Verified (0 sorry, kernel accepted)"
+      ]
+    },
+    {
+      "id": "emve-tier2-001",
+      "name": "invariant_discovery_M_64",
+      "tier": 2,
+      "split": "train",
+      "trials": 3,
+      "successes": 3,
+      "pass@1": 1.0,
+      "pass@k": 1.0,
+      "logs": [
+        "Verified (0 sorry, kernel accepted)",
+        "Verified (0 sorry, kernel accepted)",
+        "Verified (0 sorry, kernel accepted)"
+      ]
+    },
+    {
+      "id": "emve-tier2-002",
+      "name": "invariant_discovery_M_65",
+      "tier": 2,
+      "split": "train",
+      "trials": 3,
+      "successes": 3,
+      "pass@1": 1.0,
+      "pass@k": 1.0,
+      "logs": [
+        "Verified (0 sorry, kernel accepted)",
+        "Verified (0 sorry, kernel accepted)",
+        "Verified (0 sorry, kernel accepted)"
+      ]
+    },
+    {
+      "id": "emve-tier2-003",
+      "name": "invariant_discovery_M_67",
+      "tier": 2,
+      "split": "held_out",
+      "trials": 3,
+      "successes": 3,
+      "pass@1": 1.0,
+      "pass@k": 1.0,
+      "logs": [
+        "Verified (0 sorry, kernel accepted)",
+        "Verified (0 sorry, kernel accepted)",
+        "Verified (0 sorry, kernel accepted)"
+      ]
+    },
+    {
+      "id": "emve-tier2-004",
+      "name": "invariant_discovery_M_68",
+      "tier": 2,
+      "split": "train",
+      "trials": 3,
+      "successes": 3,
+      "pass@1": 1.0,
+      "pass@k": 1.0,
+      "logs": [
+        "Verified (0 sorry, kernel accepted)",
+        "Verified (0 sorry, kernel accepted)",
+        "Verified (0 sorry, kernel accepted)"
+      ]
+    },
+    {
+      "id": "emve-tier2-005",
+      "name": "invariant_discovery_M_70",
+      "tier": 2,
+      "split": "train",
+      "trials": 3,
+      "successes": 3,
+      "pass@1": 1.0,
+      "pass@k": 1.0,
+      "logs": [
+        "Verified (0 sorry, kernel accepted)",
+        "Verified (0 sorry, kernel accepted)",
+        "Verified (0 sorry, kernel accepted)"
+      ]
+    },
+    {
+      "id": "emve-tier2-006",
+      "name": "invariant_discovery_M_71",
+      "tier": 2,
+      "split": "held_out",
+      "trials": 3,
+      "successes": 3,
+      "pass@1": 1.0,
+      "pass@k": 1.0,
+      "logs": [
+        "Verified (0 sorry, kernel accepted)",
+        "Verified (0 sorry, kernel accepted)",
+        "Verified (0 sorry, kernel accepted)"
+      ]
+    },
+    {
+      "id": "emve-tier2-007",
+      "name": "invariant_discovery_M_74",
+      "tier": 2,
+      "split": "train",
+      "trials": 3,
+      "successes": 3,
+      "pass@1": 1.0,
+      "pass@k": 1.0,
+      "logs": [
+        "Verified (0 sorry, kernel accepted)",
+        "Verified (0 sorry, kernel accepted)",
+        "Verified (0 sorry, kernel accepted)"
+      ]
+    },
+    {
+      "id": "emve-tier2-008",
+      "name": "invariant_discovery_M_76",
+      "tier": 2,
+      "split": "train",
+      "trials": 3,
+      "successes": 3,
+      "pass@1": 1.0,
+      "pass@k": 1.0,
+      "logs": [
+        "Verified (0 sorry, kernel accepted)",
+        "Verified (0 sorry, kernel accepted)",
+        "Verified (0 sorry, kernel accepted)"
+      ]
+    },
+    {
+      "id": "emve-tier2-009",
+      "name": "invariant_discovery_M_77",
+      "tier": 2,
+      "split": "held_out",
+      "trials": 3,
+      "successes": 3,
+      "pass@1": 1.0,
+      "pass@k": 1.0,
+      "logs": [
+        "Verified (0 sorry, kernel accepted)",
+        "Verified (0 sorry, kernel accepted)",
+        "Verified (0 sorry, kernel accepted)"
+      ]
+    },
+    {
+      "id": "emve-tier2-010",
+      "name": "invariant_discovery_M_79",
+      "tier": 2,
+      "split": "train",
+      "trials": 3,
+      "successes": 3,
+      "pass@1": 1.0,
+      "pass@k": 1.0,
+      "logs": [
+        "Verified (0 sorry, kernel accepted)",
+        "Verified (0 sorry, kernel accepted)",
+        "Verified (0 sorry, kernel accepted)"
+      ]
+    },
+    {
+      "id": "emve-tier2-011",
+      "name": "invariant_discovery_M_80",
+      "tier": 2,
+      "split": "train",
+      "trials": 3,
+      "successes": 3,
+      "pass@1": 1.0,
+      "pass@k": 1.0,
+      "logs": [
+        "Verified (0 sorry, kernel accepted)",
+        "Verified (0 sorry, kernel accepted)",
+        "Verified (0 sorry, kernel accepted)"
+      ]
+    },
+    {
+      "id": "emve-tier2-012",
+      "name": "invariant_discovery_M_83",
+      "tier": 2,
+      "split": "held_out",
+      "trials": 3,
+      "successes": 3,
+      "pass@1": 1.0,
+      "pass@k": 1.0,
+      "logs": [
+        "Verified (0 sorry, kernel accepted)",
+        "Verified (0 sorry, kernel accepted)",
+        "Verified (0 sorry, kernel accepted)"
+      ]
+    },
+    {
+      "id": "emve-tier2-013",
+      "name": "invariant_discovery_M_85",
+      "tier": 2,
+      "split": "train",
+      "trials": 3,
+      "successes": 3,
+      "pass@1": 1.0,
+      "pass@k": 1.0,
+      "logs": [
+        "Verified (0 sorry, kernel accepted)",
+        "Verified (0 sorry, kernel accepted)",
+        "Verified (0 sorry, kernel accepted)"
+      ]
+    },
+    {
+      "id": "emve-tier2-014",
+      "name": "invariant_discovery_M_86",
+      "tier": 2,
+      "split": "train",
+      "trials": 3,
+      "successes": 3,
+      "pass@1": 1.0,
+      "pass@k": 1.0,
+      "logs": [
+        "Verified (0 sorry, kernel accepted)",
+        "Verified (0 sorry, kernel accepted)",
+        "Verified (0 sorry, kernel accepted)"
+      ]
+    },
+    {
+      "id": "emve-tier2-015",
+      "name": "invariant_discovery_M_88",
+      "tier": 2,
+      "split": "held_out",
+      "trials": 3,
+      "successes": 3,
+      "pass@1": 1.0,
+      "pass@k": 1.0,
+      "logs": [
+        "Verified (0 sorry, kernel accepted)",
+        "Verified (0 sorry, kernel accepted)",
+        "Verified (0 sorry, kernel accepted)"
+      ]
+    },
+    {
+      "id": "emve-tier2-016",
+      "name": "invariant_discovery_M_89",
+      "tier": 2,
+      "split": "train",
+      "trials": 3,
+      "successes": 3,
+      "pass@1": 1.0,
+      "pass@k": 1.0,
+      "logs": [
+        "Verified (0 sorry, kernel accepted)",
+        "Verified (0 sorry, kernel accepted)",
+        "Verified (0 sorry, kernel accepted)"
+      ]
+    },
+    {
+      "id": "emve-tier2-017",
+      "name": "invariant_discovery_M_91",
+      "tier": 2,
+      "split": "train",
+      "trials": 3,
+      "successes": 3,
+      "pass@1": 1.0,
+      "pass@k": 1.0,
+      "logs": [
+        "Verified (0 sorry, kernel accepted)",
+        "Verified (0 sorry, kernel accepted)",
+        "Verified (0 sorry, kernel accepted)"
+      ]
+    },
+    {
+      "id": "emve-tier2-018",
+      "name": "invariant_discovery_M_92",
+      "tier": 2,
+      "split": "held_out",
+      "trials": 3,
+      "successes": 3,
+      "pass@1": 1.0,
+      "pass@k": 1.0,
+      "logs": [
+        "Verified (0 sorry, kernel accepted)",
+        "Verified (0 sorry, kernel accepted)",
+        "Verified (0 sorry, kernel accepted)"
+      ]
+    },
+    {
+      "id": "emve-tier2-019",
+      "name": "invariant_discovery_M_94",
+      "tier": 2,
+      "split": "train",
+      "trials": 3,
+      "successes": 3,
+      "pass@1": 1.0,
+      "pass@k": 1.0,
+      "logs": [
+        "Verified (0 sorry, kernel accepted)",
+        "Verified (0 sorry, kernel accepted)",
+        "Verified (0 sorry, kernel accepted)"
+      ]
+    },
+    {
+      "id": "emve-tier2-020",
+      "name": "invariant_discovery_M_95",
+      "tier": 2,
+      "split": "train",
+      "trials": 3,
+      "successes": 3,
+      "pass@1": 1.0,
+      "pass@k": 1.0,
+      "logs": [
+        "Verified (0 sorry, kernel accepted)",
+        "Verified (0 sorry, kernel accepted)",
+        "Verified (0 sorry, kernel accepted)"
+      ]
+    },
+    {
+      "id": "emve-tier2-021",
+      "name": "invariant_discovery_M_97",
+      "tier": 2,
+      "split": "held_out",
+      "trials": 3,
+      "successes": 3,
+      "pass@1": 1.0,
+      "pass@k": 1.0,
+      "logs": [
+        "Verified (0 sorry, kernel accepted)",
+        "Verified (0 sorry, kernel accepted)",
+        "Verified (0 sorry, kernel accepted)"
+      ]
+    },
+    {
+      "id": "emve-tier2-022",
+      "name": "invariant_discovery_M_98",
+      "tier": 2,
+      "split": "train",
+      "trials": 3,
+      "successes": 3,
+      "pass@1": 1.0,
+      "pass@k": 1.0,
+      "logs": [
+        "Verified (0 sorry, kernel accepted)",
+        "Verified (0 sorry, kernel accepted)",
+        "Verified (0 sorry, kernel accepted)"
+      ]
+    },
+    {
+      "id": "emve-tier2-023",
+      "name": "invariant_discovery_M_100",
+      "tier": 2,
+      "split": "train",
+      "trials": 3,
+      "successes": 3,
+      "pass@1": 1.0,
+      "pass@k": 1.0,
+      "logs": [
+        "Verified (0 sorry, kernel accepted)",
+        "Verified (0 sorry, kernel accepted)",
+        "Verified (0 sorry, kernel accepted)"
+      ]
+    },
+    {
+      "id": "emve-tier2-024",
+      "name": "invariant_discovery_M_101",
+      "tier": 2,
+      "split": "held_out",
+      "trials": 3,
+      "successes": 3,
+      "pass@1": 1.0,
+      "pass@k": 1.0,
+      "logs": [
+        "Verified (0 sorry, kernel accepted)",
+        "Verified (0 sorry, kernel accepted)",
+        "Verified (0 sorry, kernel accepted)"
+      ]
+    },
+    {
+      "id": "emve-tier2-025",
+      "name": "invariant_discovery_M_103",
+      "tier": 2,
+      "split": "train",
+      "trials": 3,
+      "successes": 3,
+      "pass@1": 1.0,
+      "pass@k": 1.0,
+      "logs": [
+        "Verified (0 sorry, kernel accepted)",
+        "Verified (0 sorry, kernel accepted)",
+        "Verified (0 sorry, kernel accepted)"
+      ]
+    },
+    {
+      "id": "emve-tier2-026",
+      "name": "invariant_discovery_M_104",
+      "tier": 2,
+      "split": "train",
+      "trials": 3,
+      "successes": 3,
+      "pass@1": 1.0,
+      "pass@k": 1.0,
+      "logs": [
+        "Verified (0 sorry, kernel accepted)",
+        "Verified (0 sorry, kernel accepted)",
+        "Verified (0 sorry, kernel accepted)"
+      ]
+    },
+    {
+      "id": "emve-tier2-027",
+      "name": "invariant_discovery_M_106",
+      "tier": 2,
+      "split": "held_out",
+      "trials": 3,
+      "successes": 3,
+      "pass@1": 1.0,
+      "pass@k": 1.0,
+      "logs": [
+        "Verified (0 sorry, kernel accepted)",
+        "Verified (0 sorry, kernel accepted)",
+        "Verified (0 sorry, kernel accepted)"
+      ]
+    },
+    {
+      "id": "emve-tier2-028",
+      "name": "invariant_discovery_M_107",
+      "tier": 2,
+      "split": "train",
+      "trials": 3,
+      "successes": 3,
+      "pass@1": 1.0,
+      "pass@k": 1.0,
+      "logs": [
+        "Verified (0 sorry, kernel accepted)",
+        "Verified (0 sorry, kernel accepted)",
+        "Verified (0 sorry, kernel accepted)"
+      ]
+    },
+    {
+      "id": "emve-tier2-029",
+      "name": "invariant_discovery_M_109",
+      "tier": 2,
+      "split": "train",
+      "trials": 3,
+      "successes": 3,
+      "pass@1": 1.0,
+      "pass@k": 1.0,
+      "logs": [
+        "Verified (0 sorry, kernel accepted)",
+        "Verified (0 sorry, kernel accepted)",
+        "Verified (0 sorry, kernel accepted)"
+      ]
+    },
+    {
+      "id": "emve-tier2-030",
+      "name": "invariant_discovery_M_110",
+      "tier": 2,
+      "split": "held_out",
+      "trials": 3,
+      "successes": 3,
+      "pass@1": 1.0,
+      "pass@k": 1.0,
+      "logs": [
+        "Verified (0 sorry, kernel accepted)",
+        "Verified (0 sorry, kernel accepted)",
+        "Verified (0 sorry, kernel accepted)"
+      ]
+    },
+    {
+      "id": "emve-tier2-031",
+      "name": "invariant_discovery_M_112",
+      "tier": 2,
+      "split": "train",
+      "trials": 3,
+      "successes": 3,
+      "pass@1": 1.0,
+      "pass@k": 1.0,
+      "logs": [
+        "Verified (0 sorry, kernel accepted)",
+        "Verified (0 sorry, kernel accepted)",
+        "Verified (0 sorry, kernel accepted)"
+      ]
+    },
+    {
+      "id": "emve-tier2-032",
+      "name": "invariant_discovery_M_113",
+      "tier": 2,
+      "split": "train",
+      "trials": 3,
+      "successes": 3,
+      "pass@1": 1.0,
+      "pass@k": 1.0,
+      "logs": [
+        "Verified (0 sorry, kernel accepted)",
+        "Verified (0 sorry, kernel accepted)",
+        "Verified (0 sorry, kernel accepted)"
+      ]
+    },
+    {
+      "id": "emve-tier2-033",
+      "name": "invariant_discovery_M_115",
+      "tier": 2,
+      "split": "train",
+      "trials": 3,
+      "successes": 3,
+      "pass@1": 1.0,
+      "pass@k": 1.0,
+      "logs": [
+        "Verified (0 sorry, kernel accepted)",
+        "Verified (0 sorry, kernel accepted)",
+        "Verified (0 sorry, kernel accepted)"
+      ]
+    },
+    {
+      "id": "emve-tier2-034",
+      "name": "invariant_discovery_M_116",
+      "tier": 2,
+      "split": "train",
+      "trials": 3,
+      "successes": 3,
+      "pass@1": 1.0,
+      "pass@k": 1.0,
+      "logs": [
+        "Verified (0 sorry, kernel accepted)",
+        "Verified (0 sorry, kernel accepted)",
+        "Verified (0 sorry, kernel accepted)"
+      ]
+    },
+    {
+      "id": "emve-tier2-035",
+      "name": "invariant_discovery_M_118",
+      "tier": 2,
+      "split": "train",
+      "trials": 3,
+      "successes": 3,
+      "pass@1": 1.0,
+      "pass@k": 1.0,
+      "logs": [
+        "Verified (0 sorry, kernel accepted)",
+        "Verified (0 sorry, kernel accepted)",
+        "Verified (0 sorry, kernel accepted)"
+      ]
+    },
+    {
+      "id": "emve-tier3-001",
+      "name": "symbolic_induction_lte_order_3_3",
+      "tier": 3,
+      "split": "train",
+      "trials": 3,
+      "successes": 3,
+      "pass@1": 1.0,
+      "pass@k": 1.0,
+      "logs": [
+        "Verified (0 sorry, kernel accepted)",
+        "Verified (0 sorry, kernel accepted)",
+        "Verified (0 sorry, kernel accepted)"
+      ]
+    },
+    {
+      "id": "emve-tier3-002",
+      "name": "symbolic_induction_lte_order_3_4",
+      "tier": 3,
+      "split": "train",
+      "trials": 3,
+      "successes": 3,
+      "pass@1": 1.0,
+      "pass@k": 1.0,
+      "logs": [
+        "Verified (0 sorry, kernel accepted)",
+        "Verified (0 sorry, kernel accepted)",
+        "Verified (0 sorry, kernel accepted)"
+      ]
+    },
+    {
+      "id": "emve-tier3-003",
+      "name": "symbolic_induction_lte_order_3_5",
+      "tier": 3,
+      "split": "held_out",
+      "trials": 3,
+      "successes": 3,
+      "pass@1": 1.0,
+      "pass@k": 1.0,
+      "logs": [
+        "Verified (0 sorry, kernel accepted)",
+        "Verified (0 sorry, kernel accepted)",
+        "Verified (0 sorry, kernel accepted)"
+      ]
+    },
+    {
+      "id": "emve-tier3-004",
+      "name": "symbolic_induction_lte_order_3_6",
+      "tier": 3,
+      "split": "train",
+      "trials": 3,
+      "successes": 3,
+      "pass@1": 1.0,
+      "pass@k": 1.0,
+      "logs": [
+        "Verified (0 sorry, kernel accepted)",
+        "Verified (0 sorry, kernel accepted)",
+        "Verified (0 sorry, kernel accepted)"
+      ]
+    },
+    {
+      "id": "emve-tier3-005",
+      "name": "symbolic_induction_lte_order_5_3",
+      "tier": 3,
+      "split": "train",
+      "trials": 3,
+      "successes": 3,
+      "pass@1": 1.0,
+      "pass@k": 1.0,
+      "logs": [
+        "Verified (0 sorry, kernel accepted)",
+        "Verified (0 sorry, kernel accepted)",
+        "Verified (0 sorry, kernel accepted)"
+      ]
+    },
+    {
+      "id": "emve-tier3-006",
+      "name": "symbolic_induction_lte_order_5_4",
+      "tier": 3,
+      "split": "held_out",
+      "trials": 3,
+      "successes": 3,
+      "pass@1": 1.0,
+      "pass@k": 1.0,
+      "logs": [
+        "Verified (0 sorry, kernel accepted)",
+        "Verified (0 sorry, kernel accepted)",
+        "Verified (0 sorry, kernel accepted)"
+      ]
+    },
+    {
+      "id": "emve-tier3-007",
+      "name": "symbolic_induction_lte_order_5_5",
+      "tier": 3,
+      "split": "train",
+      "trials": 3,
+      "successes": 3,
+      "pass@1": 1.0,
+      "pass@k": 1.0,
+      "logs": [
+        "Verified (0 sorry, kernel accepted)",
+        "Verified (0 sorry, kernel accepted)",
+        "Verified (0 sorry, kernel accepted)"
+      ]
+    },
+    {
+      "id": "emve-tier3-008",
+      "name": "symbolic_induction_lte_order_7_3",
+      "tier": 3,
+      "split": "train",
+      "trials": 3,
+      "successes": 3,
+      "pass@1": 1.0,
+      "pass@k": 1.0,
+      "logs": [
+        "Verified (0 sorry, kernel accepted)",
+        "Verified (0 sorry, kernel accepted)",
+        "Verified (0 sorry, kernel accepted)"
+      ]
+    },
+    {
+      "id": "emve-tier3-009",
+      "name": "symbolic_induction_lte_order_7_4",
+      "tier": 3,
+      "split": "held_out",
+      "trials": 3,
+      "successes": 3,
+      "pass@1": 1.0,
+      "pass@k": 1.0,
+      "logs": [
+        "Verified (0 sorry, kernel accepted)",
+        "Verified (0 sorry, kernel accepted)",
+        "Verified (0 sorry, kernel accepted)"
+      ]
+    },
+    {
+      "id": "emve-tier3-010",
+      "name": "symbolic_induction_telescoping_[1, 2, 0]_[0, 1, 1]",
+      "tier": 3,
+      "split": "train",
+      "trials": 3,
+      "successes": 3,
+      "pass@1": 1.0,
+      "pass@k": 1.0,
+      "logs": [
+        "Verified (0 sorry, kernel accepted)",
+        "Verified (0 sorry, kernel accepted)",
+        "Verified (0 sorry, kernel accepted)"
+      ]
+    },
+    {
+      "id": "emve-tier3-011",
+      "name": "symbolic_induction_telescoping_[2, 1, 0, 1]_[1, 0, 1, 0]",
+      "tier": 3,
+      "split": "train",
+      "trials": 3,
+      "successes": 3,
+      "pass@1": 1.0,
+      "pass@k": 1.0,
+      "logs": [
+        "Verified (0 sorry, kernel accepted)",
+        "Verified (0 sorry, kernel accepted)",
+        "Verified (0 sorry, kernel accepted)"
+      ]
+    },
+    {
+      "id": "emve-tier3-012",
+      "name": "symbolic_induction_telescoping_[0, 2, 1, 2]_[0, 0, 1, 1]",
+      "tier": 3,
+      "split": "held_out",
+      "trials": 3,
+      "successes": 3,
+      "pass@1": 1.0,
+      "pass@k": 1.0,
+      "logs": [
+        "Verified (0 sorry, kernel accepted)",
+        "Verified (0 sorry, kernel accepted)",
+        "Verified (0 sorry, kernel accepted)"
+      ]
+    },
+    {
+      "id": "emve-tier3-013",
+      "name": "symbolic_induction_telescoping_[1, 1, 2, 0, 1]_[0, 1, 0, 1, 0]",
+      "tier": 3,
+      "split": "train",
+      "trials": 3,
+      "successes": 3,
+      "pass@1": 1.0,
+      "pass@k": 1.0,
+      "logs": [
+        "Verified (0 sorry, kernel accepted)",
+        "Verified (0 sorry, kernel accepted)",
+        "Verified (0 sorry, kernel accepted)"
+      ]
+    },
+    {
+      "id": "emve-tier3-014",
+      "name": "symbolic_induction_dot_product_bound_[1, 2, 1]_3",
+      "tier": 3,
+      "split": "train",
+      "trials": 3,
+      "successes": 3,
+      "pass@1": 1.0,
+      "pass@k": 1.0,
+      "logs": [
+        "Verified (0 sorry, kernel accepted)",
+        "Verified (0 sorry, kernel accepted)",
+        "Verified (0 sorry, kernel accepted)"
+      ]
+    },
+    {
+      "id": "emve-tier3-015",
+      "name": "symbolic_induction_dot_product_bound_[2, 0, 2]_3",
+      "tier": 3,
+      "split": "held_out",
+      "trials": 3,
+      "successes": 3,
+      "pass@1": 1.0,
+      "pass@k": 1.0,
+      "logs": [
+        "Verified (0 sorry, kernel accepted)",
+        "Verified (0 sorry, kernel accepted)",
+        "Verified (0 sorry, kernel accepted)"
+      ]
+    },
+    {
+      "id": "emve-tier3-016",
+      "name": "symbolic_induction_dot_product_bound_[1, 1, 1, 2]_4",
+      "tier": 3,
+      "split": "train",
+      "trials": 3,
+      "successes": 3,
+      "pass@1": 1.0,
+      "pass@k": 1.0,
+      "logs": [
+        "Verified (0 sorry, kernel accepted)",
+        "Verified (0 sorry, kernel accepted)",
+        "Verified (0 sorry, kernel accepted)"
+      ]
+    },
+    {
+      "id": "emve-tier3-017",
+      "name": "symbolic_induction_dot_product_bound_[2, 2, 1]_3",
+      "tier": 3,
+      "split": "train",
+      "trials": 3,
+      "successes": 3,
+      "pass@1": 1.0,
+      "pass@k": 1.0,
+      "logs": [
+        "Verified (0 sorry, kernel accepted)",
+        "Verified (0 sorry, kernel accepted)",
+        "Verified (0 sorry, kernel accepted)"
+      ]
+    },
+    {
+      "id": "emve-tier3-018",
+      "name": "symbolic_induction_carry_invariant_4_2",
+      "tier": 3,
+      "split": "held_out",
+      "trials": 3,
+      "successes": 3,
+      "pass@1": 1.0,
+      "pass@k": 1.0,
+      "logs": [
+        "Verified (0 sorry, kernel accepted)",
+        "Verified (0 sorry, kernel accepted)",
+        "Verified (0 sorry, kernel accepted)"
+      ]
+    },
+    {
+      "id": "emve-tier3-019",
+      "name": "symbolic_induction_carry_invariant_6_3",
+      "tier": 3,
+      "split": "train",
+      "trials": 3,
+      "successes": 3,
+      "pass@1": 1.0,
+      "pass@k": 1.0,
+      "logs": [
+        "Verified (0 sorry, kernel accepted)",
+        "Verified (0 sorry, kernel accepted)",
+        "Verified (0 sorry, kernel accepted)"
+      ]
+    },
+    {
+      "id": "emve-tier3-020",
+      "name": "symbolic_induction_carry_invariant_8_4",
+      "tier": 3,
+      "split": "train",
+      "trials": 3,
+      "successes": 3,
+      "pass@1": 1.0,
+      "pass@k": 1.0,
+      "logs": [
+        "Verified (0 sorry, kernel accepted)",
+        "Verified (0 sorry, kernel accepted)",
+        "Verified (0 sorry, kernel accepted)"
+      ]
+    },
+    {
+      "id": "emve-tier3-021",
+      "name": "symbolic_induction_carry_invariant_10_5",
+      "tier": 3,
+      "split": "held_out",
+      "trials": 3,
+      "successes": 3,
+      "pass@1": 1.0,
+      "pass@k": 1.0,
+      "logs": [
+        "Verified (0 sorry, kernel accepted)",
+        "Verified (0 sorry, kernel accepted)",
+        "Verified (0 sorry, kernel accepted)"
+      ]
+    },
+    {
+      "id": "emve-tier3-022",
+      "name": "symbolic_induction_sq_mod_succ_3_1",
+      "tier": 3,
+      "split": "train",
+      "trials": 3,
+      "successes": 3,
+      "pass@1": 1.0,
+      "pass@k": 1.0,
+      "logs": [
+        "Verified (0 sorry, kernel accepted)",
+        "Verified (0 sorry, kernel accepted)",
+        "Verified (0 sorry, kernel accepted)"
+      ]
+    },
+    {
+      "id": "emve-tier3-023",
+      "name": "symbolic_induction_sq_mod_succ_4_1",
+      "tier": 3,
+      "split": "train",
+      "trials": 3,
+      "successes": 3,
+      "pass@1": 1.0,
+      "pass@k": 1.0,
+      "logs": [
+        "Verified (0 sorry, kernel accepted)",
+        "Verified (0 sorry, kernel accepted)",
+        "Verified (0 sorry, kernel accepted)"
+      ]
+    },
+    {
+      "id": "emve-tier3-024",
+      "name": "symbolic_induction_sq_mod_succ_5_2",
+      "tier": 3,
+      "split": "held_out",
+      "trials": 3,
+      "successes": 3,
+      "pass@1": 1.0,
+      "pass@k": 1.0,
+      "logs": [
+        "Verified (0 sorry, kernel accepted)",
+        "Verified (0 sorry, kernel accepted)",
+        "Verified (0 sorry, kernel accepted)"
+      ]
+    },
+    {
+      "id": "emve-tier3-025",
+      "name": "symbolic_induction_sq_mod_succ_6_3",
+      "tier": 3,
+      "split": "train",
+      "trials": 3,
+      "successes": 3,
+      "pass@1": 1.0,
+      "pass@k": 1.0,
+      "logs": [
+        "Verified (0 sorry, kernel accepted)",
+        "Verified (0 sorry, kernel accepted)",
+        "Verified (0 sorry, kernel accepted)"
+      ]
+    }
+  ]
+}
