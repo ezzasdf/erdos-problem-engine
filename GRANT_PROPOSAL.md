@@ -17,7 +17,7 @@
 
 Frontier AI labs and automated reasoning systems face a critical evaluation bottleneck: **determining whether language models and automated provers can genuinely perform non-trivial discrete mathematical reasoning, or whether they simply memorize known proofs from internet training corpora.**
 
-Existing benchmark suites (e.g., GSM8k, MATH, MiniF2F) suffer from data contamination and binary pass/fail grading without fine-grained intermediate feedback. In contrast, discrete dynamical systems, carry cascades, and transfer-matrix spectra generate **infinite parametric families of hard, non-trivial problems** whose truth is certified by compact, machine-verifiable witnesses (such as integer Collatz-Wielandt vectors and quadratic-field Sturm sign chains).
+Existing benchmark suites (e.g., GSM8k, MATH, MiniF2F) suffer from data contamination and binary pass/fail grading without intermediate feedback. In contrast, discrete dynamical systems, carry cascades, and transfer-matrix spectra generate **infinite parametric families of hard, non-trivial problems** whose truth is certified by compact, machine-verifiable witnesses (such as integer Collatz-Wielandt vectors and quadratic-field Sturm sign chains).
 
 **The central mission of EMVE (Erdős Mathematical Verification Engine):**
 > *To build end-to-end formal infrastructure for transforming hard discrete mathematical problems into machine-verifiable challenges, and to use those challenges to evaluate and advance automated AI mathematical reasoning.*
@@ -29,7 +29,7 @@ This project connects three tightly integrated pillars:
 
 ---
 
-## 2. Demonstrated Track Record & Licensing Architecture
+## 2. Demonstrated Track Record & Clean Licensing Architecture
 
 The applicant has already designed, implemented, and verified the core engine independently:
 
@@ -37,19 +37,32 @@ The applicant has already designed, implemented, and verified the core engine in
 * **Mathlib-Aligned Lean 4 Formalization:** Developed a candidate module (`OrderOfThree.lean`) establishing 2-adic Lifting-The-Exponent (LTE) valuations and subgroup complement structures in $(\mathbb{Z}/2^n\mathbb{Z})^\times$, passing all 14 `#lint` checks against Mathlib master (`v4.37.0-rc1`) with **zero warnings, zero custom axioms, and zero `sorry`**.
 * **Two Substantive Research Preprints:** Discovered a second infinite family of extremal Cantor multipliers ($M = 3^{2a} - 3^a + 1$) and proved the analytical dimension bridge, published with permanent DOIs ([10.5281/zenodo.24595631](https://doi.org/10.5281/zenodo.24595631) and [10.5281/zenodo.24609635](https://doi.org/10.5281/zenodo.24609635)).
 
-### Explicit Licensing Architecture for Grant Deliverables
-To ensure complete transparency and maximize open public benefit:
-* **Existing Engine:** The underlying EMVE repository and certificate generation core remain under **PolyForm Strict 1.0.0** (protecting commercial rights while permitting free academic and noncommercial verification).
-* **Upstream Mathlib Contributions (WP1):** Licensed under **Apache-2.0**, fully conforming to Mathlib's contribution requirements.
-* **Benchmark Dataset & Problem Specifications (WP2):** Licensed under **Creative Commons Attribution 4.0 International (CC BY 4.0)** for universal academic and industry benchmarking.
-* **Evaluation Harness & Runner Scripts (WP2):** Released under the permissive **Apache-2.0 License** to encourage unencumbered community integration into automated training pipelines.
-* **Carry Automata Formal Library (WP3):** Licensed under **Apache-2.0** for direct upstream Mathlib compatibility.
+### Explicit Licensing Independence for Grant Deliverables
+As the sole author and copyright holder of all existing EMVE code, the applicant provides an unequivocal legal guarantee regarding deliverable licensing:
+* **Independence of Public Code:** All newly funded software deliverables—including the benchmark evaluation harness, challenge dataset, and formal Lean 4 libraries—will be authored as clean, standalone implementations distributed under permissive licenses:
+  * **Upstream Mathlib Contributions (WP1):** Licensed under **Apache-2.0** (standard Mathlib requirement).
+  * **Benchmark Challenge Dataset (WP2):** Licensed under **Creative Commons Attribution 4.0 International (CC BY 4.0)**.
+  * **Evaluation Harness & Test Pipeline (WP2):** Released under **Apache-2.0**.
+  * **Carry Automata Formal Modules (WP3):** Licensed under **Apache-2.0** for upstream integration.
+* **Separation from PolyForm Core:** No proprietary or restrictive PolyForm Strict components will be embedded into the public benchmark runner or Lean modules; the permissive deliverables will operate independently without dependency entanglement.
 
 ---
 
-## 3. Six-Month Work Packages & Measurable Deliverables
+## 3. Tiered Deliverables: Core Commitments vs. Stretch Goals
 
-Milestones are defined around **achievable research outputs and concrete artifacts** under the direct control of the applicant, rather than depending on external merge schedules.
+To ensure rigorous project execution while managing research risk, deliverables are explicitly tiered into **Core Deliverables** (guaranteed within the 6-month budget) and **Stretch Goals** (high-value expansions):
+
+| Priority | Deliverable | Target Delivery |
+| :--- | :--- | :--- |
+| **Core (Required)** | Generalized 2-adic LTE library and submitted Mathlib PRs | Months 1–2 |
+| **Core (Required)** | 100 validated challenge instances, train/held-out split, & eval harness | Months 3–4 |
+| **Core (Required)** | Concrete ternary carry automaton and formal Representation Theorem | Months 5–6 |
+| **Stretch Goal** | Fully generalized base-$b$ parametric carry framework | Month 6 |
+| **Stretch Goal** | Formal spectral-radius Jordan theorem and interactive web visualizer | Month 6 |
+
+---
+
+## 4. Detailed Six-Month Work Packages
 
 ```
        MONTHS 1–2                    MONTHS 3–4                    MONTHS 5–6
@@ -61,56 +74,69 @@ Milestones are defined around **achievable research outputs and concrete artifac
             │                             │                             │
             ▼                             ▼                             ▼
    Verified Lean code            100+ validated tests         Tightly scoped library
-   & submitted PRs               & multi-model report         & technical whitepaper
+   & submitted PRs               (70 train / 30 held-out)     & representation theorem
 ```
 
 ### Work Package 1 (Months 1–2): Generalized 2-Adic LTE & Mathlib Formalization
 * **Objective:** Formalize generalized 2-adic valuation identities and classify maximal-order unit generators mod $2^n$ with exact mathematical boundary conditions.
 * **Technical Scope:**
   - **General 2-Adic LTE Identity:** Formalize that for any odd integer $a \notin \{-1, 1\}$ and any $k \ge 1$:
-    $$v_2(a^{2^k} - 1) = v_2(a - 1) + v_2(a + 1) + k - 1$$
-    explicitly isolating the trivial exclusions $a = \pm 1$ where the valuation is undefined or degenerate.
-  - **Maximal-Order Classification:** Formally characterize the maximal multiplicative order in $(\mathbb{Z}/2^n\mathbb{Z})^\times$:
+    $$v_2(a^{2^k} - 1) = v_2(a - 1) + v_2(a + 1) + k - 1,$$
+    explicitly isolating the boundary exclusions $a = \pm 1$ where valuation vanishes/diverges.
+  - **Maximal-Order Characterization:** Formally characterize the maximal multiplicative order in $(\mathbb{Z}/2^n\mathbb{Z})^\times$:
     - For $n \ge 4$, an odd integer $a$ attains maximal order $2^{n-2}$ if and only if $a \equiv 3 \text{ or } 5 \pmod 8$.
     - For $n = 3$, all odd non-identity elements ($3, 5, 7 \pmod 8$) achieve maximal order $2^{3-2} = 2$.
   - **Subgroup Complement Structure:** Formalize the direct-product decomposition $(\mathbb{Z}/2^n\mathbb{Z})^\times \cong \langle a \rangle \times \langle -1 \rangle$ for all $n \ge 3$ and any maximal generator $a \equiv 3 \pmod 8$.
 * **Measurable Deliverables:**
-  - Self-contained, fully verified Lean 4 library in repository under Apache-2.0.
-  - Submission of well-documented, clean Pull Requests to `leanprover-community/mathlib4` adhering to Mathlib guidelines.
+  - Standalone, fully verified Lean 4 library in repository under Apache-2.0.
+  - Well-documented Pull Requests submitted to `leanprover-community/mathlib4` following community guidelines.
   - Active response and refinement during community review cycles.
-  - Fully verified standalone formalization regardless of upstream merge timing.
+  - Verified formalizations delivered in repository regardless of upstream merge timing.
 
 ### Work Package 2 (Months 3–4): The EMVE AI Reasoning Benchmark Suite
-* **Objective:** Turn discrete certificate problems into a standardized, machine-verifiable evaluation benchmark for AI mathematical reasoning.
+* **Objective:** Turn discrete certificate problems into a standardized, machine-verifiable evaluation benchmark for AI mathematical reasoning with rigorous scientific design.
 * **Technical Scope:**
-  - **100+ Validated Lean 4 Challenges:** Generate 100+ formal problem statements across three stratified difficulty levels:
+  - **100+ Validated Lean 4 Challenges with Held-Out Partitioning:** Generate 100+ formal problem statements partitioned into a **70-instance development set** and a **30-instance strictly held-out evaluation set** (to detect benchmark overfitting and memorization).
+  - **Stratified Difficulty Levels:**
     - *Level 1 (Witness Verification):* The model is provided an integer candidate vector $v$ and must formalize the certificate inequality $M v \le \lambda v$ in Lean 4.
     - *Level 2 (Invariant Discovery):* The model is given a discrete transition matrix and must discover both the integer Collatz-Wielandt witness vector and its formal Lean proof.
     - *Level 3 (Symbolic Induction):* The model must prove parameterized carry bounds across variable lag families (e.g., induction over lag $b > a$).
-  - **Exact Machine-Verifiable Correctness:** Zero prompt ambiguity; correctness is verified strictly by Lean 4 kernel compilation (`lake build`, 0 `sorry`, 0 custom axioms).
-  - **Open-Source Evaluation Harness (Apache-2.0):** Python runner automating zero-shot and few-shot evaluation, proof compilation, error diagnostics, and pass@k tracking.
-  - **Model Selection & Evaluation Policy:**
-    - Benchmark at least **five accessible state-of-the-art reasoning systems** active at evaluation time.
-    - Balanced evaluation matrix spanning leading commercial reasoning APIs and leading open-weights formal theorem proving models.
-    - Standardized evaluation protocol: publish exact model version hashes, decoding parameters (temperature, max tokens), evaluation timestamps, and prompt templates.
-    - Transparent reporting: explicitly document any inaccessible or altered models rather than unannounced substitutions.
+  - **Machine-Verifiable Correctness Criteria:** Verification requires zero `sorry` and zero custom axioms across the **entire dependency closure** evaluated via `#print axioms`.
+  - **Dual Metric Evaluation:** Separate reporting for:
+    1. *Witness Discovery:* Accuracy in discovering valid integer invariant vectors $v \in \mathbb{Z}_{>0}^n$.
+    2. *Proof Formalization:* Success rate in generating kernel-accepted Lean 4 syntax.
+  - **Reproducible Evaluation Harness (Apache-2.0):** Python runner conducting 3 repeated trials per instance (reporting pass@1 and pass@3 metrics).
+  - **Model-Selection Policy:**
+    - Evaluate at least **five accessible state-of-the-art systems** active at evaluation time.
+    - Balanced baseline: include at least one standard non-reasoning instruction model alongside leading frontier reasoning models and open-weights formal provers (e.g., DeepSeek-Prover, Llama 3).
+    - Standardized reporting: record exact model version hashes, decoding parameters, and prompt templates.
 * **Measurable Deliverables:**
   - Public GitHub repository containing the 100+ challenge dataset (CC BY 4.0) and automated evaluation harness (Apache-2.0).
-  - Public benchmark report documenting baseline performance, pass rates across difficulty tiers, and qualitative failure modes (arithmetic hallucination vs. inductive breakdown).
+  - Public benchmark report documenting baseline performance, pass rates across difficulty tiers, and qualitative failure modes.
 
 ### Work Package 3 (Months 5–6): Tightly Scoped Carry Automata & Path Duality
 * **Objective:** Formalize a concrete, foundational computational representation of discrete carry machines in Lean 4.
 * **Technical Scope:**
-  - **General Base-$b$ Automaton Framework:** Formalize the finite-state carry automaton for multiplication by an integer $M$ in arbitrary base $b \ge 2$, with state space bounded by the maximum carry $u_{\max} = \lfloor \frac{(b-1) \sum t_i}{b-1} \rfloor = \sum t_i$, where $t$ is the base-$b$ digit expansion of $M$.
-  - **Ternary Arithmetic Instantiation ($b = 3$):** Instantiate the general framework on base-$3$ Cantor multiplier sets $C(1, M) = \Sigma \cap M^{-1}\Sigma$, proving the formal Representation Lemma connecting automaton path existence to ternary Cantor expansions.
-  - **Transfer Matrix Counting Theorem:** For a non-negative integer transition matrix $A$ on the zero-reachable component with spectral radius $\rho(A) = \lambda_0$, formalize the path-counting bound $N_0(L) \le C L^{r-1} \lambda_0^L$ (where $r$ is the maximum Jordan block dimension for eigenvalues of modulus $\lambda_0$), establishing the analytical Hausdorff dimension bound $\dimH C(1, M) \le \log_b \lambda_0$.
+  - **Mathematical Carry-State Bound:**
+    - Let $M = \sum_{i=0}^{W-1} t_i b^i$ be an integer multiplier with base-$b$ digits $t_i \in \{0, \dots, b-1\}$.
+    - For input stream digits $a_j \in \{0, \dots, a_{\max}\}$, incoming carry $u \in \mathbb{N}$ yields raw sum $S = \sum_{i=0}^{W-1} t_i a_{k-i} + u$ and outgoing carry $u' = \lfloor S / b \rfloor$.
+    - Define the upper bound $u^* := \lfloor \frac{a_{\max} \sum_{i=0}^{W-1} t_i}{b-1} \rfloor$. We prove that if $u \le u^*$, then
+      $$u' \le \left\lfloor \frac{a_{\max} \sum t_i + u^*}{b} \right\rfloor \le \frac{(b-1)u^* + u^*}{b} = u^*.$$
+      Thus the discrete carry space $[0, u^*]$ is strictly forward-invariant, rigorously proving the automaton is finite with at most $u^* + 1$ states.
+  - **Ternary Instantiation ($b = 3$, $a_{\max} = 1$):**
+    - Instantiate the general carry bound on ternary Cantor multiplier sets $C(1, M) = \Sigma \cap M^{-1}\Sigma$.
+    - Formalize the Representation Lemma: $x = \sum 2 z_m 3^{-m} \in C(1, M)$ if and only if the digit stream $z$ generates an infinite admissible walk in the finite carry automaton starting from carry $0$.
+  - **Transfer-Matrix Spectral Path Bounds:**
+    - For a finite-dimensional non-negative adjacency matrix $A \in \mathbb{N}^{V \times V}$ on the zero-reachable component with spectral radius $\rho(A) = \lambda_0$:
+    - Prove that the path count $N_0(L) = \sum_{j \in V} (A^L)_{0, j}$ starting from the distinguished zero state satisfies $N_0(L) \le C L^{r-1} \lambda_0^L$ (where $r \ge 1$ is the maximal Jordan block dimension for eigenvalues of modulus $\lambda_0$; if $\lambda_0 = 0$, $A$ is nilpotent and $N_0(L) = 0$ for all $L \ge |V|$).
+    - Distinguish this purely linear-algebraic path bound from the metric dimension bridge ($\dimH C(1, M) \le \log_3 \lambda_0$).
 * **Measurable Deliverables:**
   - Clean Lean 4 module (Apache-2.0) containing the carry automaton type, path-counting theorems, and verified examples.
-  - Interactive web visualization portal displaying state graphs and transition matrices for discrete carry systems.
+  - *(Stretch Goal)* Parameterized base-$b$ formal framework and web graph visualization portal.
 
 ---
 
-## 4. Cross-Project Outputs & Transparency
+## 5. Cross-Project Outputs & Transparency
 
 Throughout the 6-month period, the project will maintain open-science transparency:
 1. **Monthly Public Progress Reports:** Published on GitHub Discussions detailing PR progress, benchmark findings, and technical roadmaps.
@@ -119,7 +145,7 @@ Throughout the 6-month period, the project will maintain open-science transparen
 
 ---
 
-## 5. Budget Justification & Financial Breakdown
+## 6. Budget Justification & Financial Breakdown
 
 The requested grant of **$45,000** covers six months of dedicated full-time execution.
 
@@ -131,26 +157,26 @@ The requested grant of **$45,000** covers six months of dedicated full-time exec
 | **Total Requested Funding** | | **$45,000** | **100.0%** |
 
 ### Detailed Budget Justification:
-* **Researcher Stipend ($39,000):** Calculated at $6,500/month, reflecting standard compensation for an independent mathematical researcher and formal methods developer. This rate allows the applicant to work 100% full-time on EMVE without dividing attention across external freelance or consulting contracts.
-* **Compute & Benchmarking ($3,000):** Covers cloud GPU/CPU instances (e.g., RunPod / Lambda Labs / AWS) required to host and run open-weights models across 100+ benchmark instances at multiple temperature samplings (pass@1, pass@10), alongside commercial API credits and dedicated GitHub Actions runners for continuous Lean 4 compilation.
-* **Documentation, Portal & Dissemination ($3,000):** Covers web hosting for the interactive benchmark leaderboard and carry-graph visualization portal, domain registration, artifact preservation storage on Zenodo/IPFS, and preparation of open-access publication collateral.
+* **Researcher Stipend ($39,000):** Calculated at $6,500/month, reflecting standard compensation for an independent mathematical researcher and formal methods developer. This rate enables 100% full-time commitment on EMVE without dividing attention across external freelance or consulting contracts.
+* **Compute & Benchmarking ($3,000):** Covers cloud GPU/CPU instances (e.g., RunPod / Lambda Labs / AWS) required to host and run open-weights models across 100+ benchmark instances at multiple temperature samplings (pass@1, pass@3), alongside commercial API credits and dedicated GitHub Actions runners for continuous Lean 4 compilation.
+* **Documentation, Portal & Dissemination ($3,000):** Covers web hosting for the interactive benchmark leaderboard and carry-graph visualizer, domain registration, artifact preservation storage on Zenodo/IPFS, and preparation of open-access publication collateral.
 
 ---
 
-## 6. Project Timeline & Summary Matrix
+## 7. Project Timeline & Summary Matrix
 
-| Period | Primary Work Package | Core Deliverable |
-| :--- | :--- | :--- |
-| **Month 1** | Generalized LTE 2-adic valuation | Lean proof of $v_2(a^{2^k}-1)$ for all odd $a \ne \pm 1$; submit PR 1 |
-| **Month 2** | Subgroup complements mod $2^n$ | Lean proof of $\langle a \rangle \times \langle -1 \rangle \cong (\mathbb{Z}/2^n\mathbb{Z})^\times$; submit PR 2 |
-| **Month 3** | Benchmark dataset creation | 100+ formal challenges across 3 difficulty levels created & validated |
-| **Month 4** | Multi-model evaluation & harness | Open evaluation harness released (Apache-2.0); benchmark report |
-| **Month 5** | Formal carry automaton | Lean formalization of base-$b$ carry automaton and path representation |
-| **Month 6** | Transfer matrix bounds & release | Formal path counting theorems; final whitepaper & public portal |
+| Period | Primary Work Package | Core Deliverable | Priority |
+| :--- | :--- | :--- | :--- |
+| **Month 1** | Generalized LTE 2-adic valuation | Lean proof of $v_2(a^{2^k}-1)$ for all odd $a \ne \pm 1$; submit PR 1 | **Core** |
+| **Month 2** | Subgroup complements mod $2^n$ | Lean proof of $\langle a \rangle \times \langle -1 \rangle \cong (\mathbb{Z}/2^n\mathbb{Z})^\times$; submit PR 2 | **Core** |
+| **Month 3** | Benchmark dataset creation | 100+ formal challenges across 3 difficulty tiers (70 train / 30 held-out) | **Core** |
+| **Month 4** | Multi-model evaluation & harness | Open evaluation harness released (Apache-2.0); benchmark report | **Core** |
+| **Month 5** | Formal carry automaton | Lean formalization of ternary carry automaton & Representation Theorem | **Core** |
+| **Month 6** | Transfer matrix bounds & release | Formal path counting theorems; final whitepaper & public portal | **Core / Stretch** |
 
 ---
 
-## 7. Why Fund EMVE?
+## 8. Why Fund EMVE?
 
 1. **Strategic Relevance:** Bridging formal proof assistants with external mathematical computation and automated AI evaluation is one of the highest-impact areas in modern AI and formal mathematics.
 2. **De-risked Execution:** The applicant has already proved the ability to deliver working, kernel-checked code, published preprints, and reproducible artifacts independently.
