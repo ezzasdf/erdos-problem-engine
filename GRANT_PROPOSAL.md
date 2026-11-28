@@ -107,12 +107,11 @@ To ensure rigorous project execution while managing research risk, deliverables 
     2. *Proof Formalization:* Success rate in generating kernel-accepted Lean 4 syntax.
   - **Reproducible Evaluation Harness (Apache-2.0):** Python runner conducting 3 repeated trials per instance (reporting pass@1 and pass@3 metrics).
   - **Model-Selection Policy & Baseline Roles:**
-    - Benchmark at least **five accessible state-of-the-art systems** active at evaluation time.
-    - Explicit role classification:
-      * *General-purpose open-weights LLMs* (e.g., Llama-3-70B-Instruct) testing baseline code generation and instruction following.
-      * *Specialized open-weights formal theorem provers* (e.g., DeepSeek-Prover-V1.5) testing domain-adapted auto-formalization and proof search.
-      * *Frontier commercial reasoning APIs* (e.g., OpenAI o1, Claude 3.5 Sonnet, Gemini 1.5 Pro) testing multi-step planning and invariant discovery.
-    - Standardized reporting: record exact model version hashes, decoding parameters, and prompt templates.
+    - Benchmark at least **five accessible state-of-the-art systems** active at evaluation time. Rather than committing to frozen model releases, model selection is dynamically governed by a principled evaluation-time matrix covering three distinct functional roles:
+      * *General-Purpose Open-Weights LLMs* (archetype: Llama-3 class) testing baseline code synthesis, natural-to-formal translation, and syntax adherence without specialized prover tuning.
+      * *Specialized Open-Weights Formal Provers* (archetype: DeepSeek-Prover class) testing domain-adapted proof search, auto-formalization tactics, and premise selection.
+      * *Frontier Commercial Reasoning APIs* (archetype: OpenAI o1, Claude 3.5 Sonnet, Gemini 1.5 Pro classes) testing multi-step strategic planning, invariant discovery, and self-correction.
+    - *Policy Protocol:* Published reports will record exact snapshot identifiers/model hashes, decoding settings (temperature, top-p, token caps), prompt templates, and evaluation dates. If any target commercial API becomes unavailable, it will be formally documented rather than silently swapped.
 * **Measurable Deliverables:**
   - Public GitHub repository containing the 100+ challenge dataset (CC BY 4.0) and automated evaluation harness (Apache-2.0).
   - Public benchmark report documenting baseline performance, pass rates across difficulty tiers, and qualitative failure modes.
@@ -132,11 +131,13 @@ To ensure rigorous project execution while managing research risk, deliverables 
     - Thus the discrete carry space $[0, u^*]$ is strictly forward-invariant, rigorously proving the automaton is finite with at most $u^* + 1$ states.
   - **Ternary Arithmetic Instantiation ($b = 3$, $a_{\max} = 1$):**
     - Instantiate the general carry bound on ternary Cantor multiplier sets $C(1, M) = \Sigma \cap M^{-1}\Sigma$.
-    - Formalize the Representation Lemma: $x = \pi(z) \in C(1, M)$ if and only if the digit stream $z$ generates an infinite admissible walk in the finite carry automaton starting from carry $0$.
+    - **Digit Direction & Carry Propagation Duality:** Standard multiplication carries propagate backward (from least significant to most significant digits), whereas the Cantor coding map $\pi(z) = \sum_{m=1}^\infty 2 z_m 3^{-m}$ defines cylinder prefixes forward (from most significant fractional digits downward). The Representation Lemma explicitly formalizes this orientation bridge:
+      * For safe multipliers (Condition~(S)), the carry-free invariant forces all carries to vanish identically ($C_m = 0$), rendering the transition relation strictly digitwise and independent of direction.
+      * For general multipliers, the representation theorem formalizes the connection between finite forward cylinder prefixes and backward carry walks, proving that an initial zero-carry boundary condition ($u_0 = 0$) combined with vanishing integer-part constraints bijectively indexes non-empty Cantor cylinders.
   - **Transfer-Matrix Spectral Path Bounds & Dimension Bridge:**
     - For a finite-dimensional non-negative adjacency matrix $A \in \mathbb{N}^{V \times V}$ on the zero-reachable component with spectral radius $\rho(A) = \lambda_0$:
     - Prove that the path count $N_0(L) = \sum_{j \in V} (A^L)_{0, j}$ starting from the distinguished zero state satisfies $N_0(L) \le C L^{r-1} \lambda_0^L$ (where $r \ge 1$ is the maximal Jordan block dimension for eigenvalues of modulus $\lambda_0$; if $\lambda_0 = 0$, $A$ is nilpotent and $N_0(L) = 0$ for all $L \ge |V|$).
-    - **Dimension Bridge Connection:** Under the canonical ternary coding map $\pi : \{0, 1\}^\mathbb{N} \to \Sigma \subset [0, 1]$ defined by $\pi(z) = \sum_{m=1}^\infty 2 z_m 3^{-m}$, strict injectivity holds on the digit alphabet $\{0, 2\}$ because the omitted digit 1 prevents adjacent carry coalescing (geometric separation between distinct length-$L$ cylinder images is at least $3^{-L}$). Consequently, every admissible path corresponds to a unique real point, and multiple paths cannot collapse to the same point, ensuring the path count $N_0(L)$ directly bounds the minimal cylinder cover count of $C(1, M)$ and yields $\dimH C(1, M) \le \log_3 \lambda_0$.
+    - **Dimension Bridge Connection:** Under the canonical ternary coding map $\pi : \{0, 1\}^\mathbb{N} \to \Sigma \subset [0, 1]$, strict injectivity holds on the digit alphabet $\{0, 2\}$ because the omitted digit 1 prevents adjacent carry coalescing (geometric separation between distinct length-$L$ cylinder images is at least $3^{-L}$). Consequently, each admissible walk in the zero-reachable component corresponds to a geometrically isolated cylinder, preventing path-to-point collapse and ensuring that the path count $N_0(L)$ directly bounds the minimal cover count of $C(1, M)$, yielding the analytical Hausdorff dimension bound $\dimH C(1, M) \le \log_3 \lambda_0$.
 * **Measurable Deliverables:**
   - Clean Lean 4 module (Apache-2.0) containing the carry automaton type, path-counting theorems, and verified examples.
   - *(Stretch Goal)* Parameterized base-$b$ formal framework and web graph visualization portal.
