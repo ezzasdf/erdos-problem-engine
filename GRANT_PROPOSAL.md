@@ -38,13 +38,13 @@ The applicant has already designed, implemented, and verified the core engine in
 * **Two Substantive Research Preprints:** Discovered a second infinite family of extremal Cantor multipliers ($M = 3^{2a} - 3^a + 1$) and proved the analytical dimension bridge, published with permanent DOIs ([10.5281/zenodo.24595631](https://doi.org/10.5281/zenodo.24595631) and [10.5281/zenodo.24609635](https://doi.org/10.5281/zenodo.24609635)).
 
 ### Explicit Licensing Independence for Grant Deliverables
-As the sole author and copyright holder of all existing EMVE code, the applicant provides an unequivocal legal guarantee regarding deliverable licensing:
-* **Independence of Public Code:** All newly funded software deliverables—including the benchmark evaluation harness, challenge dataset, and formal Lean 4 libraries—will be authored as clean, standalone implementations distributed under permissive licenses:
+As the author and copyright holder of the newly proposed contributions, the applicant commits to a clear clean-room licensing boundary:
+* **Independence of Public Code:** All newly funded software deliverables—including the benchmark evaluation harness, challenge dataset, and formal Lean 4 modules—will be authored as clean, standalone implementations distributed under permissive licenses:
   * **Upstream Mathlib Contributions (WP1):** Licensed under **Apache-2.0** (standard Mathlib requirement).
   * **Benchmark Challenge Dataset (WP2):** Licensed under **Creative Commons Attribution 4.0 International (CC BY 4.0)**.
   * **Evaluation Harness & Test Pipeline (WP2):** Released under **Apache-2.0**.
   * **Carry Automata Formal Modules (WP3):** Licensed under **Apache-2.0** for upstream integration.
-* **Separation from PolyForm Core:** No proprietary or restrictive PolyForm Strict components will be embedded into the public benchmark runner or Lean modules; the permissive deliverables will operate independently without dependency entanglement.
+* **Separation from PolyForm Core:** No proprietary or restrictive PolyForm Strict components will be embedded into the public benchmark runner or Lean modules. The applicant will maintain an explicit file manifest distinguishing newly authored open-source components from pre-existing code, ensuring unencumbered community redistribution rights.
 
 ---
 
@@ -55,7 +55,7 @@ To ensure rigorous project execution while managing research risk, deliverables 
 | Priority | Deliverable | Target Delivery |
 | :--- | :--- | :--- |
 | **Core (Required)** | Generalized 2-adic LTE library and submitted Mathlib PRs | Months 1–2 |
-| **Core (Required)** | 100 validated challenge instances, train/held-out split, & eval harness | Months 3–4 |
+| **Core (Required)** | 100 validated challenge instances, 70/30 train/held-out split, & eval harness | Months 3–4 |
 | **Core (Required)** | Concrete ternary carry automaton and formal Representation Theorem | Months 5–6 |
 | **Stretch Goal** | Fully generalized base-$b$ parametric carry framework | Month 6 |
 | **Stretch Goal** | Formal spectral-radius Jordan theorem and interactive web visualizer | Month 6 |
@@ -96,19 +96,22 @@ To ensure rigorous project execution while managing research risk, deliverables 
 ### Work Package 2 (Months 3–4): The EMVE AI Reasoning Benchmark Suite
 * **Objective:** Turn discrete certificate problems into a standardized, machine-verifiable evaluation benchmark for AI mathematical reasoning with rigorous scientific design.
 * **Technical Scope:**
-  - **100+ Validated Lean 4 Challenges with Held-Out Partitioning:** Generate 100+ formal problem statements partitioned into a **70-instance development set** and a **30-instance strictly held-out evaluation set** (to detect benchmark overfitting and memorization).
+  - **100+ Validated Lean 4 Challenges with Strict Held-Out Partitioning:** Generate 100+ formal problem statements partitioned into a **70-instance development set** and a **30-instance strictly held-out evaluation set**. The 30 held-out instances will be strictly quarantined: zero prompt tuning, zero few-shot exemplars, and zero parameter exploration will be conducted on them.
   - **Stratified Difficulty Levels:**
     - *Level 1 (Witness Verification):* The model is provided an integer candidate vector $v$ and must formalize the certificate inequality $M v \le \lambda v$ in Lean 4.
     - *Level 2 (Invariant Discovery):* The model is given a discrete transition matrix and must discover both the integer Collatz-Wielandt witness vector and its formal Lean proof.
     - *Level 3 (Symbolic Induction):* The model must prove parameterized carry bounds across variable lag families (e.g., induction over lag $b > a$).
-  - **Machine-Verifiable Correctness Criteria:** Verification requires zero `sorry` and zero custom axioms across the **entire dependency closure** evaluated via `#print axioms`.
+  - **Machine-Verifiable Correctness Criteria:** Verification requires zero `sorryAx`/`sorry` and zero project-defined custom axioms across the **entire dependency closure** evaluated via `#print axioms`, while explicitly documenting standard Lean foundations (`propext`, `Classical.choice`, `Quot.sound`).
   - **Dual Metric Evaluation:** Separate reporting for:
     1. *Witness Discovery:* Accuracy in discovering valid integer invariant vectors $v \in \mathbb{Z}_{>0}^n$.
     2. *Proof Formalization:* Success rate in generating kernel-accepted Lean 4 syntax.
   - **Reproducible Evaluation Harness (Apache-2.0):** Python runner conducting 3 repeated trials per instance (reporting pass@1 and pass@3 metrics).
-  - **Model-Selection Policy:**
-    - Evaluate at least **five accessible state-of-the-art systems** active at evaluation time.
-    - Balanced baseline: include at least one standard non-reasoning instruction model alongside leading frontier reasoning models and open-weights formal provers (e.g., DeepSeek-Prover, Llama 3).
+  - **Model-Selection Policy & Baseline Roles:**
+    - Benchmark at least **five accessible state-of-the-art systems** active at evaluation time.
+    - Explicit role classification:
+      * *General-purpose open-weights LLMs* (e.g., Llama-3-70B-Instruct) testing baseline code generation and instruction following.
+      * *Specialized open-weights formal theorem provers* (e.g., DeepSeek-Prover-V1.5) testing domain-adapted auto-formalization and proof search.
+      * *Frontier commercial reasoning APIs* (e.g., OpenAI o1, Claude 3.5 Sonnet, Gemini 1.5 Pro) testing multi-step planning and invariant discovery.
     - Standardized reporting: record exact model version hashes, decoding parameters, and prompt templates.
 * **Measurable Deliverables:**
   - Public GitHub repository containing the 100+ challenge dataset (CC BY 4.0) and automated evaluation harness (Apache-2.0).
@@ -117,19 +120,23 @@ To ensure rigorous project execution while managing research risk, deliverables 
 ### Work Package 3 (Months 5–6): Tightly Scoped Carry Automata & Path Duality
 * **Objective:** Formalize a concrete, foundational computational representation of discrete carry machines in Lean 4.
 * **Technical Scope:**
-  - **Mathematical Carry-State Bound:**
+  - **Mathematical Carry-State Bound (Exact Invariance Proof):**
     - Let $M = \sum_{i=0}^{W-1} t_i b^i$ be an integer multiplier with base-$b$ digits $t_i \in \{0, \dots, b-1\}$.
-    - For input stream digits $a_j \in \{0, \dots, a_{\max}\}$, incoming carry $u \in \mathbb{N}$ yields raw sum $S = \sum_{i=0}^{W-1} t_i a_{k-i} + u$ and outgoing carry $u' = \lfloor S / b \rfloor$.
-    - Define the upper bound $u^* := \lfloor \frac{a_{\max} \sum_{i=0}^{W-1} t_i}{b-1} \rfloor$. We prove that if $u \le u^*$, then
-      $$u' \le \left\lfloor \frac{a_{\max} \sum t_i + u^*}{b} \right\rfloor \le \frac{(b-1)u^* + u^*}{b} = u^*.$$
-      Thus the discrete carry space $[0, u^*]$ is strictly forward-invariant, rigorously proving the automaton is finite with at most $u^* + 1$ states.
-  - **Ternary Instantiation ($b = 3$, $a_{\max} = 1$):**
+    - For input stream digits $a_j \in \{0, \dots, a_{\max}\}$, incoming carry $u \in \mathbb{N}$ produces raw sum $S = \sum_{i=0}^{W-1} t_i a_{k-i} + u$ and outgoing carry $u' = \lfloor S / b \rfloor$.
+    - Define $A := a_{\max} \sum_{i=0}^{W-1} t_i$ and the upper bound $u^* := \lfloor \frac{A}{b-1} \rfloor$.
+    - Since $A, b, u^*$ are integers and $u^* = \lfloor \frac{A}{b-1} \rfloor$, we have $A < (b-1)(u^* + 1)$.
+    - For any incoming carry $u \le u^*$, the raw sum satisfies:
+      $$S \le A + u^* < (b-1)(u^* + 1) + u^* = b u^* + b - 1 < b(u^* + 1).$$
+    - Dividing by $b$ yields $\frac{A + u^*}{b} < u^* + 1$. Because $u'$ is an integer:
+      $$u' = \left\lfloor \frac{S}{b} \right\rfloor \le \left\lfloor \frac{A + u^*}{b} \right\rfloor \le u^*.$$
+    - Thus the discrete carry space $[0, u^*]$ is strictly forward-invariant, rigorously proving the automaton is finite with at most $u^* + 1$ states.
+  - **Ternary Arithmetic Instantiation ($b = 3$, $a_{\max} = 1$):**
     - Instantiate the general carry bound on ternary Cantor multiplier sets $C(1, M) = \Sigma \cap M^{-1}\Sigma$.
-    - Formalize the Representation Lemma: $x = \sum 2 z_m 3^{-m} \in C(1, M)$ if and only if the digit stream $z$ generates an infinite admissible walk in the finite carry automaton starting from carry $0$.
-  - **Transfer-Matrix Spectral Path Bounds:**
+    - Formalize the Representation Lemma: $x = \pi(z) \in C(1, M)$ if and only if the digit stream $z$ generates an infinite admissible walk in the finite carry automaton starting from carry $0$.
+  - **Transfer-Matrix Spectral Path Bounds & Dimension Bridge:**
     - For a finite-dimensional non-negative adjacency matrix $A \in \mathbb{N}^{V \times V}$ on the zero-reachable component with spectral radius $\rho(A) = \lambda_0$:
     - Prove that the path count $N_0(L) = \sum_{j \in V} (A^L)_{0, j}$ starting from the distinguished zero state satisfies $N_0(L) \le C L^{r-1} \lambda_0^L$ (where $r \ge 1$ is the maximal Jordan block dimension for eigenvalues of modulus $\lambda_0$; if $\lambda_0 = 0$, $A$ is nilpotent and $N_0(L) = 0$ for all $L \ge |V|$).
-    - Distinguish this purely linear-algebraic path bound from the metric dimension bridge ($\dimH C(1, M) \le \log_3 \lambda_0$).
+    - **Dimension Bridge Connection:** Under the canonical ternary coding map $\pi : \{0, 1\}^\mathbb{N} \to \Sigma \subset [0, 1]$ defined by $\pi(z) = \sum_{m=1}^\infty 2 z_m 3^{-m}$, strict injectivity holds on the digit alphabet $\{0, 2\}$ because the omitted digit 1 prevents adjacent carry coalescing (geometric separation between distinct length-$L$ cylinder images is at least $3^{-L}$). Consequently, every admissible path corresponds to a unique real point, and multiple paths cannot collapse to the same point, ensuring the path count $N_0(L)$ directly bounds the minimal cylinder cover count of $C(1, M)$ and yields $\dimH C(1, M) \le \log_3 \lambda_0$.
 * **Measurable Deliverables:**
   - Clean Lean 4 module (Apache-2.0) containing the carry automaton type, path-counting theorems, and verified examples.
   - *(Stretch Goal)* Parameterized base-$b$ formal framework and web graph visualization portal.
