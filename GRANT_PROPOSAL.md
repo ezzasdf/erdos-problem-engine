@@ -133,7 +133,9 @@ To ensure rigorous project execution while managing research risk, deliverables 
     - Instantiate the general carry bound on ternary Cantor multiplier sets $C(1, M) = \Sigma \cap M^{-1}\Sigma$.
     - **Explicit Representation Theorem Formulation (Planned WP3 Formalization):**
       * *Admissible Finite Words:* Let $\mathcal{W}_L \subset \{0, 1\}^L$ denote the set of length-$L$ binary words $w = (z_1, \dots, z_L)$ such that the cylinder set $[w]$ has at least one valid infinite extension $z \in \{0, 1\}^\mathbb{N}$ with $\pi(z) \in C(1, M)$.
-      * *Finite Carry Walks:* A carry walk of length $L$ is a sequence of carry states $(c_0, c_1, \dots, c_L)$ in $[0, u^*]$ satisfying the local base-$3$ digit equation $2 M z_m + c_m = d_m + 3 c_{m-1}$ with target digits $d_m \in \{0, 2\}$ for all $m \in \{1, \dots, L\}$.
+      * *Finite Carry Walks:* For multiplier $M = \sum_{i=0}^{W-1} t_i 3^i$ with base-$3$ digits $t_i \in \{0, 1, 2\}$, a carry walk of length $L$ over binary input sequence $z_m \in \{0, 1\}$ (corresponding to Cantor input digits $2 z_m \in \{0, 2\}$) is a sequence of carry states $(c_0, c_1, \dots, c_L)$ in $[0, u^*]$ satisfying the local base-$3$ convolution recurrence:
+        $$\sum_{i=0}^{W-1} t_i z_{m+i} + c_m = d_m + 3 c_{m-1}, \quad \text{with target Cantor digits } d_m \in \{0, 1\},$$
+        for all $m \in \{1, \dots, L\}$, where boundary terms with $m+i > L$ are constrained by the existence of a valid infinite continuation.
       * *Boundary Conditions & Orientation Bridge:*
         - Most significant boundary (fractional index 0): $c_0 = 0$, enforcing the vanishing integer part $\lfloor M x \rfloor = 0$.
         - Least significant boundary (index $L$): incoming carry $c_L \in [0, u^*]$ must be extendable to an infinite valid carry walk $(c_m)_{m=L}^\infty$.
