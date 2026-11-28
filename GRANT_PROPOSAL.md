@@ -153,6 +153,18 @@ To ensure rigorous project execution while managing research risk, deliverables 
         $$w \in \mathcal{W}_L \iff \left( z_1 = \dots = z_{W-1} = 0 \quad \text{and} \quad \exists \text{ a valid carry walk } (c_0, \dots, c_L) \text{ with } c_0 = 0 \text{ extending infinitely} \right).$$
         This equivalence provides the exact bridge needed to bound non-empty cylinder counts without requiring an over-constrained one-to-one uniqueness between individual walks and prefixes.
       *(Status Note: While proved analytically in the applicant's preprints, formalizing this existential representation equivalence in Lean 4 is a planned research deliverable of WP3.)*
+  - **The Tripartite Formalization Bridge (Decoupling the 3 Proof Obligations):**
+    To rigorously connect dynamic multiplier arithmetic on the real line to spectral Hausdorff bounds without circularity or missing steps, WP3 formalizes three distinct, decoupled mathematical obligations:
+    1. **Obligation 1: Real Dilates to Infinite Trajectories (Arithmetic Reduction):**
+       - Formalize the exact arithmetic identity $\frac{Mx}{2} = Q(z) + c_0 + \sum_{m=1}^\infty d_m 3^{-m}$.
+       - Prove that $x = \sum_{j=1}^\infty (2 z_j) 3^{-j} \in C(1, M) \iff z_1 = \dots = z_{W-1} = 0$, $c_0 = 0$, and there exists an infinite bounded carry trajectory $(c_m)_{m=0}^\infty \in [0, u^*]^\mathbb{N}$ satisfying $u_m + c_m = d_m + 3 c_{m-1}$ with target $d_m \in \{0, 1\}$.
+    2. **Obligation 2: Infinite Trajectories to Finite Carry Walks (Automaton Reachability):**
+       - Define the finite carry automaton $\mathcal{A}_M = (V, \Sigma_{\text{in}}, \delta, v_0)$ where $V = [0, u^*]$, $v_0 = 0$, and transitions require $u(z) + c_{\text{in}} = d + 3 c_{\text{out}}$.
+       - Prove the *Admissibility Projection Equivalence*: an initial prefix $w = (z_1, \dots, z_L) \in \{0, 1\}^L$ (with $z_1 = \dots = z_{W-1} = 0$) extends to an infinite trajectory in $C(1, M)$ if and only if there exists a length-$L$ directed walk in $\mathcal{A}_M$ starting at $c_0 = 0$ whose terminal carry $c_L$ has at least one infinite valid continuation in the automaton graph.
+    3. **Obligation 3: Finite Prefix Growth to Hausdorff Dimension (Geometric Covering Bound):**
+       - Formalize the geometric covering bridge: distinct length-$L$ binary words $w \in \mathcal{W}_L$ define disjoint ternary cylinders of width $3^{-L}$ separated by at least $3^{-L}$ on the real line.
+       - By Obligation 2, the number of non-empty length-$L$ cylinders $|\mathcal{W}_L|$ is bounded by the walk count $N_0(L)$ of the transition matrix $A_M$.
+       - Apply transfer-matrix growth $N_0(L) \le C L^{r-1} \lambda_0^L$ to bound the $s$-dimensional Hausdorff outer measure $\mathcal{H}^s(C(1, M)) \le \liminf_{L \to \infty} N_0(L) (3^{-L})^s = 0$ for all $s > \log_3 \lambda_0$, establishing the unconditional upper bound $\dimH C(1, M) \le \log_3 \lambda_0$.
   - **Transfer-Matrix Spectral Path Bounds & Dimension Boundary Cases:**
     - For a finite-dimensional non-negative adjacency matrix $A \in \mathbb{N}^{V \times V}$ on the zero-reachable component with spectral radius $\rho(A) = \lambda_0$:
     - **Acyclic Case ($\lambda_0 = 0$):** If the zero-reachable graph is acyclic, $A$ is nilpotent ($A^{|V|} = 0$) and contains no infinite directed walks. Under the representation correspondence, every point in $C(1, M)$ requires an infinite admissible walk, so $C(1, M) = \emptyset$ is strictly empty. Under the standard geometric measure convention $\dimH \emptyset = -\infty$ (or $0$ under non-negative conventions), the dimension is non-positive.
