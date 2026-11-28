@@ -1,0 +1,15 @@
+{
+  "id": "emve-tier3-007",
+  "name": "symbolic_induction_lte_order_5_5",
+  "tier": 3,
+  "tier_name": "symbolic_induction",
+  "split": "train",
+  "description": "Prove order of 5 mod 2^5 divides 2^(5-2) = 8",
+  "params": {
+    "kind": "lte_order",
+    "p1": 5,
+    "p2": 5
+  },
+  "reference_proof_lean": "import Mathlib.Data.Nat.Basic\nimport Mathlib.Data.Nat.ModEq\n\ntheorem emve_tier3_007_order : (5 : \u2115) ^ (2 ^ (5 - 2)) \u2261 1 [MOD 2 ^ 5] := by\n  decide\n",
+  "prompt": "In Lean 4, prove that 5^(2^(5-2)) \u2261 1 [MOD 2^5] with zero sorry and zero custom axioms."
+}

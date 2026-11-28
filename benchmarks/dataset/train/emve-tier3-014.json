@@ -1,0 +1,19 @@
+{
+  "id": "emve-tier3-014",
+  "name": "symbolic_induction_dot_product_bound_[1, 2, 1]_3",
+  "tier": 3,
+  "tier_name": "symbolic_induction",
+  "split": "train",
+  "description": "Prove dot product of [1, 2, 1] with any binary window <= 4",
+  "params": {
+    "kind": "dot_product_bound",
+    "p1": [
+      1,
+      2,
+      1
+    ],
+    "p2": 3
+  },
+  "reference_proof_lean": "theorem emve_tier3_014_dot_bound (z : List \u2115) (hz : \u2200 x \u2208 z, x \u2264 1) (hl : z.length = 3) :\n    List.foldl (\u00b7 + \u00b7) 0 (List.zipWith (\u00b7 * \u00b7) [1, 2, 1] z) \u2264 4 := by\n  sorry\n",
+  "prompt": "In Lean 4, prove that the dot product of [1, 2, 1] with any binary list of length 3 is bounded by 4."
+}

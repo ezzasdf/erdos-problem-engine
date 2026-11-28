@@ -1,0 +1,15 @@
+{
+  "id": "emve-tier3-009",
+  "name": "symbolic_induction_lte_order_7_4",
+  "tier": 3,
+  "tier_name": "symbolic_induction",
+  "split": "held_out",
+  "description": "Prove order of 7 mod 2^4 divides 2^(4-2) = 4",
+  "params": {
+    "kind": "lte_order",
+    "p1": 7,
+    "p2": 4
+  },
+  "reference_proof_lean": "import Mathlib.Data.Nat.Basic\nimport Mathlib.Data.Nat.ModEq\n\ntheorem emve_tier3_009_order : (7 : \u2115) ^ (2 ^ (4 - 2)) \u2261 1 [MOD 2 ^ 4] := by\n  decide\n",
+  "prompt": "In Lean 4, prove that 7^(2^(4-2)) \u2261 1 [MOD 2^4] with zero sorry and zero custom axioms."
+}

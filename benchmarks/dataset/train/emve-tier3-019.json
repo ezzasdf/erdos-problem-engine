@@ -1,0 +1,15 @@
+{
+  "id": "emve-tier3-019",
+  "name": "symbolic_induction_carry_invariant_6_3",
+  "tier": 3,
+  "tier_name": "symbolic_induction",
+  "split": "train",
+  "description": "Prove S/3 <= 3 for raw sum S <= 6 + 3",
+  "params": {
+    "kind": "carry_invariant",
+    "p1": 6,
+    "p2": 3
+  },
+  "reference_proof_lean": "theorem emve_tier3_019_carry_bound (S : \u2115) (hS : S \u2264 6 + 3) :\n    S / 3 \u2264 3 := by\n  omega\n",
+  "prompt": "In Lean 4, prove that for raw digit sum S \u2264 6 + 3, the next carry S / 3 \u2264 3."
+}

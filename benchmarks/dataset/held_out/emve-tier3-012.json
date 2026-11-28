@@ -1,0 +1,25 @@
+{
+  "id": "emve-tier3-012",
+  "name": "symbolic_induction_telescoping_[0, 2, 1, 2]_[0, 0, 1, 1]",
+  "tier": 3,
+  "tier_name": "symbolic_induction",
+  "split": "held_out",
+  "description": "Prove telescoping conservation along 4-step carry walk",
+  "params": {
+    "kind": "telescoping",
+    "p1": [
+      0,
+      2,
+      1,
+      2
+    ],
+    "p2": [
+      0,
+      0,
+      1,
+      1
+    ]
+  },
+  "reference_proof_lean": "def evalDigits3 : List \u2115 \u2192 \u2115\n  | [] => 0\n  | x :: xs => x * 3 ^ xs.length + evalDigits3 xs\n\ntheorem emve_tier3_012_telescope :\n    evalDigits3 [0, 2, 1, 2] \u2264 3^4 * 0 + evalDigits3 [0, 2, 1, 2] := by\n  omega\n",
+  "prompt": "In Lean 4, formalize and prove the base-3 polynomial identity for input sequence [0, 2, 1, 2]."
+}

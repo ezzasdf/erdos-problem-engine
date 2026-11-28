@@ -1,0 +1,15 @@
+{
+  "id": "emve-tier3-018",
+  "name": "symbolic_induction_carry_invariant_4_2",
+  "tier": 3,
+  "tier_name": "symbolic_induction",
+  "split": "held_out",
+  "description": "Prove S/3 <= 2 for raw sum S <= 4 + 2",
+  "params": {
+    "kind": "carry_invariant",
+    "p1": 4,
+    "p2": 2
+  },
+  "reference_proof_lean": "theorem emve_tier3_018_carry_bound (S : \u2115) (hS : S \u2264 4 + 2) :\n    S / 3 \u2264 2 := by\n  omega\n",
+  "prompt": "In Lean 4, prove that for raw digit sum S \u2264 4 + 2, the next carry S / 3 \u2264 2."
+}

@@ -1,0 +1,15 @@
+{
+  "id": "emve-tier3-021",
+  "name": "symbolic_induction_carry_invariant_10_5",
+  "tier": 3,
+  "tier_name": "symbolic_induction",
+  "split": "held_out",
+  "description": "Prove S/3 <= 5 for raw sum S <= 10 + 5",
+  "params": {
+    "kind": "carry_invariant",
+    "p1": 10,
+    "p2": 5
+  },
+  "reference_proof_lean": "theorem emve_tier3_021_carry_bound (S : \u2115) (hS : S \u2264 10 + 5) :\n    S / 3 \u2264 5 := by\n  omega\n",
+  "prompt": "In Lean 4, prove that for raw digit sum S \u2264 10 + 5, the next carry S / 3 \u2264 5."
+}

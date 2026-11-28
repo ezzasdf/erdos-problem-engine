@@ -1,0 +1,15 @@
+{
+  "id": "emve-tier3-006",
+  "name": "symbolic_induction_lte_order_5_4",
+  "tier": 3,
+  "tier_name": "symbolic_induction",
+  "split": "held_out",
+  "description": "Prove order of 5 mod 2^4 divides 2^(4-2) = 4",
+  "params": {
+    "kind": "lte_order",
+    "p1": 5,
+    "p2": 4
+  },
+  "reference_proof_lean": "import Mathlib.Data.Nat.Basic\nimport Mathlib.Data.Nat.ModEq\n\ntheorem emve_tier3_006_order : (5 : \u2115) ^ (2 ^ (4 - 2)) \u2261 1 [MOD 2 ^ 4] := by\n  decide\n",
+  "prompt": "In Lean 4, prove that 5^(2^(4-2)) \u2261 1 [MOD 2^4] with zero sorry and zero custom axioms."
+}
