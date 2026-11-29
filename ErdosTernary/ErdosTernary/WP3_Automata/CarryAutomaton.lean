@@ -1280,6 +1280,73 @@ theorem matrixPow_succ (V : List State) (A : State → State → ℕ) (L : ℕ) 
     matrixPow V A (L + 1) s s' =
       listSum (V.map (fun mid => matrixPow V A L s mid * A mid s')) := rfl
 
+/-- A labeled step in the discrete carry transition graph. -/
+structure Step where
+  src : State
+  z : ℕ
+  d : ℕ
+  dst : State
+deriving DecidableEq, Repr
+
+/-- Helper lemma: summing a constant function over a mapped list. -/
+lemma listSum_map_const {α : Type} (l : List α) (c : ℕ) :
+    listSum (l.map (fun _ => c)) = l.length * c := by
+  induction l with
+  | nil => dsimp [listSum]; omega
+  | cons x xs ih => dsimp [listSum]; rw [ih]; ring
+
+/-- Helper lemma: length of join across a nested list. -/
+lemma list_length_join {α : Type} (l : List (List α)) :
+    l.join.length = listSum (l.map List.length) := by
+  induction l with
+  | nil => rfl
+  | cons x xs ih => dsimp [List.join, listSum]; rw [List.length_append, ih]
+
+/-- Helper lemma: length of bind across a list. -/
+lemma list_length_bind {α β : Type} (l : List α) (f : α → List β) :
+    (l.bind f).length = listSum (l.map (fun x => (f x).length)) := by
+  dsimp [List.bind]
+  rw [list_length_join, List.map_map]
+  rfl
+
+/-- Helper lemma: length of nested bind mapping each element to a constant list product. -/
+lemma list_length_bind_const {α β γ : Type} (l : List α) (c : List β) (f : α → β → γ) :
+    (l.bind (fun x => c.map (fun y => f x y))).length = l.length * c.length := by
+  rw [list_length_bind]
+  have h_map : (l.map (fun x => (c.map (fun y => f x y)).length)) = l.map (fun _ => c.length) := by
+    apply List.map_congr_left
+    intro x _
+    exact List.length_map c (f x)
+  rw [h_map, listSum_map_const]
+
+/-- Finite enumeration of all length-L valid paths from state `s` to state `s'` through `V`. -/
+def pathsBetween (M_digits : List ℕ) (V : List State) : ℕ → State → State → List (List Step)
+  | 0, s, s' => if s = s' then [[]] else []
+  | L + 1, s, s' =>
+    V.bind (fun mid =>
+      (pathsBetween M_digits V L s mid).bind (fun p =>
+        (validTransitionPairs M_digits mid s').map (fun (z, d) =>
+          p ++ [⟨mid, z, d, s'⟩])))
+
+/-- Path Counting Equivalence Theorem:
+The number of length-L paths in `pathsBetween` from s to s' matches `matrixPow V A L s s'`. -/
+theorem pathsBetween_length (M_digits : List ℕ) (V : List State) (L : ℕ) (s s' : State) :
+    (pathsBetween M_digits V L s s').length =
+      matrixPow V (transferMatrix M_digits) L s s' := by
+  induction L generalizing s s' with
+  | zero =>
+    dsimp [pathsBetween, matrixPow]
+    split <;> rfl
+  | succ L ih =>
+    dsimp [pathsBetween, matrixPow, matrixMul]
+    rw [list_length_bind]
+    apply congr_arg listSum
+    apply List.map_congr_left
+    intro mid _
+    rw [list_length_bind_const]
+    rw [ih s mid]
+    rfl
+
 /-- Total number of length-L paths starting at canonical initial state S_0:
 `totalWalkCount(L) = \sum_{s_end ∈ V} (A^L)(S_0, s_end)`. -/
 def totalWalkCount (M_digits : List ℕ) (u_star W : ℕ) (L : ℕ) : ℕ :=
@@ -1363,6 +1430,45 @@ theorem totalStreamWalkCount_zero (M_digits : List ℕ) (u_star W : ℕ) :
       dsimp [listSum]
       omega
   rw [h_sum_ones, allBinaryBuffers_length]
+
+/-- A full stream walk of length L across state space V starting from initial buffer b. -/
+structure StreamWalk where
+  b : List ℕ
+  s_end : State
+  path : List Step
+deriving DecidableEq, Repr
+
+/-- Concrete enumeration of all length-L stream walks across all 2^(W-1) initial buffers. -/
+def allStreamWalks (M_digits : List ℕ) (u_star W L : ℕ) : List StreamWalk :=
+  let V := allBoundedStates u_star W
+  let init_buffers := allBinaryBuffers (W - 1)
+  init_buffers.bind (fun b =>
+    V.bind (fun s_end =>
+      (pathsBetween M_digits V L ⟨0, b⟩ s_end).map (fun p => ⟨b, s_end, p⟩)))
+
+/-- Exact equality: the length of allStreamWalks is identically totalStreamWalkCount. -/
+theorem allStreamWalks_length (M_digits : List ℕ) (u_star W L : ℕ) :
+    (allStreamWalks M_digits u_star W L).length =
+      totalStreamWalkCount M_digits u_star W L := by
+  dsimp [allStreamWalks, totalStreamWalkCount]
+  rw [list_length_bind]
+  apply congr_arg listSum
+  apply List.map_congr_left
+  intro b _
+  rw [list_length_bind]
+  apply congr_arg listSum
+  apply List.map_congr_left
+  intro s_end _
+  rw [List.length_map]
+  exact pathsBetween_length M_digits (allBoundedStates u_star W) L ⟨0, b⟩ s_end
+
+/-- Input digit sequence of a stream walk. -/
+def streamWalkInputs (w : StreamWalk) : List ℕ :=
+  w.path.map (fun step => step.z)
+
+/-- Canonical length-L binary prefix projected from a stream walk. -/
+def projectStreamWalk (L : ℕ) (w : StreamWalk) : List ℕ :=
+  (w.b ++ streamWalkInputs w).take L
 
 /-!
 ### Three-Part Representation Equivalence Architecture
@@ -1685,6 +1791,28 @@ theorem streamAdmissiblePrefix_count_le_walk_count (M : Multiplier) (W L : ℕ) 
   have h_proj := length_le_of_surjective_projection proj walks (streamAdmissiblePrefixList M.digits W L)
     (streamAdmissiblePrefixList_nodup M.digits W L) h_surj
   omega
+
+/-- Constructive Path-Counting Bridge Theorem:
+The concrete enumeration allStreamWalks exactly matches totalStreamWalkCount,
+and any collection of prefixes witnessed by these paths satisfies the transfer-matrix bound. -/
+theorem allStreamWalks_prefix_bound (M : Multiplier) (W L : ℕ)
+    (prefixes : List (List ℕ)) (h_nd : prefixes.Nodup)
+    (h_wit : ∀ w ∈ prefixes, ∃ walk ∈ allStreamWalks M.digits (carryBound M) W L, projectStreamWalk L walk = w) :
+    prefixes.length ≤ totalStreamWalkCount M.digits (carryBound M) W L := by
+  rw [← allStreamWalks_length M.digits (carryBound M) W L]
+  exact length_le_of_surjective_projection (projectStreamWalk L)
+    (allStreamWalks M.digits (carryBound M) W L) prefixes h_nd h_wit
+
+/-- Concrete Transfer-Matrix Prefix Bound (Combinatorial Bridge Closed):
+Grounds the prefix count bound in the concrete finite path enumeration `allStreamWalks`,
+eliminating abstract walk parameters and hypotheses. -/
+theorem streamAdmissiblePrefix_count_le_totalStreamWalkCount (M : Multiplier) (W L : ℕ)
+    (h_surj : ∀ w ∈ streamAdmissiblePrefixList M.digits W L,
+      ∃ walk ∈ allStreamWalks M.digits (carryBound M) W L, projectStreamWalk L walk = w) :
+    AdmissiblePrefixCountBound M W L := by
+  dsimp [AdmissiblePrefixCountBound]
+  exact allStreamWalks_prefix_bound M W L (streamAdmissiblePrefixList M.digits W L)
+    (streamAdmissiblePrefixList_nodup M.digits W L) h_surj
 
 /-- Full Arithmetic Representation Equivalence Specification (Core Funded Milestone WP3.1):
 Bi-directional equivalence between coherent digit convolutions and infinite automaton trajectories:

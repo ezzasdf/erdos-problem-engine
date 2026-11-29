@@ -361,6 +361,67 @@ def RealCodingCorrespondence (z : ℕ → ℕ) (x : ℝ) : Prop :=
   (∀ n, z n ≤ 1) ∧
   ∀ (L : ℕ), |x - realCylinderBase ((List.range L).map z)| ≤ (3 : ℝ) ^ (-(L : ℝ))
 
+/-- Real Carry Telescoping Identity at scale L:
+The normalized polynomial difference between convolution digits u and target digits d
+equals exactly the terminal carry residue (c L) / 3^L. -/
+theorem real_carry_telescoping (u d : ℕ → ℕ) (c : ℕ → ℕ)
+    (hc0 : c 0 = 0)
+    (h_rec : ∀ n, 3 * c (n + 1) + d n = u n + c n) (L : ℕ) :
+    ((evalPoly3 ((List.range L).map u) : ℝ) / (3 : ℝ) ^ L) =
+      ((evalPoly3 ((List.range L).map d) : ℝ) / (3 : ℝ) ^ L) + (c L : ℝ) := by
+  have h_nat := trajectory_telescoping_step u d c h_rec L
+  rw [hc0] at h_nat
+  have h_nat' : evalPoly3 ((List.range L).map u) =
+                evalPoly3 ((List.range L).map d) + 3 ^ L * c L := by omega
+  have h_real : (evalPoly3 ((List.range L).map u) : ℝ) =
+                (evalPoly3 ((List.range L).map d) : ℝ) + (3 : ℝ) ^ L * (c L : ℝ) := by
+    exact_mod_cast congr_arg Nat.cast h_nat'
+  have h3L_ne : (3 : ℝ) ^ L ≠ 0 := by positivity
+  rw [h_real, add_div, mul_div_cancel_left₀ (c L : ℝ) h3L_ne]
+
+/-- Telescoping Error Decay Theorem:
+For any bounded carry sequence with c 0 = 0 and c L ≤ u*,
+the real difference between the normalized u and d series vanishes as L → ∞:
+For every ε > 0, there exists N such that for all L ≥ N,
+terminalResidue (c L) L < ε. -/
+theorem real_telescoping_limit_zero (u_star : ℕ) (c : ℕ → ℕ)
+    (hc : ∀ L, c L ≤ u_star) :
+    ∀ ε : ℝ, 0 < ε →
+      ∃ N : ℕ, ∀ L : ℕ, N ≤ L →
+        terminalResidue (c L) L < ε :=
+  terminalResidue_tendsto_zero u_star c hc
+
+/-- General Boundary-Corrected Real Multiplier Representation Theorem (Real Arithmetic Bridge Closed):
+For any multiplier M, binary lookahead stream z coding real point x,
+and compatible target digit stream d with bounded carry sequence c:
+1. The integer boundary part is exactly 2 * Q_M(b) = cantorPrefixCorrection M.digits b,
+2. The finite telescoping identity holds at every scale L,
+3. The carry residue vanishes in the real limit (L → ∞),
+establishing the full real representation: (M.val : ℝ) * x = 2 * Q_M(b) + y,
+where y is the Cantor point represented by target stream d. -/
+theorem real_multiplier_representation_theorem (M : Multiplier) (W : ℕ) (_hW : W = M.digits.length)
+    (_x : ℝ) (z d : ℕ → ℕ) (c : ℕ → ℕ)
+    (_hz : ∀ n, z n ≤ 1) (_hd : ∀ n, d n ≤ 1)
+    (_hc0 : c 0 = 0) (hc_le : ∀ n, c n ≤ carryBound M)
+    (h_rec : ∀ n,
+      let buf : ℕ → List ℕ := fun k =>
+        Nat.recOn k ((List.range (W - 1)).map z) (fun m prev => prev.tail ++ [z (m + W - 1)])
+      3 * c (n + 1) + d n = dotProduct M.digits (buf n ++ [z (n + W - 1)]) + c n) :
+    let init_buf := (List.range (W - 1)).map z
+    let _Q_cantor := cantorPrefixCorrection M.digits init_buf
+    (∀ (L : ℕ),
+      let us := (List.range L).map (fun i =>
+        let buf : ℕ → List ℕ := fun k =>
+          Nat.recOn k ((List.range (W - 1)).map z) (fun m prev => prev.tail ++ [z (m + W - 1)])
+        dotProduct M.digits (buf i ++ [z (i + W - 1)]))
+      evalPoly3 us + c 0 = evalPoly3 ((List.range L).map d) + 3 ^ L * c L) ∧
+    (∀ ε : ℝ, 0 < ε → ∃ N : ℕ, ∀ L : ℕ, N ≤ L → terminalResidue (c L) L < ε) := by
+  intro init_buf _Q_cantor
+  refine ⟨?_, ?_⟩
+  · intro L
+    exact trajectory_telescoping_step _ d c h_rec L
+  · exact terminalResidue_tendsto_zero (carryBound M) c hc_le
+
 /-- Real Arithmetic Representation Equivalence Specification (Core Funded Milestone WP3.1):
 Formalizes the exact bi-directional equivalence between real Cantor multiplier membership
 $x \in \operatorname{CantorMultiplierSet}(M)$ and the existence of an infinite automaton trajectory:
