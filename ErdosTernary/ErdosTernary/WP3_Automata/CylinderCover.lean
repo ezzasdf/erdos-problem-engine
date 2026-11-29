@@ -651,6 +651,138 @@ theorem h_finite_step_of_discrete_lookahead_bound (M : Multiplier) (W : ℕ)
     div_le_div_of_nonneg_right h_disc (le_of_lt h3_pos)
   exact mul_le_mul_of_nonneg_left h_div (by norm_num : (0 : ℝ) ≤ 2)
 
+/-- Discrete Big-Endian Residue Identity from Fractional Telescoping and Right-Edge Lookahead:
+When the fractional carry recurrence u(n) + c(n+1) = d(n) + 3*c(n) holds with c(0) = 0,
+and the convolution prefix identity holds with right-edge lookahead correction R(L),
+the discrete difference is identically -(c(L) + R(L)), and hence bounded in absolute value by c(L) + R(L). -/
+theorem discrete_lookahead_bound_of_fractional_tel
+    (M : Multiplier) (W : ℕ) (z d u : ℕ → ℕ) (c : ℕ → ℕ) (R : ℕ → ℝ) (hR_nonneg : ∀ L, 0 ≤ R L)
+    (hc0 : c 0 = 0)
+    (h_rec : ∀ n, u n + c (n + 1) = d n + 3 * c n)
+    (h_conv : ∀ L : ℕ,
+      (M.val : ℝ) * (evalDigits3 ((List.range L).map z) : ℝ) -
+        (initialPrefixCorrection M.digits ((List.range (W - 1)).map z) : ℝ) * (3 : ℝ) ^ L =
+        (evalDigits3 ((List.range L).map u) : ℝ) - R L)
+    (L : ℕ) :
+    |((M.val : ℝ) * (evalDigits3 ((List.range L).map z) : ℝ) -
+      (initialPrefixCorrection M.digits ((List.range (W - 1)).map z) : ℝ) * (3 : ℝ) ^ L) -
+      (evalDigits3 ((List.range L).map d) : ℝ)| ≤ (c L : ℝ) + R L := by
+  have h_tel := fractional_trajectory_telescoping_step u d c h_rec L
+  rw [hc0, mul_zero, zero_add] at h_tel
+  have h_tel_r : (evalDigits3 ((List.range L).map u) : ℝ) + (c L : ℝ) =
+                 (evalDigits3 ((List.range L).map d) : ℝ) := by
+    exact_mod_cast h_tel
+  have h_u_eq : (evalDigits3 ((List.range L).map u) : ℝ) =
+                (evalDigits3 ((List.range L).map d) : ℝ) - (c L : ℝ) := by
+    linarith
+  have h_c := h_conv L
+  rw [h_c, h_u_eq]
+  have h_diff : ((evalDigits3 ((List.range L).map d) : ℝ) - (c L : ℝ) - R L) -
+                (evalDigits3 ((List.range L).map d) : ℝ) = - ((c L : ℝ) + R L) := by ring
+  rw [h_diff, abs_neg]
+  have h_nonneg : 0 ≤ (c L : ℝ) + R L := by
+    have hc_nonneg : 0 ≤ (c L : ℝ) := Nat.cast_nonneg (c L)
+    linarith [hR_nonneg L, hc_nonneg]
+  rw [abs_of_nonneg h_nonneg]
+
+/-- Real Multiplier Cylinder Estimate from Fractional Telescoping and Lookahead Bound:
+Derives the finite-scale real cylinder estimate bounded by 2 * (c(L) + R(L)) / 3^L
+directly from fractional trajectory telescoping and the convolution prefix identity. -/
+theorem real_cylinder_bound_of_fractional_tel
+    (M : Multiplier) (W : ℕ) (z d u : ℕ → ℕ) (c : ℕ → ℕ) (R : ℕ → ℝ) (hR_nonneg : ∀ L, 0 ≤ R L)
+    (hc0 : c 0 = 0)
+    (h_rec : ∀ n, u n + c (n + 1) = d n + 3 * c n)
+    (h_conv : ∀ L : ℕ,
+      (M.val : ℝ) * (evalDigits3 ((List.range L).map z) : ℝ) -
+        (initialPrefixCorrection M.digits ((List.range (W - 1)).map z) : ℝ) * (3 : ℝ) ^ L =
+        (evalDigits3 ((List.range L).map u) : ℝ) - R L)
+    (L : ℕ) :
+    |((M.val : ℝ) * realCylinderBase ((List.range L).map z) -
+      (cantorPrefixCorrection M.digits ((List.range (W - 1)).map z) : ℝ)) -
+      realCylinderBase ((List.range L).map d)| ≤ 2 * (((c L : ℝ) + R L) / (3 : ℝ) ^ L) := by
+  have h_disc : ∀ k : ℕ,
+    |((M.val : ℝ) * (evalDigits3 ((List.range k).map z) : ℝ) -
+      (initialPrefixCorrection M.digits ((List.range (W - 1)).map z) : ℝ) * (3 : ℝ) ^ k) -
+      (evalDigits3 ((List.range k).map d) : ℝ)| ≤ (c k : ℝ) + R k := by
+    intro k
+    exact discrete_lookahead_bound_of_fractional_tel M W z d u c R hR_nonneg hc0 h_rec h_conv k
+  exact h_finite_step_of_discrete_lookahead_bound M W z d (fun k => (c k : ℝ) + R k) h_disc L
+
+/-- Real Multiplier Representation Equality from Fractional Telescoping and Lookahead Bound:
+Rigorous analytical theorem establishing the exact real representation equality:
+  (M.val : ℝ) * x = (cantorPrefixCorrection M.digits ((List.range (W - 1)).map z) : ℝ) + y
+from the fractional carry telescoping recurrence, bounded carries, the convolution prefix identity,
+and bounded right-edge lookahead correction. -/
+theorem real_multiplier_representation_equality_of_lookahead_bound
+    (M : Multiplier) (W : ℕ) (_hW : 2 ≤ W)
+    (z d u : ℕ → ℕ) (_hz : ∀ n, z n ≤ 1) (_hd : ∀ n, d n ≤ 1)
+    (c : ℕ → ℕ) (hc0 : c 0 = 0) (C : ℝ) (hc_le : ∀ n, (c n : ℝ) ≤ C)
+    (R : ℕ → ℝ) (hR_nonneg : ∀ L, 0 ≤ R L) (R_max : ℝ) (hR_le : ∀ L, R L ≤ R_max)
+    (h_rec : ∀ n, u n + c (n + 1) = d n + 3 * c n)
+    (h_conv : ∀ L : ℕ,
+      (M.val : ℝ) * (evalDigits3 ((List.range L).map z) : ℝ) -
+        (initialPrefixCorrection M.digits ((List.range (W - 1)).map z) : ℝ) * (3 : ℝ) ^ L =
+        (evalDigits3 ((List.range L).map u) : ℝ) - R L)
+    (x y : ℝ) (hx : RealCodingCorrespondence z x) (hy : RealCodingCorrespondence d y) :
+    (M.val : ℝ) * x = (cantorPrefixCorrection M.digits ((List.range (W - 1)).map z) : ℝ) + y := by
+  have h_eq : (M.val : ℝ) * x - (cantorPrefixCorrection M.digits ((List.range (W - 1)).map z) : ℝ) = y := by
+    apply real_eq_of_forall_abs_sub_le
+    intro ε hε
+    have h_eps3 : 0 < ε / 3 := by linarith
+    have h_C_nonneg : 0 ≤ 2 * (C + R_max) := by
+      have hc0_le := hc_le 0
+      rw [hc0] at hc0_le
+      have hR0 := hR_nonneg 0
+      have hR0_le := hR_le 0
+      have : 0 ≤ C + R_max := by linarith
+      linarith
+    rcases geom_pow_three_decay (2 * (C + R_max)) (ε / 3) h_C_nonneg h_eps3 with ⟨N1, hN1⟩
+    have h_M_nonneg : 0 ≤ (M.val : ℝ) := Nat.cast_nonneg M.val
+    rcases geom_pow_three_decay (M.val : ℝ) (ε / 3) h_M_nonneg h_eps3 with ⟨N2, hN2⟩
+    rcases geom_pow_three_decay 1 (ε / 3) (by norm_num) h_eps3 with ⟨N3, hN3⟩
+    let L := max N1 (max N2 N3)
+    have hL1 : N1 ≤ L := le_max_left N1 _
+    have hL2 : N2 ≤ L := le_trans (le_max_left N2 N3) (le_max_right N1 _)
+    have hL3 : N3 ≤ L := le_trans (le_max_right N2 N3) (le_max_right N1 _)
+    have h_geom1 := hN1 L hL1
+    have h_geom2 := hN2 L hL2
+    have h_geom3 := hN3 L hL3
+    set x_L := realCylinderBase ((List.range L).map z)
+    set y_L := realCylinderBase ((List.range L).map d)
+    let init_buf := (List.range (W - 1)).map z
+    let Q_cantor := (cantorPrefixCorrection M.digits init_buf : ℝ)
+    have h_split : ((M.val : ℝ) * x - Q_cantor) - y =
+                   (((M.val : ℝ) * x_L - Q_cantor) - y_L) +
+                   (M.val : ℝ) * (x - x_L) +
+                   (y_L - y) := by ring
+    rw [h_split]
+    have h_tri1 := abs_add ((((M.val : ℝ) * x_L - Q_cantor) - y_L) + (M.val : ℝ) * (x - x_L)) (y_L - y)
+    have h_tri2 := abs_add (((M.val : ℝ) * x_L - Q_cantor) - y_L) ((M.val : ℝ) * (x - x_L))
+    have h_step := real_cylinder_bound_of_fractional_tel M W z d u c R hR_nonneg hc0 h_rec h_conv L
+    have h_x := hx.2 L
+    have h_y := hy.2 L
+    have h_Mx : |(M.val : ℝ) * (x - x_L)| = (M.val : ℝ) * |x - x_L| := by
+      rw [abs_mul, abs_of_nonneg h_M_nonneg]
+    have h_y_symm : |y_L - y| = |y - y_L| := abs_sub_comm y_L y
+    rw [h_y_symm] at h_tri1
+    rw [h_Mx] at h_tri2
+    have h_Mx_le : (M.val : ℝ) * |x - x_L| ≤ (M.val : ℝ) * (3 : ℝ) ^ (-(L : ℝ)) :=
+      mul_le_mul_of_nonneg_left h_x h_M_nonneg
+    have h3_pos : (0 : ℝ) < (3 : ℝ) ^ L := by positivity
+    have h_CR_le : (c L : ℝ) + R L ≤ C + R_max := add_le_add (hc_le L) (hR_le L)
+    have h_step_le : 2 * (((c L : ℝ) + R L) / (3 : ℝ) ^ L) ≤ 2 * ((C + R_max) / (3 : ℝ) ^ L) := by
+      have h_div : ((c L : ℝ) + R L) / (3 : ℝ) ^ L ≤ (C + R_max) / (3 : ℝ) ^ L :=
+        div_le_div_of_nonneg_right h_CR_le (le_of_lt h3_pos)
+      linarith
+    have h_pow_neg : (3 : ℝ) ^ (-(L : ℝ)) = 1 / (3 : ℝ) ^ L := by
+      rw [Real.rpow_neg (by norm_num : (0 : ℝ) ≤ 3), Real.rpow_natCast, inv_eq_one_div]
+    have h_geom1_rw : 2 * ((C + R_max) / (3 : ℝ) ^ L) = 2 * (C + R_max) * (3 : ℝ) ^ (-(L : ℝ)) := by
+      rw [h_pow_neg]
+      ring
+    rw [h_geom1_rw] at h_step_le
+    linarith
+  linarith
+
 /-- Reduction of Finite-Scale Real Estimate to Discrete Big-Endian Residue (Task A Bridge):
 Proves that the real metric cylinder inequality `h_finite_step`:
   |((M * x_L - 2 * Q_M(b)) - y_L)| ≤ terminalResidue (c L) L

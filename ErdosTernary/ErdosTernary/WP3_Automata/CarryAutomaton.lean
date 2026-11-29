@@ -430,6 +430,49 @@ theorem trajectory_telescoping_step (u d : ℕ → ℕ) (c : ℕ → ℕ)
     have h_eq3 : 3 ^ L * (u L + c L) = u L * 3 ^ L + 3 ^ L * c L := by ring
     omega
 
+lemma map_range_succ_head (f : ℕ → ℕ) (L : ℕ) :
+    (List.range (L + 1)).map f = f 0 :: (List.range L).map (fun n => f (n + 1)) := by
+  rw [List.range_succ_eq_map, List.map_cons, List.map_map]
+  rfl
+
+/-- Fractional Trajectory Telescoping Identity:
+For any sequence of input digits u, target digits d, and carries c satisfying the fractional
+carry recurrence u(n) + c(n + 1) = d(n) + 3 * c(n) at every step:
+$$\text{evalDigits3}(u|_L) + c(L) = 3^L \cdot c(0) + \text{evalDigits3}(d|_L).$$
+When $c(0) = 0$, this establishes:
+$$\text{evalDigits3}(u|_L) - \text{evalDigits3}(d|_L) = - c(L).$$ -/
+theorem fractional_trajectory_telescoping_step (u d : ℕ → ℕ) (c : ℕ → ℕ)
+    (h_rec : ∀ n, u n + c (n + 1) = d n + 3 * c n) (L : ℕ) :
+    evalDigits3 ((List.range L).map u) + c L =
+    3 ^ L * c 0 + evalDigits3 ((List.range L).map d) := by
+  induction L generalizing u d c with
+  | zero =>
+    dsimp [evalDigits3]
+    omega
+  | succ L ih =>
+    rw [map_range_succ_head u L, map_range_succ_head d L]
+    dsimp [evalDigits3]
+    have h_len : ((List.range L).map (fun n => u (n + 1))).length = L := by simp
+    have h_len_d : ((List.range L).map (fun n => d (n + 1))).length = L := by simp
+    rw [h_len, h_len_d]
+    have h_step0 : u 0 + c 1 = d 0 + 3 * c 0 := h_rec 0
+    have ih_val := ih (fun n => u (n + 1)) (fun n => d (n + 1)) (fun n => c (n + 1)) (fun n => h_rec (n + 1))
+    change evalDigits3 ((List.range L).map (fun n => u (n + 1))) + c (L + 1) =
+           3 ^ L * c 1 + evalDigits3 ((List.range L).map (fun n => d (n + 1))) at ih_val
+    have h_dist1 : (u 0 + c 1) * 3 ^ L = u 0 * 3 ^ L + 3 ^ L * c 1 := by
+      calc (u 0 + c 1) * 3 ^ L
+        _ = u 0 * 3 ^ L + c 1 * 3 ^ L := by ring
+        _ = u 0 * 3 ^ L + 3 ^ L * c 1 := by rw [mul_comm (c 1) (3 ^ L)]
+    have h_dist2 : (d 0 + 3 * c 0) * 3 ^ L = d 0 * 3 ^ L + 3 ^ (L + 1) * c 0 := by
+      calc (d 0 + 3 * c 0) * 3 ^ L
+        _ = d 0 * 3 ^ L + (3 * c 0) * 3 ^ L := by ring
+        _ = d 0 * 3 ^ L + 3 ^ (L + 1) * c 0 := by
+          rw [pow_succ]
+          ring
+    have h_step_mul : (u 0 + c 1) * 3 ^ L = (d 0 + 3 * c 0) * 3 ^ L := by rw [h_step0]
+    rw [h_dist1, h_dist2] at h_step_mul
+    omega
+
 /-- The finite list of valid input-output pairs connecting state $s$ to state $s'$. -/
 def validTransitionPairs (M_digits : List ℕ) (s s' : State) : List (ℕ × ℕ) :=
   let candidates := [(0, 0), (0, 1), (1, 0), (1, 1)]
