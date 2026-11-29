@@ -559,14 +559,114 @@ theorem real_multiplier_representation_approx_bound
     mul_le_mul_of_nonneg_left h_x h_M_nonneg
   linarith
 
+/-- Evaluated big-endian base-3 polynomial factors scalar multiplication by 2:
+evalDigits3 (2 * xs) = 2 * evalDigits3 xs. -/
+lemma evalDigits3_map_two_mul (xs : List ℕ) :
+    evalDigits3 (xs.map (fun z => 2 * z)) = 2 * evalDigits3 xs := by
+  induction xs with
+  | nil => rfl
+  | cons x xs ih =>
+    dsimp [evalDigits3]
+    rw [List.length_map, ih]
+    ring
+
+/-- Real cylinder base point expressed in terms of big-endian digit evaluation:
+realCylinderBase w = 2 * evalDigits3 w / 3^w.length. -/
+theorem realCylinderBase_eq_two_mul_evalDigits3 (w : List ℕ) :
+    realCylinderBase w = 2 * (evalDigits3 w : ℝ) / (3 : ℝ) ^ w.length := by
+  dsimp [realCylinderBase, cylinderBase]
+  rw [evalDigits3_map_two_mul]
+  push_cast
+  ring
+
+/-- Algebraic factoring of the Cantor multiplier cylinder difference:
+Factors the canonical Cantor scaling factor 2 out of the real cylinder representation error,
+reducing the real difference to the normalized discrete big-endian polynomial difference:
+  ((M * x_L - 2 * Q_M(b)) - y_L) = 2 * ((M * evalDigits3(z_L) - Q_M(b) * 3^L - evalDigits3(d_L)) / 3^L). -/
+theorem realCylinderBase_diff_factor_two (M : Multiplier) (W : ℕ)
+    (z d : ℕ → ℕ) (L : ℕ) :
+    let z_L := (List.range L).map z
+    let d_L := (List.range L).map d
+    let init_buf := (List.range (W - 1)).map z
+    let Q := initialPrefixCorrection M.digits init_buf
+    ((M.val : ℝ) * realCylinderBase z_L - (cantorPrefixCorrection M.digits init_buf : ℝ)) -
+      realCylinderBase d_L =
+    2 * (((M.val : ℝ) * (evalDigits3 z_L : ℝ) - (Q : ℝ) * (3 : ℝ) ^ L - (evalDigits3 d_L : ℝ)) / (3 : ℝ) ^ L) := by
+  intro z_L d_L init_buf Q
+  have hz_len : z_L.length = L := by simp [z_L]
+  have hd_len : d_L.length = L := by simp [d_L]
+  rw [realCylinderBase_eq_two_mul_evalDigits3 z_L, hz_len]
+  rw [realCylinderBase_eq_two_mul_evalDigits3 d_L, hd_len]
+  dsimp [cantorPrefixCorrection]
+  have h3_ne : (3 : ℝ) ^ L ≠ 0 := by positivity
+  push_cast
+  apply mul_right_cancel₀ h3_ne
+  have h_div1 : (2 * (evalDigits3 z_L : ℝ) / (3 : ℝ) ^ L) * (3 : ℝ) ^ L = 2 * (evalDigits3 z_L : ℝ) :=
+    div_mul_cancel₀ (2 * (evalDigits3 z_L : ℝ)) h3_ne
+  have h_div2 : (2 * (evalDigits3 d_L : ℝ) / (3 : ℝ) ^ L) * (3 : ℝ) ^ L = 2 * (evalDigits3 d_L : ℝ) :=
+    div_mul_cancel₀ (2 * (evalDigits3 d_L : ℝ)) h3_ne
+  have h_div3 : (2 * (((M.val : ℝ) * (evalDigits3 z_L : ℝ) - (Q : ℝ) * (3 : ℝ) ^ L - (evalDigits3 d_L : ℝ)) / (3 : ℝ) ^ L)) * (3 : ℝ) ^ L =
+                2 * ((M.val : ℝ) * (evalDigits3 z_L : ℝ) - (Q : ℝ) * (3 : ℝ) ^ L - (evalDigits3 d_L : ℝ)) := by
+    rw [mul_assoc, div_mul_cancel₀ _ h3_ne]
+  rw [sub_mul, sub_mul, mul_assoc (M.val : ℝ), h_div1, h_div2, h_div3]
+  ring
+
+/-- Absolute value factoring of the Cantor multiplier cylinder difference. -/
+theorem realCylinderBase_diff_abs_factor_two (M : Multiplier) (W : ℕ)
+    (z d : ℕ → ℕ) (L : ℕ) :
+    let z_L := (List.range L).map z
+    let d_L := (List.range L).map d
+    let init_buf := (List.range (W - 1)).map z
+    let Q := initialPrefixCorrection M.digits init_buf
+    |((M.val : ℝ) * realCylinderBase z_L - (cantorPrefixCorrection M.digits init_buf : ℝ)) -
+      realCylinderBase d_L| =
+    2 * (|((M.val : ℝ) * (evalDigits3 z_L : ℝ) - (Q : ℝ) * (3 : ℝ) ^ L - (evalDigits3 d_L : ℝ))| / (3 : ℝ) ^ L) := by
+  intro z_L d_L init_buf Q
+  have h_fact := realCylinderBase_diff_factor_two M W z d L
+  rw [h_fact]
+  have h3_pos : (0 : ℝ) < (3 : ℝ) ^ L := by positivity
+  rw [abs_mul, abs_of_pos (by norm_num : (0 : ℝ) < 2), abs_div, abs_of_pos h3_pos]
+
+/-- Reduction of Finite-Scale Real Estimate to Discrete Big-Endian Residue (Task A Bridge):
+Proves that the real metric cylinder inequality `h_finite_step`:
+  |((M * x_L - 2 * Q_M(b)) - y_L)| ≤ terminalResidue (c L) L
+is derived from the discrete big-endian carry telescoping residue bound:
+  |M * evalDigits3(z_L) - 3^L * Q_M(b) - evalDigits3(d_L)| ≤ c_L / 2. -/
+theorem h_finite_step_of_discrete_bound (M : Multiplier) (W : ℕ)
+    (z d : ℕ → ℕ) (c : ℕ → ℕ)
+    (h_discrete : ∀ L : ℕ,
+      |((M.val : ℝ) * (evalDigits3 ((List.range L).map z) : ℝ) -
+        (initialPrefixCorrection M.digits ((List.range (W - 1)).map z) : ℝ) * (3 : ℝ) ^ L) -
+        (evalDigits3 ((List.range L).map d) : ℝ)| ≤ (c L : ℝ) / 2) (L : ℕ) :
+    |((M.val : ℝ) * realCylinderBase ((List.range L).map z) -
+      (cantorPrefixCorrection M.digits ((List.range (W - 1)).map z) : ℝ)) -
+      realCylinderBase ((List.range L).map d)| ≤ terminalResidue (c L) L := by
+  have h_abs := realCylinderBase_diff_abs_factor_two M W z d L
+  rw [h_abs]
+  dsimp [terminalResidue]
+  have h_disc := h_discrete L
+  have h3_pos : (0 : ℝ) < (3 : ℝ) ^ L := by positivity
+  have h_div : |(M.val : ℝ) * ↑(evalDigits3 ((List.range L).map z)) -
+                 ↑(initialPrefixCorrection M.digits ((List.range (W - 1)).map z)) * 3 ^ L -
+                 ↑(evalDigits3 ((List.range L).map d))| / 3 ^ L ≤ ((c L : ℝ) / 2) / 3 ^ L :=
+    div_le_div_of_nonneg_right h_disc (le_of_lt h3_pos)
+  have h_mul : 2 * (|(M.val : ℝ) * ↑(evalDigits3 ((List.range L).map z)) -
+                       ↑(initialPrefixCorrection M.digits ((List.range (W - 1)).map z)) * 3 ^ L -
+                       ↑(evalDigits3 ((List.range L).map d))| / 3 ^ L) ≤
+                2 * (((c L : ℝ) / 2) / 3 ^ L) :=
+    mul_le_mul_of_nonneg_left h_div (by norm_num : 0 ≤ (2 : ℝ))
+  have h_arith : 2 * (((c L : ℝ) / 2) / 3 ^ L) = (c L : ℝ) / 3 ^ L := by ring
+  rw [h_arith] at h_mul
+  exact h_mul
+
 /-- Real Multiplier Representation Equality Reduction Theorem (Task A):
 Rigorous analytical reduction proving that the infinite real representation equality:
   (M.val : ℝ) * x = (cantorPrefixCorrection M.digits ((List.range (W - 1)).map z) : ℝ) + y
 reduces to the finite-scale telescoping residue bound `h_finite_step` via the triangle inequality
 with the coding correspondences hx and hy, and terminal residue decay.
 Note on mathematical status: `h_finite_step` is the remaining finite-scale carry arithmetic bridge;
-deriving `h_finite_step` unconditionally from discrete recurrence `h_rec` without hypotheses
-is an active research deliverable funded under Work Package 3. -/
+deriving `h_finite_step` without an additional finite-scale residue hypothesis, from the established
+coding correspondences, carry recurrence, and invariant bounds, is an active research deliverable funded under Work Package 3. -/
 theorem real_multiplier_representation_equality_of_finite_step
     (M : Multiplier) (W : ℕ) (hW : 2 ≤ W)
     (z d : ℕ → ℕ) (hz : ∀ n, z n ≤ 1) (hd : ∀ n, d n ≤ 1)
@@ -586,6 +686,28 @@ theorem real_multiplier_representation_equality_of_finite_step
         terminalResidue (c L) L + ((M.val : ℝ) + 1) * (3 : ℝ) ^ (-(L : ℝ)) :=
     real_multiplier_representation_approx_bound M W x y z d c hx hy h_finite_step
   exact real_multiplier_representation_equality M W hW z d hz hd c hc0 hc_le h_rec x y hx hy h_approx
+
+/-- Real Multiplier Representation Equality from Discrete Big-Endian Residue:
+Derives the exact real representation equality (M.val : ℝ) * x = 2 * Q_M(b) + y
+directly from the discrete big-endian carry telescoping bound `h_discrete`
+and the primary coding correspondences hx and hy,
+closing the bridge between discrete automata and real series representation. -/
+theorem real_multiplier_representation_equality_of_discrete_bound
+    (M : Multiplier) (W : ℕ) (hW : 2 ≤ W)
+    (z d : ℕ → ℕ) (hz : ∀ n, z n ≤ 1) (hd : ∀ n, d n ≤ 1)
+    (c : ℕ → ℕ) (hc0 : c 0 = 0) (hc_le : ∀ n, c n ≤ carryBound M)
+    (h_rec : ∀ n,
+      let buf : ℕ → List ℕ := fun k =>
+        Nat.recOn k ((List.range (W - 1)).map z) (fun m prev => prev.tail ++ [z (m + W - 1)])
+      3 * c (n + 1) + d n = dotProduct M.digits (buf n ++ [z (n + W - 1)]) + c n)
+    (x y : ℝ) (hx : RealCodingCorrespondence z x) (hy : RealCodingCorrespondence d y)
+    (h_discrete : ∀ L : ℕ,
+      |((M.val : ℝ) * (evalDigits3 ((List.range L).map z) : ℝ) -
+        (initialPrefixCorrection M.digits ((List.range (W - 1)).map z) : ℝ) * (3 : ℝ) ^ L) -
+        (evalDigits3 ((List.range L).map d) : ℝ)| ≤ (c L : ℝ) / 2) :
+    (M.val : ℝ) * x = (cantorPrefixCorrection M.digits ((List.range (W - 1)).map z) : ℝ) + y := by
+  have h_finite_step := h_finite_step_of_discrete_bound M W z d c h_discrete
+  exact real_multiplier_representation_equality_of_finite_step M W hW z d hz hd c hc0 hc_le h_rec x y hx hy h_finite_step
 
 /-- Real Multiplier Representation Derived Bound (Task A):
 Derives the scale-L approximation bound from the real representation equality
