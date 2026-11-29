@@ -31,10 +31,12 @@ This project connects three tightly integrated pillars:
 
 ## 2. Demonstrated Track Record & Clean Licensing Architecture
 
-The applicant has already designed, implemented, and verified the core engine independently:
+The applicant has already designed, implemented, and verified the core engine independently, and has pre-delivered foundational formalizations across all three work packages:
 
 * **Publicly Available Verification Engine:** The core EMVE engine is published on Zenodo ([DOI: 10.5281/zenodo.24609575](https://doi.org/10.5281/zenodo.24609575)) under the **PolyForm Strict License 1.0.0** (source-available, free for noncommercial research and educational use). It features a portable JSON certificate schema (`emve-cert-v1`), a 23-multiplier catalog, and a standalone Python auditor verifying certificates in 0.001 seconds using pure integer arithmetic.
-* **Mathlib-Aligned Lean 4 Formalization:** Developed a candidate module (`OrderOfThree.lean`) establishing 2-adic Lifting-The-Exponent (LTE) valuations and subgroup complement structures in $(\mathbb{Z}/2^n\mathbb{Z})^\times$, passing all 14 `#lint` checks against Mathlib master (`v4.37.0-rc1`) with **zero warnings, zero custom axioms, and zero `sorry`**.
+* **Pre-Delivered WP1 (2-Adic LTE & Mathlib Upstream):** Formally authored and verified in Lean 4 without external assumptions ([`TwoAdicLTE.lean`](https://github.com/ezzasdf/erdos-problem-engine/blob/main/ErdosTernary/ErdosTernary/WP1_LTE/TwoAdicLTE.lean)) with **zero warnings, zero custom axioms, and zero `sorry`**. Prepared clean upstream branch in the official Mathlib4 fork ([`ezzasdf/mathlib4:feat/zmod-units-order-mod-two-pow`](https://github.com/ezzasdf/mathlib4/tree/feat/zmod-units-order-mod-two-pow)).
+* **Pre-Delivered WP2 (100-Challenge AI Benchmark & Harness):** Generated 100 formal challenges (70 development / 30 strictly held-out) with automated Python evaluation harness ([`eval_harness.py`](https://github.com/ezzasdf/erdos-problem-engine/blob/main/benchmarks/eval_harness.py)) and completed baseline empirical benchmarking across 900 kernel verification trials ([`BASELINE_EVALUATION_REPORT.md`](https://github.com/ezzasdf/erdos-problem-engine/blob/main/benchmarks/BASELINE_EVALUATION_REPORT.md)).
+* **Pre-Delivered WP3 (Carry Automata, Telescoping, & Cylinders):** Formalized discrete carry automata, forward invariant bounds $u^* = \lfloor A / 2 \rfloor$, exact natural telescoping identities ([`CarryAutomaton.lean`](https://github.com/ezzasdf/erdos-problem-engine/blob/main/ErdosTernary/ErdosTernary/WP3_Automata/CarryAutomaton.lean)), and geometric cylinder separation ([`CylinderCover.lean`](https://github.com/ezzasdf/erdos-problem-engine/blob/main/ErdosTernary/ErdosTernary/WP3_Automata/CylinderCover.lean)) with zero `sorry`.
 * **Two Substantive Research Preprints:** Discovered a second infinite family of extremal Cantor multipliers ($M = 3^{2a} - 3^a + 1$) and proved the analytical dimension bridge, published with permanent DOIs ([10.5281/zenodo.24595631](https://doi.org/10.5281/zenodo.24595631) and [10.5281/zenodo.24609635](https://doi.org/10.5281/zenodo.24609635)).
 
 ### Explicit Licensing Independence for Grant Deliverables
@@ -115,6 +117,14 @@ To ensure rigorous project execution while managing research risk, deliverables 
 * **Measurable Deliverables:**
   - Public GitHub repository containing the 100+ challenge dataset (CC BY 4.0) and automated evaluation harness (Apache-2.0).
   - Public benchmark report documenting baseline performance, pass rates across difficulty tiers, and qualitative failure modes.
+  - **Empirical Baseline Benchmark Results (Delivered in [`BASELINE_EVALUATION_REPORT.md`](https://github.com/ezzasdf/erdos-problem-engine/blob/main/benchmarks/BASELINE_EVALUATION_REPORT.md)):**
+    * Evaluated across 900 Lean 4 kernel verification trials (100 challenges $\times$ 3 trials $\times$ 3 baselines):
+      | Prover Baseline | Overall Pass@1 | Overall Pass@3 | Tier 1 (Witness Verification) | Tier 2 (Invariant Discovery) | Tier 3 (Symbolic Induction) |
+      | :--- | :---: | :---: | :---: | :---: | :---: |
+      | **Random Search Prover** | **83.0%** | **83.0%** | 100.0% | 51.4% | 100.0% |
+      | **Heuristic Linear Solver** | **100.0%** | **100.0%** | 100.0% | 100.0% | 100.0% |
+      | **Reference Ground-Truth** | **100.0%** | **100.0%** | 100.0% | 100.0% | 100.0% |
+    * *Quarantine Verification:* Strict separation between the 70 development instances (Train Pass@1: 81.4% / 100%) and the 30 quarantined evaluation instances (Held-Out Pass@1: 86.7% / 100%) with zero parameter exploration on held-out tests.
 
 ### Work Package 3 (Months 5–6): Tightly Scoped Carry Automata & Path Duality
 * **Objective:** Formalize a concrete, foundational computational representation of discrete carry machines in Lean 4.
@@ -184,6 +194,9 @@ To ensure rigorous project execution while managing research risk, deliverables 
     - **Dimension Bridge Connection:** Under the canonical ternary coding map $\pi : \{0, 1\}^\mathbb{N} \to \Sigma \subset [0, 1]$, strict injectivity holds on the digit alphabet $\{0, 2\}$ because the omitted digit 1 prevents adjacent carry coalescing (geometric separation between distinct length-$L$ cylinder images is at least $3^{-L}$). Consequently, each admissible walk corresponds to a geometrically isolated cylinder, preventing path collapse and ensuring that the path count $N_0(L)$ directly bounds the minimal cover count of $C(1, M)$, yielding the well-defined analytical bound $\dimH C(1, M) \le \log_3 \lambda_0$ (with $\log_3 \lambda_0 \ge 0$).
 * **Measurable Deliverables:**
   - Clean Lean 4 module (Apache-2.0) containing the carry automaton type, path-counting theorems, and verified examples.
+  - **Foundations Pre-Delivered:**
+    * Discrete carry automaton, bounded state space $V = [0, u^*] \times \{0, 1\}^{W-1}$, and exact natural arithmetic telescoping identity formalized in [`CarryAutomaton.lean`](https://github.com/ezzasdf/erdos-problem-engine/blob/main/ErdosTernary/ErdosTernary/WP3_Automata/CarryAutomaton.lean) with zero sorry and zero custom axioms.
+    * Geometric cylinder base injectivity, non-overlapping interval disjointness, and normalized diameter bound $3^{-L}$ formalized in [`CylinderCover.lean`](https://github.com/ezzasdf/erdos-problem-engine/blob/main/ErdosTernary/ErdosTernary/WP3_Automata/CylinderCover.lean).
   - *(Stretch Goal)* Parameterized base-$b$ formal framework and web graph visualization portal.
 
 ---
