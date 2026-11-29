@@ -87,7 +87,7 @@ Send a brief, polite, no-pressure note. Ask only for their honest assessment or 
 >
 > I've been following your work on [AI evaluation / benchmark contamination / formal verification].
 >
-> I've developed EMVE, an open-source evaluation suite built in Lean 4 centered on Erdős Conjecture 406 (our formalization was recently merged into Google DeepMind's `formal-conjectures`: [link]). The goal is to provide a compiler-verified benchmark to evaluate mathematical reasoning across discrete transitions, using held-out formalization tasks and deterministic proof checking.
+> I've developed EMVE, an open-source evaluation suite built in Lean 4, centered on Erdős Conjecture 406. The formal specification has been submitted to Google DeepMind's formal-conjectures repository (PR #8370). The goal is to provide a compiler-verified benchmark to evaluate mathematical reasoning across discrete transitions, using held-out formalization tasks and deterministic proof checking.
 >
 > We are applying for a $45k grant on Manifund to harden the multi-model harness and publish open evaluation reports: [Manifund Draft Link].
 >
