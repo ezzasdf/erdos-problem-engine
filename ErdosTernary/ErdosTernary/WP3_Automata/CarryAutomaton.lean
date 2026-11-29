@@ -2099,6 +2099,26 @@ theorem streamAdmissiblePrefix_count_le_totalStreamWalkCount_of_continuation
     AdmissiblePrefixCountBound M W L :=
   streamAdmissiblePrefix_count_le_totalStreamWalkCount M W L h_surj
 
+/-- Inductive equality between the buffer of a StreamTrajectory and the canonical lookahead sliding window. -/
+theorem streamTrajectory_buf_eq (M_digits : List ℕ) (W : ℕ) (z : ℕ → ℕ)
+    (traj : StreamTrajectory M_digits W z)
+    (h_init : traj.state 0 = mkStreamInitialState W z)
+    (h_inp : ∀ n, traj.input n = z (n + W - 1)) (n : ℕ) :
+    let buf : ℕ → List ℕ := fun k =>
+      Nat.recOn k ((List.range (W - 1)).map z) (fun m prev => prev.tail ++ [z (m + W - 1)])
+    (traj.state n).buf = buf n := by
+  intro buf
+  induction n with
+  | zero =>
+    rw [h_init]
+    rfl
+  | succ n ih =>
+    have htrans := traj.trans_step n
+    dsimp [ValidTransition] at htrans
+    rcases htrans with ⟨_, h_buf, _, _⟩
+    dsimp [buf]
+    rw [h_buf, ih, h_inp n]
+
 /-- Full Arithmetic Representation Equivalence Specification (Core Funded Milestone WP3.1):
 Bi-directional equivalence between coherent digit convolutions and infinite automaton trajectories:
 1. (Forward Direction): Any infinite stream trajectory defines a coherent bounded carry sequence
@@ -2127,6 +2147,57 @@ def ArithmeticRepresentationEquivalenceSpec (M : Multiplier) (W : ℕ) (_hW : W 
               Nat.recOn k ((List.range (W - 1)).map z) (fun m prev => prev.tail ++ [z (m + W - 1)])
             dotProduct M.digits (buf i ++ [z (i + W - 1)]))) + c 0 =
           evalPoly3 ((List.range L).map d) + 3 ^ L * c L)))
+
+/-- Full Arithmetic Representation Equivalence Theorem (Milestone WP3.1 Verified):
+Machine-checked proof of the bi-directional equivalence between coherent digit convolutions
+and infinite automaton trajectories. -/
+theorem arithmetic_representation_equivalence_theorem (M : Multiplier) (W : ℕ)
+    (hW : 2 ≤ W) (hW_len : W = M.digits.length) :
+    ArithmeticRepresentationEquivalenceSpec M W hW_len := by
+  intro z d ⟨hz, hd⟩
+  constructor
+  · rintro ⟨traj, h_init, h_inp, h_tgt, h_carry⟩
+    let c := fun n => (traj.state n).carry
+    refine ⟨c, ?_, ?_, ?_, ?_⟩
+    · dsimp [c]
+      have : traj.state 0 = mkStreamInitialState W z := h_init
+      rw [this]
+      rfl
+    · intro n
+      exact h_carry n
+    · intro n
+      have htrans := traj.trans_step n
+      dsimp [ValidTransition] at htrans
+      rcases htrans with ⟨h_step, _, _, _⟩
+      dsimp [c]
+      have h_buf := streamTrajectory_buf_eq M.digits W z traj h_init h_inp n
+      rw [h_tgt n] at h_step
+      rw [h_inp n, h_buf] at h_step
+      exact h_step
+    · intro L
+      have h_rec : ∀ n,
+        3 * c (n + 1) + d n =
+          dotProduct M.digits
+            ((Nat.recOn n ((List.range (W - 1)).map z) (fun m prev => prev.tail ++ [z (m + W - 1)])) ++
+              [z (n + W - 1)]) + c n := by
+        intro n
+        have htrans := traj.trans_step n
+        dsimp [ValidTransition] at htrans
+        rcases htrans with ⟨h_step, _, _, _⟩
+        dsimp [c]
+        have h_buf := streamTrajectory_buf_eq M.digits W z traj h_init h_inp n
+        rw [h_tgt n] at h_step
+        rw [h_inp n, h_buf] at h_step
+        exact h_step
+      exact trajectory_telescoping_step
+        (fun i => dotProduct M.digits
+          ((Nat.recOn i ((List.range (W - 1)).map z) (fun m prev => prev.tail ++ [z (m + W - 1)])) ++
+            [z (i + W - 1)]))
+        d c h_rec L
+  · rintro ⟨c, hc0, hc_le, h_rec, _⟩
+    rcases consistent_carries_to_streamTrajectory M W hW z d hz hd c hc0 hc_le h_rec with
+      ⟨traj, h_init, h_inp, h_tgt, _, h_c_le⟩
+    exact ⟨traj, h_init, h_inp, h_tgt, h_c_le⟩
 
 /-- Formal Spectral Path-Growth Target Specification (Core Funded Milestone WP3.2):
 Asserts the existence of a critical spectral growth threshold rho_A ≥ 0 for the transfer matrix
