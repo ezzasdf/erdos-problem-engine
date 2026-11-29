@@ -9,6 +9,7 @@ import Mathlib.Data.Nat.Defs
 import Mathlib.Data.Real.Basic
 import Mathlib.Analysis.SpecialFunctions.Log.Basic
 import Mathlib.Analysis.SpecialFunctions.Pow.Real
+import Mathlib.Topology.Instances.Real
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
@@ -256,6 +257,66 @@ theorem geometric_ratio_decay (r : ℝ) (hr0 : 0 ≤ r) (hr1 : r < 1) (L : ℕ) 
   have : r ^ (L + 1) = r ^ L * r := by rw [pow_succ]
   rw [this]
   exact mul_le_of_le_one_right (pow_nonneg hr0 L) hr1.le
+
+/-- Geometric contraction of powers: For any contraction ratio r ∈ [0, 1) and positive constant C,
+the term C * r^L becomes arbitrarily small (< ε) for sufficiently large L. -/
+theorem pow_decay_exists (r C ε : ℝ) (hr0 : 0 ≤ r) (hr1 : r < 1) (hC : 0 < C) (hε : 0 < ε) :
+    ∃ L : ℕ, C * r ^ L < ε := by
+  have h_div : 0 < ε / C := div_pos hε hC
+  have h_lim := tendsto_pow_atTop_nhds_zero_of_lt_one hr0 hr1
+  have h_eventually := (tendsto_order.mp h_lim).2 (ε / C) h_div
+  rcases Filter.eventually_atTop.mp h_eventually with ⟨L, hL⟩
+  refine ⟨L, ?_⟩
+  have h_bound := hL L le_rfl
+  have : C * r ^ L < C * (ε / C) := mul_lt_mul_of_pos_left h_bound hC
+  rw [mul_div_cancel₀ ε (ne_of_gt hC)] at this
+  exact this
+
+lemma pow_neg_mul_eq (a : ℝ) (ha : 0 < a) (s : ℝ) (L : ℕ) :
+    a ^ (-(s * (L : ℝ))) = (a ^ (-s)) ^ L := by
+  have : -(s * (L : ℝ)) = (-s) * (L : ℝ) := by ring
+  rw [this, Real.rpow_mul (le_of_lt ha), Real.rpow_natCast]
+
+lemma rpow_neg_eq_inv_rpow (a : ℝ) (ha : 0 < a) (s : ℝ) :
+    a ^ (-s) = (a ^ s)⁻¹ := by
+  rw [Real.rpow_neg (le_of_lt ha)]
+
+/-- Analytical Hausdorff Measure Decay Theorem (Milestone WP3.3 Core):
+For any spectral growth constant lambda > 1 and constant C > 0 bounding the word count
+word_count(L) ≤ C * lambda^L:
+Whenever test dimension s exceeds the critical dimension dim_growth(lambda) = log_3(lambda),
+the s-dimensional Hausdorff covering sum contracts to 0:
+∀ ε > 0, ∃ L, hausdorffCoverSum (word_count L) L s < ε. -/
+theorem hausdorffCoverSum_tendsto_zero (C lambda : ℝ) (hC : 0 < C) (h_lam : 1 < lambda)
+    (s : ℝ) (hs : dim_growth lambda < s)
+    (word_count : ℕ → ℕ)
+    (h_count : ∀ L, (word_count L : ℝ) ≤ C * lambda ^ L) :
+    ∀ ε : ℝ, 0 < ε → ∃ L : ℕ, hausdorffCoverSum (word_count L) L s < ε := by
+  intro ε hε
+  have h3_pos : (0 : ℝ) < 3 := by norm_num
+  have h3s_pos : (0 : ℝ) < (3 : ℝ) ^ s := Real.rpow_pos_of_pos h3_pos s
+  let r := lambda / (3 : ℝ) ^ s
+  have hr_lt1 : r < 1 := ratio_lt_one_of_dim_growth_lt lambda s h_lam hs
+  have hr_nonneg : 0 ≤ r := by
+    have h_lam_pos : 0 < lambda := by linarith
+    exact div_nonneg (le_of_lt h_lam_pos) (le_of_lt h3s_pos)
+  rcases pow_decay_exists r C ε hr_nonneg hr_lt1 hC hε with ⟨L, hL⟩
+  refine ⟨L, ?_⟩
+  dsimp [hausdorffCoverSum]
+  have h_pow_3 := pow_neg_mul_eq 3 h3_pos s L
+  rw [h_pow_3, rpow_neg_eq_inv_rpow 3 h3_pos s]
+  have h_inv_pow : ((3 : ℝ) ^ s)⁻¹ ^ L = (((3 : ℝ) ^ s) ^ L)⁻¹ := by
+    exact inv_pow ((3 : ℝ) ^ s) L
+  rw [h_inv_pow]
+  have h_sum_le : (word_count L : ℝ) * (((3 : ℝ) ^ s) ^ L)⁻¹ ≤ (C * lambda ^ L) * (((3 : ℝ) ^ s) ^ L)⁻¹ := by
+    have h_inv_pos : 0 ≤ (((3 : ℝ) ^ s) ^ L)⁻¹ := inv_nonneg.mpr (pow_nonneg (le_of_lt h3s_pos) L)
+    exact mul_le_mul_of_nonneg_right (h_count L) h_inv_pos
+  have h_mul_eq : (C * lambda ^ L) * (((3 : ℝ) ^ s) ^ L)⁻¹ = C * r ^ L := by
+    dsimp [r]
+    rw [div_pow]
+    ring
+  rw [h_mul_eq] at h_sum_le
+  exact lt_of_le_of_lt h_sum_le hL
 
 /-- Powers of 3 dominate linear growth: 3^L ≥ L + 1 for all L. -/
 lemma pow_three_ge_succ (L : ℕ) : L + 1 ≤ 3 ^ L := by
