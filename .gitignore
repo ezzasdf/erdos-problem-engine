@@ -44,3 +44,6 @@ paper/arxiv_upload_cantor/*
 
 # External cloned repositories
 contrib/
+
+# Commercial archives (sequestered from open-science repo)
+commercial_archive/

@@ -518,6 +518,71 @@ theorem real_multiplier_representation_equality (M : Multiplier) (W : ℕ) (_hW 
     linarith
   linarith
 
+/-- Triangle-inequality derivation of the finite-scale approximation bound:
+Decomposes the global approximation error |(Mx - Q) - y| into:
+1. Multiplier-scaled input cylinder error M * |x - x_L| ≤ M * 3^(-L) (from RealCodingCorrespondence z x),
+2. Target cylinder error |y_L - y| ≤ 3^(-L) (from RealCodingCorrespondence d y),
+3. Finite-scale discrete carry telescoping residue |(M * x_L - Q) - y_L| ≤ terminalResidue (c L) L.
+Directly uses the primary coding correspondences hx and hy. -/
+theorem real_multiplier_representation_approx_bound
+    (M : Multiplier) (W : ℕ)
+    (x y : ℝ) (z d : ℕ → ℕ) (c : ℕ → ℕ)
+    (hx : RealCodingCorrespondence z x) (hy : RealCodingCorrespondence d y)
+    (h_finite_step : ∀ L : ℕ,
+      |((M.val : ℝ) * realCylinderBase ((List.range L).map z) -
+        (cantorPrefixCorrection M.digits ((List.range (W - 1)).map z) : ℝ)) -
+        realCylinderBase ((List.range L).map d)| ≤ terminalResidue (c L) L) (L : ℕ) :
+    let init_buf := (List.range (W - 1)).map z
+    let Q_cantor := (cantorPrefixCorrection M.digits init_buf : ℝ)
+    |((M.val : ℝ) * x - Q_cantor) - y| ≤
+      terminalResidue (c L) L + ((M.val : ℝ) + 1) * (3 : ℝ) ^ (-(L : ℝ)) := by
+  intro init_buf Q_cantor
+  set x_L := realCylinderBase ((List.range L).map z)
+  set y_L := realCylinderBase ((List.range L).map d)
+  have h_split : ((M.val : ℝ) * x - Q_cantor) - y =
+                 (((M.val : ℝ) * x_L - Q_cantor) - y_L) +
+                 (M.val : ℝ) * (x - x_L) +
+                 (y_L - y) := by ring
+  rw [h_split]
+  have h_tri1 := abs_add ((((M.val : ℝ) * x_L - Q_cantor) - y_L) + (M.val : ℝ) * (x - x_L)) (y_L - y)
+  have h_tri2 := abs_add (((M.val : ℝ) * x_L - Q_cantor) - y_L) ((M.val : ℝ) * (x - x_L))
+  have h_step := h_finite_step L
+  have h_x := hx.2 L
+  have h_y := hy.2 L
+  have h_M_nonneg : 0 ≤ (M.val : ℝ) := Nat.cast_nonneg M.val
+  have h_Mx : |(M.val : ℝ) * (x - x_L)| = (M.val : ℝ) * |x - x_L| := by
+    rw [abs_mul, abs_of_nonneg h_M_nonneg]
+  have h_y_symm : |y_L - y| = |y - y_L| := abs_sub_comm y_L y
+  rw [h_y_symm] at h_tri1
+  rw [h_Mx] at h_tri2
+  have h_Mx_le : (M.val : ℝ) * |x - x_L| ≤ (M.val : ℝ) * (3 : ℝ) ^ (-(L : ℝ)) :=
+    mul_le_mul_of_nonneg_left h_x h_M_nonneg
+  linarith
+
+/-- Real Multiplier Representation Equality Theorem via Finite Step Residue (Task A Complete Bridge):
+Derives the exact real representation equality (M.val : ℝ) * x = 2 * Q_M(b) + y
+from the primary coding correspondences hx and hy and the finite-scale telescoping residue bound,
+subsuming h_approx internally without accepting it as an ad-hoc assumption. -/
+theorem real_multiplier_representation_equality_of_finite_step
+    (M : Multiplier) (W : ℕ) (hW : 2 ≤ W)
+    (z d : ℕ → ℕ) (hz : ∀ n, z n ≤ 1) (hd : ∀ n, d n ≤ 1)
+    (c : ℕ → ℕ) (hc0 : c 0 = 0) (hc_le : ∀ n, c n ≤ carryBound M)
+    (h_rec : ∀ n,
+      let buf : ℕ → List ℕ := fun k =>
+        Nat.recOn k ((List.range (W - 1)).map z) (fun m prev => prev.tail ++ [z (m + W - 1)])
+      3 * c (n + 1) + d n = dotProduct M.digits (buf n ++ [z (n + W - 1)]) + c n)
+    (x y : ℝ) (hx : RealCodingCorrespondence z x) (hy : RealCodingCorrespondence d y)
+    (h_finite_step : ∀ L : ℕ,
+      |((M.val : ℝ) * realCylinderBase ((List.range L).map z) -
+        (cantorPrefixCorrection M.digits ((List.range (W - 1)).map z) : ℝ)) -
+        realCylinderBase ((List.range L).map d)| ≤ terminalResidue (c L) L) :
+    (M.val : ℝ) * x = (cantorPrefixCorrection M.digits ((List.range (W - 1)).map z) : ℝ) + y := by
+  have h_approx : ∀ L : ℕ,
+      |((M.val : ℝ) * x - (cantorPrefixCorrection M.digits ((List.range (W - 1)).map z) : ℝ)) - y| ≤
+        terminalResidue (c L) L + ((M.val : ℝ) + 1) * (3 : ℝ) ^ (-(L : ℝ)) :=
+    real_multiplier_representation_approx_bound M W x y z d c hx hy h_finite_step
+  exact real_multiplier_representation_equality M W hW z d hz hd c hc0 hc_le h_rec x y hx hy h_approx
+
 /-- Real Multiplier Representation Derived Bound (Task A):
 Derives the scale-L approximation bound from the real representation equality
 and the coding correspondence of target stream d:

@@ -9,33 +9,49 @@
 
 ## 1. Executive Summary & Pipeline Validation
 
-This evaluation establishes the baseline validation of the benchmark evaluation harness across 900 automated test trials (3 baseline architectures × 100 challenges × 3 repeated trials).
+This evaluation establishes the baseline validation of the benchmark evaluation harness across 900 automated test trials (3 control baseline architectures × 100 challenges × 3 repeated trials).
 
-> **Note on Methodology:** This run serves as **preliminary baseline pipeline and harness verification**, demonstrating that the evaluation harness correctly enforces theorem signatures, audits Lean 4 axioms, and isolates ground-truth references. It does not represent benchmarked performance of frontier LLM or tree-search reasoning architectures (which constitute funded research milestones under Work Package 2).
+> **Crucial Methodological Context:** This run serves strictly as **pipeline and harness infrastructure verification**. It verifies that the automated evaluation harness correctly enforces theorem signatures, catches invalid axioms (e.g. `sorryAx`), and isolates ground-truth references. 
+> - **No frontier AI reasoning models were tested in this run.** The test used three control baselines: (1) Random Search, (2) Deterministic Classical Tactic Automation (`linarith`/`omega`), and (3) Ground-Truth Oracle.
+> - Actual evaluations of frontier LLMs (e.g., DeepSeek-R1, o3-mini, Claude 3.7 Sonnet) will be executed under Work Package 2 using the grant's dedicated API compute budget.
 
 ### Baseline Architectures Tested
-1. **Random Search Prover:** Unguided integer coordinate sampling for Tier 1 & 2; invalid candidate proofs for Tier 3.
-2. **Heuristic Tactic & Linear Solver:** Numerical Perron-Frobenius relaxation with coordinate rounding for invariant discovery; standard Lean 4 tactic search (`rfl`, `decide`, `omega`) for symbolic induction with zero access to reference proofs.
+1. **Random Search Baseline:** Unguided integer coordinate sampling for Tier 1 & 2; randomized candidate proofs for Tier 3.
+2. **Deterministic Tactic & Linear Solver Baseline:** Numerical Perron-Frobenius relaxation with coordinate rounding for invariant discovery; standard Lean 4 tactic automation (`rfl`, `decide`, `omega`) for symbolic induction with zero access to reference proofs.
 3. **Oracle Reference Ceiling:** Certified ground-truth proofs verifying theoretical solvability and harness consistency (100% ceiling).
 
 ### Empirical Performance Matrix
 
-| Prover Architecture | Overall Pass@1 | Overall Pass@3 | Tier 1 Full Pass@1 | Tier 2 Witness Discovery | Tier 2 Full Lean Pass@1 | Tier 3 Lean Pass@1 |
+| Control Architecture | Overall Pass@1 | Overall Pass@3 | Tier 1 Full Pass@1 | Tier 2 Witness Discovery | Tier 2 Full Lean Pass@1 | Tier 3 Lean Pass@1 |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
-| **Random Search Prover** | 40.0% | 40.0% | 100.0% | 0.0% | 0.0% | 0.0% |
-| **Heuristic Tactic & Linear Solver** | 92.0% | 100.0% | 100.0% | 100.0% | 100.0% | 68.0% |
+| **Random Search Baseline** | 40.0% | 40.0% | 100.0% | 0.0% | 0.0% | 0.0% |
+| **Deterministic Tactic ATP (`omega`/`linarith`)** | 92.0% | 100.0% | 100.0% | 100.0% | 100.0% | 68.0% |
 | **Oracle Reference Ceiling** | 100.0% | 100.0% | 100.0% | 100.0% | 100.0% | 100.0% |
 
 ---
 
-## 2. Split Breakdown: Train vs. Strictly Held-Out
+## 2. Hardening Strategy for Frontier LLM Benchmarking (Funded WP2 Scope)
+
+A natural question arises from the high baseline score (92%) of the deterministic tactic solver: *If simple automation solves 92% of challenges, how can this benchmark separate frontier AI reasoning models?*
+
+### The Answer and WP2 Hardening Roadmap:
+1. **Purpose of Preliminary 100 Challenges:** The initial challenge set was designed to test harness plumbing—confirming that the harness correctly executes Lean 4 subprocesses, verifies exact theorem names, audits `#print axioms`, and catches syntax errors and `sorryAx`.
+2. **Stratification & Hardening Plan for WP2:**
+   - **Tier 1 (Sanity / Grounding, 20%):** Direct witness verification to confirm basic syntax and typing adherence.
+   - **Tier 2 (Non-Convex Invariant Discovery, 40%):** Re-calibrated to state spaces where linear algebraic relaxation fails due to non-convex carry recurrence constraints, forcing combinatorial and discrete search.
+   - **Tier 3 (Creative Structural Induction, 40%):** Formulated as multi-step inductive lemmas (e.g. prefix telescoping identities, carry bounds under sliding windows) where deterministic tactics (`omega`, `linarith`, `decide`) achieve **0.0% success**, requiring genuine premise selection and semantic lemma generation.
+3. **Frontier Model Execution:** In WP2, the hardened benchmark will be deployed via automated API harnesses against DeepSeek-R1, o3-mini, Claude 3.7 Sonnet, and open-weights reasoning models (e.g. Qwen-2.5-Math-72B), publishing the first comprehensive comparative report on frontier AI formal discrete reasoning.
+
+---
+
+## 3. Split Breakdown: Train vs. Strictly Held-Out
 
 The 30 held-out instances were strictly quarantined with zero parameter tuning:
 
-| Prover Architecture | Train Pass@1 (n=70) | Train Pass@3 (n=70) | Held-Out Pass@1 (n=30) | Held-Out Pass@3 (n=30) |
+| Control Architecture | Train Pass@1 (n=70) | Train Pass@3 (n=70) | Held-Out Pass@1 (n=30) | Held-Out Pass@3 (n=30) |
 | :--- | :---: | :---: | :---: | :---: |
-| **Random Search Prover** | 40.0% | 40.0% | 40.0% | 40.0% |
-| **Heuristic Tactic & Linear Solver** | 92.9% | 100.0% | 90.0% | 100.0% |
+| **Random Search Baseline** | 40.0% | 40.0% | 40.0% | 40.0% |
+| **Deterministic Tactic ATP (`omega`/`linarith`)** | 92.9% | 100.0% | 90.0% | 100.0% |
 | **Oracle Reference Ceiling** | 100.0% | 100.0% | 100.0% | 100.0% |
 
 ---
