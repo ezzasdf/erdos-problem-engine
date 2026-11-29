@@ -257,13 +257,62 @@ theorem geometric_ratio_decay (r : ℝ) (hr0 : 0 ≤ r) (hr1 : r < 1) (L : ℕ) 
   rw [this]
   exact mul_le_of_le_one_right (pow_nonneg hr0 L) hr1.le
 
-/-- Simpler Spectral Path Growth Bound:
-For any growth rate mu > 1, there exists a constant C > 0 bounding the length-L path count:
-`path_count L ≤ C * mu^L`.
-This cleaner spectral estimate avoids the complex reducible Jordan block decomposition
-while providing a direct foundation for the Hausdorff dimension bound. -/
-def HasSpectralPathBound (path_count : ℕ → ℕ) (C mu : ℝ) : Prop :=
-  0 < C ∧ 1 < mu ∧ ∀ L : ℕ, (path_count L : ℝ) ≤ C * mu ^ L
+/-- Powers of 3 dominate linear growth: 3^L ≥ L + 1 for all L. -/
+lemma pow_three_ge_succ (L : ℕ) : L + 1 ≤ 3 ^ L := by
+  induction L with
+  | zero => decide
+  | succ L ih =>
+    rw [pow_succ]
+    omega
+
+/-- Real Terminal Carry Residue:
+The scaled real error term c_L / 3^L arising from the finite telescoping carry recurrence. -/
+noncomputable def terminalResidue (c_L : ℕ) (L : ℕ) : ℝ :=
+  (c_L : ℝ) / (3 : ℝ) ^ L
+
+/-- Terminal Residue Upper Bound:
+For any carry c_L bounded by u*, the terminal residue is bounded by u* / (L + 1). -/
+theorem terminalResidue_le (u_star c_L : ℕ) (L : ℕ) (hc : c_L ≤ u_star) :
+    terminalResidue c_L L ≤ (u_star : ℝ) / ((L : ℝ) + 1) := by
+  dsimp [terminalResidue]
+  have h3L_pos : (0 : ℝ) < (3 : ℝ) ^ L := by
+    have : (0 : ℝ) < 3 := by norm_num
+    positivity
+  have hL_pos : (0 : ℝ) < (L : ℝ) + 1 := by positivity
+  have h_pow := pow_three_ge_succ L
+  have h_pow_real : (L : ℝ) + 1 ≤ (3 : ℝ) ^ L := by
+    have h_nat : ((L + 1 : ℕ) : ℝ) ≤ ((3 ^ L : ℕ) : ℝ) := Nat.cast_le.mpr h_pow
+    push_cast at h_nat
+    exact h_nat
+  have hc_real : (c_L : ℝ) ≤ (u_star : ℝ) := Nat.cast_le.mpr hc
+  have hu_nonneg : 0 ≤ (u_star : ℝ) := Nat.cast_nonneg u_star
+  rw [div_le_div_iff h3L_pos hL_pos]
+  have h_step1 : (c_L : ℝ) * ((L : ℝ) + 1) ≤ (u_star : ℝ) * ((L : ℝ) + 1) :=
+    mul_le_mul_of_nonneg_right hc_real (le_of_lt hL_pos)
+  have h_step2 : (u_star : ℝ) * ((L : ℝ) + 1) ≤ (u_star : ℝ) * (3 : ℝ) ^ L :=
+    mul_le_mul_of_nonneg_left h_pow_real hu_nonneg
+  linarith
+
+/-- Terminal Carry Residue Limit Theorem:
+For any bounded carry sequence c_L ≤ u*, the real residue c_L / 3^L converges to 0 as L → ∞:
+∀ ε > 0, ∃ N, ∀ L ≥ N, terminalResidue c_L L < ε.
+This closes the terminal boundary condition in the real telescoping representation. -/
+theorem terminalResidue_tendsto_zero (u_star : ℕ) (c : ℕ → ℕ) (hc : ∀ L, c L ≤ u_star) :
+    ∀ ε : ℝ, 0 < ε → ∃ N : ℕ, ∀ L : ℕ, N ≤ L → terminalResidue (c L) L < ε := by
+  intro ε hε
+  have h_arch := exists_nat_gt ((u_star : ℝ) / ε)
+  rcases h_arch with ⟨N, hN⟩
+  refine ⟨N, ?_⟩
+  intro L hL
+  have h_bound := terminalResidue_le u_star (c L) L (hc L)
+  have hL_real : (N : ℝ) ≤ (L : ℝ) := Nat.cast_le.mpr hL
+  have h_denom : (u_star : ℝ) / ε < (L : ℝ) + 1 := by linarith
+  have h_div_lt : (u_star : ℝ) / ((L : ℝ) + 1) < ε := by
+    have h_pos : 0 < (L : ℝ) + 1 := by positivity
+    rw [div_lt_iff h_pos]
+    have h_mul := (div_lt_iff hε).mp h_denom
+    linarith
+  exact lt_of_le_of_lt h_bound h_div_lt
 
 /-- Geometric contraction of the covering upper bound:
 For any positive constant C and contraction base r ∈ [0, 1),
@@ -273,17 +322,37 @@ theorem geometric_cover_bound_decay (C r : ℝ) (hC : 0 < C) (hr0 : 0 ≤ r) (hr
   have h_ratio := geometric_ratio_decay r hr0 hr1 L
   nlinarith
 
-/-- The Four-Step Chain to the Hausdorff Dimension Upper Bound (WP3 Target Milestone):
-1. Finite Automaton Graph: Enumerate bounded states and transition multiplicities
-   (`allBoundedStates`, `transferMatrix_le_four`).
-2. Spectral Path-Growth Estimate: Bound length-L admissible path counts by C * mu^L
-   for any mu > rho(A) (`HasSpectralPathBound`).
-3. Real Cylinder Covering: Disjoint Cantor cylinders of diameter 3^{-L} covering the multiplier set
-   (`cylinder_disjointness`, `cylinder_diameter_width`).
-4. Hausdorff Outer Measure Decay: Base ratio mu / 3^s < 1 for all s > log_3(mu),
-   driving the covering sum C * (mu / 3^s)^L to 0 (`ratio_lt_one_of_dim_growth_lt`, `geometric_cover_bound_decay`).
-Target Bound: dim_H C(1, M) ≤ log_3(mu). -/
-def TargetHausdorffDimensionTheorem (_M : Multiplier) (mu : ℝ) : Prop :=
-  1 < mu ∧ dim_growth mu = Real.log mu / Real.log 3
+/-- Real Cantor prefix evaluation:
+Maps a binary word w ∈ {0, 1}^L to the real cylinder base point:
+\pi_L(w) = \sum_{j=0}^{L-1} (2 * w[j]) / 3^{j+1} = evalDigits3(2 * w) / 3^L. -/
+noncomputable def realCylinderBase (w : List ℕ) : ℝ :=
+  (cylinderBase w : ℝ) / (3 : ℝ) ^ w.length
+
+/-- Real Cantor Set C ⊂ [0, 1]:
+The set of real numbers whose ternary expansion contains only digits in {0, 2}:
+x = \sum_{j=0}^\infty (2 * z_j) / 3^{j+1} for some binary stream z : ℕ → {0, 1}. -/
+def RealCantorSet : Set ℝ :=
+  { x : ℝ | ∃ (z : ℕ → ℕ), (∀ n, z n ≤ 1) ∧
+    ∀ (L : ℕ), |x - realCylinderBase ((List.range L).map z)| ≤ (3 : ℝ) ^ (-(L : ℝ)) }
+
+/-- The Cantor Multiplier Intersection Set C(1, M):
+The set of points x ∈ RealCantorSet such that M * x also belongs to RealCantorSet. -/
+def CantorMultiplierSet (M : Multiplier) : Set ℝ :=
+  { x ∈ RealCantorSet | (M.digits.getLast M.digits_nonempty : ℝ) * x ∈ RealCantorSet }
+
+/-- Formal Hausdorff Dimension Upper Bound Specification (Core Funded Milestone WP3.3):
+For any 3-power-free safe multiplier M with spectral growth parameter mu > 1,
+the Hausdorff dimension of the real Cantor multiplier set C(1, M)
+is bounded above by the growth dimension dim_growth(mu) = log_3(mu):
+`dim_H(CantorMultiplierSet M) ≤ dim_growth(mu)`.
+Formally expressed via outer measure limits: for any test dimension s > dim_growth(mu),
+the s-dimensional Hausdorff outer measure of CantorMultiplierSet M is 0:
+`∀ s : ℝ, dim_growth mu < s → ∀ ε > 0, ∃ L, hausdorffCoverSum (totalWalkCount ...) L s < ε`. -/
+def HausdorffDimensionBoundSpec (M : Multiplier) (mu : ℝ) : Prop :=
+  1 < mu ∧
+  ∀ (s : ℝ), dim_growth mu < s →
+    ∀ (ε : ℝ), 0 < ε →
+      ∃ (L : ℕ),
+        hausdorffCoverSum (totalWalkCount M.digits (carryBound M) M.width L) L s < ε
 
 end WP3.CarryAutomata

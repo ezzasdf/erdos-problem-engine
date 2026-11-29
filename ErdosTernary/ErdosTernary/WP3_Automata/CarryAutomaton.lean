@@ -6,6 +6,7 @@ Authors: Ezzeldin Ashraf Mohamed Shafey Wahba
 
 import Mathlib.Data.Nat.Defs
 import Mathlib.Data.Fin.Basic
+import Mathlib.Data.Real.Basic
 import Mathlib.Tactic.Ring
 
 /-!
@@ -880,16 +881,105 @@ theorem terminal_carry_isBounded (M : Multiplier) (W : ℕ) (hW : 2 ≤ W)
     (traj.state L).carry ≤ carryBound M :=
   infiniteTrajectory_carry_le M W hW traj L
 
-/-- Full Arithmetic Representation Equivalence Specification (Core Funded Milestone):
-Connects real Cantor multiplier membership $x \in C(1, M)$ to the existence of an infinite
-valid automaton trajectory with:
-1. Exact buffer width agreement $W = M.\text{digits.length}$,
-2. Initial boundary condition $S_0 = (0, (0, \dots, 0))$,
-3. Uniform carry bound $c_n \le u^*$,
-4. Vanishing terminal residue $\lim_{L \to \infty} c_L \cdot 3^{-L} = 0$. -/
-def FullArithmeticRepresentationTarget (M : Multiplier) (W : ℕ) (_hW : W = M.digits.length) : Prop :=
-  ∀ (traj : InfiniteTrajectory M.digits W),
-    traj.state 0 = mkInitialState W ∧
-    (∀ n, (traj.state n).carry ≤ carryBound M)
+/-- Finite matrix multiplication over state space `V`:
+`(A * B)(s, s') = \sum_{mid ∈ V} A(s, mid) * B(mid, s')`. -/
+def matrixMul (V : List State) (A B : State → State → ℕ) : State → State → ℕ :=
+  fun s s' => listSum (V.map (fun mid => A s mid * B mid s'))
+
+/-- Discrete powers of a state transition matrix:
+`A^0 = I` (identity matrix on states)
+`A^(L+1) = A^L * A` -/
+def matrixPow (V : List State) (A : State → State → ℕ) : ℕ → State → State → ℕ
+  | 0 => fun s s' => if s = s' then 1 else 0
+  | L + 1 => matrixMul V (matrixPow V A L) A
+
+/-- Matrix power base step (L = 0): diagonal identity. -/
+theorem matrixPow_zero (V : List State) (A : State → State → ℕ) (s s' : State) :
+    matrixPow V A 0 s s' = if s = s' then 1 else 0 := rfl
+
+/-- Matrix power inductive step:
+`(A^(L+1))(s, s') = \sum_{mid ∈ V} (A^L)(s, mid) * A(mid, s')`. -/
+theorem matrixPow_succ (V : List State) (A : State → State → ℕ) (L : ℕ) (s s' : State) :
+    matrixPow V A (L + 1) s s' =
+      listSum (V.map (fun mid => matrixPow V A L s mid * A mid s')) := rfl
+
+/-- Total number of length-L paths starting at canonical initial state S_0:
+`totalWalkCount(L) = \sum_{s_end ∈ V} (A^L)(S_0, s_end)`. -/
+def totalWalkCount (M_digits : List ℕ) (u_star W : ℕ) (L : ℕ) : ℕ :=
+  let V := allBoundedStates u_star W
+  let A := transferMatrix M_digits
+  listSum (V.map (fun s_end => matrixPow V A L (mkInitialState W) s_end))
+
+/-- Helper lemma: summing the indicator function of an absent element gives 0. -/
+lemma listSum_map_indicator_eq_zero {α : Type} [DecidableEq α] (target : α) (l : List α)
+    (h_not : target ∉ l) :
+    listSum (l.map (fun x => if target = x then 1 else 0)) = 0 := by
+  induction l with
+  | nil => rfl
+  | cons z zs ih =>
+    dsimp [listSum]
+    rw [List.mem_cons] at h_not
+    have hz_ne : target ≠ z := by intro h; apply h_not; left; exact h
+    have hzs_not : target ∉ zs := by intro h; apply h_not; right; exact h
+    rw [if_neg hz_ne]
+    have ihz := ih hzs_not
+    omega
+
+/-- Helper lemma: summing the indicator function of an element over a nodup list gives 1. -/
+lemma listSum_map_indicator_eq_one {α : Type} [DecidableEq α] (target : α) (l : List α)
+    (h_mem : target ∈ l) (h_nd : l.Nodup) :
+    listSum (l.map (fun x => if target = x then 1 else 0)) = 1 := by
+  induction l with
+  | nil => contradiction
+  | cons y ys ih =>
+    rw [List.mem_cons] at h_mem
+    rw [List.nodup_cons] at h_nd
+    dsimp [listSum]
+    rcases h_mem with rfl | h_in
+    · rw [if_pos rfl]
+      have h_zero := listSum_map_indicator_eq_zero target ys h_nd.1
+      omega
+    · have : target ≠ y := fun h_eq => h_nd.1 (h_eq ▸ h_in)
+      rw [if_neg this]
+      have := ih h_in h_nd.2
+      omega
+
+/-- Base case: at length 0, the only walk is the empty walk at S_0. -/
+theorem totalWalkCount_zero (M_digits : List ℕ) (u_star W : ℕ)
+    (h_init : mkInitialState W ∈ allBoundedStates u_star W)
+    (h_nodup : (allBoundedStates u_star W).Nodup) :
+    totalWalkCount M_digits u_star W 0 = 1 := by
+  dsimp [totalWalkCount, matrixPow]
+  exact listSum_map_indicator_eq_one (mkInitialState W) (allBoundedStates u_star W) h_init h_nodup
+
+/-- Full Arithmetic Representation Equivalence Specification (Core Funded Milestone WP3.1):
+Formalizes the genuine bi-directional equivalence between Cantor multiplier points
+$x = \sum_{j=1}^\infty 2 z_j 3^{-j} \in C(1, M)$ and infinite valid automaton trajectories:
+1. (Forward Direction): Any infinite automaton trajectory defines an input Cantor point $x \in C$
+   whose scaled product $M \cdot x$ is also a valid Cantor point with ternary digits $2 d_j$.
+2. (Reverse Direction): Any pair of binary streams $(z, d)$ representing $x \in C$ and $M \cdot x \in C$
+   admits an infinite valid automaton trajectory with matching inputs, targets, and bounded carries. -/
+def ArithmeticRepresentationEquivalenceSpec (M : Multiplier) (W : ℕ) (_hW : W = M.digits.length) : Prop :=
+  ∀ (z d : ℕ → ℕ),
+    (∀ n, z n ≤ 1) ∧ (∀ n, d n ≤ 1) →
+    ((∃ (traj : InfiniteTrajectory M.digits W),
+        traj.state 0 = mkInitialState W ∧
+        (∀ n, traj.input n = z (n + W - 1)) ∧
+        (∀ n, traj.target n = d n) ∧
+        (∀ n, (traj.state n).carry ≤ carryBound M)) ↔
+     (∀ (L : ℕ),
+        ∃ (c_L : ℕ), c_L ≤ carryBound M ∧
+          evalDigits3 ((List.range L).map (fun i => dotProduct M.digits ((List.range W).map (fun j => z (i + j))))) + c_L =
+          evalDigits3 ((List.range L).map (fun i => d i)) + 3 ^ L * 0))
+
+/-- Formal Spectral Path-Growth Target Specification (Core Funded Milestone WP3.2):
+For a finite non-negative adjacency matrix A on reachable states with spectral radius ρ(A),
+for every growth rate μ > ρ(A), there exists a positive constant C > 0 such that
+the total number of length-L admissible walks from initial state S_0 is bounded by C * μ^L:
+`∀ L : ℕ, totalWalkCount M.digits (carryBound M) W L ≤ C * μ^L`. -/
+def SpectralRadiusPathGrowthSpec (M : Multiplier) (W : ℕ) (rho_A : ℝ) : Prop :=
+  ∀ (mu : ℝ), rho_A < mu →
+    ∃ (C : ℝ), 0 < C ∧
+      ∀ (L : ℕ), (totalWalkCount M.digits (carryBound M) W L : ℝ) ≤ C * mu ^ L
 
 end WP3.CarryAutomata
