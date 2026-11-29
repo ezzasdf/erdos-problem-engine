@@ -24,7 +24,7 @@ Existing benchmark suites (e.g., GSM8k, MATH, MiniF2F) suffer from data contamin
 > *To build end-to-end formal infrastructure for transforming hard discrete mathematical problems into machine-verifiable challenges, and to use those challenges to evaluate and advance automated AI mathematical reasoning.*
 
 This project connects three tightly integrated pillars:
-1. **Rigorous Foundations (WP1):** Machine-checked Lean 4 theorems establishing multiplicative unit group order bounds mod $2^n$ (`orderOf_units_mod_two_pow_le` in `Data.ZMod.Units`), contributing upstream to Mathlib and modernizing repository toolchains.
+1. **Rigorous Foundations (WP1):** Formalizing the explicit direct-product decomposition of unit groups $(\mathbb{Z}/2^n\mathbb{Z})^\times \simeq* \operatorname{Multiplicative}(\mathbb{Z}/2\mathbb{Z}) \times \operatorname{Multiplicative}(\mathbb{Z}/2^{n-2}\mathbb{Z})$ for $n \ge 2$, contributing upstream to Mathlib and modernizing repository toolchains.
 2. **Computational Automata & Dimension Theory (WP3):** Formal discrete carry automata and transfer matrices connecting digit dynamics to spectral bounds and Hausdorff dimension.
 3. **AI Evaluation Infrastructure (WP2):** A standardized, stratified benchmark suite of 100+ formal challenge instances testing whether modern AI reasoning systems can discover mathematical invariants and produce kernel-valid Lean proofs without tactic saturation.
 
@@ -80,18 +80,19 @@ To ensure rigorous project execution while managing research risk, deliverables 
    & upgraded toolchain          (70 train / 30 held-out)     & Hausdorff dimension
 ```
 
-### Work Package 1 (Months 1–2): Upstream Mathlib Pull Request (Unit Orders Mod $2^n$) & Toolchain Migration
-* **Objective:** Contribute the missing unit group order and exponent bounds mod $2^n$ to official Mathlib (`Data.ZMod.Units`), navigate community review on the Lean Zulip, and modernize the project repository toolchain from Lean v4.12.0 to current Mathlib.
+### Work Package 1 (Months 1–2): Upstream Mathlib Pull Request (Direct Product Isomorphism for Units Mod $2^n$) & Toolchain Migration
+* **Objective:** Formulate, prove, and submit to official Mathlib the explicit internal direct product isomorphism for the unit group $(\mathbb{Z}/2^n\mathbb{Z})^\times$ for $n \ge 2$, engage actively with maintainers on the Lean Zulip, and modernize the project repository toolchain from Lean v4.12.0 to current Mathlib.
 * **Technical Scope & Mathlib Context:**
-  - **Accurate Scope Delineation:** Mathlib already formalizes the general Lifting-The-Exponent valuation lemma for odd primes (`padicValNat.pow_sub_pow`) and the 2-adic base case (`Int.two_pow_sub_pow`). Grant funding is strictly NOT allocated to redundant LTE re-derivation.
-  - **What Is Genuinely Missing in Mathlib:** Mathlib currently lacks the multiplicative unit group order bound and exponent structure for $(\mathbb{Z}/2^n\mathbb{Z})^\times$. WP1 formalizes and upstreams `orderOf_units_mod_two_pow_le`:
-    - For any odd integer $a$ and $n \ge 3$, the unit class satisfies $a^{2^{n-2}} \equiv 1 \pmod{2^n}$, showing the exponent of $(\mathbb{Z}/2^n\mathbb{Z})^\times$ divides $2^{n-2}$.
-    - Maximal-order classification: for $n \ge 4$, an odd integer $a$ attains maximal order $2^{n-2}$ if and only if $a \equiv 3 \text{ or } 5 \pmod 8$.
-    - Direct product decomposition: $(\mathbb{Z}/2^n\mathbb{Z})^\times \cong \langle a \rangle \times \langle -1 \rangle$ for $n \ge 3$ and any generator $a \equiv 3 \text{ or } 5 \pmod 8$.
+  - **Accurate Scope Delineation:** Mathlib already establishes the general Lifting-The-Exponent valuation lemma for odd primes (`padicValNat.pow_sub_pow`), 2-adic valuations (`Int.two_pow_sub_pow`), the cyclicity classification (`ZMod.isCyclic_units_two_pow_iff`), the specific order of the generator $5$ (`orderOf_unitFive`), and the complementary subgroup property (`ZMod.isComplement'_zpowers_unitFive_neg_one`) in `Mathlib.RingTheory.ZMod.UnitsCyclic`. Grant funding is strictly NOT allocated to re-proving these existing theorems.
+  - **What Is Genuinely Missing in Mathlib:** Mathlib currently establishes that $\langle \text{unitFive} \rangle$ and $\langle -1 \rangle$ are complementary subgroups, but lacks the packaged explicit group isomorphism identifying the unit group with the direct product of cyclic groups. WP1 formalizes and upstreams this canonical structural isomorphism:
+    - For $n \ge 2$, constructs the explicit multiplicative equivalence:
+      $$(\mathbb{Z}/2^n\mathbb{Z})^\times \simeq* \operatorname{Multiplicative}(\mathbb{Z}/2\mathbb{Z}) \times \operatorname{Multiplicative}(\mathbb{Z}/2^{n-2}\mathbb{Z})$$
+      (noting that the hypothesis $n \ge 2$ is mathematically sharp: at $n = 1$, the unit group is trivial while the right-hand product contains a non-trivial factor).
+    - Proves the isomorphism by composing the subgroup complement equivalence with the canonical identifications $\langle -1 \rangle \simeq* \operatorname{Multiplicative}(\mathbb{Z}/2\mathbb{Z})$ and $\langle \text{unitFive} \rangle \simeq* \operatorname{Multiplicative}(\mathbb{Z}/2^{n-2}\mathbb{Z})$.
   - **Toolchain Modernization:** The original EMVE verification prototype was authored on Lean v4.12.0. Upgrading the entire repository dependency graph to current stable Lean and Mathlib is an explicit funded deliverable in Month 1.
 * **Measurable Deliverables:**
-  - Official Pull Request submitted to `leanprover-community/mathlib4` (`feat(Data/ZMod/Units): order of units mod 2^n`) from branch `ezzasdf/mathlib4:feat/zmod-units-order-mod-two-pow`.
-  - Active engagement with Mathlib maintainers on the Lean Zulip channel through code review to merge.
+  - Upstream Pull Request submitted to `leanprover-community/mathlib4` (`Mathlib/RingTheory/ZMod/UnitsCyclic.lean` or `Mathlib/Data/ZMod/`) establishing the explicit direct product isomorphism for $n \ge 2$.
+  - Active engagement with Mathlib maintainers on the Lean Zulip channel (e.g. topic *"Structure of (ZMod n)ˣ"*), pursuing upstream review and addressing community feedback toward acceptance.
   - Complete migration of `ErdosTernary` and all submodules to current stable Lean 4 / Mathlib.
 
 ### Work Package 2 (Months 3–4): The EMVE AI Reasoning Benchmark Suite
@@ -241,8 +242,8 @@ The requested grant of **$45,000** covers six months of dedicated full-time exec
 
 | Period | Primary Work Package | Core Deliverable | Priority |
 | :--- | :--- | :--- | :--- |
-| **Month 1** | Mathlib upstream PR & toolchain migration | Official PR submission for units mod $2^n$ (`Data.ZMod.Units`), Zulip review, and full repository toolchain migration from v4.12.0 to current Mathlib | **Core** |
-| **Month 2** | Mathlib integration & challenge hardening | Upstream merge into Mathlib; hardening the 100-challenge suite to prevent deterministic tactic saturation | **Core** |
+| **Month 1** | Mathlib direct product PR & toolchain migration | Submission of explicit direct-product isomorphism PR for $(\mathbb{Z}/2^n\mathbb{Z})^\times$ ($n \ge 2$), community engagement on Zulip, and full repository toolchain migration from v4.12.0 to current Mathlib | **Core** |
+| **Month 2** | Mathlib review response & challenge hardening | Pursuing upstream acceptance through review feedback; hardening the 100-challenge suite to prevent deterministic tactic saturation | **Core** |
 | **Month 3** | Benchmark evaluation harness | Deployment of multi-model evaluation harness across open provers and frontier reasoning APIs | **Core** |
 | **Month 4** | AI Mathematical Reasoning Report | Public benchmark report documenting baseline performance, pass rates across difficulty tiers, and failure modes | **Core** |
 | **Month 5** | Arithmetic carry bridge & trajectory lifting | Unconditional derivation of finite-scale approximation bound (`h_finite_step`) and backward trajectory lifting in Lean 4 | **Core** |

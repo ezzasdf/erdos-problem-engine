@@ -85,7 +85,7 @@ All grant-funded deliverables are 100% open-source under permissive community li
 
 ## 6. Project Timeline & Milestones
 
-- **Months 1–2 (Work Package 1):** Mathlib upstream PR (`leanprover-community/mathlib4#46737`), Zulip review, upstream merge of unit orders mod $2^n$ (`Data.ZMod.Units`), and full repository toolchain migration from v4.12.0 to current Mathlib.
+- **Months 1–2 (Work Package 1):** Submitting and pursuing upstream review for the explicit direct product isomorphism $(\mathbb{Z}/2^n\mathbb{Z})^\times \simeq* \operatorname{Multiplicative}(\mathbb{Z}/2\mathbb{Z}) \times \operatorname{Multiplicative}(\mathbb{Z}/2^{n-2}\mathbb{Z})$ ($n \ge 2$) in Mathlib, active community engagement on Zulip, and full repository toolchain migration from v4.12.0 to current Mathlib.
 - **Months 3–4 (Work Package 2):** Challenge suite hardening to eliminate deterministic tactic saturation, multi-model evaluation harness deployment, API evaluation across provers and frontier reasoning models, and publication of the AI Mathematical Reasoning Report.
 - **Months 5–6 (Work Package 3):** Mathematical bridge formalizations: unconditional derivation of the finite-scale approximation bound (`h_finite_step`), backward trajectory lifting, transfer-matrix spectral bounds ($\|A^L\| \le C \mu^L$), and machine-checked Hausdorff dimension upper bound.
 

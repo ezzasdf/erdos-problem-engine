@@ -23,7 +23,7 @@
 
 2. **Mathlib Upstream Work (PR #46737):**  
    [leanprover-community/mathlib4#46737](https://github.com/leanprover-community/mathlib4/pull/46737) — *feat(Data/ZMod/Units): universal order bound and exponent for units mod 2^n*  
-   In-progress draft contribution being reframed via community consultation on Zulip toward constructing the missing explicit direct product decomposition $(ZMod (2^n))^\times \cong ZMod 2 \times ZMod (2^{n-2})$ on top of `Mathlib.RingTheory.ZMod.UnitsCyclic`.
+   In-progress draft contribution being reframed via community consultation on Zulip toward constructing the missing explicit direct product isomorphism $(\mathbb{Z}/2^n\mathbb{Z})^\times \simeq* \operatorname{Multiplicative}(\mathbb{Z}/2\mathbb{Z}) \times \operatorname{Multiplicative}(\mathbb{Z}/2^{n-2}\mathbb{Z})$ for $n \ge 2$ on top of Mathlib's complement foundations (`Mathlib.RingTheory.ZMod.UnitsCyclic`).
 
 ---
 
