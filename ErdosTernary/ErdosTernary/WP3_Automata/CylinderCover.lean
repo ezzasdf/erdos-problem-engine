@@ -336,20 +336,34 @@ def RealCantorSet : Set ℝ :=
     ∀ (L : ℕ), |x - realCylinderBase ((List.range L).map z)| ≤ (3 : ℝ) ^ (-(L : ℝ)) }
 
 /-- The Cantor Multiplier Intersection Set C(1, M):
-The set of points x ∈ RealCantorSet such that M * x also belongs to RealCantorSet. -/
+The set of points x ∈ RealCantorSet such that the scaled product (M.val : ℝ) * x
+also belongs to RealCantorSet, where M.val = evalDigits3 M.digits is the full integer multiplier. -/
 def CantorMultiplierSet (M : Multiplier) : Set ℝ :=
-  { x ∈ RealCantorSet | (M.digits.getLast M.digits_nonempty : ℝ) * x ∈ RealCantorSet }
+  { x ∈ RealCantorSet | (M.val : ℝ) * x ∈ RealCantorSet }
+
+/-- Real Cantor cylinder interval for binary word w:
+I_w = [realCylinderBase w, realCylinderBase w + 3^(-w.length)]. -/
+noncomputable def realCylinderInterval (w : List ℕ) : Set ℝ :=
+  Set.Icc (realCylinderBase w) (realCylinderBase w + (3 : ℝ) ^ (-(w.length : ℝ)))
+
+/-- Admissible Cylinder Cover Property:
+Every point x in the Cantor multiplier set C(1, M) is covered by the collection of
+real cylinder intervals defined by admissible length-L automaton prefixes:
+`∀ x ∈ CantorMultiplierSet M, ∃ w, AdmissiblePrefix M.digits M.width w ∧ w.length = L ∧ x ∈ realCylinderInterval w`. -/
+def IsAdmissibleCylinderCover (M : Multiplier) (L : ℕ) : Prop :=
+  ∀ x ∈ CantorMultiplierSet M,
+    ∃ w : List ℕ, AdmissiblePrefix M.digits M.width w ∧ w.length = L ∧ x ∈ realCylinderInterval w
 
 /-- Formal Hausdorff Dimension Upper Bound Specification (Core Funded Milestone WP3.3):
-For any 3-power-free safe multiplier M with spectral growth parameter mu > 1,
-the Hausdorff dimension of the real Cantor multiplier set C(1, M)
-is bounded above by the growth dimension dim_growth(mu) = log_3(mu):
-`dim_H(CantorMultiplierSet M) ≤ dim_growth(mu)`.
-Formally expressed via outer measure limits: for any test dimension s > dim_growth(mu),
-the s-dimensional Hausdorff outer measure of CantorMultiplierSet M is 0:
-`∀ s : ℝ, dim_growth mu < s → ∀ ε > 0, ∃ L, hausdorffCoverSum (totalWalkCount ...) L s < ε`. -/
+For any 3-power-free safe multiplier M with spectral growth parameter mu > 1:
+1. (Covering Property): The admissible cylinder intervals cover CantorMultiplierSet M at every scale L,
+2. (Measure Decay): For every test dimension s > dim_growth(mu) = log_3(mu),
+   the s-dimensional Hausdorff covering sum becomes arbitrarily small (< ε),
+rigorously yielding the Hausdorff dimension upper bound:
+`dim_H(CantorMultiplierSet M) ≤ dim_growth(mu) = log_3(mu)`. -/
 def HausdorffDimensionBoundSpec (M : Multiplier) (mu : ℝ) : Prop :=
   1 < mu ∧
+  (∀ (L : ℕ), IsAdmissibleCylinderCover M L) ∧
   ∀ (s : ℝ), dim_growth mu < s →
     ∀ (ε : ℝ), 0 < ε →
       ∃ (L : ℕ),

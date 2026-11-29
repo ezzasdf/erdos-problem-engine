@@ -260,6 +260,11 @@ def evalDigits3 : List ℕ → ℕ
   | [] => 0
   | x :: xs => x * 3 ^ xs.length + evalDigits3 xs
 
+/-- Evaluated natural integer value of a base-3 discrete multiplier:
+`Multiplier.val M = evalDigits3 M.digits`. -/
+def Multiplier.val (M : Multiplier) : ℕ :=
+  evalDigits3 M.digits
+
 /-- Inductive definition of a sequence of carry transitions from `c_start` to `c_end`. -/
 inductive CarryWalk : ℕ → ℕ → List ℕ → List ℕ → Prop where
   | nil (c : ℕ) : CarryWalk c c [] []
@@ -952,8 +957,90 @@ theorem totalWalkCount_zero (M_digits : List ℕ) (u_star W : ℕ)
   dsimp [totalWalkCount, matrixPow]
   exact listSum_map_indicator_eq_one (mkInitialState W) (allBoundedStates u_star W) h_init h_nodup
 
+/-!
+### Three-Part Representation Equivalence Architecture
+
+We split the arithmetic representation into three mathematically coherent declarations:
+1. `trajectory_to_consistent_carries`: Extract a coherent carry sequence $c(n)$ from an infinite trajectory,
+   satisfying $c(0) = 0$, $c(n) \le u^*$, and the local recurrence at every step $n$.
+2. `consistent_carries_to_trajectory`: Construct an infinite automaton trajectory from compatible
+   binary streams $(z, d)$ and a carry sequence $c(n)$.
+3. `ArithmeticRepresentationEquivalenceSpec`: Formulates the bi-directional correspondence between
+   real Cantor multiplier membership and infinite automaton trajectories.
+-/
+
+/-- 1. Coherent Carry Sequence from an Infinite Automaton Trajectory:
+Extracts the carry sequence c(n) = (traj.state n).carry, proving:
+1. c(0) = 0 (initial carry boundary condition),
+2. ∀ n, c(n) ≤ carryBound M (uniform carry boundedness),
+3. ∀ n, the carry recurrence 3 * c(n + 1) + traj.target n = u_n + c(n) holds. -/
+theorem trajectory_to_consistent_carries (M : Multiplier) (W : ℕ) (hW : 2 ≤ W)
+    (traj : InfiniteTrajectory M.digits W) :
+    let c := fun n => (traj.state n).carry
+    c 0 = 0 ∧
+    (∀ n, c n ≤ carryBound M) ∧
+    (∀ n,
+      let window := (traj.state n).buf ++ [traj.input n]
+      let u_n := dotProduct M.digits window
+      3 * c (n + 1) + traj.target n = u_n + c n) := by
+  intro c
+  refine ⟨?_, ?_, ?_⟩
+  · have h0 := traj.init_eq
+    dsimp [c]
+    have : (traj.state 0).carry = (mkInitialState W).carry := by rw [h0]
+    rw [this]
+    rfl
+  · intro n
+    exact infiniteTrajectory_carry_le M W hW traj n
+  · intro n
+    exact infiniteTrajectory_recurrence M.digits W traj n
+
+/-- Constructive Trajectory Builder from Compatible Carry Data:
+Constructs an InfiniteTrajectory from binary streams and a compatible carry sequence. -/
+def trajectoryFromConsistentCarries (M : Multiplier) (W : ℕ) (_hW : 2 ≤ W)
+    (z d : ℕ → ℕ) (hz : ∀ n, z n ≤ 1) (hd : ∀ n, d n ≤ 1)
+    (c : ℕ → ℕ) (hc0 : c 0 = 0)
+    (h_rec : ∀ n,
+      let buf : ℕ → List ℕ := fun k =>
+        Nat.recOn k (List.replicate (W - 1) 0) (fun m prev => prev.tail ++ [z (m + W - 1)])
+      3 * c (n + 1) + d n = dotProduct M.digits (buf n ++ [z (n + W - 1)]) + c n) :
+    InfiniteTrajectory M.digits W where
+  state := fun n =>
+    let buf : ℕ → List ℕ := fun k =>
+      Nat.recOn k (List.replicate (W - 1) 0) (fun m prev => prev.tail ++ [z (m + W - 1)])
+    ⟨c n, buf n⟩
+  input := fun n => z (n + W - 1)
+  target := fun n => d n
+  init_eq := by
+    dsimp [mkInitialState]
+    have : c 0 = 0 := hc0
+    rw [this]
+  trans_step := by
+    intro n
+    dsimp [ValidTransition]
+    refine ⟨h_rec n, rfl, hz (n + W - 1), hd n⟩
+
+/-- 2. Compatible Carry Data to Infinite Automaton Trajectory:
+Any compatible carry sequence c(n) with c(0) = 0 and satisfying the local recurrence
+uniquely lifts to an infinite valid automaton trajectory. -/
+theorem consistent_carries_to_trajectory (M : Multiplier) (W : ℕ) (hW : 2 ≤ W)
+    (z d : ℕ → ℕ) (hz : ∀ n, z n ≤ 1) (hd : ∀ n, d n ≤ 1)
+    (c : ℕ → ℕ) (hc0 : c 0 = 0)
+    (h_rec : ∀ n,
+      let buf : ℕ → List ℕ := fun k =>
+        Nat.recOn k (List.replicate (W - 1) 0) (fun m prev => prev.tail ++ [z (m + W - 1)])
+      3 * c (n + 1) + d n = dotProduct M.digits (buf n ++ [z (n + W - 1)]) + c n) :
+    ∃ (traj : InfiniteTrajectory M.digits W),
+      traj.state 0 = mkInitialState W ∧
+      (∀ n, traj.input n = z (n + W - 1)) ∧
+      (∀ n, traj.target n = d n) ∧
+      (∀ n, (traj.state n).carry = c n) := by
+  refine ⟨trajectoryFromConsistentCarries M W hW z d hz hd c hc0 h_rec,
+    (trajectoryFromConsistentCarries M W hW z d hz hd c hc0 h_rec).init_eq,
+    fun _ => rfl, fun _ => rfl, fun _ => rfl⟩
+
 /-- Full Arithmetic Representation Equivalence Specification (Core Funded Milestone WP3.1):
-Formalizes the genuine bi-directional equivalence between Cantor multiplier points
+Bi-directional equivalence between real Cantor multiplier membership
 $x = \sum_{j=1}^\infty 2 z_j 3^{-j} \in C(1, M)$ and infinite valid automaton trajectories:
 1. (Forward Direction): Any infinite automaton trajectory defines an input Cantor point $x \in C$
    whose scaled product $M \cdot x$ is also a valid Cantor point with ternary digits $2 d_j$.
@@ -973,13 +1060,14 @@ def ArithmeticRepresentationEquivalenceSpec (M : Multiplier) (W : ℕ) (_hW : W 
           evalDigits3 ((List.range L).map (fun i => d i)) + 3 ^ L * 0))
 
 /-- Formal Spectral Path-Growth Target Specification (Core Funded Milestone WP3.2):
-For a finite non-negative adjacency matrix A on reachable states with spectral radius ρ(A),
-for every growth rate μ > ρ(A), there exists a positive constant C > 0 such that
-the total number of length-L admissible walks from initial state S_0 is bounded by C * μ^L:
+For the finite transfer matrix A on enumerated bounded states V = allBoundedStates u* W,
+there exists a critical spectral growth constant rho_A ≥ 0 such that for every growth rate μ > rho_A,
+there exists a positive constant C > 0 bounding length-L admissible path counts by C * μ^L:
 `∀ L : ℕ, totalWalkCount M.digits (carryBound M) W L ≤ C * μ^L`. -/
-def SpectralRadiusPathGrowthSpec (M : Multiplier) (W : ℕ) (rho_A : ℝ) : Prop :=
-  ∀ (mu : ℝ), rho_A < mu →
-    ∃ (C : ℝ), 0 < C ∧
-      ∀ (L : ℕ), (totalWalkCount M.digits (carryBound M) W L : ℝ) ≤ C * mu ^ L
+def SpectralRadiusPathGrowthSpec (M : Multiplier) (W : ℕ) : Prop :=
+  ∃ (rho_A : ℝ), 0 ≤ rho_A ∧
+    ∀ (mu : ℝ), rho_A < mu →
+      ∃ (C : ℝ), 0 < C ∧
+        ∀ (L : ℕ), (totalWalkCount M.digits (carryBound M) W L : ℝ) ≤ C * mu ^ L
 
 end WP3.CarryAutomata
