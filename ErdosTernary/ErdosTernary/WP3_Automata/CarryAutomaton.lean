@@ -1470,6 +1470,144 @@ def streamWalkInputs (w : StreamWalk) : List ℕ :=
 def projectStreamWalk (L : ℕ) (w : StreamWalk) : List ℕ :=
   (w.b ++ streamWalkInputs w).take L
 
+/-- Explicit characterization of candidate binary pairs. -/
+lemma mem_candidates_iff (p : ℕ × ℕ) :
+    p ∈ [(0, 0), (0, 1), (1, 0), (1, 1)] ↔ p.1 ≤ 1 ∧ p.2 ≤ 1 := by
+  constructor
+  · intro h
+    simp only [List.mem_cons, List.not_mem_nil, or_false] at h
+    rcases h with rfl | rfl | rfl | rfl <;> omega
+  · rintro ⟨h1, h2⟩
+    have h1_cases : p.1 = 0 ∨ p.1 = 1 := by omega
+    have h2_cases : p.2 = 0 ∨ p.2 = 1 := by omega
+    rcases p with ⟨z, d⟩
+    dsimp at h1_cases h2_cases
+    rcases h1_cases with rfl | rfl <;> rcases h2_cases with rfl | rfl <;> simp
+
+/-- Transition pairs membership is equivalent to ValidTransition. -/
+lemma mem_validTransitionPairs_iff (M_digits : List ℕ) (s s' : State) (z d : ℕ) :
+    (z, d) ∈ validTransitionPairs M_digits s s' ↔ ValidTransition M_digits s z d s' := by
+  dsimp [validTransitionPairs, ValidTransition]
+  rw [List.mem_filter]
+  have h := mem_candidates_iff (z, d)
+  dsimp at h
+  rw [h, decide_eq_true_iff]
+  tauto
+
+/-- Canonical length-L path constructed from an infinite StreamTrajectory. -/
+def trajPath {M_digits : List ℕ} {W : ℕ} {z : ℕ → ℕ}
+    (traj : StreamTrajectory M_digits W z) : ℕ → List Step
+  | 0 => []
+  | L + 1 => trajPath traj L ++ [⟨traj.state L, traj.input L, traj.target L, traj.state (L + 1)⟩]
+
+/-- Length of trajPath is identically L. -/
+lemma trajPath_length {M_digits : List ℕ} {W : ℕ} {z : ℕ → ℕ}
+    (traj : StreamTrajectory M_digits W z) (L : ℕ) :
+    (trajPath traj L).length = L := by
+  induction L with
+  | zero => rfl
+  | succ L ih =>
+    dsimp [trajPath]
+    rw [List.length_append, ih]
+    rfl
+
+/-- Inputs of trajPath match the trajectory inputs. -/
+lemma trajPath_inputs {M_digits : List ℕ} {W : ℕ} {z : ℕ → ℕ}
+    (traj : StreamTrajectory M_digits W z) (L : ℕ) :
+    streamWalkInputs ⟨(traj.state 0).buf, traj.state L, trajPath traj L⟩ =
+      (List.range L).map traj.input := by
+  dsimp [streamWalkInputs]
+  induction L with
+  | zero => rfl
+  | succ L ih =>
+    dsimp [trajPath]
+    rw [List.map_append, ih, List.range_succ, List.map_append]
+    rfl
+
+/-- Membership of trajectory path in pathsBetween:
+Every length-L prefix path of a valid stream trajectory belongs to pathsBetween. -/
+theorem trajPath_mem_pathsBetween (M : Multiplier) (W : ℕ) (hW : 2 ≤ W) (z : ℕ → ℕ)
+    (traj : StreamTrajectory M.digits W z)
+    (h_st0 : traj.state 0 ∈ allBoundedStates (carryBound M) W)
+    (L : ℕ) :
+    traj.state L ∈ allBoundedStates (carryBound M) W ∧
+    trajPath traj L ∈ pathsBetween M.digits (allBoundedStates (carryBound M) W) L (traj.state 0) (traj.state L) := by
+  induction L with
+  | zero =>
+    refine ⟨h_st0, ?_⟩
+    dsimp [pathsBetween, trajPath]
+    rw [if_pos rfl]
+    exact List.Mem.head _
+  | succ L ih =>
+    rcases ih with ⟨h_state_L, h_path_L⟩
+    have htrans := traj.trans_step L
+    have h_bound_L : isBoundedState (carryBound M) W (traj.state L) :=
+      (mem_allBoundedStates_iff (carryBound M) W (traj.state L)).mp h_state_L
+    have h_bound_succ := validTransition_preserves_isBoundedState M W hW
+      (traj.state L) (traj.state (L + 1)) (traj.input L) (traj.target L) h_bound_L htrans
+    have h_state_succ : traj.state (L + 1) ∈ allBoundedStates (carryBound M) W :=
+      (mem_allBoundedStates_iff (carryBound M) W (traj.state (L + 1))).mpr h_bound_succ
+    refine ⟨h_state_succ, ?_⟩
+    dsimp [trajPath, pathsBetween]
+    rw [List.mem_bind]
+    refine ⟨traj.state L, h_state_L, ?_⟩
+    rw [List.mem_bind]
+    refine ⟨trajPath traj L, h_path_L, ?_⟩
+    rw [List.mem_map]
+    have h_pair : (traj.input L, traj.target L) ∈ validTransitionPairs M.digits (traj.state L) (traj.state (L + 1)) :=
+      (mem_validTransitionPairs_iff M.digits (traj.state L) (traj.state (L + 1)) (traj.input L) (traj.target L)).mpr htrans
+    exact ⟨(traj.input L, traj.target L), h_pair, rfl⟩
+
+/-- Trajectory Prefix Walk Membership Theorem:
+Every finite prefix of an infinite stream trajectory is explicitly witnessed by
+a canonical walk in allStreamWalks. -/
+theorem streamTrajectory_prefix_mem_allStreamWalks (M : Multiplier) (W : ℕ) (hW : 2 ≤ W)
+    (z : ℕ → ℕ) (hz : ∀ n, z n ≤ 1) (traj : StreamTrajectory M.digits W z)
+    (h_init : traj.state 0 = mkStreamInitialState W z)
+    (h_inp : ∀ n, traj.input n = z (n + (W - 1)))
+    (L : ℕ) :
+    ∃ walk ∈ allStreamWalks M.digits (carryBound M) W L,
+      projectStreamWalk L walk = (List.range L).map z := by
+  have h_buf_mem : (List.range (W - 1)).map z ∈ allBinaryBuffers (W - 1) := by
+    rw [mem_allBinaryBuffers_iff]
+    refine ⟨by simp, ?_⟩
+    intro x hx
+    rw [List.mem_map] at hx
+    rcases hx with ⟨i, _, rfl⟩
+    exact hz i
+  have h_st0 : traj.state 0 ∈ allBoundedStates (carryBound M) W := by
+    rw [h_init]
+    dsimp [mkStreamInitialState]
+    exact mem_allBoundedStates_init (carryBound M) W ((List.range (W - 1)).map z) h_buf_mem
+  have h_path := trajPath_mem_pathsBetween M W hW z traj h_st0 L
+  rcases h_path with ⟨h_end_mem, h_p_mem⟩
+  let walk : StreamWalk := ⟨(List.range (W - 1)).map z, traj.state L, trajPath traj L⟩
+  refine ⟨walk, ?_, ?_⟩
+  · dsimp [allStreamWalks]
+    rw [List.mem_bind]
+    refine ⟨(List.range (W - 1)).map z, h_buf_mem, ?_⟩
+    rw [List.mem_bind]
+    refine ⟨traj.state L, h_end_mem, ?_⟩
+    rw [List.mem_map]
+    have h_p_mem' : trajPath traj L ∈ pathsBetween M.digits (allBoundedStates (carryBound M) W) L ⟨0, (List.range (W - 1)).map z⟩ (traj.state L) := by
+      have : (traj.state 0) = ⟨0, (List.range (W - 1)).map z⟩ := by rw [h_init]; rfl
+      rw [← this]
+      exact h_p_mem
+    exact ⟨trajPath traj L, h_p_mem', rfl⟩
+  · dsimp [projectStreamWalk, walk]
+    have h_inputs : streamWalkInputs walk = (List.range L).map (fun n => z (n + (W - 1))) := by
+      have h1 := trajPath_inputs traj L
+      have h_st0_buf : (traj.state 0).buf = (List.range (W - 1)).map z := by rw [h_init]; rfl
+      rw [h_st0_buf] at h1
+      have h_inp_eq : (List.range L).map traj.input = (List.range L).map (fun n => z (n + (W - 1))) := by
+        apply List.map_congr_left
+        intro n _
+        exact h_inp n
+      rw [← h_inp_eq]
+      exact h1
+    rw [h_inputs]
+    exact list_range_append_take z (W - 1) L L (by omega)
+
 /-!
 ### Three-Part Representation Equivalence Architecture
 
@@ -1813,6 +1951,22 @@ theorem streamAdmissiblePrefix_count_le_totalStreamWalkCount (M : Multiplier) (W
   dsimp [AdmissiblePrefixCountBound]
   exact allStreamWalks_prefix_bound M W L (streamAdmissiblePrefixList M.digits W L)
     (streamAdmissiblePrefixList_nodup M.digits W L) h_surj
+
+/-- Trajectory Prefix Set Finite Bound Theorem (Combinatorial Bridge):
+The cardinality of any duplicate-free list of prefixes generated by infinite stream trajectories
+is unconditionally bounded by the total stream walk count of the transfer matrix.
+This completely closes the combinatorial counting bridge without any external walk witness parameter. -/
+theorem streamTrajectory_prefixes_le_totalStreamWalkCount (M : Multiplier) (W L : ℕ) (hW : 2 ≤ W)
+    (prefixes : List (List ℕ)) (h_nd : prefixes.Nodup)
+    (h_traj : ∀ w ∈ prefixes, ∃ (z : ℕ → ℕ) (_hz : ∀ n, z n ≤ 1) (traj : StreamTrajectory M.digits W z),
+      traj.state 0 = mkStreamInitialState W z ∧
+      (∀ n, traj.input n = z (n + (W - 1))) ∧
+      w = (List.range L).map z) :
+    prefixes.length ≤ totalStreamWalkCount M.digits (carryBound M) W L := by
+  apply allStreamWalks_prefix_bound M W L prefixes h_nd
+  intro w hw
+  rcases h_traj w hw with ⟨z, hz, traj, h_init, h_inp, rfl⟩
+  exact streamTrajectory_prefix_mem_allStreamWalks M W hW z hz traj h_init h_inp L
 
 /-- Full Arithmetic Representation Equivalence Specification (Core Funded Milestone WP3.1):
 Bi-directional equivalence between coherent digit convolutions and infinite automaton trajectories:

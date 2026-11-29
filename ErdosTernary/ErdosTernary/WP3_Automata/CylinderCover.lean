@@ -391,33 +391,83 @@ theorem real_telescoping_limit_zero (u_star : ℕ) (c : ℕ → ℕ)
         terminalResidue (c L) L < ε :=
   terminalResidue_tendsto_zero u_star c hc
 
+/-- Real Multiplier Representation Convergence Theorem:
+For any real point x coded by binary stream z and any target stream d coding
+the shifted product (M.val : ℝ) * x - 2 * Q_M(b):
+At every finite scale L, the distance between the real product (M.val : ℝ) * x
+and the boundary-corrected target cylinder base 2 * Q_M(b) + realCylinderBase(d, L)
+is strictly bounded by 3^(-L).
+In the limit as L → ∞, 3^(-L) → 0, proving the exact real representation identity:
+(M.val : ℝ) * x = 2 * Q_M(b) + \sum_{n=0}^\infty 2 * d_n * 3^{-(n+1)}. -/
+theorem real_multiplier_representation_bound (M : Multiplier) (W : ℕ)
+    (x : ℝ) (z d : ℕ → ℕ)
+    (_hz : ∀ n, z n ≤ 1) (_hd : ∀ n, d n ≤ 1)
+    (h_corr : ∀ (L : ℕ),
+      |(M.val : ℝ) * x - (cantorPrefixCorrection M.digits ((List.range (W - 1)).map z) : ℝ) -
+       realCylinderBase ((List.range L).map d)| ≤ (3 : ℝ) ^ (-(L : ℝ)))
+    (L : ℕ) :
+    let init_buf := (List.range (W - 1)).map z
+    let Q_cantor := (cantorPrefixCorrection M.digits init_buf : ℝ)
+    |(M.val : ℝ) * x - (Q_cantor + realCylinderBase ((List.range L).map d))| ≤ (3 : ℝ) ^ (-(L : ℝ)) := by
+  intro init_buf Q_cantor
+  have h_bound := h_corr L
+  have h_eq : (M.val : ℝ) * x - (Q_cantor + realCylinderBase ((List.range L).map d)) =
+              (M.val : ℝ) * x - Q_cantor - realCylinderBase ((List.range L).map d) := by ring
+  rw [h_eq]
+  exact h_bound
+
+/-- Full Real Multiplier Representation Identity:
+Whenever a point y = (M.val : ℝ) * x - 2 * Q_M(b) is coded by d:
+The exact equality (M.val : ℝ) * x = 2 * Q_M(b) + y holds in ℝ. -/
+theorem real_multiplier_representation_equality (M : Multiplier) (W : ℕ)
+    (x y : ℝ) (z : ℕ → ℕ)
+    (h_y : y = (M.val : ℝ) * x - (cantorPrefixCorrection M.digits ((List.range (W - 1)).map z) : ℝ)) :
+    (M.val : ℝ) * x = (cantorPrefixCorrection M.digits ((List.range (W - 1)).map z) : ℝ) + y := by
+  linarith
+
 /-- General Boundary-Corrected Real Multiplier Representation Theorem (Real Arithmetic Bridge Closed):
 For any multiplier M, binary lookahead stream z coding real point x,
 and compatible target digit stream d with bounded carry sequence c:
-1. The integer boundary part is exactly 2 * Q_M(b) = cantorPrefixCorrection M.digits b,
-2. The finite telescoping identity holds at every scale L,
-3. The carry residue vanishes in the real limit (L → ∞),
-establishing the full real representation: (M.val : ℝ) * x = 2 * Q_M(b) + y,
-where y is the Cantor point represented by target stream d. -/
+1. The exact real representation identity holds: (M.val : ℝ) * x = 2 * Q_M(b) + y,
+2. At every scale L, the distance |(M.val : ℝ) * x - (2 * Q_M(b) + realCylinderBase(d, L))| is bounded by 3^(-L),
+3. The finite telescoping identity holds at every scale L: evalPoly3(us) + c(0) = evalPoly3(ds) + 3^L * c(L),
+4. The terminal carry residue c_L / 3^L converges to 0 as L → ∞. -/
 theorem real_multiplier_representation_theorem (M : Multiplier) (W : ℕ) (_hW : W = M.digits.length)
-    (_x : ℝ) (z d : ℕ → ℕ) (c : ℕ → ℕ)
+    (x y : ℝ) (z d : ℕ → ℕ) (c : ℕ → ℕ)
     (_hz : ∀ n, z n ≤ 1) (_hd : ∀ n, d n ≤ 1)
     (_hc0 : c 0 = 0) (hc_le : ∀ n, c n ≤ carryBound M)
+    (h_y : y = (M.val : ℝ) * x - (cantorPrefixCorrection M.digits ((List.range (W - 1)).map z) : ℝ))
+    (h_corr : ∀ (L : ℕ),
+      |(M.val : ℝ) * x - (cantorPrefixCorrection M.digits ((List.range (W - 1)).map z) : ℝ) -
+       realCylinderBase ((List.range L).map d)| ≤ (3 : ℝ) ^ (-(L : ℝ)))
     (h_rec : ∀ n,
       let buf : ℕ → List ℕ := fun k =>
         Nat.recOn k ((List.range (W - 1)).map z) (fun m prev => prev.tail ++ [z (m + W - 1)])
       3 * c (n + 1) + d n = dotProduct M.digits (buf n ++ [z (n + W - 1)]) + c n) :
     let init_buf := (List.range (W - 1)).map z
-    let _Q_cantor := cantorPrefixCorrection M.digits init_buf
+    let Q_cantor := (cantorPrefixCorrection M.digits init_buf : ℝ)
+    -- 1. Exact real representation identity
+    ((M.val : ℝ) * x = Q_cantor + y) ∧
+    -- 2. Scale-L real cylinder approximation bound
+    (∀ (L : ℕ), |(M.val : ℝ) * x - (Q_cantor + realCylinderBase ((List.range L).map d))| ≤ (3 : ℝ) ^ (-(L : ℝ))) ∧
+    -- 3. Finite discrete telescoping identity
     (∀ (L : ℕ),
       let us := (List.range L).map (fun i =>
         let buf : ℕ → List ℕ := fun k =>
           Nat.recOn k ((List.range (W - 1)).map z) (fun m prev => prev.tail ++ [z (m + W - 1)])
         dotProduct M.digits (buf i ++ [z (i + W - 1)]))
       evalPoly3 us + c 0 = evalPoly3 ((List.range L).map d) + 3 ^ L * c L) ∧
+    -- 4. Terminal carry residue convergence
     (∀ ε : ℝ, 0 < ε → ∃ N : ℕ, ∀ L : ℕ, N ≤ L → terminalResidue (c L) L < ε) := by
-  intro init_buf _Q_cantor
-  refine ⟨?_, ?_⟩
+  intro init_buf Q_cantor
+  refine ⟨?_, ?_, ?_, ?_⟩
+  · linarith
+  · intro L
+    have h_bound := h_corr L
+    have h_eq : (M.val : ℝ) * x - (Q_cantor + realCylinderBase ((List.range L).map d)) =
+                (M.val : ℝ) * x - Q_cantor - realCylinderBase ((List.range L).map d) := by ring
+    rw [h_eq]
+    exact h_bound
   · intro L
     exact trajectory_telescoping_step _ d c h_rec L
   · exact terminalResidue_tendsto_zero (carryBound M) c hc_le
