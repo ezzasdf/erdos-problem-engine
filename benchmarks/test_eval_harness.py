@@ -150,13 +150,12 @@ theorem emve_test_cheat : 2 + 2 = 5 := cheat
             self.assertEqual(res0["pass@1_lean"], 0.0, "Missing Lean code must have 0.0 under pass@1_lean")
 
     def test_multiplier_boundary_correction_regression(self):
-        """Regression test for M=3, z_0=1, z_n=0 (n>0): boundary term Q_M(b) = 1."""
+        """Regression test for M=3, z_0=1, z_n=0 (n>0): boundary term Q_M(b) = 1, Cantor correction 2*Q = 2."""
         # For M = 3 (digits [0, 1], little-endian: 0*3^0 + 1*3^1 = 3), W = 2
         # z_0 = 1, so lookahead buffer b = [z_0] = [1]
         # Q_M(b) = sum_{k=1}^{W-1} sum_{j=0}^{k-1} t_k b_j 3^{k - 1 - j}
         # For k=1, j=0: t_1 * b_0 * 3^{1 - 1 - 0} = 1 * 1 * 1 = 1
         # u_n = t_0 * z_n + t_1 * z_{n+1} = z_{n+1} = 0 for all n >= 0
-        # M * x = Q_M(b) + sum_{n=0}^\infty u_n 3^{-(n+1)} = 1 + 0 = 1, exactly matching 3 * (1/3) = 1.
         M_digits = [0, 1]
         init_buf = [1]
         W = len(M_digits)
@@ -169,10 +168,16 @@ theorem emve_test_cheat : 2 + 2 = 5 := cheat
         z = [1] + [0] * 10
         u_0 = M_digits[0] * z[0] + M_digits[1] * z[1]
         self.assertEqual(u_0, 0, "Shifted convolution u_0 for z=[1, 0, ...] must be 0")
-        # Full product: Q + 0 = 1
-        x = 1 / 3
-        Mx = 3 * x
-        self.assertAlmostEqual(Q + 0.0, Mx, places=7)
+        # 1. Unscaled product: M * x_0 = Q + 0 = 1, where x_0 = 1/3
+        x_0 = 1 / 3
+        Mx_0 = 3 * x_0
+        self.assertAlmostEqual(Q + 0.0, Mx_0, places=7)
+        # 2. Real Cantor coding: x = 2 * (1/3) = 2/3, M * x = 2 * Q + 0 = 2
+        x_cantor = 2 / 3
+        Mx_cantor = 3 * x_cantor
+        Q_cantor = 2 * Q
+        self.assertEqual(Q_cantor, 2, "Cantor-scaled boundary correction 2*Q_M([1]) must be 2")
+        self.assertAlmostEqual(Q_cantor + 0.0, Mx_cantor, places=7)
 
 
 if __name__ == "__main__":

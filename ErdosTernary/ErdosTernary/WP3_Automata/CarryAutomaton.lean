@@ -295,13 +295,12 @@ $b = [z_0, \dots, z_{W-2}] \in \{0, 1\}^{W-1}$. -/
 def Multiplier.val (M : Multiplier) : ℕ :=
   evalPoly3 M.digits
 
-/-- Initial Lookahead Boundary Correction Q_M(b):
+/-- Initial Lookahead Boundary Correction Q_M(b) (Unscaled):
 The integer boundary contribution from lookahead shifting when multiplying
-x = \sum_{j=0}^\infty z_j 3^{-(j+1)} by M = \sum_{k=0}^{W-1} t_k 3^k:
+x_0 = \sum_{j=0}^\infty z_j 3^{-(j+1)} by M = \sum_{k=0}^{W-1} t_k 3^k:
 `Q_M(b) = \sum_{k=1}^{W-1} \sum_{j=0}^{k-1} t_k b_j 3^{k - 1 - j}`
 where b = [z_0, ..., z_{W-2}] is the initial (W-1)-digit lookahead buffer.
-For any binary stream z with initial buffer b:
-`M * x = Q_M(b) + \sum_{n=0}^\infty u_n 3^{-(n+1)}`. -/
+For the unscaled real series: `M * x_0 = Q_M(b) + \sum_{n=0}^\infty u_n 3^{-(n+1)}`. -/
 def initialPrefixCorrection (M_digits : List ℕ) (init_buf : List ℕ) : ℕ :=
   let W := M_digits.length
   listSum ((List.range (W - 1)).map (fun idx =>
@@ -311,11 +310,27 @@ def initialPrefixCorrection (M_digits : List ℕ) (init_buf : List ℕ) : ℕ :=
       let b_j := init_buf.getD j 0
       b_j * 3 ^ (k - 1 - j)))))
 
-/-- Regression test for M = 3, z_0 = 1, z_n = 0 (n > 0):
+/-- Scaled Cantor Initial Boundary Correction 2 * Q_M(b):
+For points x in the real ternary Cantor set C coded by binary sequence z via
+x = \sum_{j=0}^\infty (2 * z_j) * 3^{-(j+1)},
+the exact multiplication identity under lookahead shifting includes the factor of 2:
+`M * x = 2 * Q_M(b) + \sum_{n=0}^\infty (2 * u_n) * 3^{-(n+1)}`
+where Q_M(b) = initialPrefixCorrection M.digits b. -/
+def cantorPrefixCorrection (M_digits : List ℕ) (init_buf : List ℕ) : ℕ :=
+  2 * initialPrefixCorrection M_digits init_buf
+
+/-- Regression test for M = 3, z_0 = 1, z_n = 0 (n > 0) under Cantor ternary coding:
 For multiplier M = 3 (digits [0, 1]) and initial lookahead digit z_0 = 1 (buffer [1]),
-the lookahead convolution gives u_n = 0 for all n, so the shifted fractional series vanishes.
-The integer boundary correction Q_M([1]) equals exactly 1, recovering:
-`M * x = 3 * (1/3) = 1 = Q_M([1]) + 0`. -/
+the real point under Cantor coding is x = 2 * (1/3) = 2/3, so M * x = 3 * (2/3) = 2.
+The lookahead convolution gives u_n = 0 for all n, so the shifted fractional series vanishes.
+The scaled Cantor boundary correction 2 * Q_M([1]) equals exactly 2, recovering:
+`M * x = 2 = cantorPrefixCorrection [0, 1] [1] + 0`. -/
+theorem regression_cantor_correction_M3_z0 :
+    cantorPrefixCorrection [0, 1] [1] = 2 := by
+  rfl
+
+/-- Regression test for M = 3, z_0 = 1, z_n = 0 (n > 0) on unscaled series:
+Q_M([1]) = 1, recovering M * (1/3) = 1 = 1 + 0. -/
 theorem regression_prefix_correction_M3_z0 :
     initialPrefixCorrection [0, 1] [1] = 1 := by
   rfl
@@ -415,23 +430,30 @@ theorem trajectory_telescoping_step (u d : ℕ → ℕ) (c : ℕ → ℕ)
     have h_eq3 : 3 ^ L * (u L + c L) = u L * 3 ^ L + 3 ^ L * c L := by ring
     omega
 
-/-- Adjacency transition multiplicity between two states $s$ and $s'$:
-Counts how many valid input-output digit pairs $(z_{\text{new}}, d) \in \{0, 1\}^2$
-connect $s$ to $s'$. -/
-def transitionMultiplicity (M_digits : List ℕ) (s s' : State) : ℕ :=
+/-- The finite list of valid input-output pairs connecting state $s$ to state $s'$. -/
+def validTransitionPairs (M_digits : List ℕ) (s s' : State) : List (ℕ × ℕ) :=
   let candidates := [(0, 0), (0, 1), (1, 0), (1, 1)]
-  (candidates.filter (fun p =>
+  candidates.filter (fun p =>
     let z_new := p.1
     let d := p.2
     let window := s.buf ++ [z_new]
     let u_m := dotProduct M_digits window
-    3 * s'.carry + d = u_m + s.carry ∧ s'.buf = s.buf.tail ++ [z_new]
-  )).length
+    3 * s'.carry + d = u_m + s.carry ∧ s'.buf = s.buf.tail ++ [z_new])
+
+/-- Adjacency transition multiplicity between two states $s$ and $s'$:
+Counts how many valid input-output digit pairs $(z_{\text{new}}, d) \in \{0, 1\}^2$
+connect $s$ to $s'$. -/
+def transitionMultiplicity (M_digits : List ℕ) (s s' : State) : ℕ :=
+  (validTransitionPairs M_digits s s').length
+
+/-- Transition multiplicity is identically the length of the valid transition pairs list. -/
+theorem transitionMultiplicity_eq_validTransitionPairs_length (M_digits : List ℕ) (s s' : State) :
+    transitionMultiplicity M_digits s s' = (validTransitionPairs M_digits s s').length := rfl
 
 /-- The transition multiplicity between any two states is trivially bounded by 4. -/
 theorem transitionMultiplicity_le_four (M_digits : List ℕ) (s s' : State) :
     transitionMultiplicity M_digits s s' ≤ 4 := by
-  dsimp [transitionMultiplicity]
+  dsimp [transitionMultiplicity, validTransitionPairs]
   exact List.length_filter_le _ [(0, 0), (0, 1), (1, 0), (1, 1)]
 
 /-- Inductive path in the augmented state space tracking consecutive states and input/target digit streams. -/
@@ -1121,6 +1143,71 @@ theorem mem_allBoundedStates_iff (u_star W : ℕ) (s : State) :
   dsimp [allBoundedStates, isBoundedState]
   rw [mem_allBoundedStatesHelper_iff, mem_allBinaryBuffers_iff]
 
+/-- Every stream initial state ⟨0, b⟩ for b ∈ allBinaryBuffers (W - 1) is a member of allBoundedStates u_star W. -/
+theorem mem_allBoundedStates_init (u_star W : ℕ) (b : List ℕ)
+    (hb : b ∈ allBinaryBuffers (W - 1)) :
+    (⟨0, b⟩ : State) ∈ allBoundedStates u_star W := by
+  dsimp [allBoundedStates]
+  rw [mem_allBoundedStatesHelper_iff]
+  exact ⟨Nat.zero_le _, hb⟩
+
+/-- Mapping buffers to states with fixed carry preserves pairwise distinctness. -/
+theorem pairwise_map_state (c : ℕ) {l : List (List ℕ)} (h : l.Pairwise (· ≠ ·)) :
+    (l.map (fun buf => (⟨c, buf⟩ : State))).Pairwise (· ≠ ·) := by
+  induction h with
+  | nil => exact List.Pairwise.nil
+  | cons hnot hpw ih =>
+    dsimp [List.map]
+    apply List.Pairwise.cons
+    · intro s hs
+      rw [List.mem_map] at hs
+      rcases hs with ⟨b, hb, rfl⟩
+      intro h_eq
+      injection h_eq with _ h_buf
+      exact hnot b hb h_buf
+    · exact ih
+
+/-- Helper enumeration for carries up to c contains no duplicate states. -/
+theorem allBoundedStatesHelper_nodup (c : ℕ) (bufs : List (List ℕ)) (hbufs : bufs.Nodup) :
+    (allBoundedStatesHelper c bufs).Nodup := by
+  induction c with
+  | zero =>
+    dsimp [allBoundedStatesHelper, List.Nodup]
+    exact pairwise_map_state 0 hbufs
+  | succ k ih =>
+    dsimp [allBoundedStatesHelper, List.Nodup]
+    apply pairwise_append_disjoint
+    · exact ih
+    · exact pairwise_map_state (k + 1) hbufs
+    · intro s1 hs1 s2 hs2
+      rw [mem_allBoundedStatesHelper_iff] at hs1
+      rw [List.mem_map] at hs2
+      rcases hs2 with ⟨buf, _, rfl⟩
+      intro h_eq
+      subst h_eq
+      dsimp at hs1
+      omega
+
+/-- The enumerated bounded state space allBoundedStates u_star W contains no duplicate states unconditionally. -/
+theorem allBoundedStates_nodup (u_star W : ℕ) :
+    (allBoundedStates u_star W).Nodup :=
+  allBoundedStatesHelper_nodup u_star (allBinaryBuffers (W - 1)) (allBinaryBuffers_nodup (W - 1))
+
+/-- All-zero buffer belongs to allBinaryBuffers unconditionally. -/
+theorem mem_allBinaryBuffers_replicate_zero (n : ℕ) :
+    List.replicate n 0 ∈ allBinaryBuffers n := by
+  rw [mem_allBinaryBuffers_iff]
+  refine ⟨List.length_replicate n 0, ?_⟩
+  intro x hx
+  rw [List.mem_replicate] at hx
+  omega
+
+/-- The canonical zero-buffer initial state mkInitialState W belongs to allBoundedStates u_star W unconditionally. -/
+theorem mem_allBoundedStates_mkInitialState (u_star W : ℕ) :
+    mkInitialState W ∈ allBoundedStates u_star W := by
+  dsimp [mkInitialState]
+  exact mem_allBoundedStates_init u_star W (List.replicate (W - 1) 0) (mem_allBinaryBuffers_replicate_zero (W - 1))
+
 /-- Discrete Transfer Matrix entry $T(s, s')$:
 Counts the number of valid forward transitions connecting state $s$ to state $s'$. -/
 def transferMatrix (M_digits : List ℕ) (s s' : State) : ℕ :=
@@ -1235,12 +1322,11 @@ lemma listSum_map_indicator_eq_one {α : Type} [DecidableEq α] (target : α) (l
       omega
 
 /-- Base case: at length 0, the only walk is the empty walk at S_0. -/
-theorem totalWalkCount_zero (M_digits : List ℕ) (u_star W : ℕ)
-    (h_init : mkInitialState W ∈ allBoundedStates u_star W)
-    (h_nodup : (allBoundedStates u_star W).Nodup) :
+theorem totalWalkCount_zero (M_digits : List ℕ) (u_star W : ℕ) :
     totalWalkCount M_digits u_star W 0 = 1 := by
   dsimp [totalWalkCount, matrixPow]
-  exact listSum_map_indicator_eq_one (mkInitialState W) (allBoundedStates u_star W) h_init h_nodup
+  exact listSum_map_indicator_eq_one (mkInitialState W) (allBoundedStates u_star W)
+    (mem_allBoundedStates_mkInitialState u_star W) (allBoundedStates_nodup u_star W)
 
 /-- Total Stream Walk Count:
 Sum of length-L walk counts across all possible initial binary buffers b ∈ {0, 1}^{W-1}
@@ -1254,15 +1340,14 @@ def totalStreamWalkCount (M_digits : List ℕ) (u_star W L : ℕ) : ℕ :=
     listSum (V.map (fun s_end => matrixPow V A L ⟨0, b⟩ s_end))))
 
 /-- Base case: at length 0, the total stream walk count across all 2^(W-1) initial buffers equals 2^(W-1). -/
-theorem totalStreamWalkCount_zero (M_digits : List ℕ) (u_star W : ℕ)
-    (h_in : ∀ b ∈ allBinaryBuffers (W - 1), (⟨0, b⟩ : State) ∈ allBoundedStates u_star W)
-    (h_nodup : (allBoundedStates u_star W).Nodup) :
+theorem totalStreamWalkCount_zero (M_digits : List ℕ) (u_star W : ℕ) :
     totalStreamWalkCount M_digits u_star W 0 = 2 ^ (W - 1) := by
   dsimp [totalStreamWalkCount, matrixPow]
   have h_inner : ∀ b ∈ allBinaryBuffers (W - 1),
       listSum ((allBoundedStates u_star W).map (fun s_end => (if (⟨0, b⟩ : State) = s_end then 1 else 0))) = 1 := by
     intro b hb
-    exact listSum_map_indicator_eq_one ⟨0, b⟩ (allBoundedStates u_star W) (h_in b hb) h_nodup
+    exact listSum_map_indicator_eq_one ⟨0, b⟩ (allBoundedStates u_star W)
+      (mem_allBoundedStates_init u_star W b hb) (allBoundedStates_nodup u_star W)
   have h_map_eq : (allBinaryBuffers (W - 1)).map (fun b =>
       listSum ((allBoundedStates u_star W).map (fun s_end => (if (⟨0, b⟩ : State) = s_end then 1 else 0)))) =
       (allBinaryBuffers (W - 1)).map (fun _ => 1) := by
@@ -1576,12 +1661,10 @@ def AdmissiblePrefixCountBound (M : Multiplier) (W L : ℕ) : Prop :=
 
 /-- Admissible Prefix Count Bound at L = 0:
 At length 0, the single empty prefix [] is bounded by the total stream walk count 2^(W-1) ≥ 1. -/
-theorem admissiblePrefixCountBound_zero (M : Multiplier) (W : ℕ) (_hW : 1 ≤ W)
-    (h_in : ∀ b ∈ allBinaryBuffers (W - 1), (⟨0, b⟩ : State) ∈ allBoundedStates (carryBound M) W)
-    (h_nodup : (allBoundedStates (carryBound M) W).Nodup) :
+theorem admissiblePrefixCountBound_zero (M : Multiplier) (W : ℕ) (_hW : 1 ≤ W) :
     AdmissiblePrefixCountBound M W 0 := by
   dsimp [AdmissiblePrefixCountBound]
-  rw [totalStreamWalkCount_zero M.digits (carryBound M) W h_in h_nodup]
+  rw [totalStreamWalkCount_zero M.digits (carryBound M) W]
   have h_le := streamAdmissiblePrefixList_length_le_pow_two M.digits W 0
   have : 2 ^ 0 = 1 := rfl
   rw [this] at h_le

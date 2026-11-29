@@ -366,24 +366,24 @@ Formalizes the exact bi-directional equivalence between real Cantor multiplier m
 $x \in \operatorname{CantorMultiplierSet}(M)$ and the existence of an infinite automaton trajectory:
 1. (Forward Direction): For any point $x \in \operatorname{CantorMultiplierSet}(M)$ coded by stream $z$,
    there exists an infinite valid automaton trajectory `traj` whose input stream encodes $z$
-   and whose target stream encodes the ternary digits of $(M.\text{val} : \mathbb{R}) \cdot x - Q_M(b)$,
-   accounting for the initial lookahead boundary correction $Q_M(b) = \operatorname{initialPrefixCorrection}(M.\text{digits}, b)$
+   and whose target stream encodes the ternary digits of $(M.\text{val} : \mathbb{R}) \cdot x - 2 Q_M(b)$,
+   accounting for the scaled Cantor lookahead boundary correction $2 Q_M(b) = \operatorname{cantorPrefixCorrection}(M.\text{digits}, b)$
    from initial buffer $b = (z_0, \dots, z_{W-2})$.
 2. (Reverse Direction): Any infinite valid automaton trajectory produces an input stream $z$
-   and target stream $d$ whose real coded points satisfy $(M.\text{val} : \mathbb{R}) \cdot \pi(z) = Q_M(b) + \pi(d)$,
+   and target stream $d$ whose real coded points satisfy $(M.\text{val} : \mathbb{R}) \cdot \pi(z) = 2 Q_M(b) + \pi(d)$,
    establishing that $\pi(z) \in \operatorname{CantorMultiplierSet}(M)$. -/
 def RealArithmeticRepresentationEquivalenceSpec (M : Multiplier) : Prop :=
   ∀ (x : ℝ) (z : ℕ → ℕ),
     RealCodingCorrespondence z x →
     let init_buf := (List.range (M.width - 1)).map z
-    let Q := initialPrefixCorrection M.digits init_buf
+    let Q_cantor := cantorPrefixCorrection M.digits init_buf
     (x ∈ CantorMultiplierSet M ↔
      ∃ (traj : StreamTrajectory M.digits M.width z),
        traj.state 0 = mkStreamInitialState M.width z ∧
        (∀ n, traj.input n = z (n + M.width - 1)) ∧
        (∀ n, (traj.state n).carry ≤ carryBound M) ∧
        ∃ (d : ℕ → ℕ),
-         RealCodingCorrespondence d ((M.val : ℝ) * x - (Q : ℝ)) ∧
+         RealCodingCorrespondence d ((M.val : ℝ) * x - (Q_cantor : ℝ)) ∧
          (∀ n, traj.target n = d n))
 
 /-- Formal Hausdorff Dimension Upper Bound Specification (Core Funded Milestone WP3.3):
