@@ -374,8 +374,8 @@ def RealArithmeticRepresentationEquivalenceSpec (M : Multiplier) : Prop :=
   ∀ (x : ℝ) (z : ℕ → ℕ),
     RealCodingCorrespondence z x →
     (x ∈ CantorMultiplierSet M ↔
-     ∃ (traj : InfiniteTrajectory M.digits M.width),
-       traj.state 0 = mkInitialState M.width ∧
+     ∃ (traj : StreamTrajectory M.digits M.width z),
+       traj.state 0 = mkStreamInitialState M.width z ∧
        (∀ n, traj.input n = z (n + M.width - 1)) ∧
        (∀ n, (traj.state n).carry ≤ carryBound M) ∧
        ∃ (d : ℕ → ℕ),

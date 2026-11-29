@@ -151,6 +151,22 @@ theorem mkInitialState_isBounded (u_star W : ℕ) :
     have : z = 0 := List.eq_of_mem_replicate hz
     omega
 
+/-- Stream-indexed initial state for a binary stream z : ℕ → ℕ:
+Initial carry c_0 = 0, lookahead buffer initialized with the first W - 1 digits of z:
+[z 0, z 1, ..., z (W - 2)]. -/
+def mkStreamInitialState (W : ℕ) (z : ℕ → ℕ) : State :=
+  ⟨0, (List.range (W - 1)).map z⟩
+
+/-- The stream initial state is bounded for any binary stream z. -/
+theorem mkStreamInitialState_isBounded (u_star W : ℕ) (z : ℕ → ℕ) (hz : ∀ n, z n ≤ 1) :
+    isBoundedState u_star W (mkStreamInitialState W z) := by
+  dsimp [isBoundedState, mkStreamInitialState]
+  refine ⟨by omega, by simp, ?_⟩
+  intro b hb
+  rw [List.mem_map] at hb
+  rcases hb with ⟨i, _, rfl⟩
+  exact hz i
+
 /-- Single-step forward transition relation:
 Given current state $S_{m-1} = (c_{m-1}, (z_m, \dots, z_{m+W-2}))$,
 new incoming binary digit $z_{m+W-1} \in \{0, 1\}$,
@@ -265,11 +281,36 @@ def evalDigits3 : List ℕ → ℕ
 def Multiplier.val (M : Multiplier) : ℕ :=
   evalDigits3 M.digits
 
-/-- Inductive definition of a sequence of carry transitions from `c_start` to `c_end`. -/
+/-- Little-endian base-3 polynomial evaluation of digit list:
+`evalPoly3 [d_0, d_1, ..., d_{N-1}] = d_0 * 3^0 + d_1 * 3^1 + ... + d_{N-1} * 3^{N-1}`. -/
+def evalPoly3 : List ℕ → ℕ
+  | [] => 0
+  | x :: xs => x + 3 * evalPoly3 xs
+
+theorem evalPoly3_append (xs : List ℕ) (x : ℕ) :
+    evalPoly3 (xs ++ [x]) = evalPoly3 xs + x * 3 ^ xs.length := by
+  induction xs with
+  | nil =>
+    dsimp [evalPoly3]
+    ring
+  | cons y ys ih =>
+    dsimp [evalPoly3]
+    rw [ih]
+    have : y + 3 * (evalPoly3 ys + x * 3 ^ ys.length) =
+           (y + 3 * evalPoly3 ys) + x * (3 * 3 ^ ys.length) := by ring
+    rw [this]
+    have h_pow : 3 * 3 ^ ys.length = 3 ^ (ys.length + 1) := by
+      calc 3 * 3 ^ ys.length
+        _ = 3 ^ ys.length * 3 := by rw [mul_comm]
+        _ = 3 ^ (ys.length + 1) := by rw [← pow_succ]
+    rw [h_pow]
+
+/-- Inductive definition of a sequence of forward carry transitions from `c_start` to `c_end`:
+At each step, 3 * c_mid + d = u + c_start (i.e. u + c_start = d + 3 * c_mid). -/
 inductive CarryWalk : ℕ → ℕ → List ℕ → List ℕ → Prop where
   | nil (c : ℕ) : CarryWalk c c [] []
   | cons {c_start c_mid c_end : ℕ} {u d : ℕ} {us ds : List ℕ}
-      (hstep : u + c_mid = d + 3 * c_start)
+      (hstep : u + c_start = d + 3 * c_mid)
       (hwalk : CarryWalk c_mid c_end us ds) :
       CarryWalk c_start c_end (u :: us) (d :: ds)
 
@@ -280,38 +321,66 @@ theorem CarryWalk.same_length {c_start c_end : ℕ} {us ds : List ℕ}
   | nil => rfl
   | cons _ _ ih => simp [ih]
 
-/-- Exact Telescoping Identity:
-Along any valid walk of length $N$ with input convolution digits `us` and target digits `ds`,
-$$\text{evalDigits3}(us) + c_N = 3^N \cdot c_0 + \text{evalDigits3}(ds).$$
+/-- Exact Forward Telescoping Identity:
+Along any valid forward carry walk of length N with input convolution digits `us` and target digits `ds`,
+$$\text{evalPoly3}(us) + c_{\text{start}} = \text{evalPoly3}(ds) + 3^N \cdot c_{\text{end}}.$$
 This identity holds strictly in $\mathbb{N}$ without division or real arithmetic. -/
 theorem telescoping_identity {c_start c_end : ℕ} {us ds : List ℕ}
     (hw : CarryWalk c_start c_end us ds) :
-    evalDigits3 us + c_end = 3 ^ us.length * c_start + evalDigits3 ds := by
+    evalPoly3 us + c_start = evalPoly3 ds + 3 ^ us.length * c_end := by
   induction hw with
   | nil c =>
-    dsimp [evalDigits3]
+    dsimp [evalPoly3]
     omega
-  | @cons c_start c_mid c_end u d us ds hstep hwalk ih =>
-    have h_same_len := hwalk.same_length
-    have h_pow_eq : 3 ^ us.length = 3 ^ ds.length := by rw [h_same_len]
-    set P := 3 ^ ds.length
-    have ih' : evalDigits3 us + c_end = P * c_mid + evalDigits3 ds := by
-      rw [h_pow_eq] at ih
-      exact ih
-    dsimp [evalDigits3]
-    rw [h_pow_eq]
-    have h_pow_succ : 3 ^ (ds.length + 1) = 3 * P := by
-      rw [pow_succ]
-      ring
-    have h_len_succ : us.length + 1 = ds.length + 1 := by rw [h_same_len]
-    rw [h_len_succ, h_pow_succ]
-    have h_assoc : u * P + evalDigits3 us + c_end = u * P + (evalDigits3 us + c_end) := by
-      omega
-    rw [h_assoc, ih']
-    have h_factor : u * P + (P * c_mid + evalDigits3 ds) = (u + c_mid) * P + evalDigits3 ds := by
-      ring
-    rw [h_factor, hstep]
-    ring
+  | @cons c_start c_mid c_end u d us ds hstep _hwalk ih =>
+    dsimp [evalPoly3]
+    have h1 : u + 3 * evalPoly3 us + c_start = (u + c_start) + 3 * evalPoly3 us := by omega
+    rw [h1, hstep]
+    have h2 : d + 3 * c_mid + 3 * evalPoly3 us = d + 3 * (evalPoly3 us + c_mid) := by ring
+    rw [h2, ih]
+    have h_pow : 3 * (3 ^ us.length * c_end) = 3 ^ (us.length + 1) * c_end := by
+      calc 3 * (3 ^ us.length * c_end)
+        _ = (3 * 3 ^ us.length) * c_end := by ring
+        _ = (3 ^ us.length * 3) * c_end := by rw [mul_comm 3]
+        _ = 3 ^ (us.length + 1) * c_end := by rw [← pow_succ]
+    calc d + 3 * (evalPoly3 ds + 3 ^ us.length * c_end)
+      _ = d + 3 * evalPoly3 ds + 3 * (3 ^ us.length * c_end) := by ring
+      _ = d + 3 * evalPoly3 ds + 3 ^ (us.length + 1) * c_end := by rw [h_pow]
+
+/-- General Trajectory Telescoping Identity:
+For any sequence of input digits u, target digits d, and carries c satisfying the forward recurrence
+3 * c(n + 1) + d(n) = u(n) + c(n) at every step:
+$$\text{evalPoly3}(us) + c(0) = \text{evalPoly3}(ds) + 3^L \cdot c(L).$$ -/
+theorem trajectory_telescoping_step (u d : ℕ → ℕ) (c : ℕ → ℕ)
+    (h_rec : ∀ n, 3 * c (n + 1) + d n = u n + c n) (L : ℕ) :
+    evalPoly3 ((List.range L).map u) + c 0 =
+    evalPoly3 ((List.range L).map d) + 3 ^ L * c L := by
+  induction L with
+  | zero =>
+    dsimp [evalPoly3]
+    omega
+  | succ L ih =>
+    have hu_map : (List.range (L + 1)).map u = (List.range L).map u ++ [u L] := by
+      simp [List.range_succ]
+    have hd_map : (List.range (L + 1)).map d = (List.range L).map d ++ [d L] := by
+      simp [List.range_succ]
+    rw [hu_map, hd_map]
+    have h_len_u : ((List.range L).map u).length = L := by simp
+    have h_len_d : ((List.range L).map d).length = L := by simp
+    rw [evalPoly3_append, evalPoly3_append, h_len_u, h_len_d]
+    have hstep := h_rec L
+    have h_assoc_l : evalPoly3 ((List.range L).map u) + u L * 3 ^ L + c 0 =
+                     (evalPoly3 ((List.range L).map u) + c 0) + u L * 3 ^ L := by omega
+    rw [h_assoc_l, ih]
+    have h_pow : 3 ^ (L + 1) * c (L + 1) = 3 ^ L * (3 * c (L + 1)) := by
+      calc 3 ^ (L + 1) * c (L + 1)
+        _ = (3 ^ L * 3) * c (L + 1) := by rw [pow_succ]
+        _ = 3 ^ L * (3 * c (L + 1)) := by ring
+    rw [h_pow]
+    have h_eq1 : 3 ^ L * (3 * c (L + 1)) + d L * 3 ^ L = 3 ^ L * (3 * c (L + 1) + d L) := by ring
+    have h_eq2 : 3 ^ L * (3 * c (L + 1) + d L) = 3 ^ L * (u L + c L) := by rw [hstep]
+    have h_eq3 : 3 ^ L * (u L + c L) = u L * 3 ^ L + 3 ^ L * c L := by ring
+    omega
 
 /-- Adjacency transition multiplicity between two states $s$ and $s'$:
 Counts how many valid input-output digit pairs $(z_{\text{new}}, d) \in \{0, 1\}^2$
@@ -428,64 +497,41 @@ theorem stateWalk_preserves_isBoundedState (M : Multiplier) (W : ℕ) (hW : 2 �
     have hs_mid := validTransition_preserves_isBoundedState M W hW s_st s_mid z d hs_start htrans
     exact ih hs_mid
 
-/-- Inductive definition of a sequence of forward carry transitions from `c_start` to `c_end`. -/
-inductive ForwardCarryWalk : ℕ → ℕ → List ℕ → List ℕ → Prop where
-  | nil (c : ℕ) : ForwardCarryWalk c c [] []
-  | cons {c_start c_mid c_end : ℕ} {u d : ℕ} {us ds : List ℕ}
-      (hstep : 3 * c_mid + d = u + c_start)
-      (hwalk : ForwardCarryWalk c_mid c_end us ds) :
-      ForwardCarryWalk c_start c_end (u :: us) (d :: ds)
-
 /-- Canonical Forward Projection Theorem:
 Every state walk in the augmented automaton projects directly to a forward carry walk
 preserving step length and digit conservation. -/
-theorem stateWalk_to_forwardCarryWalk (M_digits : List ℕ) {s_start s_end : State} {zs ds : List ℕ}
+theorem stateWalk_to_carryWalk (M_digits : List ℕ) {s_start s_end : State} {zs ds : List ℕ}
     (hsw : StateWalk M_digits s_start s_end zs ds) :
-    ∃ (us : List ℕ), ForwardCarryWalk s_start.carry s_end.carry us ds ∧ us.length = zs.length := by
-  induction hsw with
-  | nil s =>
-    refine ⟨[], ForwardCarryWalk.nil s.carry, rfl⟩
-  | @cons s_start s_mid s_end z d zs ds htrans _hwalk ih =>
-    rcases ih with ⟨us, h_cw, h_len⟩
-    dsimp [ValidTransition] at htrans
-    rcases htrans with ⟨h_eq, _, _, _⟩
-    let u := dotProduct M_digits (s_start.buf ++ [z])
-    have hstep : 3 * s_mid.carry + d = u + s_start.carry := h_eq
-    refine ⟨u :: us, ForwardCarryWalk.cons hstep h_cw, by simp [h_len]⟩
-
-/-- Inductive path in the fractional / time-reversed state space. -/
-inductive FractionalStateWalk (M_digits : List ℕ) : State → State → List ℕ → List ℕ → Prop where
-  | nil (s : State) : FractionalStateWalk M_digits s s [] []
-  | cons {s_start s_mid s_end : State} {z d : ℕ} {zs ds : List ℕ}
-      (htrans : ValidFractionalTransition M_digits s_start z d s_mid)
-      (hwalk : FractionalStateWalk M_digits s_mid s_end zs ds) :
-      FractionalStateWalk M_digits s_start s_end (z :: zs) (d :: ds)
-
-/-- Fractional Projection Theorem:
-Every fractional state walk projects directly to an arithmetic carry walk. -/
-theorem fractionalStateWalk_to_carryWalk (M_digits : List ℕ) {s_start s_end : State} {zs ds : List ℕ}
-    (hsw : FractionalStateWalk M_digits s_start s_end zs ds) :
     ∃ (us : List ℕ), CarryWalk s_start.carry s_end.carry us ds ∧ us.length = zs.length := by
   induction hsw with
   | nil s =>
     refine ⟨[], CarryWalk.nil s.carry, rfl⟩
   | @cons s_start s_mid s_end z d zs ds htrans _hwalk ih =>
     rcases ih with ⟨us, h_cw, h_len⟩
-    dsimp [ValidFractionalTransition] at htrans
+    dsimp [ValidTransition] at htrans
     rcases htrans with ⟨h_eq, _, _, _⟩
     let u := dotProduct M_digits (s_start.buf ++ [z])
-    have hstep : u + s_mid.carry = d + 3 * s_start.carry := h_eq
+    have hstep : u + s_start.carry = d + 3 * s_mid.carry := by omega
     refine ⟨u :: us, CarryWalk.cons hstep h_cw, by simp [h_len]⟩
 
-/-- Fractional State Walk Telescoping Arithmetic Identity:
-For any fractional state walk from $s_{\text{start}}$ to $s_{\text{end}}$,
-$$\text{evalDigits3}(us) + s_{\text{end}}.\text{carry} = 3^{zs.\text{length}} \cdot s_{\text{start}}.\text{carry} + \text{evalDigits3}(ds).$$ -/
-theorem fractionalStateWalk_telescoping (M_digits : List ℕ) {s_start s_end : State} {zs ds : List ℕ}
-    (hsw : FractionalStateWalk M_digits s_start s_end zs ds) :
+/-- Backward-compatible alias for ForwardCarryWalk. -/
+abbrev ForwardCarryWalk := CarryWalk
+
+/-- Backward-compatible projection to forward carry walk. -/
+theorem stateWalk_to_forwardCarryWalk (M_digits : List ℕ) {s_start s_end : State} {zs ds : List ℕ}
+    (hsw : StateWalk M_digits s_start s_end zs ds) :
+    ∃ (us : List ℕ), ForwardCarryWalk s_start.carry s_end.carry us ds ∧ us.length = zs.length :=
+  stateWalk_to_carryWalk M_digits hsw
+
+/-- State Walk Telescoping Arithmetic Identity:
+For any state walk from $s_{\text{start}}$ to $s_{\text{end}}$,
+$$\text{evalPoly3}(us) + s_{\text{start}}.\text{carry} = \text{evalPoly3}(ds) + 3^{zs.\text{length}} \cdot s_{\text{end}}.\text{carry}.$$ -/
+theorem stateWalk_telescoping (M_digits : List ℕ) {s_start s_end : State} {zs ds : List ℕ}
+    (hsw : StateWalk M_digits s_start s_end zs ds) :
     ∃ (us : List ℕ),
-      evalDigits3 us + s_end.carry = 3 ^ zs.length * s_start.carry + evalDigits3 ds ∧
+      evalPoly3 us + s_start.carry = evalPoly3 ds + 3 ^ zs.length * s_end.carry ∧
       us.length = zs.length := by
-  rcases fractionalStateWalk_to_carryWalk M_digits hsw with ⟨us, hcw, hlen⟩
+  rcases stateWalk_to_carryWalk M_digits hsw with ⟨us, hcw, hlen⟩
   have h_tel := telescoping_identity hcw
   rw [hlen] at h_tel
   exact ⟨us, h_tel, hlen⟩
@@ -637,6 +683,20 @@ theorem finite_prefix_representation (M_digits : List ℕ) (W L : ℕ) (w : List
     · rw [hw_len]; exact hlen
     · rw [hw_len]; exact heq
 
+/-- An infinite trajectory of the carry automaton starting from a specified initial state s_0. -/
+structure InfiniteTrajectoryFrom (M_digits : List ℕ) (s_0 : State) where
+  state : ℕ → State
+  input : ℕ → ℕ
+  target : ℕ → ℕ
+  init_eq : state 0 = s_0
+  trans_step : ∀ n : ℕ, ValidTransition M_digits (state n) (input n) (target n) (state (n + 1))
+
+/-- Stream-indexed infinite trajectory: begins at mkStreamInitialState W z,
+ensuring lookahead begins with the first W - 1 digits of the real stream z:
+[z 0, z 1, ..., z (W - 2)]. -/
+abbrev StreamTrajectory (M_digits : List ℕ) (W : ℕ) (z : ℕ → ℕ) :=
+  InfiniteTrajectoryFrom M_digits (mkStreamInitialState W z)
+
 /-- An infinite trajectory of the carry automaton:
 A state sequence σ : ℕ → State, an input binary digit sequence z : ℕ → ℕ,
 and a target digit sequence d : ℕ → ℕ such that:
@@ -648,6 +708,27 @@ structure InfiniteTrajectory (M_digits : List ℕ) (W : ℕ) where
   target : ℕ → ℕ
   init_eq : state 0 = mkInitialState W
   trans_step : ∀ n : ℕ, ValidTransition M_digits (state n) (input n) (target n) (state (n + 1))
+
+/-- Invariance of boundedness along trajectories from any bounded initial state. -/
+theorem infiniteTrajectoryFrom_isBounded (M : Multiplier) (W : ℕ) (hW : 2 ≤ W)
+    {s_0 : State} (hs_0 : isBoundedState (carryBound M) W s_0)
+    (traj : InfiniteTrajectoryFrom M.digits s_0) :
+    ∀ n : ℕ, isBoundedState (carryBound M) W (traj.state n) := by
+  intro n
+  induction n with
+  | zero =>
+    rw [traj.init_eq]
+    exact hs_0
+  | succ n ih =>
+    have hstep := traj.trans_step n
+    exact validTransition_preserves_isBoundedState M W hW (traj.state n) (traj.state (n + 1))
+      (traj.input n) (traj.target n) ih hstep
+
+/-- Invariance of boundedness along stream trajectories. -/
+theorem streamTrajectory_isBounded (M : Multiplier) (W : ℕ) (hW : 2 ≤ W)
+    (z : ℕ → ℕ) (hz : ∀ n, z n ≤ 1) (traj : StreamTrajectory M.digits W z) :
+    ∀ n : ℕ, isBoundedState (carryBound M) W (traj.state n) :=
+  infiniteTrajectoryFrom_isBounded M W hW (mkStreamInitialState_isBounded (carryBound M) W z hz) traj
 
 /-- Invariance of boundedness along infinite trajectories:
 Every state along an infinite trajectory unconditionally satisfies `isBoundedState`. -/
@@ -973,7 +1054,9 @@ We split the arithmetic representation into three mathematically coherent declar
 Extracts the carry sequence c(n) = (traj.state n).carry, proving:
 1. c(0) = 0 (initial carry boundary condition),
 2. ∀ n, c(n) ≤ carryBound M (uniform carry boundedness),
-3. ∀ n, the carry recurrence 3 * c(n + 1) + traj.target n = u_n + c(n) holds. -/
+3. ∀ n, the carry recurrence 3 * c(n + 1) + traj.target n = u_n + c(n) holds,
+4. ∀ L, the exact forward telescoping identity holds:
+   `evalPoly3(us) + c(0) = evalPoly3(ds) + 3^L * c(L)`. -/
 theorem trajectory_to_consistent_carries (M : Multiplier) (W : ℕ) (hW : 2 ≤ W)
     (traj : InfiniteTrajectory M.digits W) :
     let c := fun n => (traj.state n).carry
@@ -982,9 +1065,13 @@ theorem trajectory_to_consistent_carries (M : Multiplier) (W : ℕ) (hW : 2 ≤ 
     (∀ n,
       let window := (traj.state n).buf ++ [traj.input n]
       let u_n := dotProduct M.digits window
-      3 * c (n + 1) + traj.target n = u_n + c n) := by
+      3 * c (n + 1) + traj.target n = u_n + c n) ∧
+    (∀ (L : ℕ),
+      let us := (List.range L).map (fun i => dotProduct M.digits ((traj.state i).buf ++ [traj.input i]))
+      let ds := (List.range L).map traj.target
+      evalPoly3 us + c 0 = evalPoly3 ds + 3 ^ L * c L) := by
   intro c
-  refine ⟨?_, ?_, ?_⟩
+  refine ⟨?_, ?_, ?_, ?_⟩
   · have h0 := traj.init_eq
     dsimp [c]
     have : (traj.state 0).carry = (mkInitialState W).carry := by rw [h0]
@@ -994,6 +1081,10 @@ theorem trajectory_to_consistent_carries (M : Multiplier) (W : ℕ) (hW : 2 ≤ 
     exact infiniteTrajectory_carry_le M W hW traj n
   · intro n
     exact infiniteTrajectory_recurrence M.digits W traj n
+  · intro L
+    exact trajectory_telescoping_step
+      (fun i => dotProduct M.digits ((traj.state i).buf ++ [traj.input i]))
+      traj.target c (infiniteTrajectory_recurrence M.digits W traj) L
 
 /-- Constructive Trajectory Builder from Compatible Carry Data:
 Constructs an InfiniteTrajectory from binary streams and a compatible carry sequence. -/
@@ -1040,24 +1131,105 @@ theorem consistent_carries_to_trajectory (M : Multiplier) (W : ℕ) (hW : 2 ≤ 
     (trajectoryFromConsistentCarries M W hW z d hz hd c hc0 h_rec).init_eq,
     fun _ => rfl, fun _ => rfl, fun _ => rfl, fun n => hc_le n⟩
 
-/-- Admissible Prefix Path-Count Bound:
-Because the canonical prefix projection maps valid state walks surjectively onto
-admissible Cantor prefixes, the number of distinct length-L admissible prefixes
-is bounded above by the total walk count in the transfer matrix. -/
-def AdmissiblePrefixCountBound (M : Multiplier) (W L : ℕ) (prefix_count : ℕ) : Prop :=
-  prefix_count ≤ totalWalkCount M.digits (carryBound M) W L
+/-- Stream-indexed Trajectory Builder from Compatible Carry Data:
+Constructs a StreamTrajectory from binary streams and a compatible carry sequence. -/
+def streamTrajectoryFromConsistentCarries (M : Multiplier) (W : ℕ) (_hW : 2 ≤ W)
+    (z d : ℕ → ℕ) (hz : ∀ n, z n ≤ 1) (hd : ∀ n, d n ≤ 1)
+    (c : ℕ → ℕ) (hc0 : c 0 = 0)
+    (h_rec : ∀ n,
+      let buf : ℕ → List ℕ := fun k =>
+        Nat.recOn k ((List.range (W - 1)).map z) (fun m prev => prev.tail ++ [z (m + W - 1)])
+      3 * c (n + 1) + d n = dotProduct M.digits (buf n ++ [z (n + W - 1)]) + c n) :
+    StreamTrajectory M.digits W z where
+  state := fun n =>
+    let buf : ℕ → List ℕ := fun k =>
+      Nat.recOn k ((List.range (W - 1)).map z) (fun m prev => prev.tail ++ [z (m + W - 1)])
+    ⟨c n, buf n⟩
+  input := fun n => z (n + W - 1)
+  target := fun n => d n
+  init_eq := by
+    dsimp [mkStreamInitialState]
+    have : c 0 = 0 := hc0
+    rw [this]
+  trans_step := by
+    intro n
+    dsimp [ValidTransition]
+    refine ⟨h_rec n, rfl, hz (n + W - 1), hd n⟩
+
+/-- Compatible Carry Data to Infinite Stream Trajectory:
+Any compatible carry sequence c(n) with c(0) = 0, bounded by u*, and satisfying the local recurrence
+uniquely lifts to an infinite valid stream trajectory with lookahead beginning at z(0). -/
+theorem consistent_carries_to_streamTrajectory (M : Multiplier) (W : ℕ) (hW : 2 ≤ W)
+    (z d : ℕ → ℕ) (hz : ∀ n, z n ≤ 1) (hd : ∀ n, d n ≤ 1)
+    (c : ℕ → ℕ) (hc0 : c 0 = 0) (hc_le : ∀ n, c n ≤ carryBound M)
+    (h_rec : ∀ n,
+      let buf : ℕ → List ℕ := fun k =>
+        Nat.recOn k ((List.range (W - 1)).map z) (fun m prev => prev.tail ++ [z (m + W - 1)])
+      3 * c (n + 1) + d n = dotProduct M.digits (buf n ++ [z (n + W - 1)]) + c n) :
+    ∃ (traj : StreamTrajectory M.digits W z),
+      traj.state 0 = mkStreamInitialState W z ∧
+      (∀ n, traj.input n = z (n + W - 1)) ∧
+      (∀ n, traj.target n = d n) ∧
+      (∀ n, (traj.state n).carry = c n) ∧
+      (∀ n, (traj.state n).carry ≤ carryBound M) := by
+  refine ⟨streamTrajectoryFromConsistentCarries M W hW z d hz hd c hc0 h_rec,
+    (streamTrajectoryFromConsistentCarries M W hW z d hz hd c hc0 h_rec).init_eq,
+    fun _ => rfl, fun _ => rfl, fun _ => rfl, fun n => hc_le n⟩
+
+/-- Finite set of admissible length-L Cantor prefixes:
+The set of all length-L binary words that are admissible Cantor prefixes. -/
+def AdmissiblePrefixSet (M_digits : List ℕ) (W L : ℕ) : Set (List ℕ) :=
+  { w | w.length = L ∧ AdmissiblePrefix M_digits W w }
+
+/-- Surjection from Valid State Walks onto Admissible Prefixes:
+Every admissible prefix w of length L is the canonical projection of at least one
+valid state walk of length L starting from the initial state S_0. -/
+theorem admissiblePrefix_surjection (M_digits : List ℕ) (W L : ℕ)
+    (w : List ℕ) (hw : w ∈ AdmissiblePrefixSet M_digits W L) :
+    ∃ (s_end : State) (zs ds : List ℕ),
+      StateWalk M_digits (mkInitialState W) s_end zs ds ∧
+      zs.length = L ∧
+      projectPrefix (mkInitialState W) zs L = w := by
+  rcases hw with ⟨hw_len, hadm⟩
+  rcases hadm.2 with ⟨s_end, zs, ds, hsw, hlen, heq⟩
+  rw [hw_len] at hlen heq
+  exact ⟨s_end, zs, ds, hsw, hlen, heq.symm⟩
+
+/-- Concrete enumeration of admissible length-L prefixes from the finite list of 2^L binary words. -/
+noncomputable def admissiblePrefixList (M_digits : List ℕ) (W L : ℕ) : List (List ℕ) :=
+  open Classical in
+  (allBinaryBuffers L).filter (fun w => @decide (AdmissiblePrefix M_digits W w) (propDecidable _))
+
+/-- Every admissible prefix of length L is an element of admissiblePrefixList. -/
+theorem mem_admissiblePrefixList (M_digits : List ℕ) (W L : ℕ) (w : List ℕ)
+    (hw : w ∈ AdmissiblePrefixSet M_digits W L) :
+    w ∈ admissiblePrefixList M_digits W L := by
+  dsimp [admissiblePrefixList]
+  rw [List.mem_filter]
+  rcases hw with ⟨hlen, hadm⟩
+  refine ⟨?_, ?_⟩
+  · rw [mem_allBinaryBuffers_iff]
+    exact ⟨hlen, hadm.1⟩
+  · rw [decide_eq_true_iff]
+    exact hadm
+
+/-- Admissible Prefix Count Bound:
+Asserts that the actual number of admissible prefixes is bounded by totalWalkCount. -/
+def AdmissiblePrefixCountBound (M : Multiplier) (W L : ℕ) : Prop :=
+  (admissiblePrefixList M.digits W L).length ≤ totalWalkCount M.digits (carryBound M) W L
 
 /-- Full Arithmetic Representation Equivalence Specification (Core Funded Milestone WP3.1):
 Bi-directional equivalence between coherent digit convolutions and infinite automaton trajectories:
-1. (Forward Direction): Any infinite automaton trajectory defines a coherent bounded carry sequence
-   $c(n) \le u^*$ satisfying the telescoping identity with terminal carry $c(L)$ at every scale $L$.
+1. (Forward Direction): Any infinite stream trajectory defines a coherent bounded carry sequence
+   $c(n) \le u^*$ satisfying the forward telescoping identity with terminal carry $c(L)$ at every scale $L$:
+   `evalPoly3(us) + c(0) = evalPoly3(ds) + 3^L * c(L)`.
 2. (Reverse Direction): Any coherent carry sequence satisfying the local recurrence and uniform carry bounds
-   uniquely reconstructs an infinite valid automaton trajectory. -/
+   uniquely reconstructs an infinite valid stream trajectory with lookahead beginning at $z(0)$. -/
 def ArithmeticRepresentationEquivalenceSpec (M : Multiplier) (W : ℕ) (_hW : W = M.digits.length) : Prop :=
   ∀ (z d : ℕ → ℕ),
     (∀ n, z n ≤ 1) ∧ (∀ n, d n ≤ 1) →
-    ((∃ (traj : InfiniteTrajectory M.digits W),
-        traj.state 0 = mkInitialState W ∧
+    ((∃ (traj : StreamTrajectory M.digits W z),
+        traj.state 0 = mkStreamInitialState W z ∧
         (∀ n, traj.input n = z (n + W - 1)) ∧
         (∀ n, traj.target n = d n) ∧
         (∀ n, (traj.state n).carry ≤ carryBound M)) ↔
@@ -1066,14 +1238,14 @@ def ArithmeticRepresentationEquivalenceSpec (M : Multiplier) (W : ℕ) (_hW : W 
         (∀ n, c n ≤ carryBound M) ∧
         (∀ n,
           let buf : ℕ → List ℕ := fun k =>
-            Nat.recOn k (List.replicate (W - 1) 0) (fun m prev => prev.tail ++ [z (m + W - 1)])
+            Nat.recOn k ((List.range (W - 1)).map z) (fun m prev => prev.tail ++ [z (m + W - 1)])
           3 * c (n + 1) + d n = dotProduct M.digits (buf n ++ [z (n + W - 1)]) + c n) ∧
         (∀ (L : ℕ),
-          evalDigits3 ((List.range L).map (fun i =>
+          evalPoly3 ((List.range L).map (fun i =>
             let buf : ℕ → List ℕ := fun k =>
-              Nat.recOn k (List.replicate (W - 1) 0) (fun m prev => prev.tail ++ [z (m + W - 1)])
-            dotProduct M.digits (buf i ++ [z (i + W - 1)]))) + c L =
-          evalDigits3 ((List.range L).map d) + 3 ^ L * c 0)))
+              Nat.recOn k ((List.range (W - 1)).map z) (fun m prev => prev.tail ++ [z (m + W - 1)])
+            dotProduct M.digits (buf i ++ [z (i + W - 1)]))) + c 0 =
+          evalPoly3 ((List.range L).map d) + 3 ^ L * c L)))
 
 /-- Formal Spectral Path-Growth Target Specification (Core Funded Milestone WP3.2):
 Asserts the existence of a critical spectral growth threshold rho_A ≥ 0 for the transfer matrix
