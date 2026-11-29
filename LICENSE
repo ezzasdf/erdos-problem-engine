@@ -1,80 +1,29 @@
-# Licensing
+# Licenses
 
-Copyright (c) 2026 Ezzeldin Ashraf Mohamed Shafey Wahba.
+This repository is distributed under dual open licenses:
 
-This repository is not open source. Each part carries its own terms.
+## 1. Source Code License: Apache License 2.0
 
-## Software
+All code, Lean 4 formalizations, scripts, benchmarks, and software in this repository are licensed under the Apache License, Version 2.0 (the "License"); you may not use this software except in compliance with the License. You may obtain a copy of the License at:
 
-`ErdosTernary/`, `scripts/`, the Python verification scripts at the repository
-root, the Rust crates `verify_erdos_rs/` and `verify_middle/`, and all other
-source code: **PolyForm Strict License 1.0.0**. The full text is in
-[`LICENSE-CODE`](LICENSE-CODE). Every tracked source file -- 133 Lean, 118
-Python, 10 Rust -- carries a header naming that license.
+    http://www.apache.org/licenses/LICENSE-2.0
 
-The certificates and recorded outputs the code produces -- the `*.csv` tables,
-`*.txt` chunk files, and JSON manifests in this repository -- are offered under
-the same terms to the extent copyright subsists in them. Numerical results,
-individual values, and mathematical facts are not copyrightable, and nothing
-here claims they are; what this license reaches in those files is their
-selection, arrangement, and any original expression. Where that boundary falls
-is a question for counsel, not something this file settles.
+Unless required by applicable law or agreed to in writing, software distributed under the License is distributed on an "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the License for the specific language governing permissions and limitations under the License.
 
-You may read, download, run, and study this code for noncommercial purposes.
+Copyright (c) 2026 Ezzeldin Ashraf Mohamed Shafey Wahba. All rights reserved.
 
-The license grants no permission to:
+---
 
-- distribute the software, including republishing it, mirroring it, or
-  publishing a copy, modified or not, anywhere else;
-- modify it, or make new works based on it;
-- use it for any purpose outside the noncommercial definition the license
-  itself gives, which is the text that governs.
+## 2. Documentation and Research Papers: Creative Commons Attribution 4.0 International (CC-BY-4.0)
 
-Public access is not a grant. This repository is public so the work can be read,
-checked, and cited; being able to read it does not give you the right to
-republish it. Forking a public repository on GitHub is permitted by GitHub's own
-terms, not by this license, and this license cannot withdraw that platform
-permission. What this license states is that it grants no rights over a fork: it
-does not permit distributing that fork elsewhere, modifying it, or using it
-commercially. How the two permissions interact is a question for counsel; this
-file states an intent and does not settle the law.
+All research papers (in `paper/`), documentation, grant proposals, reports, and expositions in this repository are licensed under the Creative Commons Attribution 4.0 International License (CC-BY-4.0).
 
-Use outside the license's noncommercial definition requires a separate paid
-license. See [`COMMERCIAL.md`](COMMERCIAL.md).
+To view a copy of this license, visit:
+https://creativecommons.org/licenses/by/4.0/
 
-## Paper 1
+You are free to:
+- **Share** — copy and redistribute the material in any medium or format.
+- **Adapt** — remix, transform, and build upon the material for any purpose, even commercially.
 
-`paper/cantor_multiplier_dimension.tex` and
-`paper/cantor_multiplier_dimension.pdf`: **Creative Commons Attribution 4.0
-International (CC BY 4.0)**, <https://creativecommons.org/licenses/by/4.0/>.
-
-## Paper 2
-
-`paper/erdos_ternary_repunit.tex` and `paper/erdos_ternary_repunit.pdf`:
-**Creative Commons Attribution 4.0 International (CC BY 4.0)**,
-<https://creativecommons.org/licenses/by/4.0/>.
-
-## Other manuscripts
-
-Any other manuscript in `paper/` is **all rights reserved**: no reproduction,
-redistribution, modification, or submission elsewhere without written
-permission and proper academic attribution.
-
-## Contributions to other projects
-
-`contrib/palomar/` — published at
-<https://github.com/ezzasdf/erdos-ternary-carry-packet> — is released under the
-**Apache License, Version 2.0**, as declared inside that package.
-
-`contrib/formal-conjectures/` is released under the **Apache License, Version
-2.0**, as required by the upstream project it is proposed to.
-
-`mathlib_upstream/` is released under the **Apache License, Version 2.0**,
-because Mathlib requires that license for every file it accepts.
-
-## Third-party components
-
-Lean 4 and Mathlib are distributed under the Apache License, Version 2.0. They
-are fetched as build dependencies and are not redistributed here.
-
-See [`NOTICE`](NOTICE) for the grants attached to previously released versions.
+Under the following terms:
+- **Attribution** — You must give appropriate credit, provide a link to the license, and indicate if changes were made.
