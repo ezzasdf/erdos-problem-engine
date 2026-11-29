@@ -23,7 +23,7 @@ Existing benchmark suites (e.g., GSM8k, MATH, MiniF2F) suffer from data contamin
 > *To build end-to-end formal infrastructure for transforming hard discrete mathematical problems into machine-verifiable challenges, and to use those challenges to evaluate and advance automated AI mathematical reasoning.*
 
 This project connects three tightly integrated pillars:
-1. **Rigorous Foundations (WP1):** Machine-checked Lean 4 theorems establishing generalized 2-adic valuation bounds and multiplicative unit group structures, contributing upstream to Mathlib.
+1. **Rigorous Foundations (WP1):** Machine-checked Lean 4 theorems establishing multiplicative unit group order bounds mod $2^n$ (`orderOf_units_mod_two_pow_le` in `Data.ZMod.Units`), contributing upstream to Mathlib and modernizing repository toolchains.
 2. **Computational Automata & Dimension Theory (WP3):** Formal discrete carry automata and transfer matrices connecting digit dynamics to spectral bounds and Hausdorff dimension.
 3. **AI Evaluation Infrastructure (WP2):** A standardized, stratified benchmark suite of 100+ formal challenge instances testing whether modern AI reasoning systems can discover mathematical invariants and produce kernel-valid Lean proofs without tactic saturation.
 
@@ -34,7 +34,7 @@ This project connects three tightly integrated pillars:
 To demonstrate execution capability and de-risk the research before receiving funding, the applicant has independently built and machine-checked foundational formalizations across all three work packages:
 
 * **Publicly Available Verification Engine:** The core EMVE verification prototype is archived on Zenodo ([DOI: 10.5281/zenodo.24609575](https://doi.org/10.5281/zenodo.24609575)). It features a portable JSON certificate schema (`emve-cert-v1`), a 23-multiplier catalog, and a standalone Python auditor verifying certificates in 0.001 seconds using pure integer arithmetic.
-* **Feasibility Foundations for WP1 (2-Adic Units & Mathlib Upstream):** Formally authored and verified in Lean 4 without external assumptions ([`TwoAdicLTE.lean`](https://github.com/ezzasdf/erdos-problem-engine/blob/main/ErdosTernary/ErdosTernary/WP1_LTE/TwoAdicLTE.lean)) with **zero warnings, zero custom axioms, and zero `sorry`**, establishing $a^{2^{n-2}} \equiv 1 \pmod{2^n}$ for odd residues and bounding the unit group exponent (`orderOf_units_mod_two_pow_le`). Prepared a clean branch on the applicant's Mathlib fork ([`ezzasdf/mathlib4:feat/zmod-units-order-mod-two-pow`](https://github.com/ezzasdf/mathlib4/tree/feat/zmod-units-order-mod-two-pow)), ready for official upstream Pull Request submission upon grant launch.
+* **Feasibility Foundations for WP1 (2-Adic Units & Mathlib Upstream):** Formally authored and verified in Lean 4 without external assumptions ([`TwoAdicLTE.lean`](https://github.com/ezzasdf/erdos-problem-engine/blob/main/ErdosTernary/ErdosTernary/WP1_LTE/TwoAdicLTE.lean)) with **zero warnings, zero custom axioms, and zero `sorry`**, establishing $a^{2^{n-2}} \equiv 1 \pmod{2^n}$ for odd residues and bounding the unit group exponent (`orderOf_units_mod_two_pow_le`). Prepared a clean branch on the applicant's Mathlib fork ([`ezzasdf/mathlib4:feat/zmod-units-order-mod-two-pow`](https://github.com/ezzasdf/mathlib4/tree/feat/zmod-units-order-mod-two-pow)), ready for official upstream Pull Request submission upon grant launch. *(Crucial scope clarification: Mathlib already formalizes odd-prime LTE `padicValNat.pow_sub_pow` and 2-adic LTE `Int.two_pow_sub_pow`; WP1 funding is strictly scoped to the missing unit order structure mod $2^n$ in `Data.ZMod.Units` and migrating the repository toolchain from Lean v4.12.0 to current Mathlib).*
 * **Feasibility Foundations for WP2 (100-Challenge AI Benchmark & Harness):** Generated 100 formal challenges (70 development / 30 strictly held-out) with automated Python evaluation harness ([`eval_harness.py`](https://github.com/ezzasdf/erdos-problem-engine/blob/main/benchmarks/eval_harness.py)) and completed preliminary control harness verification across 900 kernel verification trials ([`BASELINE_EVALUATION_REPORT.md`](https://github.com/ezzasdf/erdos-problem-engine/blob/main/benchmarks/BASELINE_EVALUATION_REPORT.md)), validating task-specific signature matching, `#print axioms` auditing, and ground-truth isolation.
 * **Feasibility Foundations for WP3 (Carry Automata, Telescoping, & Cylinders):** Formalized discrete carry arithmetic, forward invariant bounds $u^* = \lfloor A / 2 \rfloor$, duplicate-free finite state enumeration (`allBoundedStates_nodup`), transition multiplicities, concrete transfer-matrix path enumeration (`pathsBetween`, `allStreamWalks`, `allStreamWalks_length`), exact forward telescoping identities ($\operatorname{evalPoly3}(u) + c_0 = \operatorname{evalPoly3}(d) + 3^L c_L$), lookahead boundary corrections ($Q_M(b) = \operatorname{initialPrefixCorrection}$ and Cantor-scaled $2 Q_M(b) = \operatorname{cantorPrefixCorrection}$), stream-admissible prefix unification (`StreamAdmissiblePrefix`), trajectory-to-walk extraction (`streamTrajectory_to_stateWalk`, `streamTrajectory_prefix_is_admissible`), finite-walk projection & walk-to-prefix surjections, finite surjection counting principle (`length_le_of_surjective_projection`), concrete transfer-matrix prefix bound (`allStreamWalks_prefix_bound`, `streamAdmissiblePrefix_count_le_totalStreamWalkCount`), unconditional trajectory prefix bounds (`streamTrajectory_prefix_mem_allStreamWalks`, `streamTrajectory_prefixes_le_totalStreamWalkCount`, `trajectory_prefix_witness`, `streamAdmissiblePrefix_count_le_totalStreamWalkCount_of_trajectory`), finite walk truncation and concatenation (`stateWalk_take`, `stateWalk_append`), transition continuation guarantees and finite-state extension (`stateWalk_extend`, `admissible_prefix_trajectory_extension`, `streamAdmissiblePrefix_count_le_totalStreamWalkCount_of_continuation`), prefix cardinality bounds ($|\text{streamAdmissiblePrefixList}| \le 2^L$), total stream path counting across binary initial buffers (`totalStreamWalkCount`), unconditional base walk counting at $L=0$ (`totalStreamWalkCount_zero`, `admissiblePrefixCountBound_zero`), infinite-trajectory extraction, full machine-checked arithmetic representation equivalence (`arithmetic_representation_equivalence_theorem`) ([`CarryAutomaton.lean`](https://github.com/ezzasdf/erdos-problem-engine/blob/main/ErdosTernary/ErdosTernary/WP3_Automata/CarryAutomaton.lean)), real carry telescoping, terminal residue decay, geometric contraction decay (`geom_pow_three_decay`), cylinder-interval coding containment (`mem_realCylinderInterval_of_coding`), admissible cylinder covering bridge (`admissible_cylinder_cover_of_trajectory`), derived scale-$L$ metric cylinder approximation, derived exact real multiplier representation without external convergence hypothesis (`real_carry_telescoping`, `real_telescoping_limit_zero`, `real_multiplier_representation_bound`, `real_multiplier_representation_approx_bound`, `real_multiplier_representation_equality`, `real_multiplier_representation_equality_of_finite_step`, `real_multiplier_representation_theorem`), geometric cylinder separation, dimension-bridge contraction, analytical Hausdorff measure decay (`pow_decay_exists`, `ratio_lt_one_of_dim_growth_lt`, `hausdorffCoverSum_tendsto_zero`), and Hausdorff dimension specification bridge theorems (`hausdorffDimensionBoundSpec_of_growth_and_cover`, `hausdorffDimensionBoundSpec_of_spectral_growth_and_cover`) ([`CylinderCover.lean`](https://github.com/ezzasdf/erdos-problem-engine/blob/main/ErdosTernary/ErdosTernary/WP3_Automata/CylinderCover.lean)) with zero `sorry` and zero custom axioms.
 * **Two Substantive Research Preprints:** Discovered a second infinite family of extremal Cantor multipliers ($M = 3^{2a} - 3^a + 1$) and proved the analytical dimension bridge, published with permanent DOIs ([10.5281/zenodo.24595631](https://doi.org/10.5281/zenodo.24595631) and [10.5281/zenodo.24609635](https://doi.org/10.5281/zenodo.24609635)).
@@ -56,9 +56,9 @@ To ensure rigorous project execution while managing research risk, deliverables 
 
 | Priority | Deliverable | Target Delivery |
 | :--- | :--- | :--- |
-| **Core (Required)** | Upstream PR to official Mathlib4 for units mod $2^n$ & generalized LTE lemmas | Months 1–2 |
-| **Core (Required)** | Hardened 100-challenge suite, multi-model evaluation harness, & frontier LLM benchmark report | Months 3–4 |
-| **Core (Required)** | Concrete ternary carry automaton and formal Representation Theorem | Months 5–6 |
+| **Core (Required)** | Upstream PR to official Mathlib4 for units mod $2^n$ & toolchain migration | Months 1–2 |
+| **Core (Required)** | Hardened 100-challenge suite, multi-model evaluation harness, & frontier reasoning benchmark report | Months 3–4 |
+| **Core (Required)** | Unconditional arithmetic carry bridge, trajectory lifting, & formal Hausdorff dimension bound | Months 5–6 |
 | **Stretch Goal** | Fully generalized base-$b$ parametric carry framework | Month 6 |
 | **Stretch Goal** | Formal spectral-radius Jordan theorem and interactive web visualizer | Month 6 |
 
@@ -70,30 +70,28 @@ To ensure rigorous project execution while managing research risk, deliverables 
        MONTHS 1–2                    MONTHS 3–4                    MONTHS 5–6
 ┌────────────────────────┐    ┌────────────────────────┐    ┌────────────────────────┐
 │   Work Package 1:      │    │   Work Package 2:      │    │   Work Package 3:      │
-│ Generalized 2-Adic LTE │───▶│ EMVE Formal Benchmark  │───▶│ Carry Automata & Path  │
-│ & Mathlib PR Submissions│   │   & AI Eval Harness    │    │ Duality Formalization  │
+│ Upstream Mathlib PR    │───▶│ EMVE Formal Benchmark  │───▶│ Carry Automata & Path  │
+│ (Units Mod 2^n & CI)   │    │   & AI Eval Harness    │    │ Duality Formalization  │
 └────────────────────────┘    └────────────────────────┘    └────────────────────────┘
             │                             │                             │
             ▼                             ▼                             ▼
-   Verified Lean code            100+ validated tests         Tightly scoped library
-   & submitted PRs               (70 train / 30 held-out)     & representation theorem
+   Merged Mathlib PR             100+ validated tests         Unconditional bridges
+   & upgraded toolchain          (70 train / 30 held-out)     & Hausdorff dimension
 ```
 
-### Work Package 1 (Months 1–2): Generalized 2-Adic LTE & Mathlib Formalization
-* **Objective:** Formalize generalized 2-adic valuation identities and classify maximal-order unit generators mod $2^n$ with exact mathematical boundary conditions.
-* **Technical Scope:**
-  - **General 2-Adic LTE Identity:** Formalize that for any odd integer $a \notin \{-1, 1\}$ and any $k \ge 1$:
-    $$v_2(a^{2^k} - 1) = v_2(a - 1) + v_2(a + 1) + k - 1,$$
-    explicitly isolating the boundary exclusions $a = \pm 1$ where valuation vanishes/diverges.
-  - **Maximal-Order Characterization:** Formally characterize the maximal multiplicative order in $(\mathbb{Z}/2^n\mathbb{Z})^\times$:
-    - For $n \ge 4$, an odd integer $a$ attains maximal order $2^{n-2}$ if and only if $a \equiv 3 \text{ or } 5 \pmod 8$.
-    - For $n = 3$, all odd non-identity elements ($3, 5, 7 \pmod 8$) achieve maximal order $2^{3-2} = 2$.
-  - **Subgroup Complement Structure:** Formalize the direct-product decomposition $(\mathbb{Z}/2^n\mathbb{Z})^\times \cong \langle a \rangle \times \langle -1 \rangle$ for all $n \ge 3$ and any maximal generator $a \equiv 3 \pmod 8$.
+### Work Package 1 (Months 1–2): Upstream Mathlib Pull Request (Unit Orders Mod $2^n$) & Toolchain Migration
+* **Objective:** Contribute the missing unit group order and exponent bounds mod $2^n$ to official Mathlib (`Data.ZMod.Units`), navigate community review on the Lean Zulip, and modernize the project repository toolchain from Lean v4.12.0 to current Mathlib.
+* **Technical Scope & Mathlib Context:**
+  - **Accurate Scope Delineation:** Mathlib already formalizes the general Lifting-The-Exponent valuation lemma for odd primes (`padicValNat.pow_sub_pow`) and the 2-adic base case (`Int.two_pow_sub_pow`). Grant funding is strictly NOT allocated to redundant LTE re-derivation.
+  - **What Is Genuinely Missing in Mathlib:** Mathlib currently lacks the multiplicative unit group order bound and exponent structure for $(\mathbb{Z}/2^n\mathbb{Z})^\times$. WP1 formalizes and upstreams `orderOf_units_mod_two_pow_le`:
+    - For any odd integer $a$ and $n \ge 3$, the unit class satisfies $a^{2^{n-2}} \equiv 1 \pmod{2^n}$, showing the exponent of $(\mathbb{Z}/2^n\mathbb{Z})^\times$ divides $2^{n-2}$.
+    - Maximal-order classification: for $n \ge 4$, an odd integer $a$ attains maximal order $2^{n-2}$ if and only if $a \equiv 3 \text{ or } 5 \pmod 8$.
+    - Direct product decomposition: $(\mathbb{Z}/2^n\mathbb{Z})^\times \cong \langle a \rangle \times \langle -1 \rangle$ for $n \ge 3$ and any generator $a \equiv 3 \text{ or } 5 \pmod 8$.
+  - **Toolchain Modernization:** The original EMVE verification prototype was authored on Lean v4.12.0. Upgrading the entire repository dependency graph to current stable Lean and Mathlib is an explicit funded deliverable in Month 1.
 * **Measurable Deliverables:**
-  - Standalone, fully verified Lean 4 library in repository under Apache-2.0.
-  - Well-documented Pull Requests submitted to `leanprover-community/mathlib4` following community guidelines.
-  - Active response and refinement during community review cycles.
-  - Verified formalizations delivered in repository regardless of upstream merge timing.
+  - Official Pull Request submitted to `leanprover-community/mathlib4` (`feat(Data/ZMod/Units): order of units mod 2^n`) from branch `ezzasdf/mathlib4:feat/zmod-units-order-mod-two-pow`.
+  - Active engagement with Mathlib maintainers on the Lean Zulip channel through code review to merge.
+  - Complete migration of `ErdosTernary` and all submodules to current stable Lean 4 / Mathlib.
 
 ### Work Package 2 (Months 3–4): The EMVE AI Reasoning Benchmark Suite
 * **Objective:** Turn discrete certificate problems into a standardized, machine-verifiable evaluation benchmark for AI mathematical reasoning with rigorous scientific design.
@@ -109,10 +107,9 @@ To ensure rigorous project execution while managing research risk, deliverables 
     2. *Proof Formalization:* Success rate in generating kernel-accepted Lean 4 syntax.
   - **Reproducible Evaluation Harness (Apache-2.0):** Python runner conducting 3 repeated trials per instance (reporting pass@1 and pass@3 metrics).
   - **Model-Selection Policy & Baseline Roles:**
-    - Benchmark at least **five accessible state-of-the-art systems** active at evaluation time. Rather than committing to frozen model releases, model selection is dynamically governed by a principled evaluation-time matrix covering three distinct functional roles:
-      * *General-Purpose Open-Weights LLMs* (archetype: Llama-3 class) testing baseline code synthesis, natural-to-formal translation, and syntax adherence without specialized prover tuning.
-      * *Specialized Open-Weights Formal Provers* (archetype: DeepSeek-Prover class) testing domain-adapted proof search, auto-formalization tactics, and premise selection.
-      * *Frontier Commercial Reasoning APIs* (archetype: OpenAI o1, Claude 3.5 Sonnet, Gemini 1.5 Pro classes) testing multi-step strategic planning, invariant discovery, and self-correction.
+    - Benchmark the **strongest open-weights automated theorem prover alongside two current frontier reasoning APIs at evaluation time**. Rather than freezing soon-to-be-stale model checkpoints, model selection will follow a principled evaluation-time matrix covering three distinct functional roles:
+      * *The Strongest Available Open Formal Theorem Prover* (domain-adapted proof search, auto-formalization tactics, and premise selection).
+      * *Two Current Frontier Reasoning APIs* (evaluating multi-step strategic planning, invariant discovery, and self-correction on formal challenges).
     - *Policy Protocol:* Published reports will record exact snapshot identifiers/model hashes, decoding settings (temperature, top-p, token caps), prompt templates, and evaluation dates. If any target commercial API becomes unavailable, it will be formally documented rather than silently swapped.
 * **Measurable Deliverables:**
   - Public GitHub repository containing the 100+ challenge dataset (CC BY 4.0) and automated evaluation harness (Apache-2.0).
@@ -163,12 +160,12 @@ To ensure rigorous project execution while managing research risk, deliverables 
       * *Existential Representation Correspondence:* The formal theorem proves that length-$L$ cylinder admissibility is equivalent to the existence of an extendable carry walk:
         $$w \in \mathcal{W}_L \iff \left( z_1 = \dots = z_{W-1} = 0 \quad \text{and} \quad \exists \text{ a valid carry walk } (c_0, \dots, c_L) \text{ with } c_0 = 0 \text{ extending infinitely} \right).$$
         This equivalence provides the exact bridge needed to bound non-empty cylinder counts without requiring an over-constrained one-to-one uniqueness between individual walks and prefixes.
-      *(Status Note: While proved analytically in the applicant's preprints, formalizing this existential representation equivalence in Lean 4 is a planned research deliverable of WP3.)*
+      *(Status Note: In the feasibility foundations, the finite-scale reduction `real_multiplier_representation_equality_of_finite_step` has been fully machine-checked in `CylinderCover.lean` without `sorry`. Fully establishing the existential representation correspondence and deriving the finite error bound unconditionally from primary discrete carry recurrences is a core funded deliverable of WP3.)*
   - **The Tripartite Formalization Bridge (Decoupling the 3 Proof Obligations):**
     To rigorously connect dynamic multiplier arithmetic on the real line to spectral Hausdorff bounds without circularity or missing steps, WP3 formalizes three distinct, decoupled mathematical obligations:
     1. **Obligation 1: Real Dilates to Infinite Trajectories (Arithmetic Reduction):**
        - Formalize the exact real-series identity under lookahead shifting: $M \cdot x = 2 Q_M(b) + \sum_{n=0}^\infty (2 u_n) 3^{-(n+1)}$, where $2 Q_M(b) = \operatorname{cantorPrefixCorrection}(M.\text{digits}, b)$ is the exact integer boundary correction depending on initial buffer $b = (z_0, \dots, z_{W-2}) \in \{0, 1\}^{W-1}$ (and $Q_M(b) = \operatorname{initialPrefixCorrection}(M.\text{digits}, b)$ for unscaled binary indicator series).
-       - Prove that $x = \sum_{j=0}^\infty (2 z_j) 3^{-(j+1)} \in C(1, M) \iff \exists \text{ an initial buffer } b \in \{0, 1\}^{W-1}, c_0 = 0$, and an infinite bounded carry trajectory $(c_n)_{n=0}^\infty \in [0, u^*]^\mathbb{N}$ satisfying $3 c_{n+1} + d_n = u_n + c_n$ with target $d_n \in \{0, 1\}$, where $(M.\text{val} : \mathbb{R}) \cdot x = 2 Q_M(b) + \sum_{n=0}^\infty (2 d_n) 3^{-(n+1)}$.
+       - Prove that $x = \sum_{j=0}^\infty (2 z_j) 3^{-(j+1)} \in C(1, M) \iff \exists \text{ an initial buffer } b \in \{0, 1\}^{W-1}, c_0 = 0$, and an infinite bounded carry trajectory $(c_n)_{n=0}^\infty \in [0, u^*]^\mathbb{N}$ satisfying $3 c_{n+1} + d_n = u_n + c_n$ with target $d_n \in \{0, 1\}$, where $(M.\text{val} : \mathbb{R}) \cdot x = 2 Q_M(b) + \sum_{n=0}^\infty (2 d_n) 3^{-(n+1)}$. The reduction to finite-scale telescoping residues (`real_multiplier_representation_equality_of_finite_step`) is established; deriving the residue bound `h_finite_step` unconditionally from discrete recurrence is funded under WP3.
     2. **Obligation 2: Infinite Trajectories to Augmented Finite Carry Automata (Memory & Reachability):**
        - *Augmented Finite State Space:* Because the raw sum $u_m = \sum_{i=0}^{W-1} t_i z_{m+i}$ depends on a sliding window of $W$ binary input digits, the standard forward automaton state at step $m$ must maintain the incoming carry and the preceding $W-1$ digit lookahead buffer:
          $$S_m = \big(c_m, (z_{m+1}, \dots, z_{m+W-1})\big) \in V = [0, u^*] \times \{0, 1\}^{W-1}.$$
@@ -198,12 +195,13 @@ To ensure rigorous project execution while managing research risk, deliverables 
   - Clean Lean 4 module (Apache-2.0) containing the carry automaton type, path-counting theorems, and verified examples.
   - **Feasibility Foundations (Technical De-risking Accomplished to Date):**
     * Discrete carry automaton, duplicate-free finite state enumeration $V = [0, u^*] \times \{0, 1\}^{W-1}$ (`allBoundedStates`, `mem_allBoundedStates_iff`, `allBoundedStates_nodup`, `mem_allBoundedStates_init`, `mem_allBoundedStates_mkInitialState`), transition multiplicities bounded by 4 (`transferMatrix_le_four`, `validTransitionPairs`), finite matrix multiplication & powers (`matrixPow_succ`), concrete transfer-matrix path enumeration (`pathsBetween`, `pathsBetween_length`, `allStreamWalks`, `allStreamWalks_length`, `allStreamWalks_prefix_bound`, `streamAdmissiblePrefix_count_le_totalStreamWalkCount`), unconditional base-case initial path counts (`totalWalkCount_zero`, `totalStreamWalkCount_zero`, `admissiblePrefixCountBound_zero`), genuine forward carry invariance (`validTransition_preserves_isBoundedState`, `carry_recurrence_bound`), and exact forward arithmetic telescoping identities $\text{evalPoly3}(us) + c(0) = \text{evalPoly3}(ds) + 3^L c(L)$ (`telescoping_identity`, `stateWalk_telescoping`, `trajectory_telescoping_step`) formalized in [`CarryAutomaton.lean`](https://github.com/ezzasdf/erdos-problem-engine/blob/main/ErdosTernary/ErdosTernary/WP3_Automata/CarryAutomaton.lean) with zero sorry and zero custom axioms.
-    * Stream-indexed lookahead buffers (`mkStreamInitialState`, `mkStreamInitialState_isBounded`), finite-walk projection & walk-to-prefix surjection (`finite_prefix_representation`, `admissiblePrefix_surjection`, `mem_admissiblePrefixList`), infinite-trajectory boundedness and finite-prefix extraction (`infinite_representation_theorem`, `infiniteTrajectory_isBounded`, `streamTrajectory_isBounded`), constructive two-way carry data lifting (`trajectory_to_consistent_carries`, `consistent_carries_to_streamTrajectory`), and internal trajectory walk-witness construction (`trajectory_prefix_witness`, `streamAdmissiblePrefix_count_le_totalStreamWalkCount_of_trajectory`).
-    * Real terminal carry residue convergence $\lim_{L \to \infty} c_L \cdot 3^{-L} = 0$ (`terminalResidue_le`, `terminalResidue_tendsto_zero`), real cylinder coding maps (`realCylinderBase`, `RealCantorSet`, `CantorMultiplierSet`), coding interval containment (`mem_realCylinderInterval_of_coding`), admissible cylinder covering bridge (`admissible_cylinder_cover_of_trajectory`), geometric cylinder separation (`cylinder_disjointness`, `cylinder_diameter_width`), geometric contraction decay (`geom_pow_three_decay`), algebraic dimension-ratio decay bridge (`ratio_lt_one_of_dim_growth_lt`, `geometric_ratio_decay`, `geometric_cover_bound_decay`, `hausdorffCoverSum_tendsto_zero`), and Hausdorff dimension specification bridge theorems (`hausdorffDimensionBoundSpec_of_growth_and_cover`, `hausdorffDimensionBoundSpec_of_spectral_growth_and_cover`) formalized in [`CylinderCover.lean`](https://github.com/ezzasdf/erdos-problem-engine/blob/main/ErdosTernary/ErdosTernary/WP3_Automata/CylinderCover.lean).
+    * Stream-indexed lookahead buffers (`mkStreamInitialState`, `mkStreamInitialState_isBounded`), finite-walk projection & walk-to-prefix surjection (`finite_prefix_representation`, `admissiblePrefix_surjection`, `mem_admissiblePrefixList`), infinite-trajectory boundedness and finite-prefix extraction (`infinite_representation_theorem`, `infiniteTrajectory_isBounded`, `streamTrajectory_isBounded`), constructive two-way carry data lifting (`trajectory_to_consistent_carries`, `consistent_carries_to_streamTrajectory`), internal trajectory walk-witness construction (`trajectory_prefix_witness`, `streamAdmissiblePrefix_count_le_totalStreamWalkCount_of_trajectory`), and finite walk extension (`stateWalk_extend`, `admissible_prefix_trajectory_extension`, `streamAdmissiblePrefix_count_le_totalStreamWalkCount_of_continuation`).
+    * Real terminal carry residue convergence $\lim_{L \to \infty} c_L \cdot 3^{-L} = 0$ (`terminalResidue_le`, `terminalResidue_tendsto_zero`), real cylinder coding maps (`realCylinderBase`, `RealCantorSet`, `CantorMultiplierSet`), coding interval containment (`mem_realCylinderInterval_of_coding`), limit passage reduction theorems (`real_multiplier_representation_equality`, `real_multiplier_representation_approx_bound`, `real_multiplier_representation_equality_of_finite_step`), geometric cylinder separation (`cylinder_disjointness`, `cylinder_diameter_width`), geometric contraction decay (`geom_pow_three_decay`), and conditional dimension bridge theorems (`admissible_cylinder_cover_of_trajectory`, `ratio_lt_one_of_dim_growth_lt`, `geometric_ratio_decay`, `geometric_cover_bound_decay`, `hausdorffCoverSum_tendsto_zero`, `hausdorffDimensionBoundSpec_of_growth_and_cover`, `hausdorffDimensionBoundSpec_of_spectral_growth_and_cover`) formalized in [`CylinderCover.lean`](https://github.com/ezzasdf/erdos-problem-engine/blob/main/ErdosTernary/ErdosTernary/WP3_Automata/CylinderCover.lean).
   - **Funded Core 6-Month Deliverables ($20,000 Scope for WP3):**
-    * Full equivalence between real Cantor multiplier membership $x \in C(1, M)$ and infinite automaton trajectories (`ArithmeticRepresentationEquivalenceSpec`, `RealArithmeticRepresentationEquivalenceSpec`), reconciling fractional carry recurrence ($3 c_{m+1} + d_m = u_m + c_m$) and stream lookahead initial/terminal boundary conditions.
-    * Reachable graph analysis and spectral path-growth bounds ($\|A^L\| \le C \mu^L$ for any $\mu > \rho(A)$, `SpectralGrowthTarget`), formalized as an intermediate growth threshold target leading to spectral-radius identification.
-    * Machine-checked formal Hausdorff covering and dimension upper bound $\dim_H C(1, M) \le \log_3 \lambda_0$ (`HausdorffDimensionBoundSpec`).
+    * **Unconditional Arithmetic Carry Bridge:** Formally derive the finite-scale telescoping residue bound (`h_finite_step` in `real_multiplier_representation_equality_of_finite_step`) directly from the primary discrete carry recurrence without external hypotheses, closing the representation identity $M x = 2 Q_M(b) + y$.
+    * **Backward Trajectory Lifting:** Prove the converse direction: that every finite stream-admissible walk extends backward and forward to an infinite valid trajectory, closing the existential equivalence in `ArithmeticRepresentationEquivalenceSpec`.
+    * **Transfer-Matrix Spectral Radius Bounds:** Formalize the Perron-Frobenius spectral radius estimate ($\|A_M^L\| \le C \mu^L$ for any $\mu > \rho(A_M)$, `SpectralGrowthTarget`), replacing conditional growth hypotheses.
+    * **Unconditional Machine-Checked Hausdorff Dimension:** Unconditionally connect cylinder covers to spectral path bounds to close the formal upper bound $\dim_H C(1, M) \le \log_3 \lambda_0$ (`HausdorffDimensionBoundSpec`).
   - **Stretch Goals:**
     * Full Mathlib-integrated Perron-Frobenius spectral radius theorem on reducible matrices, SCC condensation with exact polynomial factors ($C L^{r-1} \lambda_0^L$), parameterized base-$b$ framework, and interactive web graph visualization portal.
 
@@ -224,17 +222,17 @@ The requested grant of **$45,000** covers six months of dedicated full-time exec
 
 | Budget Category | Monthly Rate | 6-Month Total | Percentage | Notes |
 | :--- | :---: | :---: | :---: | :--- |
-| **Full-Time Lead Researcher** | $6,500 / month | **$39,000** | 86.7% | 100% dedicated time (40+ hrs/week) |
-| **Compute & Prover Evaluation** | $500 / month | **$3,000** | 6.7% | Cloud compute, API tokens, and CI runners |
+| **Full-Time Lead Researcher** | $6,500 / month | **$39,000** | 86.7% | 100% dedicated time (40+ hrs/week) on WP1, WP2, and WP3 formalizations |
+| **Compute & Prover Evaluation** | $500 / month | **$3,000** | 6.7% | API compute credits for frontier reasoning models and provers at evaluation time, plus cloud runner compute |
 | **Open Access & Dissemination** | $300 / month | **$1,800** | 4.0% | Zenodo DOI hosting, preprint archiving, documentation |
-| **Contingency, Storage & Tooling** | $200 / month | **$1,200** | 2.6% | Backup hardware, storage, and domain infrastructure |
+| **Tooling & Infrastructure** | $200 / month | **$1,200** | 2.6% | Upgrading repository toolchain to current Mathlib, CI runners, and verification hardware |
 | **Total Requested Funding** | | **$45,000** | **100.0%** | |
 
 ### Detailed Budget Justification:
 * **Researcher Stipend ($39,000):** Calculated at $6,500/month, reflecting standard compensation for an independent mathematical researcher and formal methods developer. This rate enables 100% full-time commitment on EMVE without dividing attention across external freelance or consulting contracts.
-* **Compute & Benchmarking ($3,000):** Covers cloud GPU/CPU instances (e.g., RunPod / Lambda Labs / AWS) required to host and run open-weights models across 100 benchmark instances at multiple temperature samplings (pass@1, pass@3), alongside commercial API credits and dedicated GitHub Actions runners for continuous Lean 4 compilation.
+* **Compute & Benchmarking ($3,000):** Covers cloud GPU/CPU instances (e.g., RunPod / Lambda Labs / AWS) required to host and run open-weights provers across 100 benchmark instances at multiple temperature samplings (pass@1, pass@3), alongside commercial API credits for frontier reasoning models and dedicated GitHub Actions runners for continuous Lean 4 compilation.
 * **Open Access & Dissemination ($1,800):** Covers permanent artifact preservation storage on Zenodo/IPFS, preprint open-access publication collateral, and public release hosting.
-* **Contingency, Storage & Tooling ($1,200):** Dedicated backup hardware, high-volume persistent storage for proof transcripts, and domain infrastructure.
+* **Tooling & Infrastructure ($1,200):** Covers repository migration costs to current Mathlib, backup hardware, high-volume persistent storage for proof transcripts, and CI infrastructure.
 
 ---
 
@@ -242,12 +240,12 @@ The requested grant of **$45,000** covers six months of dedicated full-time exec
 
 | Period | Primary Work Package | Core Deliverable | Priority |
 | :--- | :--- | :--- | :--- |
-| **Month 1** | Generalized LTE 2-adic valuation | Lean proof of $v_2(a^{2^k}-1)$ for all odd $a \ne \pm 1$; submit PR 1 | **Core** |
-| **Month 2** | Subgroup complements mod $2^n$ | Lean proof of $\langle a \rangle \times \langle -1 \rangle \cong (\mathbb{Z}/2^n\mathbb{Z})^\times$; submit PR 2 | **Core** |
-| **Month 3** | Benchmark dataset creation | 100+ formal challenges across 3 difficulty tiers (70 train / 30 held-out) | **Core** |
-| **Month 4** | Multi-model evaluation & harness | Open evaluation harness released (Apache-2.0); benchmark report | **Core** |
-| **Month 5** | Formal carry automaton | Lean formalization of ternary carry automaton & Representation Theorem | **Core** |
-| **Month 6** | Transfer matrix bounds & release | Formal path counting theorems; final whitepaper & public portal | **Core / Stretch** |
+| **Month 1** | Mathlib upstream PR & toolchain migration | Official PR submission for units mod $2^n$ (`Data.ZMod.Units`), Zulip review, and full repository toolchain migration from v4.12.0 to current Mathlib | **Core** |
+| **Month 2** | Mathlib integration & challenge hardening | Upstream merge into Mathlib; hardening the 100-challenge suite to prevent deterministic tactic saturation | **Core** |
+| **Month 3** | Benchmark evaluation harness | Deployment of multi-model evaluation harness across open provers and frontier reasoning APIs | **Core** |
+| **Month 4** | AI Mathematical Reasoning Report | Public benchmark report documenting baseline performance, pass rates across difficulty tiers, and failure modes | **Core** |
+| **Month 5** | Arithmetic carry bridge & trajectory lifting | Unconditional derivation of finite-scale approximation bound (`h_finite_step`) and backward trajectory lifting in Lean 4 | **Core** |
+| **Month 6** | Spectral radius & Hausdorff dimension bound | Machine-checked transfer-matrix spectral bounds ($\|A^L\| \le C \mu^L$) and formal Hausdorff dimension upper bound | **Core / Stretch** |
 
 ---
 
@@ -255,7 +253,7 @@ The requested grant of **$45,000** covers six months of dedicated full-time exec
 
 1. **Strategic Relevance:** Bridging formal proof assistants with external mathematical computation and automated AI evaluation is one of the highest-impact areas in modern AI and formal mathematics.
 2. **De-risked Execution:** The applicant has already proved the ability to deliver working, kernel-checked code, published preprints, and reproducible artifacts independently.
-3. **High Return on Investment:** A modest $45,000 grant yields two submitted Mathlib formalizations, a public 100-challenge AI reasoning benchmark, and a foundational discrete automata library.
+3. **High Return on Investment:** A modest $45,000 grant yields an upstream Mathlib formalization, a public 100-challenge AI reasoning benchmark, and the foundational machine-checked bridges connecting discrete carry automata to fractal dimension theory.
 
 ---
 
