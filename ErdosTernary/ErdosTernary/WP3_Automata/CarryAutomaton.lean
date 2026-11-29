@@ -1021,11 +1021,11 @@ def trajectoryFromConsistentCarries (M : Multiplier) (W : ℕ) (_hW : 2 ≤ W)
     refine ⟨h_rec n, rfl, hz (n + W - 1), hd n⟩
 
 /-- 2. Compatible Carry Data to Infinite Automaton Trajectory:
-Any compatible carry sequence c(n) with c(0) = 0 and satisfying the local recurrence
-uniquely lifts to an infinite valid automaton trajectory. -/
+Any compatible carry sequence c(n) with c(0) = 0, bounded by u*, and satisfying the local recurrence
+uniquely lifts to an infinite valid automaton trajectory with matching carries at every step. -/
 theorem consistent_carries_to_trajectory (M : Multiplier) (W : ℕ) (hW : 2 ≤ W)
     (z d : ℕ → ℕ) (hz : ∀ n, z n ≤ 1) (hd : ∀ n, d n ≤ 1)
-    (c : ℕ → ℕ) (hc0 : c 0 = 0)
+    (c : ℕ → ℕ) (hc0 : c 0 = 0) (hc_le : ∀ n, c n ≤ carryBound M)
     (h_rec : ∀ n,
       let buf : ℕ → List ℕ := fun k =>
         Nat.recOn k (List.replicate (W - 1) 0) (fun m prev => prev.tail ++ [z (m + W - 1)])
@@ -1034,18 +1034,25 @@ theorem consistent_carries_to_trajectory (M : Multiplier) (W : ℕ) (hW : 2 ≤ 
       traj.state 0 = mkInitialState W ∧
       (∀ n, traj.input n = z (n + W - 1)) ∧
       (∀ n, traj.target n = d n) ∧
-      (∀ n, (traj.state n).carry = c n) := by
+      (∀ n, (traj.state n).carry = c n) ∧
+      (∀ n, (traj.state n).carry ≤ carryBound M) := by
   refine ⟨trajectoryFromConsistentCarries M W hW z d hz hd c hc0 h_rec,
     (trajectoryFromConsistentCarries M W hW z d hz hd c hc0 h_rec).init_eq,
-    fun _ => rfl, fun _ => rfl, fun _ => rfl⟩
+    fun _ => rfl, fun _ => rfl, fun _ => rfl, fun n => hc_le n⟩
+
+/-- Admissible Prefix Path-Count Bound:
+Because the canonical prefix projection maps valid state walks surjectively onto
+admissible Cantor prefixes, the number of distinct length-L admissible prefixes
+is bounded above by the total walk count in the transfer matrix. -/
+def AdmissiblePrefixCountBound (M : Multiplier) (W L : ℕ) (prefix_count : ℕ) : Prop :=
+  prefix_count ≤ totalWalkCount M.digits (carryBound M) W L
 
 /-- Full Arithmetic Representation Equivalence Specification (Core Funded Milestone WP3.1):
-Bi-directional equivalence between real Cantor multiplier membership
-$x = \sum_{j=1}^\infty 2 z_j 3^{-j} \in C(1, M)$ and infinite valid automaton trajectories:
-1. (Forward Direction): Any infinite automaton trajectory defines an input Cantor point $x \in C$
-   whose scaled product $M \cdot x$ is also a valid Cantor point with ternary digits $2 d_j$.
-2. (Reverse Direction): Any pair of binary streams $(z, d)$ representing $x \in C$ and $M \cdot x \in C$
-   admits an infinite valid automaton trajectory with matching inputs, targets, and bounded carries. -/
+Bi-directional equivalence between coherent digit convolutions and infinite automaton trajectories:
+1. (Forward Direction): Any infinite automaton trajectory defines a coherent bounded carry sequence
+   $c(n) \le u^*$ satisfying the telescoping identity with terminal carry $c(L)$ at every scale $L$.
+2. (Reverse Direction): Any coherent carry sequence satisfying the local recurrence and uniform carry bounds
+   uniquely reconstructs an infinite valid automaton trajectory. -/
 def ArithmeticRepresentationEquivalenceSpec (M : Multiplier) (W : ℕ) (_hW : W = M.digits.length) : Prop :=
   ∀ (z d : ℕ → ℕ),
     (∀ n, z n ≤ 1) ∧ (∀ n, d n ≤ 1) →
@@ -1054,20 +1061,31 @@ def ArithmeticRepresentationEquivalenceSpec (M : Multiplier) (W : ℕ) (_hW : W 
         (∀ n, traj.input n = z (n + W - 1)) ∧
         (∀ n, traj.target n = d n) ∧
         (∀ n, (traj.state n).carry ≤ carryBound M)) ↔
-     (∀ (L : ℕ),
-        ∃ (c_L : ℕ), c_L ≤ carryBound M ∧
-          evalDigits3 ((List.range L).map (fun i => dotProduct M.digits ((List.range W).map (fun j => z (i + j))))) + c_L =
-          evalDigits3 ((List.range L).map (fun i => d i)) + 3 ^ L * 0))
+     (∃ (c : ℕ → ℕ),
+        c 0 = 0 ∧
+        (∀ n, c n ≤ carryBound M) ∧
+        (∀ n,
+          let buf : ℕ → List ℕ := fun k =>
+            Nat.recOn k (List.replicate (W - 1) 0) (fun m prev => prev.tail ++ [z (m + W - 1)])
+          3 * c (n + 1) + d n = dotProduct M.digits (buf n ++ [z (n + W - 1)]) + c n) ∧
+        (∀ (L : ℕ),
+          evalDigits3 ((List.range L).map (fun i =>
+            let buf : ℕ → List ℕ := fun k =>
+              Nat.recOn k (List.replicate (W - 1) 0) (fun m prev => prev.tail ++ [z (m + W - 1)])
+            dotProduct M.digits (buf i ++ [z (i + W - 1)]))) + c L =
+          evalDigits3 ((List.range L).map d) + 3 ^ L * c 0)))
 
 /-- Formal Spectral Path-Growth Target Specification (Core Funded Milestone WP3.2):
-For the finite transfer matrix A on enumerated bounded states V = allBoundedStates u* W,
-there exists a critical spectral growth constant rho_A ≥ 0 such that for every growth rate μ > rho_A,
-there exists a positive constant C > 0 bounding length-L admissible path counts by C * μ^L:
+Asserts the existence of a critical spectral growth threshold rho_A ≥ 0 for the transfer matrix
+such that for every growth rate μ > rho_A, there exists a constant C > 0 bounding length-L walks:
 `∀ L : ℕ, totalWalkCount M.digits (carryBound M) W L ≤ C * μ^L`. -/
-def SpectralRadiusPathGrowthSpec (M : Multiplier) (W : ℕ) : Prop :=
+def SpectralGrowthTarget (M : Multiplier) (W : ℕ) : Prop :=
   ∃ (rho_A : ℝ), 0 ≤ rho_A ∧
     ∀ (mu : ℝ), rho_A < mu →
       ∃ (C : ℝ), 0 < C ∧
         ∀ (L : ℕ), (totalWalkCount M.digits (carryBound M) W L : ℝ) ≤ C * mu ^ L
+
+/-- Backward-compatible alias for the formal spectral growth target. -/
+abbrev SpectralRadiusPathGrowthSpec := SpectralGrowthTarget
 
 end WP3.CarryAutomata

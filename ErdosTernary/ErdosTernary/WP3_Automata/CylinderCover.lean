@@ -354,6 +354,34 @@ def IsAdmissibleCylinderCover (M : Multiplier) (L : ℕ) : Prop :=
   ∀ x ∈ CantorMultiplierSet M,
     ∃ w : List ℕ, AdmissiblePrefix M.digits M.width w ∧ w.length = L ∧ x ∈ realCylinderInterval w
 
+/-- Real Cantor Coding Function:
+Maps an infinite binary sequence z : ℕ → {0, 1} to a unique real point x ∈ [0, 1]
+via the canonical ternary Cantor series x = \sum_{j=0}^\infty (2 * z_j) / 3^{j+1}. -/
+def RealCodingCorrespondence (z : ℕ → ℕ) (x : ℝ) : Prop :=
+  (∀ n, z n ≤ 1) ∧
+  ∀ (L : ℕ), |x - realCylinderBase ((List.range L).map z)| ≤ (3 : ℝ) ^ (-(L : ℝ))
+
+/-- Real Arithmetic Representation Equivalence Specification (Core Funded Milestone WP3.1):
+Formalizes the exact bi-directional equivalence between real Cantor multiplier membership
+$x \in \operatorname{CantorMultiplierSet}(M)$ and the existence of an infinite automaton trajectory:
+1. (Forward Direction): For any point $x \in \operatorname{CantorMultiplierSet}(M)$ coded by stream $z$,
+   there exists an infinite valid automaton trajectory `traj` whose input stream encodes $z$
+   and whose target stream encodes the ternary digits of $(M.\text{val} : \mathbb{R}) \cdot x$.
+2. (Reverse Direction): Any infinite valid automaton trajectory produces an input stream $z$
+   and target stream $d$ whose real coded points satisfy $(M.\text{val} : \mathbb{R}) \cdot \pi(z) = \pi(d)$,
+   establishing that $\pi(z) \in \operatorname{CantorMultiplierSet}(M)$. -/
+def RealArithmeticRepresentationEquivalenceSpec (M : Multiplier) : Prop :=
+  ∀ (x : ℝ) (z : ℕ → ℕ),
+    RealCodingCorrespondence z x →
+    (x ∈ CantorMultiplierSet M ↔
+     ∃ (traj : InfiniteTrajectory M.digits M.width),
+       traj.state 0 = mkInitialState M.width ∧
+       (∀ n, traj.input n = z (n + M.width - 1)) ∧
+       (∀ n, (traj.state n).carry ≤ carryBound M) ∧
+       ∃ (d : ℕ → ℕ),
+         RealCodingCorrespondence d ((M.val : ℝ) * x) ∧
+         (∀ n, traj.target n = d n))
+
 /-- Formal Hausdorff Dimension Upper Bound Specification (Core Funded Milestone WP3.3):
 For any 3-power-free safe multiplier M with spectral growth parameter mu > 1:
 1. (Covering Property): The admissible cylinder intervals cover CantorMultiplierSet M at every scale L,
