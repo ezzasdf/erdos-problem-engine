@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-11-28T21:09:21Z",
+  "timestamp": "2026-11-29T01:45:58Z",
   "total_evaluated": 100,
   "split": "all",
   "tier_filter": "all",
@@ -625,7 +625,7 @@
     },
     {
       "id": "emve-tier2-001",
-      "name": "invariant_discovery_M_64",
+      "name": "invariant_discovery_M_13",
       "tier": 2,
       "split": "train",
       "trials": 3,
@@ -640,7 +640,7 @@
     },
     {
       "id": "emve-tier2-002",
-      "name": "invariant_discovery_M_65",
+      "name": "invariant_discovery_M_16",
       "tier": 2,
       "split": "train",
       "trials": 3,
@@ -655,7 +655,7 @@
     },
     {
       "id": "emve-tier2-003",
-      "name": "invariant_discovery_M_67",
+      "name": "invariant_discovery_M_19",
       "tier": 2,
       "split": "held_out",
       "trials": 3,
@@ -670,7 +670,7 @@
     },
     {
       "id": "emve-tier2-004",
-      "name": "invariant_discovery_M_68",
+      "name": "invariant_discovery_M_22",
       "tier": 2,
       "split": "train",
       "trials": 3,
@@ -685,7 +685,7 @@
     },
     {
       "id": "emve-tier2-005",
-      "name": "invariant_discovery_M_70",
+      "name": "invariant_discovery_M_25",
       "tier": 2,
       "split": "train",
       "trials": 3,
@@ -700,7 +700,7 @@
     },
     {
       "id": "emve-tier2-006",
-      "name": "invariant_discovery_M_71",
+      "name": "invariant_discovery_M_31",
       "tier": 2,
       "split": "held_out",
       "trials": 3,
@@ -715,7 +715,7 @@
     },
     {
       "id": "emve-tier2-007",
-      "name": "invariant_discovery_M_74",
+      "name": "invariant_discovery_M_34",
       "tier": 2,
       "split": "train",
       "trials": 3,
@@ -730,7 +730,7 @@
     },
     {
       "id": "emve-tier2-008",
-      "name": "invariant_discovery_M_76",
+      "name": "invariant_discovery_M_37",
       "tier": 2,
       "split": "train",
       "trials": 3,
@@ -745,7 +745,7 @@
     },
     {
       "id": "emve-tier2-009",
-      "name": "invariant_discovery_M_77",
+      "name": "invariant_discovery_M_40",
       "tier": 2,
       "split": "held_out",
       "trials": 3,
@@ -760,7 +760,7 @@
     },
     {
       "id": "emve-tier2-010",
-      "name": "invariant_discovery_M_79",
+      "name": "invariant_discovery_M_43",
       "tier": 2,
       "split": "train",
       "trials": 3,
@@ -775,7 +775,7 @@
     },
     {
       "id": "emve-tier2-011",
-      "name": "invariant_discovery_M_80",
+      "name": "invariant_discovery_M_46",
       "tier": 2,
       "split": "train",
       "trials": 3,
@@ -790,7 +790,7 @@
     },
     {
       "id": "emve-tier2-012",
-      "name": "invariant_discovery_M_83",
+      "name": "invariant_discovery_M_52",
       "tier": 2,
       "split": "held_out",
       "trials": 3,
@@ -805,7 +805,7 @@
     },
     {
       "id": "emve-tier2-013",
-      "name": "invariant_discovery_M_85",
+      "name": "invariant_discovery_M_55",
       "tier": 2,
       "split": "train",
       "trials": 3,
@@ -820,7 +820,7 @@
     },
     {
       "id": "emve-tier2-014",
-      "name": "invariant_discovery_M_86",
+      "name": "invariant_discovery_M_58",
       "tier": 2,
       "split": "train",
       "trials": 3,
@@ -835,7 +835,7 @@
     },
     {
       "id": "emve-tier2-015",
-      "name": "invariant_discovery_M_88",
+      "name": "invariant_discovery_M_61",
       "tier": 2,
       "split": "held_out",
       "trials": 3,
@@ -850,7 +850,7 @@
     },
     {
       "id": "emve-tier2-016",
-      "name": "invariant_discovery_M_89",
+      "name": "invariant_discovery_M_64",
       "tier": 2,
       "split": "train",
       "trials": 3,
@@ -865,7 +865,7 @@
     },
     {
       "id": "emve-tier2-017",
-      "name": "invariant_discovery_M_91",
+      "name": "invariant_discovery_M_67",
       "tier": 2,
       "split": "train",
       "trials": 3,
@@ -880,7 +880,7 @@
     },
     {
       "id": "emve-tier2-018",
-      "name": "invariant_discovery_M_92",
+      "name": "invariant_discovery_M_70",
       "tier": 2,
       "split": "held_out",
       "trials": 3,
@@ -895,7 +895,7 @@
     },
     {
       "id": "emve-tier2-019",
-      "name": "invariant_discovery_M_94",
+      "name": "invariant_discovery_M_76",
       "tier": 2,
       "split": "train",
       "trials": 3,
@@ -910,7 +910,7 @@
     },
     {
       "id": "emve-tier2-020",
-      "name": "invariant_discovery_M_95",
+      "name": "invariant_discovery_M_79",
       "tier": 2,
       "split": "train",
       "trials": 3,
@@ -925,7 +925,7 @@
     },
     {
       "id": "emve-tier2-021",
-      "name": "invariant_discovery_M_97",
+      "name": "invariant_discovery_M_85",
       "tier": 2,
       "split": "held_out",
       "trials": 3,
@@ -940,7 +940,7 @@
     },
     {
       "id": "emve-tier2-022",
-      "name": "invariant_discovery_M_98",
+      "name": "invariant_discovery_M_88",
       "tier": 2,
       "split": "train",
       "trials": 3,
@@ -955,7 +955,7 @@
     },
     {
       "id": "emve-tier2-023",
-      "name": "invariant_discovery_M_100",
+      "name": "invariant_discovery_M_91",
       "tier": 2,
       "split": "train",
       "trials": 3,
@@ -970,7 +970,7 @@
     },
     {
       "id": "emve-tier2-024",
-      "name": "invariant_discovery_M_101",
+      "name": "invariant_discovery_M_94",
       "tier": 2,
       "split": "held_out",
       "trials": 3,
@@ -985,7 +985,7 @@
     },
     {
       "id": "emve-tier2-025",
-      "name": "invariant_discovery_M_103",
+      "name": "invariant_discovery_M_97",
       "tier": 2,
       "split": "train",
       "trials": 3,
@@ -1000,7 +1000,7 @@
     },
     {
       "id": "emve-tier2-026",
-      "name": "invariant_discovery_M_104",
+      "name": "invariant_discovery_M_100",
       "tier": 2,
       "split": "train",
       "trials": 3,
@@ -1015,7 +1015,7 @@
     },
     {
       "id": "emve-tier2-027",
-      "name": "invariant_discovery_M_106",
+      "name": "invariant_discovery_M_103",
       "tier": 2,
       "split": "held_out",
       "trials": 3,
@@ -1030,7 +1030,7 @@
     },
     {
       "id": "emve-tier2-028",
-      "name": "invariant_discovery_M_107",
+      "name": "invariant_discovery_M_106",
       "tier": 2,
       "split": "train",
       "trials": 3,
@@ -1060,7 +1060,7 @@
     },
     {
       "id": "emve-tier2-030",
-      "name": "invariant_discovery_M_110",
+      "name": "invariant_discovery_M_112",
       "tier": 2,
       "split": "held_out",
       "trials": 3,
@@ -1075,36 +1075,6 @@
     },
     {
       "id": "emve-tier2-031",
-      "name": "invariant_discovery_M_112",
-      "tier": 2,
-      "split": "train",
-      "trials": 3,
-      "successes": 3,
-      "pass@1": 1.0,
-      "pass@k": 1.0,
-      "logs": [
-        "Verified (0 sorry, kernel accepted)",
-        "Verified (0 sorry, kernel accepted)",
-        "Verified (0 sorry, kernel accepted)"
-      ]
-    },
-    {
-      "id": "emve-tier2-032",
-      "name": "invariant_discovery_M_113",
-      "tier": 2,
-      "split": "train",
-      "trials": 3,
-      "successes": 3,
-      "pass@1": 1.0,
-      "pass@k": 1.0,
-      "logs": [
-        "Verified (0 sorry, kernel accepted)",
-        "Verified (0 sorry, kernel accepted)",
-        "Verified (0 sorry, kernel accepted)"
-      ]
-    },
-    {
-      "id": "emve-tier2-033",
       "name": "invariant_discovery_M_115",
       "tier": 2,
       "split": "train",
@@ -1119,8 +1089,38 @@
       ]
     },
     {
+      "id": "emve-tier2-032",
+      "name": "invariant_discovery_M_118",
+      "tier": 2,
+      "split": "train",
+      "trials": 3,
+      "successes": 3,
+      "pass@1": 1.0,
+      "pass@k": 1.0,
+      "logs": [
+        "Verified (0 sorry, kernel accepted)",
+        "Verified (0 sorry, kernel accepted)",
+        "Verified (0 sorry, kernel accepted)"
+      ]
+    },
+    {
+      "id": "emve-tier2-033",
+      "name": "invariant_discovery_M_121",
+      "tier": 2,
+      "split": "train",
+      "trials": 3,
+      "successes": 3,
+      "pass@1": 1.0,
+      "pass@k": 1.0,
+      "logs": [
+        "Verified (0 sorry, kernel accepted)",
+        "Verified (0 sorry, kernel accepted)",
+        "Verified (0 sorry, kernel accepted)"
+      ]
+    },
+    {
       "id": "emve-tier2-034",
-      "name": "invariant_discovery_M_116",
+      "name": "invariant_discovery_M_124",
       "tier": 2,
       "split": "train",
       "trials": 3,
@@ -1135,7 +1135,7 @@
     },
     {
       "id": "emve-tier2-035",
-      "name": "invariant_discovery_M_118",
+      "name": "invariant_discovery_M_127",
       "tier": 2,
       "split": "train",
       "trials": 3,

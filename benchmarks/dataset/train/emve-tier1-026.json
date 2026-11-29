@@ -15,6 +15,8 @@
   ],
   "c": 5,
   "d": 8,
+  "expected_theorem": "emve_tier1_026_verified",
+  "expected_statement": "verifyCollatzWielandt matrix witness 5 8 = true",
   "reference_proof_lean": "/-\n  EMVE Benchmark Challenge: emve-tier1-026\n  Tier 1: Collatz-Wielandt Witness Verification\n-/\n\ndef dotProduct (row : List Nat) (v : List Nat) : Nat :=\n  List.foldl (\u00b7 + \u00b7) 0 (List.zipWith (\u00b7 * \u00b7) row v)\n\ndef mulVec (matrix : List (List Nat)) (v : List Nat) : List Nat :=\n  matrix.map (fun row => dotProduct row v)\n\ndef allStrictlyPositive (v : List Nat) : Bool :=\n  v.all (fun x => decide (x > 0))\n\ndef checkInequality (c d : Nat) (Av : List Nat) (v : List Nat) : Bool :=\n  Av.length == v.length &&\n  (List.zipWith (fun avi vi => decide (c * avi <= d * vi)) Av v).all id\n\ndef verifyCollatzWielandt (matrix : List (List Nat)) (v : List Nat) (c d : Nat) : Bool :=\n  let n := v.length\n  c > 0 && d > 0 && n > 0 &&\n  matrix.length == n &&\n  matrix.all (fun row => row.length == n) &&\n  allStrictlyPositive v &&\n  checkInequality c d (mulVec matrix v) v\n\ndef matrix : List (List Nat) := [[1]]\ndef witness : List Nat := [100000]\n\ntheorem emve_tier1_026_verified :\n    verifyCollatzWielandt matrix witness 5 8 = true := by\n  rfl\n",
   "prompt": "Given the 1x1 transition matrix for M_35 and witness vector v, produce a standalone Lean 4 proof proving verifyCollatzWielandt matrix v 5 8 = true by definitional reflexivity (rfl) with zero custom axioms."
 }

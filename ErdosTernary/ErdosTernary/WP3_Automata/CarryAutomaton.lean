@@ -140,6 +140,54 @@ instance (M_digits : List ℕ) (s : State) (z_new : ℕ) (d : ℕ) (s' : State) 
   dsimp [ValidTransition]
   infer_instance
 
+/-- Buffer propagation lemma:
+Under any valid transition, if the buffer length is W - 1 (with W ≥ 2) and all buffer elements
+are binary (≤ 1), then the successor buffer length is also W - 1 and all its elements are binary. -/
+theorem validTransition_preserves_buf (M_digits : List ℕ) (s s' : State) (z_new d W : ℕ)
+    (hW : 2 ≤ W) (h_len : s.buf.length = W - 1) (hs_bin : ∀ z ∈ s.buf, z ≤ 1)
+    (htrans : ValidTransition M_digits s z_new d s') :
+    s'.buf.length = W - 1 ∧ ∀ z ∈ s'.buf, z ≤ 1 := by
+  dsimp [ValidTransition] at htrans
+  rcases htrans with ⟨_, h_buf_eq, hz_bin, _⟩
+  rw [h_buf_eq]
+  constructor
+  · rw [List.length_append, List.length_singleton, List.length_tail, h_len]
+    omega
+  · intro z hz
+    rw [List.mem_append] at hz
+    rcases hz with hz_tail | hz_new
+    · cases h_buf : s.buf with
+      | nil =>
+        rw [h_buf] at hz_tail
+        cases hz_tail
+      | cons x xs =>
+        rw [h_buf] at hz_tail
+        have h_mem : z ∈ s.buf := by
+          rw [h_buf]
+          exact List.Mem.tail x hz_tail
+        exact hs_bin z h_mem
+    · have : z = z_new := List.mem_singleton.mp hz_new
+      subst this
+      exact hz_bin
+
+/-- Convolution sum upper bound:
+For any state with binary buffer and binary incoming digit,
+the convolution sum dotProduct M.digits (s.buf ++ [z_new]) is bounded by rawSumBound M. -/
+theorem validTransition_dotProduct_le (M : Multiplier) (s : State) (z_new d : ℕ) (s' : State)
+    (hs_bin : ∀ z ∈ s.buf, z ≤ 1)
+    (htrans : ValidTransition M.digits s z_new d s') :
+    dotProduct M.digits (s.buf ++ [z_new]) ≤ rawSumBound M := by
+  dsimp [ValidTransition] at htrans
+  rcases htrans with ⟨_, _, hz_bin, _⟩
+  apply dotProduct_le_listSum
+  intro z hz
+  rw [List.mem_append] at hz
+  rcases hz with hz_buf | hz_new
+  · exact hs_bin z hz_buf
+  · have : z = z_new := List.mem_singleton.mp hz_new
+    subst this
+    exact hz_bin
+
 /-- Base-3 polynomial evaluation of digit list (most significant digit first):
 `evalDigits3 [d_0, d_1, ..., d_{N-1}] = d_0 * 3^{N-1} + ... + d_{N-1}`. -/
 def evalDigits3 : List ℕ → ℕ
@@ -221,6 +269,45 @@ inductive StateWalk (M_digits : List ℕ) : State → State → List ℕ → Lis
       (hwalk : StateWalk M_digits s_mid s_end zs ds) :
       StateWalk M_digits s_start s_end (z :: zs) (d :: ds)
 
+/-- Bounded Transition Relation:
+A transition between states in the finite state space V = [0, u^*] × {0, 1}^{W-1}
+is bounded if both the predecessor and successor states satisfy `isBoundedState`. -/
+def BoundedTransition (u_star W : ℕ) (M_digits : List ℕ) (s : State) (z_new : ℕ) (d : ℕ) (s' : State) : Prop :=
+  isBoundedState u_star W s ∧
+  ValidTransition M_digits s z_new d s' ∧
+  isBoundedState u_star W s'
+
+instance (u_star W : ℕ) (M_digits : List ℕ) (s : State) (z_new : ℕ) (d : ℕ) (s' : State) :
+    Decidable (BoundedTransition u_star W M_digits s z_new d s') := by
+  dsimp [BoundedTransition, isBoundedState]
+  infer_instance
+
+/-- An inductive sequence of bounded transitions preserving the finite state space V at every step. -/
+inductive BoundedStateWalk (u_star W : ℕ) (M_digits : List ℕ) : State → State → List ℕ → List ℕ → Prop where
+  | nil (s : State) (hs : isBoundedState u_star W s) :
+      BoundedStateWalk u_star W M_digits s s [] []
+  | cons {s_start s_mid s_end : State} {z d : ℕ} {zs ds : List ℕ}
+      (htrans : BoundedTransition u_star W M_digits s_start z d s_mid)
+      (hwalk : BoundedStateWalk u_star W M_digits s_mid s_end zs ds) :
+      BoundedStateWalk u_star W M_digits s_start s_end (z :: zs) (d :: ds)
+
+/-- Every bounded state walk projects to a valid state walk. -/
+theorem boundedStateWalk_to_stateWalk (u_star W : ℕ) (M_digits : List ℕ) {s_start s_end : State} {zs ds : List ℕ}
+    (hbw : BoundedStateWalk u_star W M_digits s_start s_end zs ds) :
+    StateWalk M_digits s_start s_end zs ds := by
+  induction hbw with
+  | nil _s _ => exact StateWalk.nil _
+  | cons htrans _ ih =>
+    exact StateWalk.cons htrans.2.1 ih
+
+/-- Every state along a bounded state walk satisfies `isBoundedState`. -/
+theorem boundedStateWalk_end_isBounded (u_star W : ℕ) (M_digits : List ℕ) {s_start s_end : State} {zs ds : List ℕ}
+    (hbw : BoundedStateWalk u_star W M_digits s_start s_end zs ds) :
+    isBoundedState u_star W s_end := by
+  induction hbw with
+  | nil _ hs => exact hs
+  | cons _ _ ih => exact ih
+
 /-- Canonical Projection Theorem:
 Every state walk in the augmented automaton projects directly to an arithmetic carry walk
 preserving step length and digit conservation. -/
@@ -256,9 +343,61 @@ theorem stateWalk_telescoping (M_digits : List ℕ) {s_start s_end : State} {zs 
 def Reachable (M_digits : List ℕ) (W : ℕ) (s : State) : Prop :=
   ∃ (zs ds : List ℕ), StateWalk M_digits (mkInitialState W) s zs ds
 
-/-- Prefix admissibility: A length-$L$ binary word is admissible if it labels
-a valid state walk starting from $S_0$. -/
+/-- Full input sequence associated with an automaton walk:
+Concatenation of the initial buffer lookahead digits with the incoming stream `zs`.
+For initial state S_0, the first W - 1 digits are the mandatory initial zeroes. -/
+def fullInputSequence (s : State) (zs : List ℕ) : List ℕ :=
+  s.buf ++ zs
+
+/-- Canonical Prefix Projection:
+Extracts the first L Cantor digits from the full input sequence:
+$$\pi_L(S_0, zs) = (S_0.\text{buf} ++ zs).\text{take } L.$$
+This explicitly maps the walk's consumed lookahead stream to the actual Cantor prefix. -/
+def projectPrefix (s : State) (zs : List ℕ) (L : ℕ) : List ℕ :=
+  (fullInputSequence s zs).take L
+
+/-- Length theorem for prefix projection:
+When the total length (buf.length + zs.length) is at least L, the projected prefix has length exactly L. -/
+theorem projectPrefix_length (s : State) (zs : List ℕ) (L : ℕ)
+    (hL : L ≤ s.buf.length + zs.length) :
+    (projectPrefix s zs L).length = L := by
+  dsimp [projectPrefix, fullInputSequence]
+  rw [List.length_take]
+  rw [List.length_append]
+  omega
+
+/-- Binary indicator preservation under prefix projection:
+If all buffer digits and incoming lookahead digits are binary (≤ 1),
+then every digit in the projected prefix is binary. -/
+theorem projectPrefix_all_le_one (s : State) (zs : List ℕ) (L : ℕ)
+    (hs_bin : ∀ z ∈ s.buf, z ≤ 1) (hzs_bin : ∀ z ∈ zs, z ≤ 1) :
+    ∀ z ∈ projectPrefix s zs L, z ≤ 1 := by
+  intro z hz
+  dsimp [projectPrefix, fullInputSequence] at hz
+  have h_mem := List.mem_of_mem_take hz
+  rw [List.mem_append] at h_mem
+  rcases h_mem with h1 | h2
+  · exact hs_bin z h1
+  · exact hzs_bin z h2
+
+/-- Mandatory initial zeroes of canonical Cantor prefixes:
+For walks starting at mkInitialState W with L ≥ W - 1, the first W - 1 digits of the prefix are 0. -/
+theorem projectPrefix_initial_zeroes (W L : ℕ) (zs : List ℕ) (hL : W - 1 ≤ L) :
+    (projectPrefix (mkInitialState W) zs L).take (W - 1) = List.replicate (W - 1) 0 := by
+  dsimp [projectPrefix, fullInputSequence, mkInitialState]
+  rw [List.take_take]
+  have : min (W - 1) L = W - 1 := by omega
+  rw [this]
+  exact List.take_left' (by rw [List.length_replicate])
+
+/-- Admissible Cantor Prefix:
+A binary word w of length L is an admissible Cantor prefix if there exists a valid state walk
+from the canonical initial state S_0 such that w equals the canonical projection
+`projectPrefix (mkInitialState W) zs w.length`. -/
 def AdmissiblePrefix (M_digits : List ℕ) (W : ℕ) (w : List ℕ) : Prop :=
-  ∃ (s_end : State) (ds : List ℕ), StateWalk M_digits (mkInitialState W) s_end w ds
+  ∃ (s_end : State) (zs ds : List ℕ),
+    StateWalk M_digits (mkInitialState W) s_end zs ds ∧
+    zs.length = w.length ∧
+    w = projectPrefix (mkInitialState W) zs w.length
 
 end WP3.CarryAutomata

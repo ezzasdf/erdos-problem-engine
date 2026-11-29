@@ -10,6 +10,10 @@
     "p1": 3,
     "p2": 6
   },
+  "preamble": "",
+  "theorem_args": "",
+  "expected_theorem": "emve_tier3_004_order",
+  "expected_statement": "(3 : Nat) ^ (2 ^ (6 - 2)) % (2 ^ 6) = 1",
   "reference_proof_lean": "theorem emve_tier3_004_order : (3 : Nat) ^ (2 ^ (6 - 2)) % (2 ^ 6) = 1 := by\n  rfl\n",
   "prompt": "In Lean 4, prove that 3^(2^(6-2)) % (2^6) = 1 with zero sorry and zero custom axioms."
 }

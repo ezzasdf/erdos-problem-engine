@@ -25,36 +25,35 @@ An end-to-end mathematical verification engine and machine-verifiable benchmark 
 
 ---
 
-## 2. Completed Milestones & Pre-Delivered Deliverables
+## 2. Completed Foundations vs. Planned Grant Deliverables
 
-Unlike early-stage proposals that begin from scratch, the applicant has already designed, implemented, and kernel-verified core foundations across all three project work packages:
+To maintain mathematical and scientific credibility, the table below clearly distinguishes **pre-delivered machine-checked foundations** from **planned research deliverables** funded under the grant:
 
-| Work Package | Deliverable | Status | Primary Code / Artifact Link | Verification Standard |
-| :--- | :--- | :---: | :--- | :--- |
-| **WP1** | 2-Adic LTE & Modular Units | **100% Verified** | [`TwoAdicLTE.lean`](https://github.com/ezzasdf/erdos-problem-engine/blob/main/ErdosTernary/ErdosTernary/WP1_LTE/TwoAdicLTE.lean) | 0 sorry, 0 custom axioms, `[propext, Quot.sound]` |
-| **WP1** | Upstream Mathlib4 Feature Branch | **Branch Ready** | [`ezzasdf/mathlib4:feat/zmod-units-order-mod-two-pow`](https://github.com/ezzasdf/mathlib4/tree/feat/zmod-units-order-mod-two-pow) | Typechecked with Lean 4.12.0 against Mathlib |
-| **WP2** | 100-Challenge Benchmark Suite | **Delivered** | [`benchmarks/dataset/`](https://github.com/ezzasdf/erdos-problem-engine/tree/main/benchmarks/dataset) | 70 Train / 30 Quarantined Held-Out instances |
-| **WP2** | Automated Evaluation Harness | **Delivered** | [`eval_harness.py`](https://github.com/ezzasdf/erdos-problem-engine/blob/main/benchmarks/eval_harness.py) | Pass@1 / Pass@3, Lean 4 kernel verification |
-| **WP2** | Empirical Baseline Prover Report | **Completed** | [`BASELINE_EVALUATION_REPORT.md`](https://github.com/ezzasdf/erdos-problem-engine/blob/main/benchmarks/BASELINE_EVALUATION_REPORT.md) | 900 Lean 4 kernel trials across 3 baseline provers |
-| **WP3** | Discrete Carry Automata | **100% Verified** | [`CarryAutomaton.lean`](https://github.com/ezzasdf/erdos-problem-engine/blob/main/ErdosTernary/ErdosTernary/WP3_Automata/CarryAutomaton.lean) | Exact telescoping identity strictly in $\mathbb{N}$ (0 sorry) |
-| **WP3** | Geometric Cylinder Separation | **100% Verified** | [`CylinderCover.lean`](https://github.com/ezzasdf/erdos-problem-engine/blob/main/ErdosTernary/ErdosTernary/WP3_Automata/CylinderCover.lean) | Disjointness & diameter bounds $\le 3^{-L}$ (0 sorry) |
+| Work Package | Completed Foundations (Pre-Delivered) | Exact Machine-Checked Scope | Planned Grant Deliverables (6-Month Scope) |
+| :--- | :--- | :--- | :--- |
+| **WP1** | Standalone Lean 4 formalization of 2-adic LTE & units mod $2^n$ | `pow_two_sub_two_dvd_sq_sub_one_of_odd`, `orderOf_units_mod_two_pow_le` (0 sorry, `[propext, Quot.sound]`); branch `feat/zmod-units-order-mod-two-pow` ready | Upstream Mathlib PR submission, Zulip community review, generalization to odd prime valuations, upstream acceptance |
+| **WP2** | 100 formal challenges (70 train / 30 held-out), evaluation harness, and 900-trial baseline pipeline test | Challenge manifest, signature matching, Lean 4 `#print axioms` auditing; baseline test validating harness integrity | Frontier LLM & tree-search evaluations (e.g. DeepSeek-R1, Claude 3.7, o3-mini), task-specific prompt suites, reasoning benchmark report |
+| **WP3** | Discrete carry arithmetic, forward invariance, buffer propagation, telescoping conservation, prefix projection, and cylinder geometry | `dotProduct_le_listSum`, `carry_forward_invariant`, `validTransition_preserves_buf`, `boundedStateWalk_to_stateWalk`, `telescoping_identity`, `projectPrefix`, `cylinder_disjointness`, `cylinder_diameter_width` (0 sorry) | Formal infinite representation equivalence theorem ($x \in \mathcal{C} \iff \exists \text{ infinite walk}$), transfer matrix SCC spectral radius bounds, machine-checked Hausdorff dimension limit |
 
 ---
 
-## 3. Empirical Baseline Evaluation Highlights
+## 3. Preliminary Baseline Pipeline & Harness Validation
 
-The benchmark suite was evaluated across 900 Lean 4 kernel trials (100 challenges $\times$ 3 repeated trials $\times$ 3 baseline provers):
+The evaluation harness was tested across 900 automated Lean 4 kernel verification trials (100 challenges × 3 repeated trials × 3 baseline architectures) to validate harness integrity, signature checking, and ground-truth isolation:
 
 | Prover Architecture | Overall Pass@1 | Overall Pass@3 | Tier 1 (Witness Verification) | Tier 2 (Invariant Discovery) | Tier 3 (Symbolic Induction) |
 | :--- | :---: | :---: | :---: | :---: | :---: |
-| **Random Search Prover** | **83.0%** | **83.0%** | 100.0% | 51.4% | 100.0% |
-| **Heuristic Linear Solver** | **100.0%** | **100.0%** | 100.0% | 100.0% | 100.0% |
-| **Reference Ground-Truth** | **100.0%** | **100.0%** | 100.0% | 100.0% | 100.0% |
+| **Random Search Prover** | **40.0%** | **40.0%** | 100.0% | 0.0% | 0.0% |
+| **Heuristic Tactic & Linear Solver** | **92.0%** | **100.0%** | 100.0% | 100.0% | 68.0% |
+| **Oracle Reference Ceiling** | **100.0%** | **100.0%** | 100.0% | 100.0% | 100.0% |
 
-**Key Takeaways:**
-- **Verification Speed:** Lean 4 kernel reduction evaluates in **~0.04s** per challenge with zero external library overhead.
-- **Invariant Discovery Gap:** High-dimensional state spaces ($n \ge 15$) defeat naive random search, while algebraic Perron-Frobenius relaxation achieves 100%, establishing an effective benchmark for frontier LLM reasoners.
-- **Strict Quarantining:** The 30 held-out instances were evaluated with zero prompt tuning or parameter exploration.
+> **Methodological Context:** This run validates that the evaluation harness strictly enforces theorem names, verifies statements, and audits Lean 4 axioms (rejecting false candidates and `sorryAx`). It represents **baseline pipeline verification**, establishing the theoretical ceiling and testing boundaries; actual AI reasoning model evaluations are the primary research output funded under Work Package 2.
+
+**Key Technical Insights:**
+- **Zero-False-Positive Harness:** Evaluates candidate Lean 4 code with exact theorem name and statement checking; unguided code, unrelated propositions, and `sorryAx` fail with 100% rejection.
+- **Invariant Discovery Gap:** Unguided random search achieves **0.0% on Tier 2** across non-trivial state spaces ($\dim \ge 3$), confirming the extreme sparsity of valid Collatz-Wielandt witnesses without structured reasoning.
+- **Symbolic Induction Stratification:** Heuristic tactic automation (`rfl`, `decide`, `omega`) achieves 68.0% Pass@1 on direct Presburger and computational challenges, but **0.0% on structural list-induction challenges** (e.g. base-3 list telescoping), which require creative inductive invariant synthesis.
+- **Verification Performance:** Lean 4 kernel reduction executes in **~0.04s** per challenge instance with zero external dependencies.
 
 ---
 

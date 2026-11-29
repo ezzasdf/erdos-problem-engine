@@ -10,6 +10,10 @@
     "p1": 7,
     "p2": 3
   },
+  "preamble": "",
+  "theorem_args": "",
+  "expected_theorem": "emve_tier3_008_order",
+  "expected_statement": "(7 : Nat) ^ (2 ^ (3 - 2)) % (2 ^ 3) = 1",
   "reference_proof_lean": "theorem emve_tier3_008_order : (7 : Nat) ^ (2 ^ (3 - 2)) % (2 ^ 3) = 1 := by\n  rfl\n",
   "prompt": "In Lean 4, prove that 7^(2^(3-2)) % (2^3) = 1 with zero sorry and zero custom axioms."
 }

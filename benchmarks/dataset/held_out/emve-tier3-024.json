@@ -10,6 +10,10 @@
     "p1": 5,
     "p2": 2
   },
+  "preamble": "",
+  "theorem_args": "",
+  "expected_theorem": "emve_tier3_024_sq_mod",
+  "expected_statement": "(1 + 2 * 2^5)^2 % (2^6) = 1",
   "reference_proof_lean": "theorem emve_tier3_024_sq_mod :\n    (1 + 2 * 2^5)^2 % (2^6) = 1 := by\n  rfl\n",
   "prompt": "In Lean 4, prove that (1 + 2 * 2^5)^2 % (2^6) = 1."
 }

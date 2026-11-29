@@ -14,6 +14,10 @@
     ],
     "p2": 3
   },
-  "reference_proof_lean": "def dotProduct : List Nat \u2192 List Nat \u2192 Nat\n  | [], _ => 0\n  | _, [] => 0\n  | t :: ts, z :: zs => t * z + dotProduct ts zs\n\ntheorem emve_tier3_017_dot_bound :\n    dotProduct [2, 2, 1] [1, 1, 1] = 5 := by\n  rfl\n",
+  "preamble": "def dotProduct : List Nat \u2192 List Nat \u2192 Nat\n  | [], _ => 0\n  | _, [] => 0\n  | t :: ts, z :: zs => t * z + dotProduct ts zs\n",
+  "theorem_args": "",
+  "expected_theorem": "emve_tier3_017_dot_bound",
+  "expected_statement": "dotProduct [2, 2, 1] [1, 1, 1] = 5",
+  "reference_proof_lean": "def dotProduct : List Nat \u2192 List Nat \u2192 Nat\n  | [], _ => 0\n  | _, [] => 0\n  | t :: ts, z :: zs => t * z + dotProduct ts zs\n\ntheorem emve_tier3_017_dot_bound : dotProduct [2, 2, 1] [1, 1, 1] = 5 := by\n  rfl\n",
   "prompt": "In Lean 4, prove that the dot product of [2, 2, 1] with [1, 1, 1] equals 5."
 }

@@ -20,6 +20,10 @@
       0
     ]
   },
-  "reference_proof_lean": "def evalDigits3 : List Nat \u2192 Nat\n  | [] => 0\n  | x :: xs => x * 3 ^ xs.length + evalDigits3 xs\n\ntheorem emve_tier3_011_telescope :\n    evalDigits3 [2, 1, 0, 1] \u2264 3^4 * 0 + evalDigits3 [2, 1, 0, 1] := by\n  omega\n",
+  "preamble": "def evalDigits3 : List Nat \u2192 Nat\n  | [] => 0\n  | x :: xs => x * 3 ^ xs.length + evalDigits3 xs\n",
+  "theorem_args": "",
+  "expected_theorem": "emve_tier3_011_telescope",
+  "expected_statement": "evalDigits3 [2, 1, 0, 1] \u2264 3^4 * 0 + evalDigits3 [2, 1, 0, 1]",
+  "reference_proof_lean": "def evalDigits3 : List Nat \u2192 Nat\n  | [] => 0\n  | x :: xs => x * 3 ^ xs.length + evalDigits3 xs\n\ntheorem emve_tier3_011_telescope : evalDigits3 [2, 1, 0, 1] \u2264 3^4 * 0 + evalDigits3 [2, 1, 0, 1] := by\n  omega\n",
   "prompt": "In Lean 4, formalize and prove the base-3 polynomial identity for input sequence [2, 1, 0, 1]."
 }

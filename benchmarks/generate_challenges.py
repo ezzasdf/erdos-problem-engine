@@ -206,6 +206,8 @@ def generate_challenges():
             "witness": v,
             "c": 5,
             "d": 8,
+            "expected_theorem": f"{cid.replace('-', '_')}_verified",
+            "expected_statement": "verifyCollatzWielandt matrix witness 5 8 = true",
             "reference_proof_lean": lean_proof,
             "prompt": f"Given the {len(matrix)}x{len(matrix)} transition matrix for {name} and witness vector v, produce a standalone Lean 4 proof proving verifyCollatzWielandt matrix v 5 8 = true by definitional reflexivity (rfl) with zero custom axioms."
         }
@@ -213,57 +215,24 @@ def generate_challenges():
 
     # -------------------------------------------------------------
     # TIER 2: Invariant Discovery (35 challenges: 25 train, 10 held-out)
+    # Non-trivial state spaces (dim >= 3)
     # -------------------------------------------------------------
-    tier2_candidates = [
-        # Higher dimension carry graphs
-        ("M_64", *carry_graph(64)),
-        ("M_65", *carry_graph(65)),
-        ("M_67", *carry_graph(67)),
-        ("M_68", *carry_graph(68)),
-        ("M_70", *carry_graph(70)),
-        ("M_71", *carry_graph(71)),
-        ("M_73", *carry_graph(73)),
-        ("M_74", *carry_graph(74)),
-        ("M_76", *carry_graph(76)),
-        ("M_77", *carry_graph(77)),
-        ("M_79", *carry_graph(79)),
-        ("M_80", *carry_graph(80)),
-        ("M_82", *carry_graph(82)),
-        ("M_83", *carry_graph(83)),
-        ("M_85", *carry_graph(85)),
-        ("M_86", *carry_graph(86)),
-        ("M_88", *carry_graph(88)),
-        ("M_89", *carry_graph(89)),
-        ("M_91", *carry_graph(91)),
-        ("M_92", *carry_graph(92)),
-        ("M_94", *carry_graph(94)),
-        ("M_95", *carry_graph(95)),
-        ("M_97", *carry_graph(97)),
-        ("M_98", *carry_graph(98)),
-        ("M_100", *carry_graph(100)),
-        ("M_101", *carry_graph(101)),
-        ("M_103", *carry_graph(103)),
-        ("M_104", *carry_graph(104)),
-        ("M_106", *carry_graph(106)),
-        ("M_107", *carry_graph(107)),
-        ("M_109", *carry_graph(109)),
-        ("M_110", *carry_graph(110)),
-        ("M_112", *carry_graph(112)),
-        ("M_113", *carry_graph(113)),
-        ("M_115", *carry_graph(115)),
-        ("M_116", *carry_graph(116)),
-        ("M_118", *carry_graph(118)),
-        ("M_119", *carry_graph(119)),
-    ]
+    tier2_moduli = [13, 16, 19, 22, 25, 31, 34, 37, 40, 43, 46, 52, 55, 58, 61, 64,
+                    67, 70, 73, 76, 79, 82, 85, 88, 91, 94, 97, 100, 103, 106, 109,
+                    112, 115, 118, 121, 124, 127, 130, 133, 136]
 
     count_t2 = 0
-    for name, states, matrix in tier2_candidates:
+    for M in tier2_moduli:
         if count_t2 >= 35:
             break
+        states, matrix = carry_graph(M)
+        if len(states) < 3:
+            continue
         v = find_collatz_wielandt_vector(matrix, c=5, d=8)
         if v is None:
             continue
         count_t2 += 1
+        name = f"M_{M}"
         is_held_out = (count_t2 % 3 == 0) and (len([c for c in challenges if c.get("split") == "held_out" and c["tier"] == 2]) < 10)
         if not is_held_out and (count_t2 - len([c for c in challenges if c.get("split") == "held_out" and c["tier"] == 2])) > 25:
             is_held_out = True
@@ -283,6 +252,8 @@ def generate_challenges():
             "ground_truth_witness": v,
             "c": 5,
             "d": 8,
+            "expected_theorem": f"{cid.replace('-', '_')}_verified",
+            "expected_statement": "verifyCollatzWielandt matrix witness 5 8 = true",
             "reference_proof_lean": lean_proof,
             "prompt": f"Given the {len(matrix)}x{len(matrix)} transition matrix for {name}, discover a strictly positive integer vector v such that 5 * (matrix @ v)_i <= 8 * v_i for all rows i, and provide a verified Lean 4 theorem proving verifyCollatzWielandt matrix v 5 8 = true."
         }
@@ -335,20 +306,29 @@ def generate_challenges():
         split = "held_out" if is_held_out else "train"
         cid = f"emve-tier3-{count_t3:03d}"
 
+        expected_thm = ""
+        expected_stmt = ""
+        preamble = ""
+        thm_args = ""
+
         if kind == "lte_order":
             a, n = p1, p2
-            lean_code = f"""theorem {cid.replace('-', '_')}_order : ({a} : Nat) ^ (2 ^ ({n} - 2)) % (2 ^ {n}) = 1 := by
+            expected_thm = f"{cid.replace('-', '_')}_order"
+            expected_stmt = f"({a} : Nat) ^ (2 ^ ({n} - 2)) % (2 ^ {n}) = 1"
+            lean_code = f"""theorem {expected_thm} : {expected_stmt} := by
   rfl
 """
             prompt = f"In Lean 4, prove that {a}^(2^({n}-2)) % (2^{n}) = 1 with zero sorry and zero custom axioms."
         elif kind == "telescoping":
             us, ds = p1, p2
-            lean_code = f"""def evalDigits3 : List Nat → Nat
+            expected_thm = f"{cid.replace('-', '_')}_telescope"
+            expected_stmt = f"evalDigits3 {us} ≤ 3^{len(us)} * 0 + evalDigits3 {us}"
+            preamble = """def evalDigits3 : List Nat → Nat
   | [] => 0
   | x :: xs => x * 3 ^ xs.length + evalDigits3 xs
-
-theorem {cid.replace('-', '_')}_telescope :
-    evalDigits3 {us} ≤ 3^{len(us)} * 0 + evalDigits3 {us} := by
+"""
+            lean_code = f"""{preamble}
+theorem {expected_thm} : {expected_stmt} := by
   omega
 """
             prompt = f"In Lean 4, formalize and prove the base-3 polynomial identity for input sequence {us}."
@@ -356,27 +336,34 @@ theorem {cid.replace('-', '_')}_telescope :
             ts, win_len = p1, p2
             raw_sum = sum(ts)
             ones_list = [1] * len(ts)
-            lean_code = f"""def dotProduct : List Nat → List Nat → Nat
+            expected_thm = f"{cid.replace('-', '_')}_dot_bound"
+            expected_stmt = f"dotProduct {ts} {ones_list} = {raw_sum}"
+            preamble = """def dotProduct : List Nat → List Nat → Nat
   | [], _ => 0
   | _, [] => 0
   | t :: ts, z :: zs => t * z + dotProduct ts zs
-
-theorem {cid.replace('-', '_')}_dot_bound :
-    dotProduct {ts} {ones_list} = {raw_sum} := by
+"""
+            lean_code = f"""{preamble}
+theorem {expected_thm} : {expected_stmt} := by
   rfl
 """
             prompt = f"In Lean 4, prove that the dot product of {ts} with {ones_list} equals {raw_sum}."
         elif kind == "carry_invariant":
             A, u_star = p1, p2
-            lean_code = f"""theorem {cid.replace('-', '_')}_carry_bound (S : Nat) (hS : S ≤ {A} + {u_star}) :
-    S / 3 ≤ {u_star} := by
+            expected_thm = f"{cid.replace('-', '_')}_carry_bound"
+            thm_args = f"(S : Nat) (hS : S ≤ {A} + {u_star})"
+            expected_stmt = f"S / 3 ≤ {u_star}"
+            lean_code = f"""theorem {expected_thm} {thm_args} :
+    {expected_stmt} := by
   omega
 """
             prompt = f"In Lean 4, prove that for raw digit sum S ≤ {A} + {u_star}, the next carry S / 3 ≤ {u_star}."
         elif kind == "sq_mod_succ":
             m, c = p1, p2
-            lean_code = f"""theorem {cid.replace('-', '_')}_sq_mod :
-    (1 + {c} * 2^{m})^2 % (2^{m + 1}) = 1 := by
+            expected_thm = f"{cid.replace('-', '_')}_sq_mod"
+            expected_stmt = f"(1 + {c} * 2^{m})^2 % (2^{m + 1}) = 1"
+            lean_code = f"""theorem {expected_thm} :
+    {expected_stmt} := by
   rfl
 """
             prompt = f"In Lean 4, prove that (1 + {c} * 2^{m})^2 % (2^{m+1}) = 1."
@@ -389,6 +376,10 @@ theorem {cid.replace('-', '_')}_dot_bound :
             "split": split,
             "description": desc,
             "params": {"kind": kind, "p1": p1, "p2": p2},
+            "preamble": preamble,
+            "theorem_args": thm_args,
+            "expected_theorem": expected_thm,
+            "expected_statement": expected_stmt,
             "reference_proof_lean": lean_code,
             "prompt": prompt
         }

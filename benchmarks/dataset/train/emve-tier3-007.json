@@ -10,6 +10,10 @@
     "p1": 5,
     "p2": 5
   },
+  "preamble": "",
+  "theorem_args": "",
+  "expected_theorem": "emve_tier3_007_order",
+  "expected_statement": "(5 : Nat) ^ (2 ^ (5 - 2)) % (2 ^ 5) = 1",
   "reference_proof_lean": "theorem emve_tier3_007_order : (5 : Nat) ^ (2 ^ (5 - 2)) % (2 ^ 5) = 1 := by\n  rfl\n",
   "prompt": "In Lean 4, prove that 5^(2^(5-2)) % (2^5) = 1 with zero sorry and zero custom axioms."
 }

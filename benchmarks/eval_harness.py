@@ -41,8 +41,18 @@ def check_lean4_environment():
     return lean_cmd, lake_cmd
 
 
-def evaluate_lean4_code(lean_code, theorem_name=None, lean_cmd="lean", lake_cmd="lake", timeout_sec=20):
+def evaluate_lean4_code(lean_code, theorem_name=None, expected_statement=None, lean_cmd="lean", lake_cmd="lake", timeout_sec=20):
     """Run Lean 4 on candidate code and audit axioms."""
+    if theorem_name:
+        if f"theorem {theorem_name}" not in lean_code and f"def {theorem_name}" not in lean_code:
+            return False, f"Candidate code missing expected declaration: {theorem_name}", None, 0.0
+
+    if expected_statement:
+        norm_stmt = "".join(expected_statement.split())
+        norm_code = "".join(lean_code.split())
+        if norm_stmt not in norm_code:
+            return False, f"Candidate code does not prove expected statement: {expected_statement}", None, 0.0
+
     with tempfile.TemporaryDirectory() as tmpdir:
         test_file = Path(tmpdir) / "TestChallenge.lean"
         content = lean_code
@@ -200,6 +210,10 @@ def run_benchmark(dataset_dir, split="all", tier="all", trials=1, predictions_fi
             log_msg = ""
             elapsed = 0.0
 
+            # Extract expected declaration and statement
+            expected_thm = challenge.get("expected_theorem") or f"{cid.replace('-', '_')}_verified"
+            expected_stmt = challenge.get("expected_statement")
+
             if c_tier in (1, 2) and candidate.get("witness"):
                 # Python integer audit
                 m = challenge["matrix"]
@@ -210,11 +224,11 @@ def run_benchmark(dataset_dir, split="all", tier="all", trials=1, predictions_fi
                     log_msg = f"Witness verification failed: {py_msg}"
                 else:
                     # Lean 4 kernel verification
-                    thm_name = f"{cid.replace('-', '_')}_verified"
                     lean_code = candidate.get("lean_code")
                     if lean_code and lean_cmd:
                         lean_ok, lean_msg, axioms, elapsed = evaluate_lean4_code(
-                            lean_code, thm_name, lean_cmd=lean_cmd, lake_cmd=lake_cmd
+                            lean_code, theorem_name=expected_thm, expected_statement=expected_stmt,
+                            lean_cmd=lean_cmd, lake_cmd=lake_cmd
                         )
                         is_valid = lean_ok
                         log_msg = lean_msg
@@ -226,7 +240,8 @@ def run_benchmark(dataset_dir, split="all", tier="all", trials=1, predictions_fi
                 lean_code = candidate.get("lean_code")
                 if lean_code and lean_cmd:
                     lean_ok, lean_msg, axioms, elapsed = evaluate_lean4_code(
-                        lean_code, lean_cmd=lean_cmd, lake_cmd=lake_cmd
+                        lean_code, theorem_name=expected_thm, expected_statement=expected_stmt,
+                        lean_cmd=lean_cmd, lake_cmd=lake_cmd
                     )
                     is_valid = lean_ok
                     log_msg = lean_msg
