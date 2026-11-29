@@ -270,22 +270,26 @@ theorem validTransition_preserves_isBoundedState (M : Multiplier) (W : ℕ) (hW 
   have h_bound : 3 * s'.carry ≤ rawSumBound M + s.carry := by omega
   exact carry_bound_step (rawSumBound M) (carryBound M) s'.carry s.carry rfl hs_carry h_bound
 
-/-- Base-3 polynomial evaluation of digit list (most significant digit first):
-`evalDigits3 [d_0, d_1, ..., d_{N-1}] = d_0 * 3^{N-1} + ... + d_{N-1}`. -/
-def evalDigits3 : List ℕ → ℕ
-  | [] => 0
-  | x :: xs => x * 3 ^ xs.length + evalDigits3 xs
-
-/-- Evaluated natural integer value of a base-3 discrete multiplier:
-`Multiplier.val M = evalDigits3 M.digits`. -/
-def Multiplier.val (M : Multiplier) : ℕ :=
-  evalDigits3 M.digits
-
 /-- Little-endian base-3 polynomial evaluation of digit list:
 `evalPoly3 [d_0, d_1, ..., d_{N-1}] = d_0 * 3^0 + d_1 * 3^1 + ... + d_{N-1} * 3^{N-1}`. -/
 def evalPoly3 : List ℕ → ℕ
   | [] => 0
   | x :: xs => x + 3 * evalPoly3 xs
+
+/-- Big-endian base-3 polynomial evaluation of digit list (most significant digit first):
+`evalDigits3 [d_0, d_1, ..., d_{N-1}] = d_0 * 3^{N-1} + ... + d_{N-1}`. -/
+def evalDigits3 : List ℕ → ℕ
+  | [] => 0
+  | x :: xs => x * 3 ^ xs.length + evalDigits3 xs
+
+/-- Evaluated natural integer value of a base-3 discrete multiplier (little-endian coefficient order):
+`Multiplier.val M = evalPoly3 M.digits = \sum_{k=0}^{W-1} t_k 3^k`.
+Using the little-endian convention, M.digits = [t_0, t_1, ..., t_{W-1}] where t_k is the coefficient
+of 3^k. This exactly matches the convolution in `dotProduct M.digits window`, where t_k scales the
+lookahead digit z(n+k), ensuring that the unreduced real series satisfies:
+$$\sum_{n=0}^\infty u_n 3^{-(n+1)} = (\sum_{k=0}^{W-1} t_k 3^k) \cdot (\sum_{m=0}^\infty z_m 3^{-(m+1)}) = M.\text{val} \cdot x.$$ -/
+def Multiplier.val (M : Multiplier) : ℕ :=
+  evalPoly3 M.digits
 
 theorem evalPoly3_append (xs : List ℕ) (x : ℕ) :
     evalPoly3 (xs ++ [x]) = evalPoly3 xs + x * 3 ^ xs.length := by
@@ -596,7 +600,57 @@ theorem projectPrefix_initial_zeroes (W L : ℕ) (zs : List ℕ) (hL : W - 1 ≤
   rw [this]
   exact List.take_left' (by rw [List.length_replicate])
 
-/-- Admissible Cantor Prefix:
+/-- Concatenation of mapped range lists:
+Mapping f over range A and (fun n => f (n + A)) over range B concatenates to range (A + B). -/
+theorem list_range_append_map {α : Type} (f : ℕ → α) (A B : ℕ) :
+    (List.range A).map f ++ (List.range B).map (fun n => f (n + A)) =
+    (List.range (A + B)).map f := by
+  induction B with
+  | zero => simp
+  | succ B ih =>
+    rw [List.range_succ, List.map_append]
+    rw [← List.append_assoc, ih]
+    have h_add : A + (B + 1) = (A + B) + 1 := by omega
+    have h_comm : B + A = A + B := by omega
+    rw [h_add, List.range_succ, List.map_append]
+    dsimp
+    rw [h_comm]
+
+/-- Taking the first L elements from concatenated stream range maps produces range L. -/
+theorem list_range_append_take {α : Type} (f : ℕ → α) (A B : ℕ) (L : ℕ) (hL : L ≤ A + B) :
+    ((List.range A).map f ++ (List.range B).map (fun n => f (n + A))).take L =
+    (List.range L).map f := by
+  rw [list_range_append_map]
+  rw [← List.map_take]
+  rw [List.take_range]
+  rw [min_eq_left hL]
+
+/-- Stream-Admissible Cantor Prefix:
+A binary word w of length L is a stream-admissible Cantor prefix if:
+1. Every digit in w is binary (`∀ z ∈ w, z ≤ 1`),
+2. There exists a binary initial lookahead buffer `init_buf` of length W - 1, a final state s_end,
+   and valid walk input and target streams zs, ds such that:
+   - StateWalk M_digits ⟨0, init_buf⟩ s_end zs ds,
+   - w = (init_buf ++ zs).take w.length.
+Unlike zero-buffered prefixes, stream-admissible prefixes support arbitrary binary initial lookahead,
+connecting directly to the real coding sequence π(z) = \sum z_j 3^{-(j+1)}. -/
+def StreamAdmissiblePrefix (M_digits : List ℕ) (W : ℕ) (w : List ℕ) : Prop :=
+  (∀ z ∈ w, z ≤ 1) ∧
+  ∃ (init_buf : List ℕ) (s_end : State) (zs ds : List ℕ),
+    init_buf.length = W - 1 ∧ (∀ z ∈ init_buf, z ≤ 1) ∧
+    StateWalk M_digits ⟨0, init_buf⟩ s_end zs ds ∧
+    w = (init_buf ++ zs).take w.length
+
+/-- Extraction of a finite state walk from any stream-admissible prefix. -/
+theorem streamAdmissiblePrefix_to_stateWalk (M_digits : List ℕ) (W : ℕ) (w : List ℕ)
+    (hadm : StreamAdmissiblePrefix M_digits W w) :
+    ∃ (init_buf : List ℕ) (s_end : State) (zs ds : List ℕ),
+      init_buf.length = W - 1 ∧ (∀ z ∈ init_buf, z ≤ 1) ∧
+      StateWalk M_digits ⟨0, init_buf⟩ s_end zs ds ∧
+      w = (init_buf ++ zs).take w.length :=
+  hadm.2
+
+/-- Admissible Cantor Prefix (Canonical Zero-Lookahead):
 A binary word w of length L is an admissible Cantor prefix if:
 1. Every digit in w is binary (`z ≤ 1`),
 2. There exists a valid state walk from the canonical initial state S_0
@@ -818,6 +872,63 @@ theorem infinite_representation_theorem (M_digits : List ℕ) (W : ℕ)
     omega
   · exact stateWalk_inputs_binary M_digits hsw
 
+/-- Finite prefix walk extraction for stream trajectories:
+The first N steps of a StreamTrajectory form a valid finite StateWalk of length N
+starting at mkStreamInitialState W z. -/
+theorem streamTrajectory_to_stateWalk (M_digits : List ℕ) (W : ℕ) (z : ℕ → ℕ)
+    (traj : StreamTrajectory M_digits W z) (N : ℕ) :
+    ∃ (ds : List ℕ),
+      StateWalk M_digits (mkStreamInitialState W z) (traj.state N)
+        ((List.range N).map (fun n => traj.input n)) ds ∧
+      ds.length = N := by
+  induction N with
+  | zero =>
+    refine ⟨[], ?_, rfl⟩
+    rw [traj.init_eq]
+    exact StateWalk.nil _
+  | succ n ih =>
+    rcases ih with ⟨ds, hsw, hlen_d⟩
+    have htrans := traj.trans_step n
+    refine ⟨ds ++ [traj.target n], ?_, by simp [hlen_d]⟩
+    rw [List.range_succ, List.map_append]
+    exact StateWalk.snoc hsw htrans
+
+/-- Stream Trajectory Prefix Admissibility Theorem:
+Every finite length-L prefix of a valid stream trajectory is a StreamAdmissiblePrefix.
+This rigorously links the infinite trajectory to the finite prefix representation without
+forcing artificial initial zeroes. -/
+theorem streamTrajectory_prefix_is_admissible (M_digits : List ℕ) (W : ℕ)
+    (z : ℕ → ℕ) (hz : ∀ n, z n ≤ 1)
+    (traj : StreamTrajectory M_digits W z) (L : ℕ)
+    (h_input : ∀ n, traj.input n = z (n + (W - 1))) :
+    StreamAdmissiblePrefix M_digits W ((List.range L).map z) := by
+  dsimp [StreamAdmissiblePrefix]
+  have h_bin : ∀ x ∈ (List.range L).map z, x ≤ 1 := by
+    intro x hx
+    rw [List.mem_map] at hx
+    rcases hx with ⟨i, _, rfl⟩
+    exact hz i
+  refine ⟨h_bin, ?_⟩
+  rcases streamTrajectory_to_stateWalk M_digits W z traj L with ⟨ds, hsw, _⟩
+  have h_inp_eq : (List.range L).map (fun n => traj.input n) =
+                  (List.range L).map (fun n => z (n + (W - 1))) := by
+    apply List.map_congr_left
+    intro n _
+    exact h_input n
+  have hsw' : StateWalk M_digits ⟨0, (List.range (W - 1)).map z⟩ (traj.state L)
+                ((List.range L).map (fun n => z (n + (W - 1)))) ds := by
+    exact h_inp_eq ▸ hsw
+  refine ⟨(List.range (W - 1)).map z, traj.state L,
+          (List.range L).map (fun n => z (n + (W - 1))), ds, ?_⟩
+  refine ⟨by simp, ?_, hsw', ?_⟩
+  · intro x hx
+    rw [List.mem_map] at hx
+    rcases hx with ⟨i, _, rfl⟩
+    exact hz i
+  · have h_len : ((List.range L).map z).length = L := by simp
+    rw [h_len]
+    exact (list_range_append_take z (W - 1) L L (by omega)).symm
+
 /-- Enumeration of all binary buffers of length `n`:
 Generates the list of all $2^n$ binary lookahead words $\{0, 1\}^n$. -/
 def allBinaryBuffers : ℕ → List (List ℕ)
@@ -870,6 +981,16 @@ theorem mem_allBinaryBuffers_iff (n : ℕ) (l : List ℕ) :
         rcases this with rfl | rfl
         · left; exact ⟨xs, hxs_mem, rfl⟩
         · right; exact ⟨xs, hxs_mem, rfl⟩
+
+/-- Cardinality of enumerated binary buffers:
+Every binary buffer enumeration of length n has cardinality exactly 2^n. -/
+theorem allBinaryBuffers_length (n : ℕ) : (allBinaryBuffers n).length = 2 ^ n := by
+  induction n with
+  | zero => rfl
+  | succ n ih =>
+    dsimp [allBinaryBuffers]
+    rw [List.length_append, List.length_map, List.length_map, ih]
+    omega
 
 /-- Helper to enumerate states for carries up to `c`: -/
 def allBoundedStatesHelper (c : ℕ) (bufs : List (List ℕ)) : List State :=
@@ -1038,6 +1159,17 @@ theorem totalWalkCount_zero (M_digits : List ℕ) (u_star W : ℕ)
   dsimp [totalWalkCount, matrixPow]
   exact listSum_map_indicator_eq_one (mkInitialState W) (allBoundedStates u_star W) h_init h_nodup
 
+/-- Total Stream Walk Count:
+Sum of length-L walk counts across all possible initial binary buffers b ∈ {0, 1}^{W-1}
+starting with carry 0 to all reachable bounded states:
+`totalStreamWalkCount(L) = \sum_{b ∈ {0, 1}^{W-1}} \sum_{s_end ∈ V} (A^L)(⟨0, b⟩, s_end)`. -/
+def totalStreamWalkCount (M_digits : List ℕ) (u_star W L : ℕ) : ℕ :=
+  let V := allBoundedStates u_star W
+  let A := transferMatrix M_digits
+  let init_buffers := allBinaryBuffers (W - 1)
+  listSum (init_buffers.map (fun b =>
+    listSum (V.map (fun s_end => matrixPow V A L ⟨0, b⟩ s_end))))
+
 /-!
 ### Three-Part Representation Equivalence Architecture
 
@@ -1176,8 +1308,66 @@ theorem consistent_carries_to_streamTrajectory (M : Multiplier) (W : ℕ) (hW : 
     (streamTrajectoryFromConsistentCarries M W hW z d hz hd c hc0 h_rec).init_eq,
     fun _ => rfl, fun _ => rfl, fun _ => rfl, fun n => hc_le n⟩
 
-/-- Finite set of admissible length-L Cantor prefixes:
-The set of all length-L binary words that are admissible Cantor prefixes. -/
+/-- Finite set of stream-admissible length-L Cantor prefixes:
+The set of all length-L binary words that are stream-admissible Cantor prefixes. -/
+def StreamAdmissiblePrefixSet (M_digits : List ℕ) (W L : ℕ) : Set (List ℕ) :=
+  { w | w.length = L ∧ StreamAdmissiblePrefix M_digits W w }
+
+/-- Surjection from Valid State Walks onto Stream-Admissible Prefixes:
+Every stream-admissible prefix w of length L is the prefix projection of at least one
+valid state walk of length L starting from an initial state ⟨0, init_buf⟩. -/
+theorem streamAdmissiblePrefix_surjection (M_digits : List ℕ) (W L : ℕ)
+    (w : List ℕ) (hw : w ∈ StreamAdmissiblePrefixSet M_digits W L) :
+    ∃ (init_buf : List ℕ) (s_end : State) (zs ds : List ℕ),
+      init_buf.length = W - 1 ∧ (∀ z ∈ init_buf, z ≤ 1) ∧
+      StateWalk M_digits ⟨0, init_buf⟩ s_end zs ds ∧
+      w = (init_buf ++ zs).take L := by
+  rcases hw with ⟨hw_len, hadm⟩
+  rcases hadm.2 with ⟨init_buf, s_end, zs, ds, hlen, hbin, hsw, heq⟩
+  rw [hw_len] at heq
+  exact ⟨init_buf, s_end, zs, ds, hlen, hbin, hsw, heq⟩
+
+/-- Concrete enumeration of stream-admissible length-L prefixes from the finite list of 2^L binary words. -/
+noncomputable def streamAdmissiblePrefixList (M_digits : List ℕ) (W L : ℕ) : List (List ℕ) :=
+  open Classical in
+  (allBinaryBuffers L).filter (fun w => @decide (StreamAdmissiblePrefix M_digits W w) (propDecidable _))
+
+/-- Every stream-admissible prefix of length L is an element of streamAdmissiblePrefixList. -/
+theorem mem_streamAdmissiblePrefixList (M_digits : List ℕ) (W L : ℕ) (w : List ℕ)
+    (hw : w ∈ StreamAdmissiblePrefixSet M_digits W L) :
+    w ∈ streamAdmissiblePrefixList M_digits W L := by
+  dsimp [streamAdmissiblePrefixList]
+  rw [List.mem_filter]
+  rcases hw with ⟨hlen, hadm⟩
+  refine ⟨?_, ?_⟩
+  · rw [mem_allBinaryBuffers_iff]
+    exact ⟨hlen, hadm.1⟩
+  · rw [decide_eq_true_iff]
+    exact hadm
+
+/-- Length of any filtered list is bounded by the length of the original list. -/
+theorem list_filter_length_le {α : Type} (p : α → Bool) (l : List α) :
+    (l.filter p).length ≤ l.length := by
+  induction l with
+  | nil => rfl
+  | cons x xs ih =>
+    dsimp [List.filter]
+    split
+    · simp only [List.length_cons]
+      omega
+    · omega
+
+/-- Cardinality bound: the number of stream-admissible prefixes of length L is at most 2^L. -/
+theorem streamAdmissiblePrefixList_length_le_pow_two (M_digits : List ℕ) (W L : ℕ) :
+    (streamAdmissiblePrefixList M_digits W L).length ≤ 2 ^ L := by
+  dsimp [streamAdmissiblePrefixList]
+  open Classical in
+  have h_sub := list_filter_length_le (fun w => @decide (StreamAdmissiblePrefix M_digits W w) (propDecidable _)) (allBinaryBuffers L)
+  have h_len := allBinaryBuffers_length L
+  omega
+
+/-- Finite set of admissible length-L Cantor prefixes (Zero-lookahead):
+The set of all length-L binary words that are zero-buffered admissible Cantor prefixes. -/
 def AdmissiblePrefixSet (M_digits : List ℕ) (W L : ℕ) : Set (List ℕ) :=
   { w | w.length = L ∧ AdmissiblePrefix M_digits W w }
 
@@ -1214,9 +1404,9 @@ theorem mem_admissiblePrefixList (M_digits : List ℕ) (W L : ℕ) (w : List ℕ
     exact hadm
 
 /-- Admissible Prefix Count Bound:
-Asserts that the actual number of admissible prefixes is bounded by totalWalkCount. -/
+Asserts that the actual number of stream-admissible prefixes is bounded by totalStreamWalkCount. -/
 def AdmissiblePrefixCountBound (M : Multiplier) (W L : ℕ) : Prop :=
-  (admissiblePrefixList M.digits W L).length ≤ totalWalkCount M.digits (carryBound M) W L
+  (streamAdmissiblePrefixList M.digits W L).length ≤ totalStreamWalkCount M.digits (carryBound M) W L
 
 /-- Full Arithmetic Representation Equivalence Specification (Core Funded Milestone WP3.1):
 Bi-directional equivalence between coherent digit convolutions and infinite automaton trajectories:
@@ -1250,12 +1440,12 @@ def ArithmeticRepresentationEquivalenceSpec (M : Multiplier) (W : ℕ) (_hW : W 
 /-- Formal Spectral Path-Growth Target Specification (Core Funded Milestone WP3.2):
 Asserts the existence of a critical spectral growth threshold rho_A ≥ 0 for the transfer matrix
 such that for every growth rate μ > rho_A, there exists a constant C > 0 bounding length-L walks:
-`∀ L : ℕ, totalWalkCount M.digits (carryBound M) W L ≤ C * μ^L`. -/
+`∀ L : ℕ, totalStreamWalkCount M.digits (carryBound M) W L ≤ C * μ^L`. -/
 def SpectralGrowthTarget (M : Multiplier) (W : ℕ) : Prop :=
   ∃ (rho_A : ℝ), 0 ≤ rho_A ∧
     ∀ (mu : ℝ), rho_A < mu →
       ∃ (C : ℝ), 0 < C ∧
-        ∀ (L : ℕ), (totalWalkCount M.digits (carryBound M) W L : ℝ) ≤ C * mu ^ L
+        ∀ (L : ℕ), (totalStreamWalkCount M.digits (carryBound M) W L : ℝ) ≤ C * mu ^ L
 
 /-- Backward-compatible alias for the formal spectral growth target. -/
 abbrev SpectralRadiusPathGrowthSpec := SpectralGrowthTarget

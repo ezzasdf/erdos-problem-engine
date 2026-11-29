@@ -214,9 +214,9 @@ theorem cylinder_diameter_width (w : List ℕ) :
 
 /-- Admissible Cylinder Prefix Set:
 A finite set of length-$L$ words is admissible if every word satisfies the prefix condition
-and labels a valid carry automaton walk. -/
+and labels a valid stream-consistent carry automaton walk. -/
 def IsAdmissibleSet (M_digits : List ℕ) (W L : ℕ) (words : List (List ℕ)) : Prop :=
-  ∀ w ∈ words, w.length = L ∧ (∀ z ∈ w, z ≤ 1) ∧ AdmissiblePrefix M_digits W w
+  ∀ w ∈ words, w.length = L ∧ (∀ z ∈ w, z ≤ 1) ∧ StreamAdmissiblePrefix M_digits W w
 
 /-- Growth-rate dimension: dim_growth(λ) := log_3(λ) = log(λ) / log(3). -/
 noncomputable def dim_growth (lambda : ℝ) : ℝ :=
@@ -348,11 +348,11 @@ noncomputable def realCylinderInterval (w : List ℕ) : Set ℝ :=
 
 /-- Admissible Cylinder Cover Property:
 Every point x in the Cantor multiplier set C(1, M) is covered by the collection of
-real cylinder intervals defined by admissible length-L automaton prefixes:
-`∀ x ∈ CantorMultiplierSet M, ∃ w, AdmissiblePrefix M.digits M.width w ∧ w.length = L ∧ x ∈ realCylinderInterval w`. -/
+real cylinder intervals defined by stream-admissible length-L automaton prefixes:
+`∀ x ∈ CantorMultiplierSet M, ∃ w, StreamAdmissiblePrefix M.digits M.width w ∧ w.length = L ∧ x ∈ realCylinderInterval w`. -/
 def IsAdmissibleCylinderCover (M : Multiplier) (L : ℕ) : Prop :=
   ∀ x ∈ CantorMultiplierSet M,
-    ∃ w : List ℕ, AdmissiblePrefix M.digits M.width w ∧ w.length = L ∧ x ∈ realCylinderInterval w
+    ∃ w : List ℕ, StreamAdmissiblePrefix M.digits M.width w ∧ w.length = L ∧ x ∈ realCylinderInterval w
 
 /-- Real Cantor Coding Function:
 Maps an infinite binary sequence z : ℕ → {0, 1} to a unique real point x ∈ [0, 1]
