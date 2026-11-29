@@ -85,9 +85,9 @@ All grant-funded deliverables are 100% open-source under permissive community li
 
 ## 6. Project Timeline & Milestones
 
-- **Month 1 (WP1):** Upstream PR submission to `leanprover-community/mathlib4` (`feat(Data/ZMod/Units): order of units mod 2^n`), Zulip community review, upstream merge, and full repository toolchain migration to current Mathlib.
-- **Months 2–3 (WP2):** Hardening of the 100-challenge benchmark suite to eliminate ATP saturation, multi-model evaluation harness deployment, and API evaluation of frontier reasoning models (the strongest open prover + two current frontier reasoning APIs at evaluation time).
-- **Months 4–6 (WP3):** Mathematical bridge formalizations: unconditional derivation of the finite-scale approximation bound (`h_finite_step`), backward trajectory extension, transfer-matrix spectral bounds ($\|A^L\| \le C \mu^L$), and machine-checked Hausdorff dimension upper bound.
+- **Months 1–2 (Work Package 1):** Mathlib upstream PR (`leanprover-community/mathlib4#46737`), Zulip review, upstream merge of unit orders mod $2^n$ (`Data.ZMod.Units`), and full repository toolchain migration from v4.12.0 to current Mathlib.
+- **Months 3–4 (Work Package 2):** Challenge suite hardening to eliminate deterministic tactic saturation, multi-model evaluation harness deployment, API evaluation across provers and frontier reasoning models, and publication of the AI Mathematical Reasoning Report.
+- **Months 5–6 (Work Package 3):** Mathematical bridge formalizations: unconditional derivation of the finite-scale approximation bound (`h_finite_step`), backward trajectory lifting, transfer-matrix spectral bounds ($\|A^L\| \le C \mu^L$), and machine-checked Hausdorff dimension upper bound.
 
 ---
 
