@@ -559,10 +559,14 @@ theorem real_multiplier_representation_approx_bound
     mul_le_mul_of_nonneg_left h_x h_M_nonneg
   linarith
 
-/-- Real Multiplier Representation Equality Theorem via Finite Step Residue (Task A Complete Bridge):
-Derives the exact real representation equality (M.val : ℝ) * x = 2 * Q_M(b) + y
-from the primary coding correspondences hx and hy and the finite-scale telescoping residue bound,
-subsuming h_approx internally without accepting it as an ad-hoc assumption. -/
+/-- Real Multiplier Representation Equality Reduction Theorem (Task A):
+Rigorous analytical reduction proving that the infinite real representation equality:
+  (M.val : ℝ) * x = (cantorPrefixCorrection M.digits ((List.range (W - 1)).map z) : ℝ) + y
+reduces to the finite-scale telescoping residue bound `h_finite_step` via the triangle inequality
+with the coding correspondences hx and hy, and terminal residue decay.
+Note on mathematical status: `h_finite_step` is the remaining finite-scale carry arithmetic bridge;
+deriving `h_finite_step` unconditionally from discrete recurrence `h_rec` without hypotheses
+is an active research deliverable funded under Work Package 3. -/
 theorem real_multiplier_representation_equality_of_finite_step
     (M : Multiplier) (W : ℕ) (hW : 2 ≤ W)
     (z d : ℕ → ℕ) (hz : ∀ n, z n ≤ 1) (hd : ∀ n, d n ≤ 1)
@@ -609,13 +613,14 @@ theorem real_multiplier_representation_bound (M : Multiplier) (W : ℕ) (hW : 2 
   rw [h_sub]
   exact hy.2 L
 
-/-- General Boundary-Corrected Real Multiplier Representation Theorem (Task A Complete):
-For any multiplier M, binary lookahead stream z coding real point x,
-and compatible target digit stream d with bounded carry sequence c:
+/-- General Boundary-Corrected Real Multiplier Representation Reduction Theorem:
+Analytical reduction establishing the four-part representation bridge from the finite-scale error bound:
 1. The exact real representation identity is derived: (M.val : ℝ) * x = 2 * Q_M(b) + y,
 2. At every scale L, the distance |(M.val : ℝ) * x - (2 * Q_M(b) + realCylinderBase(d, L))| ≤ 3^(-L) is derived,
 3. The finite telescoping identity holds at every scale L: evalPoly3(us) + c(0) = evalPoly3(ds) + 3^L * c(L),
-4. The terminal carry residue c_L / 3^L converges to 0 as L → ∞. -/
+4. The terminal carry residue c_L / 3^L converges to 0 as L → ∞.
+Note on mathematical status: This theorem proves the reduction from h_approx / h_finite_step;
+establishing h_finite_step unconditionally from the discrete recurrence is a core funded deliverable of WP3. -/
 theorem real_multiplier_representation_theorem (M : Multiplier) (W : ℕ) (hW : 2 ≤ W)
     (x y : ℝ) (z d : ℕ → ℕ) (c : ℕ → ℕ)
     (hz : ∀ n, z n ≤ 1) (hd : ∀ n, d n ≤ 1)
