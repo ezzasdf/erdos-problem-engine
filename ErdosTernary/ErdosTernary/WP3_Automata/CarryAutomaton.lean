@@ -285,11 +285,40 @@ def evalDigits3 : List ℕ → ℕ
 /-- Evaluated natural integer value of a base-3 discrete multiplier (little-endian coefficient order):
 `Multiplier.val M = evalPoly3 M.digits = \sum_{k=0}^{W-1} t_k 3^k`.
 Using the little-endian convention, M.digits = [t_0, t_1, ..., t_{W-1}] where t_k is the coefficient
-of 3^k. This exactly matches the convolution in `dotProduct M.digits window`, where t_k scales the
-lookahead digit z(n+k), ensuring that the unreduced real series satisfies:
-$$\sum_{n=0}^\infty u_n 3^{-(n+1)} = (\sum_{k=0}^{W-1} t_k 3^k) \cdot (\sum_{m=0}^\infty z_m 3^{-(m+1)}) = M.\text{val} \cdot x.$$ -/
+of 3^k. This matches the convolution in `dotProduct M.digits window`, where t_k scales the
+lookahead digit z(n+k).
+Under lookahead shifting, the exact real multiplication series satisfies:
+$$M \cdot x = Q_M(b) + \sum_{n=0}^\infty u_n 3^{-(n+1)},$$
+where $Q_M(b) = \sum_{k=1}^{W-1} \sum_{j=0}^{k-1} t_k b_j 3^{k - 1 - j} \in \mathbb{N}$ is the
+integer boundary correction depending strictly on the initial (W-1)-digit lookahead buffer
+$b = [z_0, \dots, z_{W-2}] \in \{0, 1\}^{W-1}$. -/
 def Multiplier.val (M : Multiplier) : ℕ :=
   evalPoly3 M.digits
+
+/-- Initial Lookahead Boundary Correction Q_M(b):
+The integer boundary contribution from lookahead shifting when multiplying
+x = \sum_{j=0}^\infty z_j 3^{-(j+1)} by M = \sum_{k=0}^{W-1} t_k 3^k:
+`Q_M(b) = \sum_{k=1}^{W-1} \sum_{j=0}^{k-1} t_k b_j 3^{k - 1 - j}`
+where b = [z_0, ..., z_{W-2}] is the initial (W-1)-digit lookahead buffer.
+For any binary stream z with initial buffer b:
+`M * x = Q_M(b) + \sum_{n=0}^\infty u_n 3^{-(n+1)}`. -/
+def initialPrefixCorrection (M_digits : List ℕ) (init_buf : List ℕ) : ℕ :=
+  let W := M_digits.length
+  listSum ((List.range (W - 1)).map (fun idx =>
+    let k := idx + 1
+    let t_k := M_digits.getD k 0
+    t_k * listSum ((List.range k).map (fun j =>
+      let b_j := init_buf.getD j 0
+      b_j * 3 ^ (k - 1 - j)))))
+
+/-- Regression test for M = 3, z_0 = 1, z_n = 0 (n > 0):
+For multiplier M = 3 (digits [0, 1]) and initial lookahead digit z_0 = 1 (buffer [1]),
+the lookahead convolution gives u_n = 0 for all n, so the shifted fractional series vanishes.
+The integer boundary correction Q_M([1]) equals exactly 1, recovering:
+`M * x = 3 * (1/3) = 1 = Q_M([1]) + 0`. -/
+theorem regression_prefix_correction_M3_z0 :
+    initialPrefixCorrection [0, 1] [1] = 1 := by
+  rfl
 
 theorem evalPoly3_append (xs : List ℕ) (x : ℕ) :
     evalPoly3 (xs ++ [x]) = evalPoly3 xs + x * 3 ^ xs.length := by
@@ -992,6 +1021,60 @@ theorem allBinaryBuffers_length (n : ℕ) : (allBinaryBuffers n).length = 2 ^ n 
     rw [List.length_append, List.length_map, List.length_map, ih]
     omega
 
+/-- Prefixing a distinct constant to each element of a pairwise-distinct list preserves pairwise distinctness. -/
+theorem pairwise_map_cons (c : ℕ) {l : List (List ℕ)} (h : l.Pairwise (· ≠ ·)) :
+    (l.map (c :: ·)).Pairwise (· ≠ ·) := by
+  induction h with
+  | nil => exact List.Pairwise.nil
+  | cons hnot hpw ih =>
+    dsimp [List.map]
+    apply List.Pairwise.cons
+    · intro y hy
+      rw [List.mem_map] at hy
+      rcases hy with ⟨b, hb, rfl⟩
+      intro h_eq
+      injection h_eq with _ h_ab
+      subst h_ab
+      exact hnot _ hb rfl
+    · exact ih
+
+/-- Concatenation of two pairwise-distinct lists with disjoint elements is pairwise distinct. -/
+theorem pairwise_append_disjoint {α : Type} (l1 l2 : List α)
+    (h1 : l1.Pairwise (· ≠ ·)) (h2 : l2.Pairwise (· ≠ ·))
+    (h12 : ∀ x ∈ l1, ∀ y ∈ l2, x ≠ y) :
+    (l1 ++ l2).Pairwise (· ≠ ·) := by
+  induction h1 with
+  | nil => exact h2
+  | cons hnot _hpw ih =>
+    dsimp [List.append]
+    apply List.Pairwise.cons
+    · intro z hz
+      rw [List.mem_append] at hz
+      rcases hz with hz1 | hz2
+      · exact hnot z hz1
+      · exact h12 _ (List.Mem.head _) z hz2
+    · apply ih
+      intro x hx y hy
+      exact h12 x (List.Mem.tail _ hx) y hy
+
+/-- Enumerated binary buffers have no duplicate elements. -/
+theorem allBinaryBuffers_nodup (n : ℕ) : (allBinaryBuffers n).Nodup := by
+  induction n with
+  | zero =>
+    dsimp [allBinaryBuffers, List.Nodup]
+    exact List.Pairwise.cons (fun y hy => by cases hy) List.Pairwise.nil
+  | succ n ih =>
+    dsimp [allBinaryBuffers, List.Nodup]
+    apply pairwise_append_disjoint
+    · exact pairwise_map_cons 0 ih
+    · exact pairwise_map_cons 1 ih
+    · intro x hx y hy
+      rw [List.mem_map] at hx hy
+      rcases hx with ⟨b0, _, rfl⟩
+      rcases hy with ⟨b1, _, rfl⟩
+      intro h_eq
+      cases h_eq
+
 /-- Helper to enumerate states for carries up to `c`: -/
 def allBoundedStatesHelper (c : ℕ) (bufs : List (List ℕ)) : List State :=
   match c with
@@ -1169,6 +1252,32 @@ def totalStreamWalkCount (M_digits : List ℕ) (u_star W L : ℕ) : ℕ :=
   let init_buffers := allBinaryBuffers (W - 1)
   listSum (init_buffers.map (fun b =>
     listSum (V.map (fun s_end => matrixPow V A L ⟨0, b⟩ s_end))))
+
+/-- Base case: at length 0, the total stream walk count across all 2^(W-1) initial buffers equals 2^(W-1). -/
+theorem totalStreamWalkCount_zero (M_digits : List ℕ) (u_star W : ℕ)
+    (h_in : ∀ b ∈ allBinaryBuffers (W - 1), (⟨0, b⟩ : State) ∈ allBoundedStates u_star W)
+    (h_nodup : (allBoundedStates u_star W).Nodup) :
+    totalStreamWalkCount M_digits u_star W 0 = 2 ^ (W - 1) := by
+  dsimp [totalStreamWalkCount, matrixPow]
+  have h_inner : ∀ b ∈ allBinaryBuffers (W - 1),
+      listSum ((allBoundedStates u_star W).map (fun s_end => (if (⟨0, b⟩ : State) = s_end then 1 else 0))) = 1 := by
+    intro b hb
+    exact listSum_map_indicator_eq_one ⟨0, b⟩ (allBoundedStates u_star W) (h_in b hb) h_nodup
+  have h_map_eq : (allBinaryBuffers (W - 1)).map (fun b =>
+      listSum ((allBoundedStates u_star W).map (fun s_end => (if (⟨0, b⟩ : State) = s_end then 1 else 0)))) =
+      (allBinaryBuffers (W - 1)).map (fun _ => 1) := by
+    apply List.map_congr_left
+    intro b hb
+    exact h_inner b hb
+  rw [h_map_eq]
+  have h_sum_ones : ∀ (l : List (List ℕ)), listSum (l.map (fun _ => 1)) = l.length := by
+    intro l
+    induction l with
+    | nil => rfl
+    | cons x xs ih =>
+      dsimp [listSum]
+      omega
+  rw [h_sum_ones, allBinaryBuffers_length]
 
 /-!
 ### Three-Part Representation Equivalence Architecture
@@ -1366,6 +1475,63 @@ theorem streamAdmissiblePrefixList_length_le_pow_two (M_digits : List ℕ) (W L 
   have h_len := allBinaryBuffers_length L
   omega
 
+/-- Filtering a pairwise-distinct list preserves pairwise distinctness. -/
+theorem list_pairwise_filter {α : Type} (p : α → Bool) {l : List α} (h : l.Pairwise (· ≠ ·)) :
+    (l.filter p).Pairwise (· ≠ ·) :=
+  List.Pairwise.filter p h
+
+/-- Enumerated stream-admissible prefixes contain no duplicate elements. -/
+theorem streamAdmissiblePrefixList_nodup (M_digits : List ℕ) (W L : ℕ) :
+    (streamAdmissiblePrefixList M_digits W L).Nodup := by
+  dsimp [streamAdmissiblePrefixList, List.Nodup]
+  open Classical in
+  exact list_pairwise_filter _ (allBinaryBuffers_nodup L)
+
+/-- General duplicate-free sub-membership length inequality:
+If `ys` has no duplicates and every element of `ys` belongs to `l`,
+then `ys.length ≤ l.length`. -/
+theorem nodup_subset_length_le {α : Type} (ys l : List α)
+    (h_nd : ys.Nodup) (h_sub : ∀ y ∈ ys, y ∈ l) :
+    ys.length ≤ l.length := by
+  induction ys generalizing l with
+  | nil => exact Nat.zero_le _
+  | cons y ys ih =>
+    cases h_nd with
+    | cons h_not_in h_nd' =>
+      have hy : y ∈ l := h_sub y (List.Mem.head _)
+      rcases List.mem_iff_append.mp hy with ⟨l1, l2, rfl⟩
+      have h_sub' : ∀ z ∈ ys, z ∈ l1 ++ l2 := by
+        intro z hz
+        have hzl := h_sub z (List.Mem.tail y hz)
+        rw [List.mem_append, List.mem_cons] at hzl
+        rcases hzl with h1 | rfl | h2
+        · exact List.mem_append_left _ h1
+        · exfalso; exact h_not_in z hz rfl
+        · exact List.mem_append_right _ h2
+      have ih_res := ih (l1 ++ l2) h_nd' h_sub'
+      have h_len : (l1 ++ y :: l2).length = (l1 ++ l2).length + 1 := by
+        rw [List.length_append, List.length_cons, List.length_append]
+        omega
+      rw [List.length_cons, h_len]
+      omega
+
+/-- Finite Surjection Counting Principle:
+If every element of a duplicate-free list of prefixes `prefixes` is the projection of at least one
+walk in `walks`, then the number of distinct prefixes cannot exceed the total number of walks:
+`prefixes.length ≤ walks.length`. -/
+theorem length_le_of_surjective_projection {α β : Type}
+    (proj : α → β) (walks : List α) (prefixes : List β)
+    (h_nd : prefixes.Nodup)
+    (h_surj : ∀ w ∈ prefixes, ∃ walk ∈ walks, proj walk = w) :
+    prefixes.length ≤ walks.length := by
+  have h_sub : ∀ w ∈ prefixes, w ∈ walks.map proj := by
+    intro w hw
+    rcases h_surj w hw with ⟨walk, h_mem, rfl⟩
+    exact List.mem_map_of_mem proj h_mem
+  have h_le := nodup_subset_length_le prefixes (walks.map proj) h_nd h_sub
+  rw [List.length_map] at h_le
+  exact h_le
+
 /-- Finite set of admissible length-L Cantor prefixes (Zero-lookahead):
 The set of all length-L binary words that are zero-buffered admissible Cantor prefixes. -/
 def AdmissiblePrefixSet (M_digits : List ℕ) (W L : ℕ) : Set (List ℕ) :=
@@ -1407,6 +1573,35 @@ theorem mem_admissiblePrefixList (M_digits : List ℕ) (W L : ℕ) (w : List ℕ
 Asserts that the actual number of stream-admissible prefixes is bounded by totalStreamWalkCount. -/
 def AdmissiblePrefixCountBound (M : Multiplier) (W L : ℕ) : Prop :=
   (streamAdmissiblePrefixList M.digits W L).length ≤ totalStreamWalkCount M.digits (carryBound M) W L
+
+/-- Admissible Prefix Count Bound at L = 0:
+At length 0, the single empty prefix [] is bounded by the total stream walk count 2^(W-1) ≥ 1. -/
+theorem admissiblePrefixCountBound_zero (M : Multiplier) (W : ℕ) (_hW : 1 ≤ W)
+    (h_in : ∀ b ∈ allBinaryBuffers (W - 1), (⟨0, b⟩ : State) ∈ allBoundedStates (carryBound M) W)
+    (h_nodup : (allBoundedStates (carryBound M) W).Nodup) :
+    AdmissiblePrefixCountBound M W 0 := by
+  dsimp [AdmissiblePrefixCountBound]
+  rw [totalStreamWalkCount_zero M.digits (carryBound M) W h_in h_nodup]
+  have h_le := streamAdmissiblePrefixList_length_le_pow_two M.digits W 0
+  have : 2 ^ 0 = 1 := rfl
+  rw [this] at h_le
+  have : 1 ≤ 2 ^ (W - 1) := Nat.one_le_two_pow
+  omega
+
+/-- Finite Walk-Count Inequality Theorem:
+Given any finite collection of valid walks `walks` of length L representing the state paths
+counted by `totalStreamWalkCount`, the number of distinct stream-admissible prefixes is bounded by
+the total stream walk count:
+`|streamAdmissiblePrefixList| ≤ totalStreamWalkCount`. -/
+theorem streamAdmissiblePrefix_count_le_walk_count (M : Multiplier) (W L : ℕ) {α : Type}
+    (proj : α → List ℕ) (walks : List α)
+    (h_len : walks.length ≤ totalStreamWalkCount M.digits (carryBound M) W L)
+    (h_surj : ∀ w ∈ streamAdmissiblePrefixList M.digits W L, ∃ walk ∈ walks, proj walk = w) :
+    AdmissiblePrefixCountBound M W L := by
+  dsimp [AdmissiblePrefixCountBound]
+  have h_proj := length_le_of_surjective_projection proj walks (streamAdmissiblePrefixList M.digits W L)
+    (streamAdmissiblePrefixList_nodup M.digits W L) h_surj
+  omega
 
 /-- Full Arithmetic Representation Equivalence Specification (Core Funded Milestone WP3.1):
 Bi-directional equivalence between coherent digit convolutions and infinite automaton trajectories:
