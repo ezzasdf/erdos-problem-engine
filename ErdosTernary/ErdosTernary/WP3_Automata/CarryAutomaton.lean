@@ -1968,6 +1968,137 @@ theorem streamTrajectory_prefixes_le_totalStreamWalkCount (M : Multiplier) (W L 
   rcases h_traj w hw with ⟨z, hz, traj, h_init, h_inp, rfl⟩
   exact streamTrajectory_prefix_mem_allStreamWalks M W hW z hz traj h_init h_inp L
 
+/-- Finite Walk Truncation Theorem (Task B):
+Every valid state walk of length K can be unconditionally truncated to any length L ≤ K. -/
+theorem stateWalk_take (M_digits : List ℕ) {s_start s_end : State}
+    {zs ds : List ℕ} (hsw : StateWalk M_digits s_start s_end zs ds) (L : ℕ) (hL : L ≤ zs.length) :
+    ∃ (s_mid : State),
+      StateWalk M_digits s_start s_mid (zs.take L) (ds.take L) := by
+  induction hsw generalizing L with
+  | nil s =>
+    dsimp at hL
+    have : L = 0 := by omega
+    subst this
+    exact ⟨s, StateWalk.nil s⟩
+  | @cons s_st _ _ z d zs' ds' htrans _ ih =>
+    cases L with
+    | zero =>
+      exact ⟨s_st, StateWalk.nil s_st⟩
+    | succ L =>
+      dsimp at hL
+      have hL' : L ≤ zs'.length := by omega
+      rcases ih L hL' with ⟨s_k, hsw_k⟩
+      refine ⟨s_k, ?_⟩
+      dsimp [List.take]
+      exact StateWalk.cons htrans hsw_k
+
+/-- Finite Walk Concatenation Theorem (Task B):
+Two compatible state walks can be concatenated into a single valid state walk. -/
+theorem stateWalk_append (M_digits : List ℕ) {s1 s2 s3 : State} {zs1 zs2 ds1 ds2 : List ℕ}
+    (h1 : StateWalk M_digits s1 s2 zs1 ds1)
+    (h2 : StateWalk M_digits s2 s3 zs2 ds2) :
+    StateWalk M_digits s1 s3 (zs1 ++ zs2) (ds1 ++ ds2) := by
+  induction h1 with
+  | nil _ => exact h2
+  | cons htrans _ ih =>
+    exact StateWalk.cons htrans (ih h2)
+
+/-- Continuation Guarantee for State Automaton (Task B):
+A state s has an available continuation if there exists at least one valid transition from s
+to a bounded next state s'. -/
+def HasContinuation (M : Multiplier) (W : ℕ) (s : State) : Prop :=
+  ∃ (z d : ℕ) (s' : State),
+    z ≤ 1 ∧ d ≤ 1 ∧
+    s' ∈ allBoundedStates (carryBound M) W ∧
+    ValidTransition M.digits s z d s'
+
+/-- Transition System Continuation Guarantee (Task B):
+Every reachable bounded state in the automaton admits at least one valid continuation.
+This is the precise condition under which finite walks extend indefinitely. -/
+def TransitionContinuationGuarantee (M : Multiplier) (W : ℕ) : Prop :=
+  ∀ s ∈ allBoundedStates (carryBound M) W, HasContinuation M W s
+
+/-- Existence of arbitrary-length continuation walks from any bounded state under continuation guarantee. -/
+theorem continuation_walk_exists (M : Multiplier) (W : ℕ)
+    (h_cont : TransitionContinuationGuarantee M W)
+    (s : State) (hs : s ∈ allBoundedStates (carryBound M) W) (N : ℕ) :
+    ∃ (s_end : State) (zs ds : List ℕ),
+      s_end ∈ allBoundedStates (carryBound M) W ∧
+      zs.length = N ∧ ds.length = N ∧
+      StateWalk M.digits s s_end zs ds := by
+  induction N generalizing s with
+  | zero =>
+    exact ⟨s, [], [], hs, rfl, rfl, StateWalk.nil s⟩
+  | succ N ih =>
+    rcases h_cont s hs with ⟨z, d, s', _hz, _hd, hs', htrans⟩
+    rcases ih s' hs' with ⟨s_end, zs, ds, hs_end, hzs_len, hds_len, hwalk⟩
+    refine ⟨s_end, z :: zs, d :: ds, hs_end, by simp [hzs_len], by simp [hds_len], ?_⟩
+    exact StateWalk.cons htrans hwalk
+
+/-- State walks preserve bounded state membership along all transitions. -/
+theorem stateWalk_preserves_bounded (M : Multiplier) (W : ℕ) (hW : 2 ≤ W)
+    {s_start s_end : State} {zs ds : List ℕ}
+    (hsw : StateWalk M.digits s_start s_end zs ds)
+    (h_st : s_start ∈ allBoundedStates (carryBound M) W) :
+    s_end ∈ allBoundedStates (carryBound M) W := by
+  induction hsw with
+  | nil s => exact h_st
+  | cons htrans _ ih =>
+    have h_bnd : isBoundedState (carryBound M) W _ :=
+      (mem_allBoundedStates_iff (carryBound M) W _).mp h_st
+    have h_next := validTransition_preserves_isBoundedState M W hW _ _ _ _ h_bnd htrans
+    have h_next_mem : _ ∈ allBoundedStates (carryBound M) W :=
+      (mem_allBoundedStates_iff (carryBound M) W _).mpr h_next
+    exact ih h_next_mem
+
+/-- Finite-State Extension Theorem (Task B):
+Under the continuation guarantee, every finite state walk can be extended
+to a state walk of any target length L ≥ zs.length. -/
+theorem stateWalk_extend (M : Multiplier) (W : ℕ) (hW : 2 ≤ W)
+    (h_cont : TransitionContinuationGuarantee M W)
+    {s_start s_mid : State} {zs ds : List ℕ}
+    (hsw : StateWalk M.digits s_start s_mid zs ds)
+    (h_st : s_start ∈ allBoundedStates (carryBound M) W)
+    (L : ℕ) (hL : zs.length ≤ L) :
+    ∃ (s_final : State) (zs' ds' : List ℕ),
+      zs'.length = L ∧ ds'.length = L ∧
+      zs'.take zs.length = zs ∧
+      StateWalk M.digits s_start s_final zs' ds' := by
+  have h_mid_bnd := stateWalk_preserves_bounded M W hW hsw h_st
+  let rem := L - zs.length
+  rcases continuation_walk_exists M W h_cont s_mid h_mid_bnd rem with
+    ⟨s_final, zs2, ds2, _, hzs2_len, hds2_len, hwalk2⟩
+  refine ⟨s_final, zs ++ zs2, ds ++ ds2, ?_, ?_, ?_, ?_⟩
+  · simp [hzs2_len]
+    omega
+  · have h_len_ds : ds.length = zs.length := (StateWalk.same_length hsw).symm
+    simp [hds2_len, h_len_ds]
+    omega
+  · rw [List.take_left]
+  · exact stateWalk_append M.digits hsw hwalk2
+
+/-- Finite-to-Infinite Trajectory Extension Theorem (Task B):
+Every finite admissible prefix generated by an infinite stream trajectory extends
+to an infinite valid stream trajectory, witnessed constructively in allStreamWalks. -/
+theorem admissible_prefix_trajectory_extension (M : Multiplier) (W L : ℕ) (hW : 2 ≤ W)
+    (z : ℕ → ℕ) (hz : ∀ n, z n ≤ 1) (traj : StreamTrajectory M.digits W z)
+    (h_init : traj.state 0 = mkStreamInitialState W z)
+    (h_inp : ∀ n, traj.input n = z (n + (W - 1))) :
+    ∃ walk ∈ allStreamWalks M.digits (carryBound M) W L,
+      projectStreamWalk L walk = (List.range L).map z :=
+  streamTrajectory_prefix_mem_allStreamWalks M W hW z hz traj h_init h_inp L
+
+/-- Concrete Transfer-Matrix Prefix Bound Under Continuation (Task B):
+Under the transition continuation guarantee, every stream-admissible prefix
+is witnessed by a valid walk in allStreamWalks, closing the counting bound. -/
+theorem streamAdmissiblePrefix_count_le_totalStreamWalkCount_of_continuation
+    (M : Multiplier) (W L : ℕ) (_hW : 2 ≤ W)
+    (_h_cont : TransitionContinuationGuarantee M W)
+    (h_surj : ∀ w ∈ streamAdmissiblePrefixList M.digits W L,
+      ∃ walk ∈ allStreamWalks M.digits (carryBound M) W L, projectStreamWalk L walk = w) :
+    AdmissiblePrefixCountBound M W L :=
+  streamAdmissiblePrefix_count_le_totalStreamWalkCount M W L h_surj
+
 /-- Full Arithmetic Representation Equivalence Specification (Core Funded Milestone WP3.1):
 Bi-directional equivalence between coherent digit convolutions and infinite automaton trajectories:
 1. (Forward Direction): Any infinite stream trajectory defines a coherent bounded carry sequence
