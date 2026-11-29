@@ -627,11 +627,41 @@ theorem realCylinderBase_diff_abs_factor_two (M : Multiplier) (W : ℕ)
   have h3_pos : (0 : ℝ) < (3 : ℝ) ^ L := by positivity
   rw [abs_mul, abs_of_pos (by norm_num : (0 : ℝ) < 2), abs_div, abs_of_pos h3_pos]
 
+/-- Generalized reduction of finite-scale real cylinder estimate to any discrete polynomial bound:
+For any discrete bound B(L) on the unscaled big-endian polynomial difference
+  |M * evalDigits3(z_L) - 3^L * Q_M(b) - evalDigits3(d_L)| ≤ B(L),
+the scaled Cantor cylinder difference is bounded by 2 * B(L) / 3^L.
+This accommodates the right-edge lookahead term R_L = Q_M(buf_L) without naive carry-only underestimation. -/
+theorem h_finite_step_of_discrete_lookahead_bound (M : Multiplier) (W : ℕ)
+    (z d : ℕ → ℕ) (B : ℕ → ℝ)
+    (h_discrete : ∀ L : ℕ,
+      |((M.val : ℝ) * (evalDigits3 ((List.range L).map z) : ℝ) -
+        (initialPrefixCorrection M.digits ((List.range (W - 1)).map z) : ℝ) * (3 : ℝ) ^ L) -
+        (evalDigits3 ((List.range L).map d) : ℝ)| ≤ B L) (L : ℕ) :
+    |((M.val : ℝ) * realCylinderBase ((List.range L).map z) -
+      (cantorPrefixCorrection M.digits ((List.range (W - 1)).map z) : ℝ)) -
+      realCylinderBase ((List.range L).map d)| ≤ 2 * (B L / (3 : ℝ) ^ L) := by
+  have h_abs := realCylinderBase_diff_abs_factor_two M W z d L
+  rw [h_abs]
+  have h_disc := h_discrete L
+  have h3_pos : (0 : ℝ) < (3 : ℝ) ^ L := by positivity
+  have h_div : |(M.val : ℝ) * ↑(evalDigits3 ((List.range L).map z)) -
+                 ↑(initialPrefixCorrection M.digits ((List.range (W - 1)).map z)) * 3 ^ L -
+                 ↑(evalDigits3 ((List.range L).map d))| / 3 ^ L ≤ B L / 3 ^ L :=
+    div_le_div_of_nonneg_right h_disc (le_of_lt h3_pos)
+  exact mul_le_mul_of_nonneg_left h_div (by norm_num : (0 : ℝ) ≤ 2)
+
 /-- Reduction of Finite-Scale Real Estimate to Discrete Big-Endian Residue (Task A Bridge):
 Proves that the real metric cylinder inequality `h_finite_step`:
   |((M * x_L - 2 * Q_M(b)) - y_L)| ≤ terminalResidue (c L) L
 is derived from the discrete big-endian carry telescoping residue bound:
-  |M * evalDigits3(z_L) - 3^L * Q_M(b) - evalDigits3(d_L)| ≤ c_L / 2. -/
+  |M * evalDigits3(z_L) - 3^L * Q_M(b) - evalDigits3(d_L)| ≤ c_L / 2.
+Note on mathematical status: This conditional bridge isolates the exact discrete target.
+In general, finite-prefix multiplication produces a right-edge lookahead boundary contribution
+R_L = Q_M(buf_L), so the complete unconditioned discrete identity takes the form:
+  M * evalDigits3(z_L) - 3^L * Q_M(b) = evalDigits3(u_L) - R_L.
+Deriving the complete right-edge lookahead carry identity unconditionally from the discrete
+recurrence is a funded research deliverable of Work Package 3. -/
 theorem h_finite_step_of_discrete_bound (M : Multiplier) (W : ℕ)
     (z d : ℕ → ℕ) (c : ℕ → ℕ)
     (h_discrete : ∀ L : ℕ,
@@ -687,11 +717,14 @@ theorem real_multiplier_representation_equality_of_finite_step
     real_multiplier_representation_approx_bound M W x y z d c hx hy h_finite_step
   exact real_multiplier_representation_equality M W hW z d hz hd c hc0 hc_le h_rec x y hx hy h_approx
 
-/-- Real Multiplier Representation Equality from Discrete Big-Endian Residue:
-Derives the exact real representation equality (M.val : ℝ) * x = 2 * Q_M(b) + y
-directly from the discrete big-endian carry telescoping bound `h_discrete`
-and the primary coding correspondences hx and hy,
-closing the bridge between discrete automata and real series representation. -/
+/-- Real Multiplier Representation Equality from Discrete Big-Endian Residue (Reduction Theorem):
+Analytical reduction establishing the exact real representation equality:
+  (M.val : ℝ) * x = (cantorPrefixCorrection M.digits ((List.range (W - 1)).map z) : ℝ) + y
+from the discrete big-endian carry telescoping residue bound `h_discrete`
+and the primary coding correspondences hx and hy.
+Note on mathematical status: This theorem provides the discrete reduction bridge;
+unconditionally deriving the right-edge corrected discrete telescoping identity
+from primary recurrence `h_rec` without an extra residue hypothesis is funded under WP3. -/
 theorem real_multiplier_representation_equality_of_discrete_bound
     (M : Multiplier) (W : ℕ) (hW : 2 ≤ W)
     (z d : ℕ → ℕ) (hz : ∀ n, z n ≤ 1) (hd : ∀ n, d n ≤ 1)
