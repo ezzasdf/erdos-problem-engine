@@ -13,6 +13,7 @@ Automated evaluation runner for AI mathematical reasoning on discrete certificat
 
 import os
 import sys
+import re
 import json
 import time
 import shutil
@@ -41,23 +42,81 @@ def check_lean4_environment():
     return lean_cmd, lake_cmd
 
 
-def evaluate_lean4_code(lean_code, theorem_name=None, expected_statement=None, lean_cmd="lean", lake_cmd="lake", timeout_sec=20):
-    """Run Lean 4 on candidate code and audit axioms."""
-    if theorem_name:
-        if f"theorem {theorem_name}" not in lean_code and f"def {theorem_name}" not in lean_code:
-            return False, f"Candidate code missing expected declaration: {theorem_name}", None, 0.0
+def parse_candidate_proof(lean_code, theorem_name):
+    """Extract helper prefix definitions and proof body from candidate Lean code."""
+    pattern = rf"(?:theorem|def)\s+{re.escape(theorem_name)}\b[\s\S]*?:="
+    match = re.search(pattern, lean_code)
+    if match:
+        prefix = lean_code[:match.start()].strip()
+        proof_body = lean_code[match.end():].strip()
+        return True, prefix, proof_body
+    return False, "", lean_code.strip()
 
-    if expected_statement:
-        norm_stmt = "".join(expected_statement.split())
-        norm_code = "".join(lean_code.split())
-        if norm_stmt not in norm_code:
-            return False, f"Candidate code does not prove expected statement: {expected_statement}", None, 0.0
+
+def evaluate_lean4_code(
+    lean_code,
+    theorem_name,
+    expected_statement,
+    theorem_args="",
+    preamble="",
+    lean_cmd="lean",
+    lake_cmd="lake",
+    timeout_sec=20
+):
+    """Run Lean 4 on candidate code and audit axioms using trusted kernel verification.
+    
+    Rather than relying on substring matching, this function constructs a trusted Lean 4
+    typecheck verification:
+    1. It extracts any helper definitions/lemmas and the proof body from candidate code.
+    2. It mounts the proof body directly into the trusted declaration:
+         theorem {theorem_name} {theorem_args} : {expected_statement} :=
+         {proof_body}
+       guaranteeing that the candidate CANNOT alter the expected statement or declaration.
+    3. If the candidate proves an unrelated theorem or alters the type, Lean's kernel
+       rejects it with a type mismatch or syntax error.
+    4. Audits `#print axioms {theorem_name}` for zero sorry, zero sorryAx, and zero custom axioms.
+    """
+    if not lean_code or not lean_code.strip():
+        return False, "Empty candidate code", None, 0.0
+
+    has_decl, prefix, proof_body = parse_candidate_proof(lean_code, theorem_name)
+
+    # If candidate code declares a DIFFERENT theorem name, reject immediately
+    if not has_decl and ("theorem " in lean_code or "def " in lean_code):
+        return False, f"Candidate code declares unknown or mismatched theorem (expected '{theorem_name}')", None, 0.0
+
+    # Build the trusted Lean 4 verification file
+    header_parts = []
+    clean_preamble = preamble.strip() if preamble else ""
+    clean_prefix = prefix.strip() if prefix else ""
+
+    if clean_preamble and clean_prefix:
+        if clean_prefix in clean_preamble:
+            header_parts.append(clean_preamble)
+        elif clean_preamble in clean_prefix:
+            header_parts.append(clean_prefix)
+        else:
+            header_parts.append(clean_preamble)
+            header_parts.append(clean_prefix)
+    elif clean_preamble:
+        header_parts.append(clean_preamble)
+    elif clean_prefix:
+        header_parts.append(clean_prefix)
+    
+    header = "\n\n".join(header_parts)
+    if header:
+        header += "\n\n"
+
+    args_str = f" {theorem_args.strip()}" if theorem_args and theorem_args.strip() else ""
+
+    content = f"""{header}theorem {theorem_name}{args_str} : {expected_statement} :=
+{proof_body}
+
+#print axioms {theorem_name}
+"""
 
     with tempfile.TemporaryDirectory() as tmpdir:
         test_file = Path(tmpdir) / "TestChallenge.lean"
-        content = lean_code
-        if theorem_name:
-            content += f"\n#print axioms {theorem_name}\n"
         test_file.write_text(content, encoding="utf-8")
 
         env = os.environ.copy()
@@ -137,7 +196,7 @@ def compute_pass_at_k(n, c, k):
     return 1.0 - (comb(n - c, k) / comb(n, k))
 
 
-def run_benchmark(dataset_dir, split="all", tier="all", trials=1, predictions_file=None, output_file=None):
+def run_benchmark(dataset_dir, split="all", tier="all", trials=1, predictions_file=None, output_file=None, oracle_mode=False):
     """Execute evaluation harness on benchmark dataset."""
     manifest_path = Path(dataset_dir) / "manifest.json"
     if not manifest_path.exists():
@@ -148,11 +207,12 @@ def run_benchmark(dataset_dir, split="all", tier="all", trials=1, predictions_fi
         manifest = json.load(f)
 
     lean_cmd, lake_cmd = check_lean4_environment()
-    print(f"EMVE Benchmark Evaluation Harness v1.0.0")
+    print(f"EMVE Benchmark Evaluation Harness v1.1.0")
     print(f"Lean 4 binary: {lean_cmd or 'NOT FOUND'}")
     print(f"Lake binary:   {lake_cmd or 'NOT FOUND'}")
     print(f"Dataset:       {manifest['total_challenges']} challenges in manifest")
     print(f"Filter:        split={split}, tier={tier}, trials={trials}")
+    print(f"Mode:          {'Oracle Reference Evaluation' if oracle_mode else 'Standard Model Evaluation (Strict Fallback Isolation)'}")
     print("-" * 65)
 
     preds = {}
@@ -171,9 +231,11 @@ def run_benchmark(dataset_dir, split="all", tier="all", trials=1, predictions_fi
     print(f"Evaluating {len(selected)} matching challenges...")
 
     results = []
-    tier_stats = {1: {"total": 0, "pass1": 0, "pass3": 0},
-                  2: {"total": 0, "pass1": 0, "pass3": 0},
-                  3: {"total": 0, "pass1": 0, "pass3": 0}}
+    tier_stats = {
+        1: {"total": 0, "pass1": 0, "pass3": 0, "witness_pass1": 0, "witness_pass3": 0, "lean_pass1": 0, "lean_pass3": 0},
+        2: {"total": 0, "pass1": 0, "pass3": 0, "witness_pass1": 0, "witness_pass3": 0, "lean_pass1": 0, "lean_pass3": 0},
+        3: {"total": 0, "pass1": 0, "pass3": 0, "witness_pass1": 0, "witness_pass3": 0, "lean_pass1": 0, "lean_pass3": 0}
+    }
 
     for i, entry in enumerate(selected, 1):
         file_path = Path(dataset_dir) / entry["file"]
@@ -186,7 +248,15 @@ def run_benchmark(dataset_dir, split="all", tier="all", trials=1, predictions_fi
 
         # Check trials
         trial_passes = []
+        trial_witness_passes = []
+        trial_lean_passes = []
         trial_logs = []
+
+        # Extract expected declaration, statement, theorem_args, preamble
+        expected_thm = challenge.get("expected_theorem") or f"{cid.replace('-', '_')}_verified"
+        expected_stmt = challenge.get("expected_statement")
+        thm_args = challenge.get("theorem_args", "")
+        preamble = challenge.get("preamble", "")
 
         for t in range(trials):
             # Check candidate solution
@@ -199,67 +269,121 @@ def run_benchmark(dataset_dir, split="all", tier="all", trials=1, predictions_fi
                     candidate = cand_entry
 
             if candidate is None:
-                # Use ground truth reference solution
-                candidate = {
-                    "lean_code": challenge.get("reference_proof_lean"),
-                    "witness": challenge.get("witness") or challenge.get("ground_truth_witness")
-                }
+                if oracle_mode:
+                    candidate = {
+                        "lean_code": challenge.get("reference_proof_lean"),
+                        "witness": challenge.get("witness") or challenge.get("ground_truth_witness")
+                    }
+                else:
+                    # Missing prediction is an immediate failure: NEVER fallback to reference solution
+                    trial_passes.append(False)
+                    trial_witness_passes.append(False)
+                    trial_lean_passes.append(False)
+                    trial_logs.append("No prediction provided (strict failure)")
+                    continue
 
             # Verification logic
+            witness_valid = False
+            lean_valid = False
             is_valid = False
             log_msg = ""
             elapsed = 0.0
 
-            # Extract expected declaration and statement
-            expected_thm = challenge.get("expected_theorem") or f"{cid.replace('-', '_')}_verified"
-            expected_stmt = challenge.get("expected_statement")
-
-            if c_tier in (1, 2) and candidate.get("witness"):
-                # Python integer audit
-                m = challenge["matrix"]
-                w = candidate["witness"]
-                py_ok, py_msg = evaluate_python_witness(m, w, challenge["c"], challenge["d"])
-                if not py_ok:
-                    is_valid = False
-                    log_msg = f"Witness verification failed: {py_msg}"
+            if c_tier in (1, 2):
+                # 1. Witness verification (Python integer arithmetic)
+                if candidate.get("witness"):
+                    m = challenge["matrix"]
+                    w = candidate["witness"]
+                    py_ok, py_msg = evaluate_python_witness(m, w, challenge["c"], challenge["d"])
+                    witness_valid = py_ok
+                    if not py_ok:
+                        log_msg = f"Witness verification failed: {py_msg}"
                 else:
-                    # Lean 4 kernel verification
-                    lean_code = candidate.get("lean_code")
-                    if lean_code and lean_cmd:
-                        lean_ok, lean_msg, axioms, elapsed = evaluate_lean4_code(
-                            lean_code, theorem_name=expected_thm, expected_statement=expected_stmt,
-                            lean_cmd=lean_cmd, lake_cmd=lake_cmd
-                        )
-                        is_valid = lean_ok
-                        log_msg = lean_msg
-                    else:
-                        is_valid = py_ok
-                        log_msg = f"Witness valid in Python ({py_msg}); Lean 4 check skipped"
-            elif c_tier == 3:
-                # Symbolic induction Lean 4 proof verification
+                    witness_valid = False
+                    log_msg = "No integer witness provided"
+
+                # 2. Lean 4 formal verification
                 lean_code = candidate.get("lean_code")
                 if lean_code and lean_cmd:
                     lean_ok, lean_msg, axioms, elapsed = evaluate_lean4_code(
-                        lean_code, theorem_name=expected_thm, expected_statement=expected_stmt,
-                        lean_cmd=lean_cmd, lake_cmd=lake_cmd
+                        lean_code,
+                        theorem_name=expected_thm,
+                        expected_statement=expected_stmt,
+                        theorem_args=thm_args,
+                        preamble=preamble,
+                        lean_cmd=lean_cmd,
+                        lake_cmd=lake_cmd
                     )
+                    lean_valid = lean_ok
+                    if not lean_ok:
+                        log_msg = f"{log_msg}; Lean verification failed: {lean_msg}" if log_msg else f"Lean verification failed: {lean_msg}"
+                    elif witness_valid:
+                        log_msg = f"Both witness and Lean proof verified ({lean_msg})"
+                else:
+                    lean_valid = False
+                    if witness_valid:
+                        log_msg = f"Witness valid in Python; Lean proof missing"
+
+                # Challenge formally succeeds ONLY if BOTH witness and Lean proof pass
+                is_valid = witness_valid and lean_valid
+
+            elif c_tier == 3:
+                # Symbolic induction Lean 4 proof verification
+                witness_valid = None
+                lean_code = candidate.get("lean_code")
+                if lean_code and lean_cmd:
+                    lean_ok, lean_msg, axioms, elapsed = evaluate_lean4_code(
+                        lean_code,
+                        theorem_name=expected_thm,
+                        expected_statement=expected_stmt,
+                        theorem_args=thm_args,
+                        preamble=preamble,
+                        lean_cmd=lean_cmd,
+                        lake_cmd=lake_cmd
+                    )
+                    lean_valid = lean_ok
                     is_valid = lean_ok
                     log_msg = lean_msg
                 else:
+                    lean_valid = False
                     is_valid = False
                     log_msg = "No Lean 4 proof candidate or Lean 4 unavailable"
 
             trial_passes.append(is_valid)
+            trial_witness_passes.append(witness_valid)
+            trial_lean_passes.append(lean_valid)
             trial_logs.append(log_msg)
 
-        num_success = sum(trial_passes)
-        pass1 = 1.0 if trial_passes[0] else 0.0
-        pass_at_trials = compute_pass_at_k(trials, num_success, min(3, trials))
+        # Full end-to-end success
+        num_full_success = sum(trial_passes)
+        pass1_full = 1.0 if trial_passes[0] else 0.0
+        pass3_full = compute_pass_at_k(trials, num_full_success, min(3, trials))
+
+        # Witness discovery success
+        w_passes = [p for p in trial_witness_passes if p is not None]
+        num_witness_success = sum(w_passes) if w_passes else 0
+        pass1_witness = 1.0 if (w_passes and w_passes[0]) else 0.0
+        pass3_witness = compute_pass_at_k(trials, num_witness_success, min(3, trials)) if w_passes else None
+
+        # Lean verification success
+        num_lean_success = sum(trial_lean_passes)
+        pass1_lean = 1.0 if trial_lean_passes[0] else 0.0
+        pass3_lean = compute_pass_at_k(trials, num_lean_success, min(3, trials))
 
         if trial_passes[0]:
             tier_stats[c_tier]["pass1"] += 1
-        if num_success > 0:
+        if num_full_success > 0:
             tier_stats[c_tier]["pass3"] += 1
+
+        if pass1_witness == 1.0:
+            tier_stats[c_tier]["witness_pass1"] += 1
+        if num_witness_success > 0:
+            tier_stats[c_tier]["witness_pass3"] += 1
+
+        if trial_lean_passes[0]:
+            tier_stats[c_tier]["lean_pass1"] += 1
+        if num_lean_success > 0:
+            tier_stats[c_tier]["lean_pass3"] += 1
 
         status_str = "[PASS]" if trial_passes[0] else "[FAIL]"
         print(f"[{i:03d}/{len(selected):03d}] {cid} (Tier {c_tier}, {challenge['split']}): {status_str} - {trial_logs[0]}")
@@ -270,9 +394,15 @@ def run_benchmark(dataset_dir, split="all", tier="all", trials=1, predictions_fi
             "tier": c_tier,
             "split": challenge["split"],
             "trials": trials,
-            "successes": num_success,
-            "pass@1": pass1,
-            "pass@k": pass_at_trials,
+            "successes": num_full_success,
+            "pass@1": pass1_full,
+            "pass@k": pass3_full,
+            "witness_successes": num_witness_success,
+            "pass@1_witness": pass1_witness,
+            "pass@k_witness": pass3_witness,
+            "lean_successes": num_lean_success,
+            "pass@1_lean": pass1_lean,
+            "pass@k_lean": pass3_lean,
             "logs": trial_logs
         })
 
@@ -284,16 +414,26 @@ def run_benchmark(dataset_dir, split="all", tier="all", trials=1, predictions_fi
     total_pass1 = sum(t["pass1"] for t in tier_stats.values())
     total_pass3 = sum(t["pass3"] for t in tier_stats.values())
 
-    print(f"Overall Pass@1: {total_pass1}/{total_eval} ({total_pass1/total_eval*100:.1f}%)" if total_eval > 0 else "N/A")
-    print(f"Overall Pass@3: {total_pass3}/{total_eval} ({total_pass3/total_eval*100:.1f}%)" if total_eval > 0 else "N/A")
+    print(f"Overall End-to-End Pass@1: {total_pass1}/{total_eval} ({total_pass1/total_eval*100:.1f}%)" if total_eval > 0 else "N/A")
+    print(f"Overall End-to-End Pass@3: {total_pass3}/{total_eval} ({total_pass3/total_eval*100:.1f}%)" if total_eval > 0 else "N/A")
     print("-" * 65)
     for t in (1, 2, 3):
         cnt = tier_stats[t]["total"]
         p1 = tier_stats[t]["pass1"]
         p3 = tier_stats[t]["pass3"]
+        wp1 = tier_stats[t]["witness_pass1"]
+        wp3 = tier_stats[t]["witness_pass3"]
+        lp1 = tier_stats[t]["lean_pass1"]
+        lp3 = tier_stats[t]["lean_pass3"]
         pct1 = (p1 / cnt * 100) if cnt > 0 else 0.0
         pct3 = (p3 / cnt * 100) if cnt > 0 else 0.0
-        print(f"  Tier {t}: {p1}/{cnt} Pass@1 ({pct1:.1f}%) | {p3}/{cnt} Pass@3 ({pct3:.1f}%)")
+        wp1_pct = (wp1 / cnt * 100) if cnt > 0 else 0.0
+        lp1_pct = (lp1 / cnt * 100) if cnt > 0 else 0.0
+        lp3_pct = (lp3 / cnt * 100) if cnt > 0 else 0.0
+        if t in (1, 2):
+            print(f"  Tier {t}: Full Pass@1={p1}/{cnt} ({pct1:.1f}%) | Witness Pass@1={wp1}/{cnt} ({wp1_pct:.1f}%) | Lean Pass@1={lp1}/{cnt} ({lp1_pct:.1f}%)")
+        else:
+            print(f"  Tier {t}: Lean Pass@1={lp1}/{cnt} ({lp1_pct:.1f}%) | Lean Pass@3={lp3}/{cnt} ({lp3_pct:.1f}%)")
 
     report = {
         "timestamp": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
@@ -323,6 +463,7 @@ if __name__ == "__main__":
     parser.add_argument("--tier", choices=["all", "1", "2", "3"], default="all", help="Difficulty tier filter")
     parser.add_argument("--trials", type=int, default=1, help="Number of evaluation trials per challenge")
     parser.add_argument("--predictions", default=None, help="JSON file containing candidate predictions")
+    parser.add_argument("--oracle", action="store_true", help="Run oracle reference evaluation using reference solutions")
     parser.add_argument("--output", default="benchmarks/eval_results.json", help="Path to save evaluation JSON report")
     args = parser.parse_args()
 
@@ -332,5 +473,6 @@ if __name__ == "__main__":
         tier=args.tier,
         trials=args.trials,
         predictions_file=args.predictions,
-        output_file=args.output
+        output_file=args.output,
+        oracle_mode=args.oracle
     )

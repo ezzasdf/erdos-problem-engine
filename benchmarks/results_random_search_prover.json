@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-11-29T01:39:18Z",
+  "timestamp": "2026-11-29T02:42:13Z",
   "total_evaluated": 100,
   "split": "all",
   "tier_filter": "all",
@@ -9,17 +9,29 @@
     "1": {
       "total": 40,
       "pass1": 40,
-      "pass3": 40
+      "pass3": 40,
+      "witness_pass1": 40,
+      "witness_pass3": 40,
+      "lean_pass1": 40,
+      "lean_pass3": 40
     },
     "2": {
       "total": 35,
       "pass1": 0,
-      "pass3": 0
+      "pass3": 0,
+      "witness_pass1": 0,
+      "witness_pass3": 0,
+      "lean_pass1": 0,
+      "lean_pass3": 0
     },
     "3": {
       "total": 25,
       "pass1": 0,
-      "pass3": 0
+      "pass3": 0,
+      "witness_pass1": 0,
+      "witness_pass3": 0,
+      "lean_pass1": 0,
+      "lean_pass3": 0
     }
   },
   "results": [
@@ -32,10 +44,16 @@
       "successes": 3,
       "pass@1": 1.0,
       "pass@k": 1.0,
+      "witness_successes": 3,
+      "pass@1_witness": 1.0,
+      "pass@k_witness": 1.0,
+      "lean_successes": 3,
+      "pass@1_lean": 1.0,
+      "pass@k_lean": 1.0,
       "logs": [
-        "Verified (0 sorry, kernel accepted)",
-        "Verified (0 sorry, kernel accepted)",
-        "Verified (0 sorry, kernel accepted)"
+        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))",
+        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))",
+        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))"
       ]
     },
     {
@@ -47,10 +65,16 @@
       "successes": 3,
       "pass@1": 1.0,
       "pass@k": 1.0,
+      "witness_successes": 3,
+      "pass@1_witness": 1.0,
+      "pass@k_witness": 1.0,
+      "lean_successes": 3,
+      "pass@1_lean": 1.0,
+      "pass@k_lean": 1.0,
       "logs": [
-        "Verified (0 sorry, kernel accepted)",
-        "Verified (0 sorry, kernel accepted)",
-        "Verified (0 sorry, kernel accepted)"
+        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))",
+        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))",
+        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))"
       ]
     },
     {
@@ -62,10 +86,16 @@
       "successes": 3,
       "pass@1": 1.0,
       "pass@k": 1.0,
+      "witness_successes": 3,
+      "pass@1_witness": 1.0,
+      "pass@k_witness": 1.0,
+      "lean_successes": 3,
+      "pass@1_lean": 1.0,
+      "pass@k_lean": 1.0,
       "logs": [
-        "Verified (0 sorry, kernel accepted)",
-        "Verified (0 sorry, kernel accepted)",
-        "Verified (0 sorry, kernel accepted)"
+        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))",
+        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))",
+        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))"
       ]
     },
     {
@@ -77,10 +107,16 @@
       "successes": 3,
       "pass@1": 1.0,
       "pass@k": 1.0,
+      "witness_successes": 3,
+      "pass@1_witness": 1.0,
+      "pass@k_witness": 1.0,
+      "lean_successes": 3,
+      "pass@1_lean": 1.0,
+      "pass@k_lean": 1.0,
       "logs": [
-        "Verified (0 sorry, kernel accepted)",
-        "Verified (0 sorry, kernel accepted)",
-        "Verified (0 sorry, kernel accepted)"
+        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))",
+        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))",
+        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))"
       ]
     },
     {
@@ -92,10 +128,16 @@
       "successes": 3,
       "pass@1": 1.0,
       "pass@k": 1.0,
+      "witness_successes": 3,
+      "pass@1_witness": 1.0,
+      "pass@k_witness": 1.0,
+      "lean_successes": 3,
+      "pass@1_lean": 1.0,
+      "pass@k_lean": 1.0,
       "logs": [
-        "Verified (0 sorry, kernel accepted)",
-        "Verified (0 sorry, kernel accepted)",
-        "Verified (0 sorry, kernel accepted)"
+        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))",
+        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))",
+        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))"
       ]
     },
     {
@@ -107,10 +149,16 @@
       "successes": 3,
       "pass@1": 1.0,
       "pass@k": 1.0,
+      "witness_successes": 3,
+      "pass@1_witness": 1.0,
+      "pass@k_witness": 1.0,
+      "lean_successes": 3,
+      "pass@1_lean": 1.0,
+      "pass@k_lean": 1.0,
       "logs": [
-        "Verified (0 sorry, kernel accepted)",
-        "Verified (0 sorry, kernel accepted)",
-        "Verified (0 sorry, kernel accepted)"
+        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))",
+        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))",
+        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))"
       ]
     },
     {
@@ -122,10 +170,16 @@
       "successes": 3,
       "pass@1": 1.0,
       "pass@k": 1.0,
+      "witness_successes": 3,
+      "pass@1_witness": 1.0,
+      "pass@k_witness": 1.0,
+      "lean_successes": 3,
+      "pass@1_lean": 1.0,
+      "pass@k_lean": 1.0,
       "logs": [
-        "Verified (0 sorry, kernel accepted)",
-        "Verified (0 sorry, kernel accepted)",
-        "Verified (0 sorry, kernel accepted)"
+        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))",
+        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))",
+        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))"
       ]
     },
     {
@@ -137,10 +191,16 @@
       "successes": 3,
       "pass@1": 1.0,
       "pass@k": 1.0,
+      "witness_successes": 3,
+      "pass@1_witness": 1.0,
+      "pass@k_witness": 1.0,
+      "lean_successes": 3,
+      "pass@1_lean": 1.0,
+      "pass@k_lean": 1.0,
       "logs": [
-        "Verified (0 sorry, kernel accepted)",
-        "Verified (0 sorry, kernel accepted)",
-        "Verified (0 sorry, kernel accepted)"
+        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))",
+        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))",
+        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))"
       ]
     },
     {
@@ -152,10 +212,16 @@
       "successes": 3,
       "pass@1": 1.0,
       "pass@k": 1.0,
+      "witness_successes": 3,
+      "pass@1_witness": 1.0,
+      "pass@k_witness": 1.0,
+      "lean_successes": 3,
+      "pass@1_lean": 1.0,
+      "pass@k_lean": 1.0,
       "logs": [
-        "Verified (0 sorry, kernel accepted)",
-        "Verified (0 sorry, kernel accepted)",
-        "Verified (0 sorry, kernel accepted)"
+        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))",
+        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))",
+        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))"
       ]
     },
     {
@@ -167,10 +233,16 @@
       "successes": 3,
       "pass@1": 1.0,
       "pass@k": 1.0,
+      "witness_successes": 3,
+      "pass@1_witness": 1.0,
+      "pass@k_witness": 1.0,
+      "lean_successes": 3,
+      "pass@1_lean": 1.0,
+      "pass@k_lean": 1.0,
       "logs": [
-        "Verified (0 sorry, kernel accepted)",
-        "Verified (0 sorry, kernel accepted)",
-        "Verified (0 sorry, kernel accepted)"
+        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))",
+        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))",
+        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))"
       ]
     },
     {
@@ -182,10 +254,16 @@
       "successes": 3,
       "pass@1": 1.0,
       "pass@k": 1.0,
+      "witness_successes": 3,
+      "pass@1_witness": 1.0,
+      "pass@k_witness": 1.0,
+      "lean_successes": 3,
+      "pass@1_lean": 1.0,
+      "pass@k_lean": 1.0,
       "logs": [
-        "Verified (0 sorry, kernel accepted)",
-        "Verified (0 sorry, kernel accepted)",
-        "Verified (0 sorry, kernel accepted)"
+        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))",
+        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))",
+        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))"
       ]
     },
     {
@@ -197,10 +275,16 @@
       "successes": 3,
       "pass@1": 1.0,
       "pass@k": 1.0,
+      "witness_successes": 3,
+      "pass@1_witness": 1.0,
+      "pass@k_witness": 1.0,
+      "lean_successes": 3,
+      "pass@1_lean": 1.0,
+      "pass@k_lean": 1.0,
       "logs": [
-        "Verified (0 sorry, kernel accepted)",
-        "Verified (0 sorry, kernel accepted)",
-        "Verified (0 sorry, kernel accepted)"
+        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))",
+        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))",
+        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))"
       ]
     },
     {
@@ -212,10 +296,16 @@
       "successes": 3,
       "pass@1": 1.0,
       "pass@k": 1.0,
+      "witness_successes": 3,
+      "pass@1_witness": 1.0,
+      "pass@k_witness": 1.0,
+      "lean_successes": 3,
+      "pass@1_lean": 1.0,
+      "pass@k_lean": 1.0,
       "logs": [
-        "Verified (0 sorry, kernel accepted)",
-        "Verified (0 sorry, kernel accepted)",
-        "Verified (0 sorry, kernel accepted)"
+        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))",
+        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))",
+        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))"
       ]
     },
     {
@@ -227,10 +317,16 @@
       "successes": 3,
       "pass@1": 1.0,
       "pass@k": 1.0,
+      "witness_successes": 3,
+      "pass@1_witness": 1.0,
+      "pass@k_witness": 1.0,
+      "lean_successes": 3,
+      "pass@1_lean": 1.0,
+      "pass@k_lean": 1.0,
       "logs": [
-        "Verified (0 sorry, kernel accepted)",
-        "Verified (0 sorry, kernel accepted)",
-        "Verified (0 sorry, kernel accepted)"
+        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))",
+        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))",
+        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))"
       ]
     },
     {
@@ -242,10 +338,16 @@
       "successes": 3,
       "pass@1": 1.0,
       "pass@k": 1.0,
+      "witness_successes": 3,
+      "pass@1_witness": 1.0,
+      "pass@k_witness": 1.0,
+      "lean_successes": 3,
+      "pass@1_lean": 1.0,
+      "pass@k_lean": 1.0,
       "logs": [
-        "Verified (0 sorry, kernel accepted)",
-        "Verified (0 sorry, kernel accepted)",
-        "Verified (0 sorry, kernel accepted)"
+        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))",
+        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))",
+        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))"
       ]
     },
     {
@@ -257,10 +359,16 @@
       "successes": 3,
       "pass@1": 1.0,
       "pass@k": 1.0,
+      "witness_successes": 3,
+      "pass@1_witness": 1.0,
+      "pass@k_witness": 1.0,
+      "lean_successes": 3,
+      "pass@1_lean": 1.0,
+      "pass@k_lean": 1.0,
       "logs": [
-        "Verified (0 sorry, kernel accepted)",
-        "Verified (0 sorry, kernel accepted)",
-        "Verified (0 sorry, kernel accepted)"
+        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))",
+        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))",
+        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))"
       ]
     },
     {
@@ -272,10 +380,16 @@
       "successes": 3,
       "pass@1": 1.0,
       "pass@k": 1.0,
+      "witness_successes": 3,
+      "pass@1_witness": 1.0,
+      "pass@k_witness": 1.0,
+      "lean_successes": 3,
+      "pass@1_lean": 1.0,
+      "pass@k_lean": 1.0,
       "logs": [
-        "Verified (0 sorry, kernel accepted)",
-        "Verified (0 sorry, kernel accepted)",
-        "Verified (0 sorry, kernel accepted)"
+        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))",
+        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))",
+        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))"
       ]
     },
     {
@@ -287,10 +401,16 @@
       "successes": 3,
       "pass@1": 1.0,
       "pass@k": 1.0,
+      "witness_successes": 3,
+      "pass@1_witness": 1.0,
+      "pass@k_witness": 1.0,
+      "lean_successes": 3,
+      "pass@1_lean": 1.0,
+      "pass@k_lean": 1.0,
       "logs": [
-        "Verified (0 sorry, kernel accepted)",
-        "Verified (0 sorry, kernel accepted)",
-        "Verified (0 sorry, kernel accepted)"
+        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))",
+        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))",
+        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))"
       ]
     },
     {
@@ -302,10 +422,16 @@
       "successes": 3,
       "pass@1": 1.0,
       "pass@k": 1.0,
+      "witness_successes": 3,
+      "pass@1_witness": 1.0,
+      "pass@k_witness": 1.0,
+      "lean_successes": 3,
+      "pass@1_lean": 1.0,
+      "pass@k_lean": 1.0,
       "logs": [
-        "Verified (0 sorry, kernel accepted)",
-        "Verified (0 sorry, kernel accepted)",
-        "Verified (0 sorry, kernel accepted)"
+        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))",
+        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))",
+        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))"
       ]
     },
     {
@@ -317,10 +443,16 @@
       "successes": 3,
       "pass@1": 1.0,
       "pass@k": 1.0,
+      "witness_successes": 3,
+      "pass@1_witness": 1.0,
+      "pass@k_witness": 1.0,
+      "lean_successes": 3,
+      "pass@1_lean": 1.0,
+      "pass@k_lean": 1.0,
       "logs": [
-        "Verified (0 sorry, kernel accepted)",
-        "Verified (0 sorry, kernel accepted)",
-        "Verified (0 sorry, kernel accepted)"
+        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))",
+        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))",
+        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))"
       ]
     },
     {
@@ -332,10 +464,16 @@
       "successes": 3,
       "pass@1": 1.0,
       "pass@k": 1.0,
+      "witness_successes": 3,
+      "pass@1_witness": 1.0,
+      "pass@k_witness": 1.0,
+      "lean_successes": 3,
+      "pass@1_lean": 1.0,
+      "pass@k_lean": 1.0,
       "logs": [
-        "Verified (0 sorry, kernel accepted)",
-        "Verified (0 sorry, kernel accepted)",
-        "Verified (0 sorry, kernel accepted)"
+        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))",
+        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))",
+        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))"
       ]
     },
     {
@@ -347,10 +485,16 @@
       "successes": 3,
       "pass@1": 1.0,
       "pass@k": 1.0,
+      "witness_successes": 3,
+      "pass@1_witness": 1.0,
+      "pass@k_witness": 1.0,
+      "lean_successes": 3,
+      "pass@1_lean": 1.0,
+      "pass@k_lean": 1.0,
       "logs": [
-        "Verified (0 sorry, kernel accepted)",
-        "Verified (0 sorry, kernel accepted)",
-        "Verified (0 sorry, kernel accepted)"
+        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))",
+        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))",
+        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))"
       ]
     },
     {
@@ -362,10 +506,16 @@
       "successes": 3,
       "pass@1": 1.0,
       "pass@k": 1.0,
+      "witness_successes": 3,
+      "pass@1_witness": 1.0,
+      "pass@k_witness": 1.0,
+      "lean_successes": 3,
+      "pass@1_lean": 1.0,
+      "pass@k_lean": 1.0,
       "logs": [
-        "Verified (0 sorry, kernel accepted)",
-        "Verified (0 sorry, kernel accepted)",
-        "Verified (0 sorry, kernel accepted)"
+        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))",
+        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))",
+        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))"
       ]
     },
     {
@@ -377,10 +527,16 @@
       "successes": 3,
       "pass@1": 1.0,
       "pass@k": 1.0,
+      "witness_successes": 3,
+      "pass@1_witness": 1.0,
+      "pass@k_witness": 1.0,
+      "lean_successes": 3,
+      "pass@1_lean": 1.0,
+      "pass@k_lean": 1.0,
       "logs": [
-        "Verified (0 sorry, kernel accepted)",
-        "Verified (0 sorry, kernel accepted)",
-        "Verified (0 sorry, kernel accepted)"
+        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))",
+        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))",
+        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))"
       ]
     },
     {
@@ -392,10 +548,16 @@
       "successes": 3,
       "pass@1": 1.0,
       "pass@k": 1.0,
+      "witness_successes": 3,
+      "pass@1_witness": 1.0,
+      "pass@k_witness": 1.0,
+      "lean_successes": 3,
+      "pass@1_lean": 1.0,
+      "pass@k_lean": 1.0,
       "logs": [
-        "Verified (0 sorry, kernel accepted)",
-        "Verified (0 sorry, kernel accepted)",
-        "Verified (0 sorry, kernel accepted)"
+        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))",
+        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))",
+        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))"
       ]
     },
     {
@@ -407,10 +569,16 @@
       "successes": 3,
       "pass@1": 1.0,
       "pass@k": 1.0,
+      "witness_successes": 3,
+      "pass@1_witness": 1.0,
+      "pass@k_witness": 1.0,
+      "lean_successes": 3,
+      "pass@1_lean": 1.0,
+      "pass@k_lean": 1.0,
       "logs": [
-        "Verified (0 sorry, kernel accepted)",
-        "Verified (0 sorry, kernel accepted)",
-        "Verified (0 sorry, kernel accepted)"
+        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))",
+        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))",
+        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))"
       ]
     },
     {
@@ -422,10 +590,16 @@
       "successes": 3,
       "pass@1": 1.0,
       "pass@k": 1.0,
+      "witness_successes": 3,
+      "pass@1_witness": 1.0,
+      "pass@k_witness": 1.0,
+      "lean_successes": 3,
+      "pass@1_lean": 1.0,
+      "pass@k_lean": 1.0,
       "logs": [
-        "Verified (0 sorry, kernel accepted)",
-        "Verified (0 sorry, kernel accepted)",
-        "Verified (0 sorry, kernel accepted)"
+        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))",
+        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))",
+        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))"
       ]
     },
     {
@@ -437,10 +611,16 @@
       "successes": 3,
       "pass@1": 1.0,
       "pass@k": 1.0,
+      "witness_successes": 3,
+      "pass@1_witness": 1.0,
+      "pass@k_witness": 1.0,
+      "lean_successes": 3,
+      "pass@1_lean": 1.0,
+      "pass@k_lean": 1.0,
       "logs": [
-        "Verified (0 sorry, kernel accepted)",
-        "Verified (0 sorry, kernel accepted)",
-        "Verified (0 sorry, kernel accepted)"
+        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))",
+        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))",
+        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))"
       ]
     },
     {
@@ -452,10 +632,16 @@
       "successes": 3,
       "pass@1": 1.0,
       "pass@k": 1.0,
+      "witness_successes": 3,
+      "pass@1_witness": 1.0,
+      "pass@k_witness": 1.0,
+      "lean_successes": 3,
+      "pass@1_lean": 1.0,
+      "pass@k_lean": 1.0,
       "logs": [
-        "Verified (0 sorry, kernel accepted)",
-        "Verified (0 sorry, kernel accepted)",
-        "Verified (0 sorry, kernel accepted)"
+        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))",
+        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))",
+        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))"
       ]
     },
     {
@@ -467,10 +653,16 @@
       "successes": 3,
       "pass@1": 1.0,
       "pass@k": 1.0,
+      "witness_successes": 3,
+      "pass@1_witness": 1.0,
+      "pass@k_witness": 1.0,
+      "lean_successes": 3,
+      "pass@1_lean": 1.0,
+      "pass@k_lean": 1.0,
       "logs": [
-        "Verified (0 sorry, kernel accepted)",
-        "Verified (0 sorry, kernel accepted)",
-        "Verified (0 sorry, kernel accepted)"
+        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))",
+        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))",
+        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))"
       ]
     },
     {
@@ -482,10 +674,16 @@
       "successes": 3,
       "pass@1": 1.0,
       "pass@k": 1.0,
+      "witness_successes": 3,
+      "pass@1_witness": 1.0,
+      "pass@k_witness": 1.0,
+      "lean_successes": 3,
+      "pass@1_lean": 1.0,
+      "pass@k_lean": 1.0,
       "logs": [
-        "Verified (0 sorry, kernel accepted)",
-        "Verified (0 sorry, kernel accepted)",
-        "Verified (0 sorry, kernel accepted)"
+        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))",
+        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))",
+        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))"
       ]
     },
     {
@@ -497,10 +695,16 @@
       "successes": 3,
       "pass@1": 1.0,
       "pass@k": 1.0,
+      "witness_successes": 3,
+      "pass@1_witness": 1.0,
+      "pass@k_witness": 1.0,
+      "lean_successes": 3,
+      "pass@1_lean": 1.0,
+      "pass@k_lean": 1.0,
       "logs": [
-        "Verified (0 sorry, kernel accepted)",
-        "Verified (0 sorry, kernel accepted)",
-        "Verified (0 sorry, kernel accepted)"
+        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))",
+        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))",
+        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))"
       ]
     },
     {
@@ -512,10 +716,16 @@
       "successes": 3,
       "pass@1": 1.0,
       "pass@k": 1.0,
+      "witness_successes": 3,
+      "pass@1_witness": 1.0,
+      "pass@k_witness": 1.0,
+      "lean_successes": 3,
+      "pass@1_lean": 1.0,
+      "pass@k_lean": 1.0,
       "logs": [
-        "Verified (0 sorry, kernel accepted)",
-        "Verified (0 sorry, kernel accepted)",
-        "Verified (0 sorry, kernel accepted)"
+        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))",
+        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))",
+        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))"
       ]
     },
     {
@@ -527,10 +737,16 @@
       "successes": 3,
       "pass@1": 1.0,
       "pass@k": 1.0,
+      "witness_successes": 3,
+      "pass@1_witness": 1.0,
+      "pass@k_witness": 1.0,
+      "lean_successes": 3,
+      "pass@1_lean": 1.0,
+      "pass@k_lean": 1.0,
       "logs": [
-        "Verified (0 sorry, kernel accepted)",
-        "Verified (0 sorry, kernel accepted)",
-        "Verified (0 sorry, kernel accepted)"
+        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))",
+        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))",
+        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))"
       ]
     },
     {
@@ -542,10 +758,16 @@
       "successes": 3,
       "pass@1": 1.0,
       "pass@k": 1.0,
+      "witness_successes": 3,
+      "pass@1_witness": 1.0,
+      "pass@k_witness": 1.0,
+      "lean_successes": 3,
+      "pass@1_lean": 1.0,
+      "pass@k_lean": 1.0,
       "logs": [
-        "Verified (0 sorry, kernel accepted)",
-        "Verified (0 sorry, kernel accepted)",
-        "Verified (0 sorry, kernel accepted)"
+        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))",
+        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))",
+        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))"
       ]
     },
     {
@@ -557,10 +779,16 @@
       "successes": 3,
       "pass@1": 1.0,
       "pass@k": 1.0,
+      "witness_successes": 3,
+      "pass@1_witness": 1.0,
+      "pass@k_witness": 1.0,
+      "lean_successes": 3,
+      "pass@1_lean": 1.0,
+      "pass@k_lean": 1.0,
       "logs": [
-        "Verified (0 sorry, kernel accepted)",
-        "Verified (0 sorry, kernel accepted)",
-        "Verified (0 sorry, kernel accepted)"
+        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))",
+        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))",
+        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))"
       ]
     },
     {
@@ -572,10 +800,16 @@
       "successes": 3,
       "pass@1": 1.0,
       "pass@k": 1.0,
+      "witness_successes": 3,
+      "pass@1_witness": 1.0,
+      "pass@k_witness": 1.0,
+      "lean_successes": 3,
+      "pass@1_lean": 1.0,
+      "pass@k_lean": 1.0,
       "logs": [
-        "Verified (0 sorry, kernel accepted)",
-        "Verified (0 sorry, kernel accepted)",
-        "Verified (0 sorry, kernel accepted)"
+        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))",
+        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))",
+        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))"
       ]
     },
     {
@@ -587,10 +821,16 @@
       "successes": 3,
       "pass@1": 1.0,
       "pass@k": 1.0,
+      "witness_successes": 3,
+      "pass@1_witness": 1.0,
+      "pass@k_witness": 1.0,
+      "lean_successes": 3,
+      "pass@1_lean": 1.0,
+      "pass@k_lean": 1.0,
       "logs": [
-        "Verified (0 sorry, kernel accepted)",
-        "Verified (0 sorry, kernel accepted)",
-        "Verified (0 sorry, kernel accepted)"
+        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))",
+        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))",
+        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))"
       ]
     },
     {
@@ -602,10 +842,16 @@
       "successes": 3,
       "pass@1": 1.0,
       "pass@k": 1.0,
+      "witness_successes": 3,
+      "pass@1_witness": 1.0,
+      "pass@k_witness": 1.0,
+      "lean_successes": 3,
+      "pass@1_lean": 1.0,
+      "pass@k_lean": 1.0,
       "logs": [
-        "Verified (0 sorry, kernel accepted)",
-        "Verified (0 sorry, kernel accepted)",
-        "Verified (0 sorry, kernel accepted)"
+        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))",
+        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))",
+        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))"
       ]
     },
     {
@@ -617,10 +863,16 @@
       "successes": 3,
       "pass@1": 1.0,
       "pass@k": 1.0,
+      "witness_successes": 3,
+      "pass@1_witness": 1.0,
+      "pass@k_witness": 1.0,
+      "lean_successes": 3,
+      "pass@1_lean": 1.0,
+      "pass@k_lean": 1.0,
       "logs": [
-        "Verified (0 sorry, kernel accepted)",
-        "Verified (0 sorry, kernel accepted)",
-        "Verified (0 sorry, kernel accepted)"
+        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))",
+        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))",
+        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))"
       ]
     },
     {
@@ -632,10 +884,16 @@
       "successes": 0,
       "pass@1": 0.0,
       "pass@k": 0.0,
+      "witness_successes": 0,
+      "pass@1_witness": 0.0,
+      "pass@k_witness": 0.0,
+      "lean_successes": 0,
+      "pass@1_lean": 0.0,
+      "pass@k_lean": 0.0,
       "logs": [
-        "Witness verification failed: Inequality violated at row 1: 5 * 739 > 8 * 15",
-        "Witness verification failed: Inequality violated at row 0: 5 * 1002 > 8 * 83",
-        "Witness verification failed: Inequality violated at row 0: 5 * 1544 > 8 * 719"
+        "Witness verification failed: Inequality violated at row 1: 5 * 739 > 8 * 15; Lean verification failed: Lean typecheck failed:\n\n/tmp/tmpki0j3tp_/TestChallenge.lean:32:2: error: The rfl tactic failed. Possible reasons:\n- The goal is not a reflexive relation (neither `=` nor a relation with a @[refl] lemma).\n- The arguments of the relation are not equal.\nTry using the reflexivity lemma for your relation explicitly, e.g. `exact Eq.refl _` or\n`exact HEq.rfl` etc.\n\u22a2 verifyCollatzWielandt matrix witness 5 8 = true\n'emve_tier2_001_verified' depends on axioms: [sorryAx]\n",
+        "Witness verification failed: Inequality violated at row 0: 5 * 1002 > 8 * 83; Lean verification failed: Lean typecheck failed:\n\n/tmp/tmp4t843f21/TestChallenge.lean:32:2: error: The rfl tactic failed. Possible reasons:\n- The goal is not a reflexive relation (neither `=` nor a relation with a @[refl] lemma).\n- The arguments of the relation are not equal.\nTry using the reflexivity lemma for your relation explicitly, e.g. `exact Eq.refl _` or\n`exact HEq.rfl` etc.\n\u22a2 verifyCollatzWielandt matrix witness 5 8 = true\n'emve_tier2_001_verified' depends on axioms: [sorryAx]\n",
+        "Witness verification failed: Inequality violated at row 0: 5 * 1544 > 8 * 719; Lean verification failed: Lean typecheck failed:\n\n/tmp/tmpj7vz9pgr/TestChallenge.lean:32:2: error: The rfl tactic failed. Possible reasons:\n- The goal is not a reflexive relation (neither `=` nor a relation with a @[refl] lemma).\n- The arguments of the relation are not equal.\nTry using the reflexivity lemma for your relation explicitly, e.g. `exact Eq.refl _` or\n`exact HEq.rfl` etc.\n\u22a2 verifyCollatzWielandt matrix witness 5 8 = true\n'emve_tier2_001_verified' depends on axioms: [sorryAx]\n"
       ]
     },
     {
@@ -647,10 +905,16 @@
       "successes": 0,
       "pass@1": 0.0,
       "pass@k": 0.0,
+      "witness_successes": 0,
+      "pass@1_witness": 0.0,
+      "pass@k_witness": 0.0,
+      "lean_successes": 0,
+      "pass@1_lean": 0.0,
+      "pass@k_lean": 0.0,
       "logs": [
-        "Witness verification failed: Inequality violated at row 2: 5 * 820 > 8 * 221",
-        "Witness verification failed: Inequality violated at row 3: 5 * 1307 > 8 * 673",
-        "Witness verification failed: Inequality violated at row 0: 5 * 443 > 8 * 228"
+        "Witness verification failed: Inequality violated at row 2: 5 * 820 > 8 * 221; Lean verification failed: Lean typecheck failed:\n\n/tmp/tmpsgngc5u2/TestChallenge.lean:32:2: error: The rfl tactic failed. Possible reasons:\n- The goal is not a reflexive relation (neither `=` nor a relation with a @[refl] lemma).\n- The arguments of the relation are not equal.\nTry using the reflexivity lemma for your relation explicitly, e.g. `exact Eq.refl _` or\n`exact HEq.rfl` etc.\n\u22a2 verifyCollatzWielandt matrix witness 5 8 = true\n'emve_tier2_002_verified' depends on axioms: [sorryAx]\n",
+        "Witness verification failed: Inequality violated at row 3: 5 * 1307 > 8 * 673; Lean verification failed: Lean typecheck failed:\n\n/tmp/tmpn62inpgx/TestChallenge.lean:32:2: error: The rfl tactic failed. Possible reasons:\n- The goal is not a reflexive relation (neither `=` nor a relation with a @[refl] lemma).\n- The arguments of the relation are not equal.\nTry using the reflexivity lemma for your relation explicitly, e.g. `exact Eq.refl _` or\n`exact HEq.rfl` etc.\n\u22a2 verifyCollatzWielandt matrix witness 5 8 = true\n'emve_tier2_002_verified' depends on axioms: [sorryAx]\n",
+        "Witness verification failed: Inequality violated at row 0: 5 * 443 > 8 * 228; Lean verification failed: Lean typecheck failed:\n\n/tmp/tmppsr3u6g4/TestChallenge.lean:32:2: error: The rfl tactic failed. Possible reasons:\n- The goal is not a reflexive relation (neither `=` nor a relation with a @[refl] lemma).\n- The arguments of the relation are not equal.\nTry using the reflexivity lemma for your relation explicitly, e.g. `exact Eq.refl _` or\n`exact HEq.rfl` etc.\n\u22a2 verifyCollatzWielandt matrix witness 5 8 = true\n'emve_tier2_002_verified' depends on axioms: [sorryAx]\n"
       ]
     },
     {
@@ -662,10 +926,16 @@
       "successes": 0,
       "pass@1": 0.0,
       "pass@k": 0.0,
+      "witness_successes": 0,
+      "pass@1_witness": 0.0,
+      "pass@k_witness": 0.0,
+      "lean_successes": 0,
+      "pass@1_lean": 0.0,
+      "pass@k_lean": 0.0,
       "logs": [
-        "Witness verification failed: Inequality violated at row 0: 5 * 1029 > 8 * 320",
-        "Witness verification failed: Inequality violated at row 0: 5 * 931 > 8 * 202",
-        "Witness verification failed: Inequality violated at row 0: 5 * 678 > 8 * 420"
+        "Witness verification failed: Inequality violated at row 0: 5 * 1029 > 8 * 320; Lean verification failed: Lean typecheck failed:\n\n/tmp/tmpbbc71yls/TestChallenge.lean:32:2: error: The rfl tactic failed. Possible reasons:\n- The goal is not a reflexive relation (neither `=` nor a relation with a @[refl] lemma).\n- The arguments of the relation are not equal.\nTry using the reflexivity lemma for your relation explicitly, e.g. `exact Eq.refl _` or\n`exact HEq.rfl` etc.\n\u22a2 verifyCollatzWielandt matrix witness 5 8 = true\n'emve_tier2_003_verified' depends on axioms: [sorryAx]\n",
+        "Witness verification failed: Inequality violated at row 0: 5 * 931 > 8 * 202; Lean verification failed: Lean typecheck failed:\n\n/tmp/tmp1l8gctu1/TestChallenge.lean:32:2: error: The rfl tactic failed. Possible reasons:\n- The goal is not a reflexive relation (neither `=` nor a relation with a @[refl] lemma).\n- The arguments of the relation are not equal.\nTry using the reflexivity lemma for your relation explicitly, e.g. `exact Eq.refl _` or\n`exact HEq.rfl` etc.\n\u22a2 verifyCollatzWielandt matrix witness 5 8 = true\n'emve_tier2_003_verified' depends on axioms: [sorryAx]\n",
+        "Witness verification failed: Inequality violated at row 0: 5 * 678 > 8 * 420; Lean verification failed: Lean typecheck failed:\n\n/tmp/tmpruzorp82/TestChallenge.lean:32:2: error: The rfl tactic failed. Possible reasons:\n- The goal is not a reflexive relation (neither `=` nor a relation with a @[refl] lemma).\n- The arguments of the relation are not equal.\nTry using the reflexivity lemma for your relation explicitly, e.g. `exact Eq.refl _` or\n`exact HEq.rfl` etc.\n\u22a2 verifyCollatzWielandt matrix witness 5 8 = true\n'emve_tier2_003_verified' depends on axioms: [sorryAx]\n"
       ]
     },
     {
@@ -677,10 +947,16 @@
       "successes": 0,
       "pass@1": 0.0,
       "pass@k": 0.0,
+      "witness_successes": 0,
+      "pass@1_witness": 0.0,
+      "pass@k_witness": 0.0,
+      "lean_successes": 0,
+      "pass@1_lean": 0.0,
+      "pass@k_lean": 0.0,
       "logs": [
-        "Witness verification failed: Inequality violated at row 0: 5 * 905 > 8 * 532",
-        "Witness verification failed: Inequality violated at row 2: 5 * 873 > 8 * 299",
-        "Witness verification failed: Inequality violated at row 0: 5 * 815 > 8 * 217"
+        "Witness verification failed: Inequality violated at row 0: 5 * 905 > 8 * 532; Lean verification failed: Lean typecheck failed:\n\n/tmp/tmpgm_jbynq/TestChallenge.lean:32:2: error: The rfl tactic failed. Possible reasons:\n- The goal is not a reflexive relation (neither `=` nor a relation with a @[refl] lemma).\n- The arguments of the relation are not equal.\nTry using the reflexivity lemma for your relation explicitly, e.g. `exact Eq.refl _` or\n`exact HEq.rfl` etc.\n\u22a2 verifyCollatzWielandt matrix witness 5 8 = true\n'emve_tier2_004_verified' depends on axioms: [sorryAx]\n",
+        "Witness verification failed: Inequality violated at row 2: 5 * 873 > 8 * 299; Lean verification failed: Lean typecheck failed:\n\n/tmp/tmpyyiwdz55/TestChallenge.lean:32:2: error: The rfl tactic failed. Possible reasons:\n- The goal is not a reflexive relation (neither `=` nor a relation with a @[refl] lemma).\n- The arguments of the relation are not equal.\nTry using the reflexivity lemma for your relation explicitly, e.g. `exact Eq.refl _` or\n`exact HEq.rfl` etc.\n\u22a2 verifyCollatzWielandt matrix witness 5 8 = true\n'emve_tier2_004_verified' depends on axioms: [sorryAx]\n",
+        "Witness verification failed: Inequality violated at row 0: 5 * 815 > 8 * 217; Lean verification failed: Lean typecheck failed:\n\n/tmp/tmpjgxl7ryq/TestChallenge.lean:32:2: error: The rfl tactic failed. Possible reasons:\n- The goal is not a reflexive relation (neither `=` nor a relation with a @[refl] lemma).\n- The arguments of the relation are not equal.\nTry using the reflexivity lemma for your relation explicitly, e.g. `exact Eq.refl _` or\n`exact HEq.rfl` etc.\n\u22a2 verifyCollatzWielandt matrix witness 5 8 = true\n'emve_tier2_004_verified' depends on axioms: [sorryAx]\n"
       ]
     },
     {
@@ -692,10 +968,16 @@
       "successes": 0,
       "pass@1": 0.0,
       "pass@k": 0.0,
+      "witness_successes": 0,
+      "pass@1_witness": 0.0,
+      "pass@k_witness": 0.0,
+      "lean_successes": 0,
+      "pass@1_lean": 0.0,
+      "pass@k_lean": 0.0,
       "logs": [
-        "Witness verification failed: Inequality violated at row 0: 5 * 1166 > 8 * 570",
-        "Witness verification failed: Inequality violated at row 0: 5 * 990 > 8 * 9",
-        "Witness verification failed: Inequality violated at row 0: 5 * 1479 > 8 * 633"
+        "Witness verification failed: Inequality violated at row 0: 5 * 1166 > 8 * 570; Lean verification failed: Lean typecheck failed:\n\n/tmp/tmpy8i_1l6m/TestChallenge.lean:32:2: error: The rfl tactic failed. Possible reasons:\n- The goal is not a reflexive relation (neither `=` nor a relation with a @[refl] lemma).\n- The arguments of the relation are not equal.\nTry using the reflexivity lemma for your relation explicitly, e.g. `exact Eq.refl _` or\n`exact HEq.rfl` etc.\n\u22a2 verifyCollatzWielandt matrix witness 5 8 = true\n'emve_tier2_005_verified' depends on axioms: [sorryAx]\n",
+        "Witness verification failed: Inequality violated at row 0: 5 * 990 > 8 * 9; Lean verification failed: Lean typecheck failed:\n\n/tmp/tmp1m23dais/TestChallenge.lean:32:2: error: The rfl tactic failed. Possible reasons:\n- The goal is not a reflexive relation (neither `=` nor a relation with a @[refl] lemma).\n- The arguments of the relation are not equal.\nTry using the reflexivity lemma for your relation explicitly, e.g. `exact Eq.refl _` or\n`exact HEq.rfl` etc.\n\u22a2 verifyCollatzWielandt matrix witness 5 8 = true\n'emve_tier2_005_verified' depends on axioms: [sorryAx]\n",
+        "Witness verification failed: Inequality violated at row 0: 5 * 1479 > 8 * 633; Lean verification failed: Lean typecheck failed:\n\n/tmp/tmpl2xq_bx7/TestChallenge.lean:32:2: error: The rfl tactic failed. Possible reasons:\n- The goal is not a reflexive relation (neither `=` nor a relation with a @[refl] lemma).\n- The arguments of the relation are not equal.\nTry using the reflexivity lemma for your relation explicitly, e.g. `exact Eq.refl _` or\n`exact HEq.rfl` etc.\n\u22a2 verifyCollatzWielandt matrix witness 5 8 = true\n'emve_tier2_005_verified' depends on axioms: [sorryAx]\n"
       ]
     },
     {
@@ -707,10 +989,16 @@
       "successes": 0,
       "pass@1": 0.0,
       "pass@k": 0.0,
+      "witness_successes": 0,
+      "pass@1_witness": 0.0,
+      "pass@k_witness": 0.0,
+      "lean_successes": 0,
+      "pass@1_lean": 0.0,
+      "pass@k_lean": 0.0,
       "logs": [
-        "Witness verification failed: Inequality violated at row 1: 5 * 939 > 8 * 513",
-        "Witness verification failed: Inequality violated at row 2: 5 * 1386 > 8 * 537",
-        "Witness verification failed: Inequality violated at row 2: 5 * 1587 > 8 * 512"
+        "Witness verification failed: Inequality violated at row 1: 5 * 939 > 8 * 513; Lean verification failed: Lean typecheck failed:\n\n/tmp/tmp1d52y1lk/TestChallenge.lean:32:2: error: The rfl tactic failed. Possible reasons:\n- The goal is not a reflexive relation (neither `=` nor a relation with a @[refl] lemma).\n- The arguments of the relation are not equal.\nTry using the reflexivity lemma for your relation explicitly, e.g. `exact Eq.refl _` or\n`exact HEq.rfl` etc.\n\u22a2 verifyCollatzWielandt matrix witness 5 8 = true\n'emve_tier2_006_verified' depends on axioms: [sorryAx]\n",
+        "Witness verification failed: Inequality violated at row 2: 5 * 1386 > 8 * 537; Lean verification failed: Lean typecheck failed:\n\n/tmp/tmpa93uv6zg/TestChallenge.lean:32:2: error: The rfl tactic failed. Possible reasons:\n- The goal is not a reflexive relation (neither `=` nor a relation with a @[refl] lemma).\n- The arguments of the relation are not equal.\nTry using the reflexivity lemma for your relation explicitly, e.g. `exact Eq.refl _` or\n`exact HEq.rfl` etc.\n\u22a2 verifyCollatzWielandt matrix witness 5 8 = true\n'emve_tier2_006_verified' depends on axioms: [sorryAx]\n",
+        "Witness verification failed: Inequality violated at row 2: 5 * 1587 > 8 * 512; Lean verification failed: Lean typecheck failed:\n\n/tmp/tmpr5bldy55/TestChallenge.lean:32:2: error: The rfl tactic failed. Possible reasons:\n- The goal is not a reflexive relation (neither `=` nor a relation with a @[refl] lemma).\n- The arguments of the relation are not equal.\nTry using the reflexivity lemma for your relation explicitly, e.g. `exact Eq.refl _` or\n`exact HEq.rfl` etc.\n\u22a2 verifyCollatzWielandt matrix witness 5 8 = true\n'emve_tier2_006_verified' depends on axioms: [sorryAx]\n"
       ]
     },
     {
@@ -722,10 +1010,16 @@
       "successes": 0,
       "pass@1": 0.0,
       "pass@k": 0.0,
+      "witness_successes": 0,
+      "pass@1_witness": 0.0,
+      "pass@k_witness": 0.0,
+      "lean_successes": 0,
+      "pass@1_lean": 0.0,
+      "pass@k_lean": 0.0,
       "logs": [
-        "Witness verification failed: Inequality violated at row 0: 5 * 1557 > 8 * 770",
-        "Witness verification failed: Inequality violated at row 5: 5 * 986 > 8 * 297",
-        "Witness verification failed: Inequality violated at row 0: 5 * 803 > 8 * 49"
+        "Witness verification failed: Inequality violated at row 0: 5 * 1557 > 8 * 770; Lean verification failed: Lean typecheck failed:\n\n/tmp/tmp8qyzfhcg/TestChallenge.lean:32:2: error: The rfl tactic failed. Possible reasons:\n- The goal is not a reflexive relation (neither `=` nor a relation with a @[refl] lemma).\n- The arguments of the relation are not equal.\nTry using the reflexivity lemma for your relation explicitly, e.g. `exact Eq.refl _` or\n`exact HEq.rfl` etc.\n\u22a2 verifyCollatzWielandt matrix witness 5 8 = true\n'emve_tier2_007_verified' depends on axioms: [sorryAx]\n",
+        "Witness verification failed: Inequality violated at row 5: 5 * 986 > 8 * 297; Lean verification failed: Lean typecheck failed:\n\n/tmp/tmps6n7squz/TestChallenge.lean:32:2: error: The rfl tactic failed. Possible reasons:\n- The goal is not a reflexive relation (neither `=` nor a relation with a @[refl] lemma).\n- The arguments of the relation are not equal.\nTry using the reflexivity lemma for your relation explicitly, e.g. `exact Eq.refl _` or\n`exact HEq.rfl` etc.\n\u22a2 verifyCollatzWielandt matrix witness 5 8 = true\n'emve_tier2_007_verified' depends on axioms: [sorryAx]\n",
+        "Witness verification failed: Inequality violated at row 0: 5 * 803 > 8 * 49; Lean verification failed: Lean typecheck failed:\n\n/tmp/tmpjqgpmbqz/TestChallenge.lean:32:2: error: The rfl tactic failed. Possible reasons:\n- The goal is not a reflexive relation (neither `=` nor a relation with a @[refl] lemma).\n- The arguments of the relation are not equal.\nTry using the reflexivity lemma for your relation explicitly, e.g. `exact Eq.refl _` or\n`exact HEq.rfl` etc.\n\u22a2 verifyCollatzWielandt matrix witness 5 8 = true\n'emve_tier2_007_verified' depends on axioms: [sorryAx]\n"
       ]
     },
     {
@@ -737,10 +1031,16 @@
       "successes": 0,
       "pass@1": 0.0,
       "pass@k": 0.0,
+      "witness_successes": 0,
+      "pass@1_witness": 0.0,
+      "pass@k_witness": 0.0,
+      "lean_successes": 0,
+      "pass@1_lean": 0.0,
+      "pass@k_lean": 0.0,
       "logs": [
-        "Witness verification failed: Inequality violated at row 0: 5 * 880 > 8 * 11",
-        "Witness verification failed: Inequality violated at row 0: 5 * 90 > 8 * 53",
-        "Witness verification failed: Inequality violated at row 0: 5 * 1265 > 8 * 770"
+        "Witness verification failed: Inequality violated at row 0: 5 * 880 > 8 * 11; Lean verification failed: Lean typecheck failed:\n\n/tmp/tmpulpiclb_/TestChallenge.lean:32:2: error: The rfl tactic failed. Possible reasons:\n- The goal is not a reflexive relation (neither `=` nor a relation with a @[refl] lemma).\n- The arguments of the relation are not equal.\nTry using the reflexivity lemma for your relation explicitly, e.g. `exact Eq.refl _` or\n`exact HEq.rfl` etc.\n\u22a2 verifyCollatzWielandt matrix witness 5 8 = true\n'emve_tier2_008_verified' depends on axioms: [sorryAx]\n",
+        "Witness verification failed: Inequality violated at row 0: 5 * 90 > 8 * 53; Lean verification failed: Lean typecheck failed:\n\n/tmp/tmphr_1hqcj/TestChallenge.lean:32:2: error: The rfl tactic failed. Possible reasons:\n- The goal is not a reflexive relation (neither `=` nor a relation with a @[refl] lemma).\n- The arguments of the relation are not equal.\nTry using the reflexivity lemma for your relation explicitly, e.g. `exact Eq.refl _` or\n`exact HEq.rfl` etc.\n\u22a2 verifyCollatzWielandt matrix witness 5 8 = true\n'emve_tier2_008_verified' depends on axioms: [sorryAx]\n",
+        "Witness verification failed: Inequality violated at row 0: 5 * 1265 > 8 * 770; Lean verification failed: Lean typecheck failed:\n\n/tmp/tmprggwqj8e/TestChallenge.lean:32:2: error: The rfl tactic failed. Possible reasons:\n- The goal is not a reflexive relation (neither `=` nor a relation with a @[refl] lemma).\n- The arguments of the relation are not equal.\nTry using the reflexivity lemma for your relation explicitly, e.g. `exact Eq.refl _` or\n`exact HEq.rfl` etc.\n\u22a2 verifyCollatzWielandt matrix witness 5 8 = true\n'emve_tier2_008_verified' depends on axioms: [sorryAx]\n"
       ]
     },
     {
@@ -752,10 +1052,16 @@
       "successes": 0,
       "pass@1": 0.0,
       "pass@k": 0.0,
+      "witness_successes": 0,
+      "pass@1_witness": 0.0,
+      "pass@k_witness": 0.0,
+      "lean_successes": 0,
+      "pass@1_lean": 0.0,
+      "pass@k_lean": 0.0,
       "logs": [
-        "Witness verification failed: Inequality violated at row 0: 5 * 1406 > 8 * 795",
-        "Witness verification failed: Inequality violated at row 0: 5 * 712 > 8 * 233",
-        "Witness verification failed: Inequality violated at row 2: 5 * 765 > 8 * 157"
+        "Witness verification failed: Inequality violated at row 0: 5 * 1406 > 8 * 795; Lean verification failed: Lean typecheck failed:\n\n/tmp/tmpasxg9ahq/TestChallenge.lean:32:2: error: The rfl tactic failed. Possible reasons:\n- The goal is not a reflexive relation (neither `=` nor a relation with a @[refl] lemma).\n- The arguments of the relation are not equal.\nTry using the reflexivity lemma for your relation explicitly, e.g. `exact Eq.refl _` or\n`exact HEq.rfl` etc.\n\u22a2 verifyCollatzWielandt matrix witness 5 8 = true\n'emve_tier2_009_verified' depends on axioms: [sorryAx]\n",
+        "Witness verification failed: Inequality violated at row 0: 5 * 712 > 8 * 233; Lean verification failed: Lean typecheck failed:\n\n/tmp/tmpsludzhiz/TestChallenge.lean:32:2: error: The rfl tactic failed. Possible reasons:\n- The goal is not a reflexive relation (neither `=` nor a relation with a @[refl] lemma).\n- The arguments of the relation are not equal.\nTry using the reflexivity lemma for your relation explicitly, e.g. `exact Eq.refl _` or\n`exact HEq.rfl` etc.\n\u22a2 verifyCollatzWielandt matrix witness 5 8 = true\n'emve_tier2_009_verified' depends on axioms: [sorryAx]\n",
+        "Witness verification failed: Inequality violated at row 2: 5 * 765 > 8 * 157; Lean verification failed: Lean typecheck failed:\n\n/tmp/tmphr5he4_w/TestChallenge.lean:32:2: error: The rfl tactic failed. Possible reasons:\n- The goal is not a reflexive relation (neither `=` nor a relation with a @[refl] lemma).\n- The arguments of the relation are not equal.\nTry using the reflexivity lemma for your relation explicitly, e.g. `exact Eq.refl _` or\n`exact HEq.rfl` etc.\n\u22a2 verifyCollatzWielandt matrix witness 5 8 = true\n'emve_tier2_009_verified' depends on axioms: [sorryAx]\n"
       ]
     },
     {
@@ -767,10 +1073,16 @@
       "successes": 0,
       "pass@1": 0.0,
       "pass@k": 0.0,
+      "witness_successes": 0,
+      "pass@1_witness": 0.0,
+      "pass@k_witness": 0.0,
+      "lean_successes": 0,
+      "pass@1_lean": 0.0,
+      "pass@k_lean": 0.0,
       "logs": [
-        "Witness verification failed: Inequality violated at row 0: 5 * 710 > 8 * 424",
-        "Witness verification failed: Inequality violated at row 0: 5 * 1001 > 8 * 65",
-        "Witness verification failed: Inequality violated at row 0: 5 * 450 > 8 * 27"
+        "Witness verification failed: Inequality violated at row 0: 5 * 710 > 8 * 424; Lean verification failed: Lean typecheck failed:\n\n/tmp/tmpasm06l4e/TestChallenge.lean:32:2: error: The rfl tactic failed. Possible reasons:\n- The goal is not a reflexive relation (neither `=` nor a relation with a @[refl] lemma).\n- The arguments of the relation are not equal.\nTry using the reflexivity lemma for your relation explicitly, e.g. `exact Eq.refl _` or\n`exact HEq.rfl` etc.\n\u22a2 verifyCollatzWielandt matrix witness 5 8 = true\n'emve_tier2_010_verified' depends on axioms: [sorryAx]\n",
+        "Witness verification failed: Inequality violated at row 0: 5 * 1001 > 8 * 65; Lean verification failed: Lean typecheck failed:\n\n/tmp/tmpbioqxjbo/TestChallenge.lean:32:2: error: The rfl tactic failed. Possible reasons:\n- The goal is not a reflexive relation (neither `=` nor a relation with a @[refl] lemma).\n- The arguments of the relation are not equal.\nTry using the reflexivity lemma for your relation explicitly, e.g. `exact Eq.refl _` or\n`exact HEq.rfl` etc.\n\u22a2 verifyCollatzWielandt matrix witness 5 8 = true\n'emve_tier2_010_verified' depends on axioms: [sorryAx]\n",
+        "Witness verification failed: Inequality violated at row 0: 5 * 450 > 8 * 27; Lean verification failed: Lean typecheck failed:\n\n/tmp/tmpzoqc1za_/TestChallenge.lean:32:2: error: The rfl tactic failed. Possible reasons:\n- The goal is not a reflexive relation (neither `=` nor a relation with a @[refl] lemma).\n- The arguments of the relation are not equal.\nTry using the reflexivity lemma for your relation explicitly, e.g. `exact Eq.refl _` or\n`exact HEq.rfl` etc.\n\u22a2 verifyCollatzWielandt matrix witness 5 8 = true\n'emve_tier2_010_verified' depends on axioms: [sorryAx]\n"
       ]
     },
     {
@@ -782,10 +1094,16 @@
       "successes": 0,
       "pass@1": 0.0,
       "pass@k": 0.0,
+      "witness_successes": 0,
+      "pass@1_witness": 0.0,
+      "pass@k_witness": 0.0,
+      "lean_successes": 0,
+      "pass@1_lean": 0.0,
+      "pass@k_lean": 0.0,
       "logs": [
-        "Witness verification failed: Inequality violated at row 0: 5 * 110 > 8 * 43",
-        "Witness verification failed: Inequality violated at row 0: 5 * 1043 > 8 * 163",
-        "Witness verification failed: Inequality violated at row 0: 5 * 1648 > 8 * 775"
+        "Witness verification failed: Inequality violated at row 0: 5 * 110 > 8 * 43; Lean verification failed: Lean typecheck failed:\n\n/tmp/tmpmf2dlx8a/TestChallenge.lean:32:2: error: The rfl tactic failed. Possible reasons:\n- The goal is not a reflexive relation (neither `=` nor a relation with a @[refl] lemma).\n- The arguments of the relation are not equal.\nTry using the reflexivity lemma for your relation explicitly, e.g. `exact Eq.refl _` or\n`exact HEq.rfl` etc.\n\u22a2 verifyCollatzWielandt matrix witness 5 8 = true\n'emve_tier2_011_verified' depends on axioms: [sorryAx]\n",
+        "Witness verification failed: Inequality violated at row 0: 5 * 1043 > 8 * 163; Lean verification failed: Lean typecheck failed:\n\n/tmp/tmp7j4mnhvx/TestChallenge.lean:32:2: error: The rfl tactic failed. Possible reasons:\n- The goal is not a reflexive relation (neither `=` nor a relation with a @[refl] lemma).\n- The arguments of the relation are not equal.\nTry using the reflexivity lemma for your relation explicitly, e.g. `exact Eq.refl _` or\n`exact HEq.rfl` etc.\n\u22a2 verifyCollatzWielandt matrix witness 5 8 = true\n'emve_tier2_011_verified' depends on axioms: [sorryAx]\n",
+        "Witness verification failed: Inequality violated at row 0: 5 * 1648 > 8 * 775; Lean verification failed: Lean typecheck failed:\n\n/tmp/tmpw5okkq_d/TestChallenge.lean:32:2: error: The rfl tactic failed. Possible reasons:\n- The goal is not a reflexive relation (neither `=` nor a relation with a @[refl] lemma).\n- The arguments of the relation are not equal.\nTry using the reflexivity lemma for your relation explicitly, e.g. `exact Eq.refl _` or\n`exact HEq.rfl` etc.\n\u22a2 verifyCollatzWielandt matrix witness 5 8 = true\n'emve_tier2_011_verified' depends on axioms: [sorryAx]\n"
       ]
     },
     {
@@ -797,10 +1115,16 @@
       "successes": 0,
       "pass@1": 0.0,
       "pass@k": 0.0,
+      "witness_successes": 0,
+      "pass@1_witness": 0.0,
+      "pass@k_witness": 0.0,
+      "lean_successes": 0,
+      "pass@1_lean": 0.0,
+      "pass@k_lean": 0.0,
       "logs": [
-        "Witness verification failed: Inequality violated at row 2: 5 * 806 > 8 * 62",
-        "Witness verification failed: Inequality violated at row 2: 5 * 570 > 8 * 145",
-        "Witness verification failed: Inequality violated at row 3: 5 * 977 > 8 * 215"
+        "Witness verification failed: Inequality violated at row 2: 5 * 806 > 8 * 62; Lean verification failed: Lean typecheck failed:\n\n/tmp/tmpg563k4jz/TestChallenge.lean:32:2: error: The rfl tactic failed. Possible reasons:\n- The goal is not a reflexive relation (neither `=` nor a relation with a @[refl] lemma).\n- The arguments of the relation are not equal.\nTry using the reflexivity lemma for your relation explicitly, e.g. `exact Eq.refl _` or\n`exact HEq.rfl` etc.\n\u22a2 verifyCollatzWielandt matrix witness 5 8 = true\n'emve_tier2_012_verified' depends on axioms: [sorryAx]\n",
+        "Witness verification failed: Inequality violated at row 2: 5 * 570 > 8 * 145; Lean verification failed: Lean typecheck failed:\n\n/tmp/tmp_dzvi95u/TestChallenge.lean:32:2: error: The rfl tactic failed. Possible reasons:\n- The goal is not a reflexive relation (neither `=` nor a relation with a @[refl] lemma).\n- The arguments of the relation are not equal.\nTry using the reflexivity lemma for your relation explicitly, e.g. `exact Eq.refl _` or\n`exact HEq.rfl` etc.\n\u22a2 verifyCollatzWielandt matrix witness 5 8 = true\n'emve_tier2_012_verified' depends on axioms: [sorryAx]\n",
+        "Witness verification failed: Inequality violated at row 3: 5 * 977 > 8 * 215; Lean verification failed: Lean typecheck failed:\n\n/tmp/tmprsau8r3q/TestChallenge.lean:32:2: error: The rfl tactic failed. Possible reasons:\n- The goal is not a reflexive relation (neither `=` nor a relation with a @[refl] lemma).\n- The arguments of the relation are not equal.\nTry using the reflexivity lemma for your relation explicitly, e.g. `exact Eq.refl _` or\n`exact HEq.rfl` etc.\n\u22a2 verifyCollatzWielandt matrix witness 5 8 = true\n'emve_tier2_012_verified' depends on axioms: [sorryAx]\n"
       ]
     },
     {
@@ -812,10 +1136,16 @@
       "successes": 0,
       "pass@1": 0.0,
       "pass@k": 0.0,
+      "witness_successes": 0,
+      "pass@1_witness": 0.0,
+      "pass@k_witness": 0.0,
+      "lean_successes": 0,
+      "pass@1_lean": 0.0,
+      "pass@k_lean": 0.0,
       "logs": [
-        "Witness verification failed: Inequality violated at row 1: 5 * 797 > 8 * 461",
-        "Witness verification failed: Inequality violated at row 0: 5 * 1027 > 8 * 331",
-        "Witness verification failed: Inequality violated at row 0: 5 * 1301 > 8 * 635"
+        "Witness verification failed: Inequality violated at row 1: 5 * 797 > 8 * 461; Lean verification failed: Lean typecheck failed:\n\n/tmp/tmp4v0olxd4/TestChallenge.lean:32:2: error: The rfl tactic failed. Possible reasons:\n- The goal is not a reflexive relation (neither `=` nor a relation with a @[refl] lemma).\n- The arguments of the relation are not equal.\nTry using the reflexivity lemma for your relation explicitly, e.g. `exact Eq.refl _` or\n`exact HEq.rfl` etc.\n\u22a2 verifyCollatzWielandt matrix witness 5 8 = true\n'emve_tier2_013_verified' depends on axioms: [sorryAx]\n",
+        "Witness verification failed: Inequality violated at row 0: 5 * 1027 > 8 * 331; Lean verification failed: Lean typecheck failed:\n\n/tmp/tmp1hfi_de_/TestChallenge.lean:32:2: error: The rfl tactic failed. Possible reasons:\n- The goal is not a reflexive relation (neither `=` nor a relation with a @[refl] lemma).\n- The arguments of the relation are not equal.\nTry using the reflexivity lemma for your relation explicitly, e.g. `exact Eq.refl _` or\n`exact HEq.rfl` etc.\n\u22a2 verifyCollatzWielandt matrix witness 5 8 = true\n'emve_tier2_013_verified' depends on axioms: [sorryAx]\n",
+        "Witness verification failed: Inequality violated at row 0: 5 * 1301 > 8 * 635; Lean verification failed: Lean typecheck failed:\n\n/tmp/tmptdbr4p3_/TestChallenge.lean:32:2: error: The rfl tactic failed. Possible reasons:\n- The goal is not a reflexive relation (neither `=` nor a relation with a @[refl] lemma).\n- The arguments of the relation are not equal.\nTry using the reflexivity lemma for your relation explicitly, e.g. `exact Eq.refl _` or\n`exact HEq.rfl` etc.\n\u22a2 verifyCollatzWielandt matrix witness 5 8 = true\n'emve_tier2_013_verified' depends on axioms: [sorryAx]\n"
       ]
     },
     {
@@ -827,10 +1157,16 @@
       "successes": 0,
       "pass@1": 0.0,
       "pass@k": 0.0,
+      "witness_successes": 0,
+      "pass@1_witness": 0.0,
+      "pass@k_witness": 0.0,
+      "lean_successes": 0,
+      "pass@1_lean": 0.0,
+      "pass@k_lean": 0.0,
       "logs": [
-        "Witness verification failed: Inequality violated at row 2: 5 * 594 > 8 * 312",
-        "Witness verification failed: Inequality violated at row 0: 5 * 535 > 8 * 288",
-        "Witness verification failed: Inequality violated at row 0: 5 * 438 > 8 * 209"
+        "Witness verification failed: Inequality violated at row 2: 5 * 594 > 8 * 312; Lean verification failed: Lean typecheck failed:\n\n/tmp/tmpcn9dffmv/TestChallenge.lean:32:2: error: The rfl tactic failed. Possible reasons:\n- The goal is not a reflexive relation (neither `=` nor a relation with a @[refl] lemma).\n- The arguments of the relation are not equal.\nTry using the reflexivity lemma for your relation explicitly, e.g. `exact Eq.refl _` or\n`exact HEq.rfl` etc.\n\u22a2 verifyCollatzWielandt matrix witness 5 8 = true\n'emve_tier2_014_verified' depends on axioms: [sorryAx]\n",
+        "Witness verification failed: Inequality violated at row 0: 5 * 535 > 8 * 288; Lean verification failed: Lean typecheck failed:\n\n/tmp/tmpkid34eyh/TestChallenge.lean:32:2: error: The rfl tactic failed. Possible reasons:\n- The goal is not a reflexive relation (neither `=` nor a relation with a @[refl] lemma).\n- The arguments of the relation are not equal.\nTry using the reflexivity lemma for your relation explicitly, e.g. `exact Eq.refl _` or\n`exact HEq.rfl` etc.\n\u22a2 verifyCollatzWielandt matrix witness 5 8 = true\n'emve_tier2_014_verified' depends on axioms: [sorryAx]\n",
+        "Witness verification failed: Inequality violated at row 0: 5 * 438 > 8 * 209; Lean verification failed: Lean typecheck failed:\n\n/tmp/tmp3zpl6b57/TestChallenge.lean:32:2: error: The rfl tactic failed. Possible reasons:\n- The goal is not a reflexive relation (neither `=` nor a relation with a @[refl] lemma).\n- The arguments of the relation are not equal.\nTry using the reflexivity lemma for your relation explicitly, e.g. `exact Eq.refl _` or\n`exact HEq.rfl` etc.\n\u22a2 verifyCollatzWielandt matrix witness 5 8 = true\n'emve_tier2_014_verified' depends on axioms: [sorryAx]\n"
       ]
     },
     {
@@ -842,10 +1178,16 @@
       "successes": 0,
       "pass@1": 0.0,
       "pass@k": 0.0,
+      "witness_successes": 0,
+      "pass@1_witness": 0.0,
+      "pass@k_witness": 0.0,
+      "lean_successes": 0,
+      "pass@1_lean": 0.0,
+      "pass@k_lean": 0.0,
       "logs": [
-        "Witness verification failed: Inequality violated at row 0: 5 * 1058 > 8 * 601",
-        "Witness verification failed: Inequality violated at row 0: 5 * 1135 > 8 * 483",
-        "Witness verification failed: Inequality violated at row 1: 5 * 808 > 8 * 356"
+        "Witness verification failed: Inequality violated at row 0: 5 * 1058 > 8 * 601; Lean verification failed: Lean typecheck failed:\n\n/tmp/tmpm7ooli7x/TestChallenge.lean:32:2: error: The rfl tactic failed. Possible reasons:\n- The goal is not a reflexive relation (neither `=` nor a relation with a @[refl] lemma).\n- The arguments of the relation are not equal.\nTry using the reflexivity lemma for your relation explicitly, e.g. `exact Eq.refl _` or\n`exact HEq.rfl` etc.\n\u22a2 verifyCollatzWielandt matrix witness 5 8 = true\n'emve_tier2_015_verified' depends on axioms: [sorryAx]\n",
+        "Witness verification failed: Inequality violated at row 0: 5 * 1135 > 8 * 483; Lean verification failed: Lean typecheck failed:\n\n/tmp/tmp4s2fginv/TestChallenge.lean:32:2: error: The rfl tactic failed. Possible reasons:\n- The goal is not a reflexive relation (neither `=` nor a relation with a @[refl] lemma).\n- The arguments of the relation are not equal.\nTry using the reflexivity lemma for your relation explicitly, e.g. `exact Eq.refl _` or\n`exact HEq.rfl` etc.\n\u22a2 verifyCollatzWielandt matrix witness 5 8 = true\n'emve_tier2_015_verified' depends on axioms: [sorryAx]\n",
+        "Witness verification failed: Inequality violated at row 1: 5 * 808 > 8 * 356; Lean verification failed: Lean typecheck failed:\n\n/tmp/tmp0l2j341d/TestChallenge.lean:32:2: error: The rfl tactic failed. Possible reasons:\n- The goal is not a reflexive relation (neither `=` nor a relation with a @[refl] lemma).\n- The arguments of the relation are not equal.\nTry using the reflexivity lemma for your relation explicitly, e.g. `exact Eq.refl _` or\n`exact HEq.rfl` etc.\n\u22a2 verifyCollatzWielandt matrix witness 5 8 = true\n'emve_tier2_015_verified' depends on axioms: [sorryAx]\n"
       ]
     },
     {
@@ -857,10 +1199,16 @@
       "successes": 0,
       "pass@1": 0.0,
       "pass@k": 0.0,
+      "witness_successes": 0,
+      "pass@1_witness": 0.0,
+      "pass@k_witness": 0.0,
+      "lean_successes": 0,
+      "pass@1_lean": 0.0,
+      "pass@k_lean": 0.0,
       "logs": [
-        "Witness verification failed: Inequality violated at row 0: 5 * 276 > 8 * 143",
-        "Witness verification failed: Inequality violated at row 1: 5 * 826 > 8 * 271",
-        "Witness verification failed: Inequality violated at row 0: 5 * 1023 > 8 * 466"
+        "Witness verification failed: Inequality violated at row 0: 5 * 276 > 8 * 143; Lean verification failed: Lean typecheck failed:\n\n/tmp/tmp_wuhbx4f/TestChallenge.lean:32:2: error: The rfl tactic failed. Possible reasons:\n- The goal is not a reflexive relation (neither `=` nor a relation with a @[refl] lemma).\n- The arguments of the relation are not equal.\nTry using the reflexivity lemma for your relation explicitly, e.g. `exact Eq.refl _` or\n`exact HEq.rfl` etc.\n\u22a2 verifyCollatzWielandt matrix witness 5 8 = true\n'emve_tier2_016_verified' depends on axioms: [sorryAx]\n",
+        "Witness verification failed: Inequality violated at row 1: 5 * 826 > 8 * 271; Lean verification failed: Lean typecheck failed:\n\n/tmp/tmpcq00g1fd/TestChallenge.lean:32:2: error: The rfl tactic failed. Possible reasons:\n- The goal is not a reflexive relation (neither `=` nor a relation with a @[refl] lemma).\n- The arguments of the relation are not equal.\nTry using the reflexivity lemma for your relation explicitly, e.g. `exact Eq.refl _` or\n`exact HEq.rfl` etc.\n\u22a2 verifyCollatzWielandt matrix witness 5 8 = true\n'emve_tier2_016_verified' depends on axioms: [sorryAx]\n",
+        "Witness verification failed: Inequality violated at row 0: 5 * 1023 > 8 * 466; Lean verification failed: Lean typecheck failed:\n\n/tmp/tmpp2dnh2ik/TestChallenge.lean:32:2: error: The rfl tactic failed. Possible reasons:\n- The goal is not a reflexive relation (neither `=` nor a relation with a @[refl] lemma).\n- The arguments of the relation are not equal.\nTry using the reflexivity lemma for your relation explicitly, e.g. `exact Eq.refl _` or\n`exact HEq.rfl` etc.\n\u22a2 verifyCollatzWielandt matrix witness 5 8 = true\n'emve_tier2_016_verified' depends on axioms: [sorryAx]\n"
       ]
     },
     {
@@ -872,10 +1220,16 @@
       "successes": 0,
       "pass@1": 0.0,
       "pass@k": 0.0,
+      "witness_successes": 0,
+      "pass@1_witness": 0.0,
+      "pass@k_witness": 0.0,
+      "lean_successes": 0,
+      "pass@1_lean": 0.0,
+      "pass@k_lean": 0.0,
       "logs": [
-        "Witness verification failed: Inequality violated at row 0: 5 * 1564 > 8 * 839",
-        "Witness verification failed: Inequality violated at row 0: 5 * 1107 > 8 * 246",
-        "Witness verification failed: Inequality violated at row 1: 5 * 837 > 8 * 190"
+        "Witness verification failed: Inequality violated at row 0: 5 * 1564 > 8 * 839; Lean verification failed: Lean typecheck failed:\n\n/tmp/tmpe7yu3moh/TestChallenge.lean:32:2: error: The rfl tactic failed. Possible reasons:\n- The goal is not a reflexive relation (neither `=` nor a relation with a @[refl] lemma).\n- The arguments of the relation are not equal.\nTry using the reflexivity lemma for your relation explicitly, e.g. `exact Eq.refl _` or\n`exact HEq.rfl` etc.\n\u22a2 verifyCollatzWielandt matrix witness 5 8 = true\n'emve_tier2_017_verified' depends on axioms: [sorryAx]\n",
+        "Witness verification failed: Inequality violated at row 0: 5 * 1107 > 8 * 246; Lean verification failed: Lean typecheck failed:\n\n/tmp/tmpzlszcoa8/TestChallenge.lean:32:2: error: The rfl tactic failed. Possible reasons:\n- The goal is not a reflexive relation (neither `=` nor a relation with a @[refl] lemma).\n- The arguments of the relation are not equal.\nTry using the reflexivity lemma for your relation explicitly, e.g. `exact Eq.refl _` or\n`exact HEq.rfl` etc.\n\u22a2 verifyCollatzWielandt matrix witness 5 8 = true\n'emve_tier2_017_verified' depends on axioms: [sorryAx]\n",
+        "Witness verification failed: Inequality violated at row 1: 5 * 837 > 8 * 190; Lean verification failed: Lean typecheck failed:\n\n/tmp/tmp8shvgmj2/TestChallenge.lean:32:2: error: The rfl tactic failed. Possible reasons:\n- The goal is not a reflexive relation (neither `=` nor a relation with a @[refl] lemma).\n- The arguments of the relation are not equal.\nTry using the reflexivity lemma for your relation explicitly, e.g. `exact Eq.refl _` or\n`exact HEq.rfl` etc.\n\u22a2 verifyCollatzWielandt matrix witness 5 8 = true\n'emve_tier2_017_verified' depends on axioms: [sorryAx]\n"
       ]
     },
     {
@@ -887,10 +1241,16 @@
       "successes": 0,
       "pass@1": 0.0,
       "pass@k": 0.0,
+      "witness_successes": 0,
+      "pass@1_witness": 0.0,
+      "pass@k_witness": 0.0,
+      "lean_successes": 0,
+      "pass@1_lean": 0.0,
+      "pass@k_lean": 0.0,
       "logs": [
-        "Witness verification failed: Inequality violated at row 4: 5 * 1437 > 8 * 641",
-        "Witness verification failed: Inequality violated at row 1: 5 * 593 > 8 * 77",
-        "Witness verification failed: Inequality violated at row 0: 5 * 1480 > 8 * 776"
+        "Witness verification failed: Inequality violated at row 4: 5 * 1437 > 8 * 641; Lean verification failed: Lean typecheck failed:\n\n/tmp/tmp0ykv5rjb/TestChallenge.lean:32:2: error: The rfl tactic failed. Possible reasons:\n- The goal is not a reflexive relation (neither `=` nor a relation with a @[refl] lemma).\n- The arguments of the relation are not equal.\nTry using the reflexivity lemma for your relation explicitly, e.g. `exact Eq.refl _` or\n`exact HEq.rfl` etc.\n\u22a2 verifyCollatzWielandt matrix witness 5 8 = true\n'emve_tier2_018_verified' depends on axioms: [sorryAx]\n",
+        "Witness verification failed: Inequality violated at row 1: 5 * 593 > 8 * 77; Lean verification failed: Lean typecheck failed:\n\n/tmp/tmp38n0eeea/TestChallenge.lean:32:2: error: The rfl tactic failed. Possible reasons:\n- The goal is not a reflexive relation (neither `=` nor a relation with a @[refl] lemma).\n- The arguments of the relation are not equal.\nTry using the reflexivity lemma for your relation explicitly, e.g. `exact Eq.refl _` or\n`exact HEq.rfl` etc.\n\u22a2 verifyCollatzWielandt matrix witness 5 8 = true\n'emve_tier2_018_verified' depends on axioms: [sorryAx]\n",
+        "Witness verification failed: Inequality violated at row 0: 5 * 1480 > 8 * 776; Lean verification failed: Lean typecheck failed:\n\n/tmp/tmp5770i5z0/TestChallenge.lean:32:2: error: The rfl tactic failed. Possible reasons:\n- The goal is not a reflexive relation (neither `=` nor a relation with a @[refl] lemma).\n- The arguments of the relation are not equal.\nTry using the reflexivity lemma for your relation explicitly, e.g. `exact Eq.refl _` or\n`exact HEq.rfl` etc.\n\u22a2 verifyCollatzWielandt matrix witness 5 8 = true\n'emve_tier2_018_verified' depends on axioms: [sorryAx]\n"
       ]
     },
     {
@@ -902,10 +1262,16 @@
       "successes": 0,
       "pass@1": 0.0,
       "pass@k": 0.0,
+      "witness_successes": 0,
+      "pass@1_witness": 0.0,
+      "pass@k_witness": 0.0,
+      "lean_successes": 0,
+      "pass@1_lean": 0.0,
+      "pass@k_lean": 0.0,
       "logs": [
-        "Witness verification failed: Inequality violated at row 0: 5 * 1216 > 8 * 492",
-        "Witness verification failed: Inequality violated at row 2: 5 * 1345 > 8 * 461",
-        "Witness verification failed: Inequality violated at row 1: 5 * 917 > 8 * 110"
+        "Witness verification failed: Inequality violated at row 0: 5 * 1216 > 8 * 492; Lean verification failed: Lean typecheck failed:\n\n/tmp/tmpv8eipo92/TestChallenge.lean:32:2: error: The rfl tactic failed. Possible reasons:\n- The goal is not a reflexive relation (neither `=` nor a relation with a @[refl] lemma).\n- The arguments of the relation are not equal.\nTry using the reflexivity lemma for your relation explicitly, e.g. `exact Eq.refl _` or\n`exact HEq.rfl` etc.\n\u22a2 verifyCollatzWielandt matrix witness 5 8 = true\n'emve_tier2_019_verified' depends on axioms: [sorryAx]\n",
+        "Witness verification failed: Inequality violated at row 2: 5 * 1345 > 8 * 461; Lean verification failed: Lean typecheck failed:\n\n/tmp/tmp1g7146nn/TestChallenge.lean:32:2: error: The rfl tactic failed. Possible reasons:\n- The goal is not a reflexive relation (neither `=` nor a relation with a @[refl] lemma).\n- The arguments of the relation are not equal.\nTry using the reflexivity lemma for your relation explicitly, e.g. `exact Eq.refl _` or\n`exact HEq.rfl` etc.\n\u22a2 verifyCollatzWielandt matrix witness 5 8 = true\n'emve_tier2_019_verified' depends on axioms: [sorryAx]\n",
+        "Witness verification failed: Inequality violated at row 1: 5 * 917 > 8 * 110; Lean verification failed: Lean typecheck failed:\n\n/tmp/tmp2767zj9o/TestChallenge.lean:32:2: error: The rfl tactic failed. Possible reasons:\n- The goal is not a reflexive relation (neither `=` nor a relation with a @[refl] lemma).\n- The arguments of the relation are not equal.\nTry using the reflexivity lemma for your relation explicitly, e.g. `exact Eq.refl _` or\n`exact HEq.rfl` etc.\n\u22a2 verifyCollatzWielandt matrix witness 5 8 = true\n'emve_tier2_019_verified' depends on axioms: [sorryAx]\n"
       ]
     },
     {
@@ -917,10 +1283,16 @@
       "successes": 0,
       "pass@1": 0.0,
       "pass@k": 0.0,
+      "witness_successes": 0,
+      "pass@1_witness": 0.0,
+      "pass@k_witness": 0.0,
+      "lean_successes": 0,
+      "pass@1_lean": 0.0,
+      "pass@k_lean": 0.0,
       "logs": [
-        "Witness verification failed: Inequality violated at row 3: 5 * 990 > 8 * 262",
-        "Witness verification failed: Inequality violated at row 0: 5 * 1600 > 8 * 693",
-        "Witness verification failed: Inequality violated at row 2: 5 * 755 > 8 * 257"
+        "Witness verification failed: Inequality violated at row 3: 5 * 990 > 8 * 262; Lean verification failed: Lean typecheck failed:\n\n/tmp/tmpcfbi9i85/TestChallenge.lean:32:2: error: The rfl tactic failed. Possible reasons:\n- The goal is not a reflexive relation (neither `=` nor a relation with a @[refl] lemma).\n- The arguments of the relation are not equal.\nTry using the reflexivity lemma for your relation explicitly, e.g. `exact Eq.refl _` or\n`exact HEq.rfl` etc.\n\u22a2 verifyCollatzWielandt matrix witness 5 8 = true\n'emve_tier2_020_verified' depends on axioms: [sorryAx]\n",
+        "Witness verification failed: Inequality violated at row 0: 5 * 1600 > 8 * 693; Lean verification failed: Lean typecheck failed:\n\n/tmp/tmpjtsv0ql2/TestChallenge.lean:32:2: error: The rfl tactic failed. Possible reasons:\n- The goal is not a reflexive relation (neither `=` nor a relation with a @[refl] lemma).\n- The arguments of the relation are not equal.\nTry using the reflexivity lemma for your relation explicitly, e.g. `exact Eq.refl _` or\n`exact HEq.rfl` etc.\n\u22a2 verifyCollatzWielandt matrix witness 5 8 = true\n'emve_tier2_020_verified' depends on axioms: [sorryAx]\n",
+        "Witness verification failed: Inequality violated at row 2: 5 * 755 > 8 * 257; Lean verification failed: Lean typecheck failed:\n\n/tmp/tmpyyp8ofyg/TestChallenge.lean:32:2: error: The rfl tactic failed. Possible reasons:\n- The goal is not a reflexive relation (neither `=` nor a relation with a @[refl] lemma).\n- The arguments of the relation are not equal.\nTry using the reflexivity lemma for your relation explicitly, e.g. `exact Eq.refl _` or\n`exact HEq.rfl` etc.\n\u22a2 verifyCollatzWielandt matrix witness 5 8 = true\n'emve_tier2_020_verified' depends on axioms: [sorryAx]\n"
       ]
     },
     {
@@ -932,10 +1304,16 @@
       "successes": 0,
       "pass@1": 0.0,
       "pass@k": 0.0,
+      "witness_successes": 0,
+      "pass@1_witness": 0.0,
+      "pass@k_witness": 0.0,
+      "lean_successes": 0,
+      "pass@1_lean": 0.0,
+      "pass@k_lean": 0.0,
       "logs": [
-        "Witness verification failed: Inequality violated at row 0: 5 * 1022 > 8 * 364",
-        "Witness verification failed: Inequality violated at row 0: 5 * 635 > 8 * 114",
-        "Witness verification failed: Inequality violated at row 0: 5 * 938 > 8 * 27"
+        "Witness verification failed: Inequality violated at row 0: 5 * 1022 > 8 * 364; Lean verification failed: Lean typecheck failed:\n\n/tmp/tmpeqlezo9t/TestChallenge.lean:32:2: error: The rfl tactic failed. Possible reasons:\n- The goal is not a reflexive relation (neither `=` nor a relation with a @[refl] lemma).\n- The arguments of the relation are not equal.\nTry using the reflexivity lemma for your relation explicitly, e.g. `exact Eq.refl _` or\n`exact HEq.rfl` etc.\n\u22a2 verifyCollatzWielandt matrix witness 5 8 = true\n'emve_tier2_021_verified' depends on axioms: [sorryAx]\n",
+        "Witness verification failed: Inequality violated at row 0: 5 * 635 > 8 * 114; Lean verification failed: Lean typecheck failed:\n\n/tmp/tmpflwic8xo/TestChallenge.lean:32:2: error: The rfl tactic failed. Possible reasons:\n- The goal is not a reflexive relation (neither `=` nor a relation with a @[refl] lemma).\n- The arguments of the relation are not equal.\nTry using the reflexivity lemma for your relation explicitly, e.g. `exact Eq.refl _` or\n`exact HEq.rfl` etc.\n\u22a2 verifyCollatzWielandt matrix witness 5 8 = true\n'emve_tier2_021_verified' depends on axioms: [sorryAx]\n",
+        "Witness verification failed: Inequality violated at row 0: 5 * 938 > 8 * 27; Lean verification failed: Lean typecheck failed:\n\n/tmp/tmp70bt41cj/TestChallenge.lean:32:2: error: The rfl tactic failed. Possible reasons:\n- The goal is not a reflexive relation (neither `=` nor a relation with a @[refl] lemma).\n- The arguments of the relation are not equal.\nTry using the reflexivity lemma for your relation explicitly, e.g. `exact Eq.refl _` or\n`exact HEq.rfl` etc.\n\u22a2 verifyCollatzWielandt matrix witness 5 8 = true\n'emve_tier2_021_verified' depends on axioms: [sorryAx]\n"
       ]
     },
     {
@@ -947,10 +1325,16 @@
       "successes": 0,
       "pass@1": 0.0,
       "pass@k": 0.0,
+      "witness_successes": 0,
+      "pass@1_witness": 0.0,
+      "pass@k_witness": 0.0,
+      "lean_successes": 0,
+      "pass@1_lean": 0.0,
+      "pass@k_lean": 0.0,
       "logs": [
-        "Witness verification failed: Inequality violated at row 0: 5 * 1059 > 8 * 514",
-        "Witness verification failed: Inequality violated at row 0: 5 * 1212 > 8 * 458",
-        "Witness verification failed: Inequality violated at row 0: 5 * 1455 > 8 * 738"
+        "Witness verification failed: Inequality violated at row 0: 5 * 1059 > 8 * 514; Lean verification failed: Lean typecheck failed:\n\n/tmp/tmp9ti7zpou/TestChallenge.lean:32:2: error: The rfl tactic failed. Possible reasons:\n- The goal is not a reflexive relation (neither `=` nor a relation with a @[refl] lemma).\n- The arguments of the relation are not equal.\nTry using the reflexivity lemma for your relation explicitly, e.g. `exact Eq.refl _` or\n`exact HEq.rfl` etc.\n\u22a2 verifyCollatzWielandt matrix witness 5 8 = true\n'emve_tier2_022_verified' depends on axioms: [sorryAx]\n",
+        "Witness verification failed: Inequality violated at row 0: 5 * 1212 > 8 * 458; Lean verification failed: Lean typecheck failed:\n\n/tmp/tmp8vazmkqh/TestChallenge.lean:32:2: error: The rfl tactic failed. Possible reasons:\n- The goal is not a reflexive relation (neither `=` nor a relation with a @[refl] lemma).\n- The arguments of the relation are not equal.\nTry using the reflexivity lemma for your relation explicitly, e.g. `exact Eq.refl _` or\n`exact HEq.rfl` etc.\n\u22a2 verifyCollatzWielandt matrix witness 5 8 = true\n'emve_tier2_022_verified' depends on axioms: [sorryAx]\n",
+        "Witness verification failed: Inequality violated at row 0: 5 * 1455 > 8 * 738; Lean verification failed: Lean typecheck failed:\n\n/tmp/tmpjjlb4_4m/TestChallenge.lean:32:2: error: The rfl tactic failed. Possible reasons:\n- The goal is not a reflexive relation (neither `=` nor a relation with a @[refl] lemma).\n- The arguments of the relation are not equal.\nTry using the reflexivity lemma for your relation explicitly, e.g. `exact Eq.refl _` or\n`exact HEq.rfl` etc.\n\u22a2 verifyCollatzWielandt matrix witness 5 8 = true\n'emve_tier2_022_verified' depends on axioms: [sorryAx]\n"
       ]
     },
     {
@@ -962,10 +1346,16 @@
       "successes": 0,
       "pass@1": 0.0,
       "pass@k": 0.0,
+      "witness_successes": 0,
+      "pass@1_witness": 0.0,
+      "pass@k_witness": 0.0,
+      "lean_successes": 0,
+      "pass@1_lean": 0.0,
+      "pass@k_lean": 0.0,
       "logs": [
-        "Witness verification failed: Inequality violated at row 0: 5 * 1114 > 8 * 327",
-        "Witness verification failed: Inequality violated at row 0: 5 * 980 > 8 * 229",
-        "Witness verification failed: Inequality violated at row 0: 5 * 909 > 8 * 296"
+        "Witness verification failed: Inequality violated at row 0: 5 * 1114 > 8 * 327; Lean verification failed: Lean typecheck failed:\n\n/tmp/tmpt40zy4xo/TestChallenge.lean:32:2: error: The rfl tactic failed. Possible reasons:\n- The goal is not a reflexive relation (neither `=` nor a relation with a @[refl] lemma).\n- The arguments of the relation are not equal.\nTry using the reflexivity lemma for your relation explicitly, e.g. `exact Eq.refl _` or\n`exact HEq.rfl` etc.\n\u22a2 verifyCollatzWielandt matrix witness 5 8 = true\n'emve_tier2_023_verified' depends on axioms: [sorryAx]\n",
+        "Witness verification failed: Inequality violated at row 0: 5 * 980 > 8 * 229; Lean verification failed: Lean typecheck failed:\n\n/tmp/tmp4okxgqgh/TestChallenge.lean:32:2: error: The rfl tactic failed. Possible reasons:\n- The goal is not a reflexive relation (neither `=` nor a relation with a @[refl] lemma).\n- The arguments of the relation are not equal.\nTry using the reflexivity lemma for your relation explicitly, e.g. `exact Eq.refl _` or\n`exact HEq.rfl` etc.\n\u22a2 verifyCollatzWielandt matrix witness 5 8 = true\n'emve_tier2_023_verified' depends on axioms: [sorryAx]\n",
+        "Witness verification failed: Inequality violated at row 0: 5 * 909 > 8 * 296; Lean verification failed: Lean typecheck failed:\n\n/tmp/tmp2yy598n3/TestChallenge.lean:32:2: error: The rfl tactic failed. Possible reasons:\n- The goal is not a reflexive relation (neither `=` nor a relation with a @[refl] lemma).\n- The arguments of the relation are not equal.\nTry using the reflexivity lemma for your relation explicitly, e.g. `exact Eq.refl _` or\n`exact HEq.rfl` etc.\n\u22a2 verifyCollatzWielandt matrix witness 5 8 = true\n'emve_tier2_023_verified' depends on axioms: [sorryAx]\n"
       ]
     },
     {
@@ -977,10 +1367,16 @@
       "successes": 0,
       "pass@1": 0.0,
       "pass@k": 0.0,
+      "witness_successes": 0,
+      "pass@1_witness": 0.0,
+      "pass@k_witness": 0.0,
+      "lean_successes": 0,
+      "pass@1_lean": 0.0,
+      "pass@k_lean": 0.0,
       "logs": [
-        "Witness verification failed: Inequality violated at row 0: 5 * 822 > 8 * 250",
-        "Witness verification failed: Inequality violated at row 0: 5 * 1506 > 8 * 802",
-        "Witness verification failed: Inequality violated at row 0: 5 * 831 > 8 * 212"
+        "Witness verification failed: Inequality violated at row 0: 5 * 822 > 8 * 250; Lean verification failed: Lean typecheck failed:\n\n/tmp/tmpsuayco5c/TestChallenge.lean:32:2: error: The rfl tactic failed. Possible reasons:\n- The goal is not a reflexive relation (neither `=` nor a relation with a @[refl] lemma).\n- The arguments of the relation are not equal.\nTry using the reflexivity lemma for your relation explicitly, e.g. `exact Eq.refl _` or\n`exact HEq.rfl` etc.\n\u22a2 verifyCollatzWielandt matrix witness 5 8 = true\n'emve_tier2_024_verified' depends on axioms: [sorryAx]\n",
+        "Witness verification failed: Inequality violated at row 0: 5 * 1506 > 8 * 802; Lean verification failed: Lean typecheck failed:\n\n/tmp/tmpo2t7c57q/TestChallenge.lean:32:2: error: The rfl tactic failed. Possible reasons:\n- The goal is not a reflexive relation (neither `=` nor a relation with a @[refl] lemma).\n- The arguments of the relation are not equal.\nTry using the reflexivity lemma for your relation explicitly, e.g. `exact Eq.refl _` or\n`exact HEq.rfl` etc.\n\u22a2 verifyCollatzWielandt matrix witness 5 8 = true\n'emve_tier2_024_verified' depends on axioms: [sorryAx]\n",
+        "Witness verification failed: Inequality violated at row 0: 5 * 831 > 8 * 212; Lean verification failed: Lean typecheck failed:\n\n/tmp/tmpavti2iwk/TestChallenge.lean:32:2: error: The rfl tactic failed. Possible reasons:\n- The goal is not a reflexive relation (neither `=` nor a relation with a @[refl] lemma).\n- The arguments of the relation are not equal.\nTry using the reflexivity lemma for your relation explicitly, e.g. `exact Eq.refl _` or\n`exact HEq.rfl` etc.\n\u22a2 verifyCollatzWielandt matrix witness 5 8 = true\n'emve_tier2_024_verified' depends on axioms: [sorryAx]\n"
       ]
     },
     {
@@ -992,10 +1388,16 @@
       "successes": 0,
       "pass@1": 0.0,
       "pass@k": 0.0,
+      "witness_successes": 0,
+      "pass@1_witness": 0.0,
+      "pass@k_witness": 0.0,
+      "lean_successes": 0,
+      "pass@1_lean": 0.0,
+      "pass@k_lean": 0.0,
       "logs": [
-        "Witness verification failed: Inequality violated at row 1: 5 * 642 > 8 * 19",
-        "Witness verification failed: Inequality violated at row 0: 5 * 517 > 8 * 151",
-        "Witness verification failed: Inequality violated at row 2: 5 * 874 > 8 * 507"
+        "Witness verification failed: Inequality violated at row 1: 5 * 642 > 8 * 19; Lean verification failed: Lean typecheck failed:\n\n/tmp/tmpo6nxtybc/TestChallenge.lean:32:2: error: The rfl tactic failed. Possible reasons:\n- The goal is not a reflexive relation (neither `=` nor a relation with a @[refl] lemma).\n- The arguments of the relation are not equal.\nTry using the reflexivity lemma for your relation explicitly, e.g. `exact Eq.refl _` or\n`exact HEq.rfl` etc.\n\u22a2 verifyCollatzWielandt matrix witness 5 8 = true\n'emve_tier2_025_verified' depends on axioms: [sorryAx]\n",
+        "Witness verification failed: Inequality violated at row 0: 5 * 517 > 8 * 151; Lean verification failed: Lean typecheck failed:\n\n/tmp/tmpewiq2yqy/TestChallenge.lean:32:2: error: The rfl tactic failed. Possible reasons:\n- The goal is not a reflexive relation (neither `=` nor a relation with a @[refl] lemma).\n- The arguments of the relation are not equal.\nTry using the reflexivity lemma for your relation explicitly, e.g. `exact Eq.refl _` or\n`exact HEq.rfl` etc.\n\u22a2 verifyCollatzWielandt matrix witness 5 8 = true\n'emve_tier2_025_verified' depends on axioms: [sorryAx]\n",
+        "Witness verification failed: Inequality violated at row 2: 5 * 874 > 8 * 507; Lean verification failed: Lean typecheck failed:\n\n/tmp/tmpd37i440c/TestChallenge.lean:32:2: error: The rfl tactic failed. Possible reasons:\n- The goal is not a reflexive relation (neither `=` nor a relation with a @[refl] lemma).\n- The arguments of the relation are not equal.\nTry using the reflexivity lemma for your relation explicitly, e.g. `exact Eq.refl _` or\n`exact HEq.rfl` etc.\n\u22a2 verifyCollatzWielandt matrix witness 5 8 = true\n'emve_tier2_025_verified' depends on axioms: [sorryAx]\n"
       ]
     },
     {
@@ -1007,10 +1409,16 @@
       "successes": 0,
       "pass@1": 0.0,
       "pass@k": 0.0,
+      "witness_successes": 0,
+      "pass@1_witness": 0.0,
+      "pass@k_witness": 0.0,
+      "lean_successes": 0,
+      "pass@1_lean": 0.0,
+      "pass@k_lean": 0.0,
       "logs": [
-        "Witness verification failed: Inequality violated at row 0: 5 * 1949 > 8 * 987",
-        "Witness verification failed: Inequality violated at row 0: 5 * 1319 > 8 * 531",
-        "Witness verification failed: Inequality violated at row 0: 5 * 835 > 8 * 71"
+        "Witness verification failed: Inequality violated at row 0: 5 * 1949 > 8 * 987; Lean verification failed: Lean typecheck failed:\n\n/tmp/tmpe2vxg8fn/TestChallenge.lean:32:2: error: The rfl tactic failed. Possible reasons:\n- The goal is not a reflexive relation (neither `=` nor a relation with a @[refl] lemma).\n- The arguments of the relation are not equal.\nTry using the reflexivity lemma for your relation explicitly, e.g. `exact Eq.refl _` or\n`exact HEq.rfl` etc.\n\u22a2 verifyCollatzWielandt matrix witness 5 8 = true\n'emve_tier2_026_verified' depends on axioms: [sorryAx]\n",
+        "Witness verification failed: Inequality violated at row 0: 5 * 1319 > 8 * 531; Lean verification failed: Lean typecheck failed:\n\n/tmp/tmp92p_6g5v/TestChallenge.lean:32:2: error: The rfl tactic failed. Possible reasons:\n- The goal is not a reflexive relation (neither `=` nor a relation with a @[refl] lemma).\n- The arguments of the relation are not equal.\nTry using the reflexivity lemma for your relation explicitly, e.g. `exact Eq.refl _` or\n`exact HEq.rfl` etc.\n\u22a2 verifyCollatzWielandt matrix witness 5 8 = true\n'emve_tier2_026_verified' depends on axioms: [sorryAx]\n",
+        "Witness verification failed: Inequality violated at row 0: 5 * 835 > 8 * 71; Lean verification failed: Lean typecheck failed:\n\n/tmp/tmpeil4z37a/TestChallenge.lean:32:2: error: The rfl tactic failed. Possible reasons:\n- The goal is not a reflexive relation (neither `=` nor a relation with a @[refl] lemma).\n- The arguments of the relation are not equal.\nTry using the reflexivity lemma for your relation explicitly, e.g. `exact Eq.refl _` or\n`exact HEq.rfl` etc.\n\u22a2 verifyCollatzWielandt matrix witness 5 8 = true\n'emve_tier2_026_verified' depends on axioms: [sorryAx]\n"
       ]
     },
     {
@@ -1022,10 +1430,16 @@
       "successes": 0,
       "pass@1": 0.0,
       "pass@k": 0.0,
+      "witness_successes": 0,
+      "pass@1_witness": 0.0,
+      "pass@k_witness": 0.0,
+      "lean_successes": 0,
+      "pass@1_lean": 0.0,
+      "pass@k_lean": 0.0,
       "logs": [
-        "Witness verification failed: Inequality violated at row 1: 5 * 504 > 8 * 175",
-        "Witness verification failed: Inequality violated at row 0: 5 * 878 > 8 * 15",
-        "Witness verification failed: Inequality violated at row 4: 5 * 999 > 8 * 33"
+        "Witness verification failed: Inequality violated at row 1: 5 * 504 > 8 * 175; Lean verification failed: Lean typecheck failed:\n\n/tmp/tmp043tu4rt/TestChallenge.lean:32:2: error: The rfl tactic failed. Possible reasons:\n- The goal is not a reflexive relation (neither `=` nor a relation with a @[refl] lemma).\n- The arguments of the relation are not equal.\nTry using the reflexivity lemma for your relation explicitly, e.g. `exact Eq.refl _` or\n`exact HEq.rfl` etc.\n\u22a2 verifyCollatzWielandt matrix witness 5 8 = true\n'emve_tier2_027_verified' depends on axioms: [sorryAx]\n",
+        "Witness verification failed: Inequality violated at row 0: 5 * 878 > 8 * 15; Lean verification failed: Lean typecheck failed:\n\n/tmp/tmp8_1rfjjk/TestChallenge.lean:32:2: error: The rfl tactic failed. Possible reasons:\n- The goal is not a reflexive relation (neither `=` nor a relation with a @[refl] lemma).\n- The arguments of the relation are not equal.\nTry using the reflexivity lemma for your relation explicitly, e.g. `exact Eq.refl _` or\n`exact HEq.rfl` etc.\n\u22a2 verifyCollatzWielandt matrix witness 5 8 = true\n'emve_tier2_027_verified' depends on axioms: [sorryAx]\n",
+        "Witness verification failed: Inequality violated at row 4: 5 * 999 > 8 * 33; Lean verification failed: Lean typecheck failed:\n\n/tmp/tmpekw07kai/TestChallenge.lean:32:2: error: The rfl tactic failed. Possible reasons:\n- The goal is not a reflexive relation (neither `=` nor a relation with a @[refl] lemma).\n- The arguments of the relation are not equal.\nTry using the reflexivity lemma for your relation explicitly, e.g. `exact Eq.refl _` or\n`exact HEq.rfl` etc.\n\u22a2 verifyCollatzWielandt matrix witness 5 8 = true\n'emve_tier2_027_verified' depends on axioms: [sorryAx]\n"
       ]
     },
     {
@@ -1037,10 +1451,16 @@
       "successes": 0,
       "pass@1": 0.0,
       "pass@k": 0.0,
+      "witness_successes": 0,
+      "pass@1_witness": 0.0,
+      "pass@k_witness": 0.0,
+      "lean_successes": 0,
+      "pass@1_lean": 0.0,
+      "pass@k_lean": 0.0,
       "logs": [
-        "Witness verification failed: Inequality violated at row 0: 5 * 1433 > 8 * 443",
-        "Witness verification failed: Inequality violated at row 1: 5 * 944 > 8 * 327",
-        "Witness verification failed: Inequality violated at row 0: 5 * 551 > 8 * 263"
+        "Witness verification failed: Inequality violated at row 0: 5 * 1433 > 8 * 443; Lean verification failed: Lean typecheck failed:\n\n/tmp/tmpmm4lyvvl/TestChallenge.lean:32:2: error: The rfl tactic failed. Possible reasons:\n- The goal is not a reflexive relation (neither `=` nor a relation with a @[refl] lemma).\n- The arguments of the relation are not equal.\nTry using the reflexivity lemma for your relation explicitly, e.g. `exact Eq.refl _` or\n`exact HEq.rfl` etc.\n\u22a2 verifyCollatzWielandt matrix witness 5 8 = true\n'emve_tier2_028_verified' depends on axioms: [sorryAx]\n",
+        "Witness verification failed: Inequality violated at row 1: 5 * 944 > 8 * 327; Lean verification failed: Lean typecheck failed:\n\n/tmp/tmpt8uzu1qv/TestChallenge.lean:32:2: error: The rfl tactic failed. Possible reasons:\n- The goal is not a reflexive relation (neither `=` nor a relation with a @[refl] lemma).\n- The arguments of the relation are not equal.\nTry using the reflexivity lemma for your relation explicitly, e.g. `exact Eq.refl _` or\n`exact HEq.rfl` etc.\n\u22a2 verifyCollatzWielandt matrix witness 5 8 = true\n'emve_tier2_028_verified' depends on axioms: [sorryAx]\n",
+        "Witness verification failed: Inequality violated at row 0: 5 * 551 > 8 * 263; Lean verification failed: Lean typecheck failed:\n\n/tmp/tmpe2fjv8im/TestChallenge.lean:32:2: error: The rfl tactic failed. Possible reasons:\n- The goal is not a reflexive relation (neither `=` nor a relation with a @[refl] lemma).\n- The arguments of the relation are not equal.\nTry using the reflexivity lemma for your relation explicitly, e.g. `exact Eq.refl _` or\n`exact HEq.rfl` etc.\n\u22a2 verifyCollatzWielandt matrix witness 5 8 = true\n'emve_tier2_028_verified' depends on axioms: [sorryAx]\n"
       ]
     },
     {
@@ -1052,10 +1472,16 @@
       "successes": 0,
       "pass@1": 0.0,
       "pass@k": 0.0,
+      "witness_successes": 0,
+      "pass@1_witness": 0.0,
+      "pass@k_witness": 0.0,
+      "lean_successes": 0,
+      "pass@1_lean": 0.0,
+      "pass@k_lean": 0.0,
       "logs": [
-        "Witness verification failed: Inequality violated at row 0: 5 * 392 > 8 * 184",
-        "Witness verification failed: Inequality violated at row 6: 5 * 1215 > 8 * 250",
-        "Witness verification failed: Inequality violated at row 1: 5 * 793 > 8 * 474"
+        "Witness verification failed: Inequality violated at row 0: 5 * 392 > 8 * 184; Lean verification failed: Lean typecheck failed:\n\n/tmp/tmphkyf5wek/TestChallenge.lean:32:2: error: The rfl tactic failed. Possible reasons:\n- The goal is not a reflexive relation (neither `=` nor a relation with a @[refl] lemma).\n- The arguments of the relation are not equal.\nTry using the reflexivity lemma for your relation explicitly, e.g. `exact Eq.refl _` or\n`exact HEq.rfl` etc.\n\u22a2 verifyCollatzWielandt matrix witness 5 8 = true\n'emve_tier2_029_verified' depends on axioms: [sorryAx]\n",
+        "Witness verification failed: Inequality violated at row 6: 5 * 1215 > 8 * 250; Lean verification failed: Lean typecheck failed:\n\n/tmp/tmpg0lzmyfb/TestChallenge.lean:32:2: error: The rfl tactic failed. Possible reasons:\n- The goal is not a reflexive relation (neither `=` nor a relation with a @[refl] lemma).\n- The arguments of the relation are not equal.\nTry using the reflexivity lemma for your relation explicitly, e.g. `exact Eq.refl _` or\n`exact HEq.rfl` etc.\n\u22a2 verifyCollatzWielandt matrix witness 5 8 = true\n'emve_tier2_029_verified' depends on axioms: [sorryAx]\n",
+        "Witness verification failed: Inequality violated at row 1: 5 * 793 > 8 * 474; Lean verification failed: Lean typecheck failed:\n\n/tmp/tmp5yrli46z/TestChallenge.lean:32:2: error: The rfl tactic failed. Possible reasons:\n- The goal is not a reflexive relation (neither `=` nor a relation with a @[refl] lemma).\n- The arguments of the relation are not equal.\nTry using the reflexivity lemma for your relation explicitly, e.g. `exact Eq.refl _` or\n`exact HEq.rfl` etc.\n\u22a2 verifyCollatzWielandt matrix witness 5 8 = true\n'emve_tier2_029_verified' depends on axioms: [sorryAx]\n"
       ]
     },
     {
@@ -1067,10 +1493,16 @@
       "successes": 0,
       "pass@1": 0.0,
       "pass@k": 0.0,
+      "witness_successes": 0,
+      "pass@1_witness": 0.0,
+      "pass@k_witness": 0.0,
+      "lean_successes": 0,
+      "pass@1_lean": 0.0,
+      "pass@k_lean": 0.0,
       "logs": [
-        "Witness verification failed: Inequality violated at row 0: 5 * 1424 > 8 * 524",
-        "Witness verification failed: Inequality violated at row 0: 5 * 745 > 8 * 254",
-        "Witness verification failed: Inequality violated at row 0: 5 * 1404 > 8 * 527"
+        "Witness verification failed: Inequality violated at row 0: 5 * 1424 > 8 * 524; Lean verification failed: Lean typecheck failed:\n\n/tmp/tmpuyrjkkji/TestChallenge.lean:32:2: error: The rfl tactic failed. Possible reasons:\n- The goal is not a reflexive relation (neither `=` nor a relation with a @[refl] lemma).\n- The arguments of the relation are not equal.\nTry using the reflexivity lemma for your relation explicitly, e.g. `exact Eq.refl _` or\n`exact HEq.rfl` etc.\n\u22a2 verifyCollatzWielandt matrix witness 5 8 = true\n'emve_tier2_030_verified' depends on axioms: [sorryAx]\n",
+        "Witness verification failed: Inequality violated at row 0: 5 * 745 > 8 * 254; Lean verification failed: Lean typecheck failed:\n\n/tmp/tmp_xkgxb5a/TestChallenge.lean:32:2: error: The rfl tactic failed. Possible reasons:\n- The goal is not a reflexive relation (neither `=` nor a relation with a @[refl] lemma).\n- The arguments of the relation are not equal.\nTry using the reflexivity lemma for your relation explicitly, e.g. `exact Eq.refl _` or\n`exact HEq.rfl` etc.\n\u22a2 verifyCollatzWielandt matrix witness 5 8 = true\n'emve_tier2_030_verified' depends on axioms: [sorryAx]\n",
+        "Witness verification failed: Inequality violated at row 0: 5 * 1404 > 8 * 527; Lean verification failed: Lean typecheck failed:\n\n/tmp/tmp33migbe2/TestChallenge.lean:32:2: error: The rfl tactic failed. Possible reasons:\n- The goal is not a reflexive relation (neither `=` nor a relation with a @[refl] lemma).\n- The arguments of the relation are not equal.\nTry using the reflexivity lemma for your relation explicitly, e.g. `exact Eq.refl _` or\n`exact HEq.rfl` etc.\n\u22a2 verifyCollatzWielandt matrix witness 5 8 = true\n'emve_tier2_030_verified' depends on axioms: [sorryAx]\n"
       ]
     },
     {
@@ -1082,10 +1514,16 @@
       "successes": 0,
       "pass@1": 0.0,
       "pass@k": 0.0,
+      "witness_successes": 0,
+      "pass@1_witness": 0.0,
+      "pass@k_witness": 0.0,
+      "lean_successes": 0,
+      "pass@1_lean": 0.0,
+      "pass@k_lean": 0.0,
       "logs": [
-        "Witness verification failed: Inequality violated at row 0: 5 * 815 > 8 * 303",
-        "Witness verification failed: Inequality violated at row 0: 5 * 1757 > 8 * 973",
-        "Witness verification failed: Inequality violated at row 0: 5 * 943 > 8 * 26"
+        "Witness verification failed: Inequality violated at row 0: 5 * 815 > 8 * 303; Lean verification failed: Lean typecheck failed:\n\n/tmp/tmp_sea4xj1/TestChallenge.lean:32:2: error: The rfl tactic failed. Possible reasons:\n- The goal is not a reflexive relation (neither `=` nor a relation with a @[refl] lemma).\n- The arguments of the relation are not equal.\nTry using the reflexivity lemma for your relation explicitly, e.g. `exact Eq.refl _` or\n`exact HEq.rfl` etc.\n\u22a2 verifyCollatzWielandt matrix witness 5 8 = true\n'emve_tier2_031_verified' depends on axioms: [sorryAx]\n",
+        "Witness verification failed: Inequality violated at row 0: 5 * 1757 > 8 * 973; Lean verification failed: Lean typecheck failed:\n\n/tmp/tmpnwox67_t/TestChallenge.lean:32:2: error: The rfl tactic failed. Possible reasons:\n- The goal is not a reflexive relation (neither `=` nor a relation with a @[refl] lemma).\n- The arguments of the relation are not equal.\nTry using the reflexivity lemma for your relation explicitly, e.g. `exact Eq.refl _` or\n`exact HEq.rfl` etc.\n\u22a2 verifyCollatzWielandt matrix witness 5 8 = true\n'emve_tier2_031_verified' depends on axioms: [sorryAx]\n",
+        "Witness verification failed: Inequality violated at row 0: 5 * 943 > 8 * 26; Lean verification failed: Lean typecheck failed:\n\n/tmp/tmpxi63ow4p/TestChallenge.lean:32:2: error: The rfl tactic failed. Possible reasons:\n- The goal is not a reflexive relation (neither `=` nor a relation with a @[refl] lemma).\n- The arguments of the relation are not equal.\nTry using the reflexivity lemma for your relation explicitly, e.g. `exact Eq.refl _` or\n`exact HEq.rfl` etc.\n\u22a2 verifyCollatzWielandt matrix witness 5 8 = true\n'emve_tier2_031_verified' depends on axioms: [sorryAx]\n"
       ]
     },
     {
@@ -1097,10 +1535,16 @@
       "successes": 0,
       "pass@1": 0.0,
       "pass@k": 0.0,
+      "witness_successes": 0,
+      "pass@1_witness": 0.0,
+      "pass@k_witness": 0.0,
+      "lean_successes": 0,
+      "pass@1_lean": 0.0,
+      "pass@k_lean": 0.0,
       "logs": [
-        "Witness verification failed: Inequality violated at row 0: 5 * 1149 > 8 * 339",
-        "Witness verification failed: Inequality violated at row 0: 5 * 1352 > 8 * 717",
-        "Witness verification failed: Inequality violated at row 0: 5 * 1752 > 8 * 975"
+        "Witness verification failed: Inequality violated at row 0: 5 * 1149 > 8 * 339; Lean verification failed: Lean typecheck failed:\n\n/tmp/tmptff_w55o/TestChallenge.lean:32:2: error: The rfl tactic failed. Possible reasons:\n- The goal is not a reflexive relation (neither `=` nor a relation with a @[refl] lemma).\n- The arguments of the relation are not equal.\nTry using the reflexivity lemma for your relation explicitly, e.g. `exact Eq.refl _` or\n`exact HEq.rfl` etc.\n\u22a2 verifyCollatzWielandt matrix witness 5 8 = true\n'emve_tier2_032_verified' depends on axioms: [sorryAx]\n",
+        "Witness verification failed: Inequality violated at row 0: 5 * 1352 > 8 * 717; Lean verification failed: Lean typecheck failed:\n\n/tmp/tmpj9gplj_a/TestChallenge.lean:32:2: error: The rfl tactic failed. Possible reasons:\n- The goal is not a reflexive relation (neither `=` nor a relation with a @[refl] lemma).\n- The arguments of the relation are not equal.\nTry using the reflexivity lemma for your relation explicitly, e.g. `exact Eq.refl _` or\n`exact HEq.rfl` etc.\n\u22a2 verifyCollatzWielandt matrix witness 5 8 = true\n'emve_tier2_032_verified' depends on axioms: [sorryAx]\n",
+        "Witness verification failed: Inequality violated at row 0: 5 * 1752 > 8 * 975; Lean verification failed: Lean typecheck failed:\n\n/tmp/tmph0gk05cn/TestChallenge.lean:32:2: error: The rfl tactic failed. Possible reasons:\n- The goal is not a reflexive relation (neither `=` nor a relation with a @[refl] lemma).\n- The arguments of the relation are not equal.\nTry using the reflexivity lemma for your relation explicitly, e.g. `exact Eq.refl _` or\n`exact HEq.rfl` etc.\n\u22a2 verifyCollatzWielandt matrix witness 5 8 = true\n'emve_tier2_032_verified' depends on axioms: [sorryAx]\n"
       ]
     },
     {
@@ -1112,10 +1556,16 @@
       "successes": 0,
       "pass@1": 0.0,
       "pass@k": 0.0,
+      "witness_successes": 0,
+      "pass@1_witness": 0.0,
+      "pass@k_witness": 0.0,
+      "lean_successes": 0,
+      "pass@1_lean": 0.0,
+      "pass@k_lean": 0.0,
       "logs": [
-        "Witness verification failed: Inequality violated at row 1: 5 * 861 > 8 * 296",
-        "Witness verification failed: Inequality violated at row 0: 5 * 782 > 8 * 348",
-        "Witness verification failed: Inequality violated at row 0: 5 * 1274 > 8 * 495"
+        "Witness verification failed: Inequality violated at row 1: 5 * 861 > 8 * 296; Lean verification failed: Lean typecheck failed:\n\n/tmp/tmppudyl7n0/TestChallenge.lean:32:2: error: The rfl tactic failed. Possible reasons:\n- The goal is not a reflexive relation (neither `=` nor a relation with a @[refl] lemma).\n- The arguments of the relation are not equal.\nTry using the reflexivity lemma for your relation explicitly, e.g. `exact Eq.refl _` or\n`exact HEq.rfl` etc.\n\u22a2 verifyCollatzWielandt matrix witness 5 8 = true\n'emve_tier2_033_verified' depends on axioms: [sorryAx]\n",
+        "Witness verification failed: Inequality violated at row 0: 5 * 782 > 8 * 348; Lean verification failed: Lean typecheck failed:\n\n/tmp/tmpbpaa36l9/TestChallenge.lean:32:2: error: The rfl tactic failed. Possible reasons:\n- The goal is not a reflexive relation (neither `=` nor a relation with a @[refl] lemma).\n- The arguments of the relation are not equal.\nTry using the reflexivity lemma for your relation explicitly, e.g. `exact Eq.refl _` or\n`exact HEq.rfl` etc.\n\u22a2 verifyCollatzWielandt matrix witness 5 8 = true\n'emve_tier2_033_verified' depends on axioms: [sorryAx]\n",
+        "Witness verification failed: Inequality violated at row 0: 5 * 1274 > 8 * 495; Lean verification failed: Lean typecheck failed:\n\n/tmp/tmpb2q1difm/TestChallenge.lean:32:2: error: The rfl tactic failed. Possible reasons:\n- The goal is not a reflexive relation (neither `=` nor a relation with a @[refl] lemma).\n- The arguments of the relation are not equal.\nTry using the reflexivity lemma for your relation explicitly, e.g. `exact Eq.refl _` or\n`exact HEq.rfl` etc.\n\u22a2 verifyCollatzWielandt matrix witness 5 8 = true\n'emve_tier2_033_verified' depends on axioms: [sorryAx]\n"
       ]
     },
     {
@@ -1127,10 +1577,16 @@
       "successes": 0,
       "pass@1": 0.0,
       "pass@k": 0.0,
+      "witness_successes": 0,
+      "pass@1_witness": 0.0,
+      "pass@k_witness": 0.0,
+      "lean_successes": 0,
+      "pass@1_lean": 0.0,
+      "pass@k_lean": 0.0,
       "logs": [
-        "Witness verification failed: Inequality violated at row 0: 5 * 1557 > 8 * 863",
-        "Witness verification failed: Inequality violated at row 0: 5 * 721 > 8 * 216",
-        "Witness verification failed: Inequality violated at row 2: 5 * 761 > 8 * 435"
+        "Witness verification failed: Inequality violated at row 0: 5 * 1557 > 8 * 863; Lean verification failed: Lean typecheck failed:\n\n/tmp/tmpi452_xhk/TestChallenge.lean:32:2: error: The rfl tactic failed. Possible reasons:\n- The goal is not a reflexive relation (neither `=` nor a relation with a @[refl] lemma).\n- The arguments of the relation are not equal.\nTry using the reflexivity lemma for your relation explicitly, e.g. `exact Eq.refl _` or\n`exact HEq.rfl` etc.\n\u22a2 verifyCollatzWielandt matrix witness 5 8 = true\n'emve_tier2_034_verified' depends on axioms: [sorryAx]\n",
+        "Witness verification failed: Inequality violated at row 0: 5 * 721 > 8 * 216; Lean verification failed: Lean typecheck failed:\n\n/tmp/tmpvlpiu4qn/TestChallenge.lean:32:2: error: The rfl tactic failed. Possible reasons:\n- The goal is not a reflexive relation (neither `=` nor a relation with a @[refl] lemma).\n- The arguments of the relation are not equal.\nTry using the reflexivity lemma for your relation explicitly, e.g. `exact Eq.refl _` or\n`exact HEq.rfl` etc.\n\u22a2 verifyCollatzWielandt matrix witness 5 8 = true\n'emve_tier2_034_verified' depends on axioms: [sorryAx]\n",
+        "Witness verification failed: Inequality violated at row 2: 5 * 761 > 8 * 435; Lean verification failed: Lean typecheck failed:\n\n/tmp/tmp3t1bnttr/TestChallenge.lean:32:2: error: The rfl tactic failed. Possible reasons:\n- The goal is not a reflexive relation (neither `=` nor a relation with a @[refl] lemma).\n- The arguments of the relation are not equal.\nTry using the reflexivity lemma for your relation explicitly, e.g. `exact Eq.refl _` or\n`exact HEq.rfl` etc.\n\u22a2 verifyCollatzWielandt matrix witness 5 8 = true\n'emve_tier2_034_verified' depends on axioms: [sorryAx]\n"
       ]
     },
     {
@@ -1142,10 +1598,16 @@
       "successes": 0,
       "pass@1": 0.0,
       "pass@k": 0.0,
+      "witness_successes": 0,
+      "pass@1_witness": 0.0,
+      "pass@k_witness": 0.0,
+      "lean_successes": 0,
+      "pass@1_lean": 0.0,
+      "pass@k_lean": 0.0,
       "logs": [
-        "Witness verification failed: Inequality violated at row 0: 5 * 1542 > 8 * 761",
-        "Witness verification failed: Inequality violated at row 0: 5 * 1367 > 8 * 696",
-        "Witness verification failed: Inequality violated at row 0: 5 * 1076 > 8 * 363"
+        "Witness verification failed: Inequality violated at row 0: 5 * 1542 > 8 * 761; Lean verification failed: Lean typecheck failed:\n\n/tmp/tmp2nvgkn9n/TestChallenge.lean:32:2: error: The rfl tactic failed. Possible reasons:\n- The goal is not a reflexive relation (neither `=` nor a relation with a @[refl] lemma).\n- The arguments of the relation are not equal.\nTry using the reflexivity lemma for your relation explicitly, e.g. `exact Eq.refl _` or\n`exact HEq.rfl` etc.\n\u22a2 verifyCollatzWielandt matrix witness 5 8 = true\n'emve_tier2_035_verified' depends on axioms: [sorryAx]\n",
+        "Witness verification failed: Inequality violated at row 0: 5 * 1367 > 8 * 696; Lean verification failed: Lean typecheck failed:\n\n/tmp/tmp5f9a1mxw/TestChallenge.lean:32:2: error: The rfl tactic failed. Possible reasons:\n- The goal is not a reflexive relation (neither `=` nor a relation with a @[refl] lemma).\n- The arguments of the relation are not equal.\nTry using the reflexivity lemma for your relation explicitly, e.g. `exact Eq.refl _` or\n`exact HEq.rfl` etc.\n\u22a2 verifyCollatzWielandt matrix witness 5 8 = true\n'emve_tier2_035_verified' depends on axioms: [sorryAx]\n",
+        "Witness verification failed: Inequality violated at row 0: 5 * 1076 > 8 * 363; Lean verification failed: Lean typecheck failed:\n\n/tmp/tmpuwvo82vv/TestChallenge.lean:32:2: error: The rfl tactic failed. Possible reasons:\n- The goal is not a reflexive relation (neither `=` nor a relation with a @[refl] lemma).\n- The arguments of the relation are not equal.\nTry using the reflexivity lemma for your relation explicitly, e.g. `exact Eq.refl _` or\n`exact HEq.rfl` etc.\n\u22a2 verifyCollatzWielandt matrix witness 5 8 = true\n'emve_tier2_035_verified' depends on axioms: [sorryAx]\n"
       ]
     },
     {
@@ -1157,6 +1619,12 @@
       "successes": 0,
       "pass@1": 0.0,
       "pass@k": 0.0,
+      "witness_successes": 0,
+      "pass@1_witness": 0.0,
+      "pass@k_witness": null,
+      "lean_successes": 0,
+      "pass@1_lean": 0.0,
+      "pass@k_lean": 0.0,
       "logs": [
         "Proof contains 'sorry' or 'sorryAx'",
         "Proof contains 'sorry' or 'sorryAx'",
@@ -1172,6 +1640,12 @@
       "successes": 0,
       "pass@1": 0.0,
       "pass@k": 0.0,
+      "witness_successes": 0,
+      "pass@1_witness": 0.0,
+      "pass@k_witness": null,
+      "lean_successes": 0,
+      "pass@1_lean": 0.0,
+      "pass@k_lean": 0.0,
       "logs": [
         "Proof contains 'sorry' or 'sorryAx'",
         "Proof contains 'sorry' or 'sorryAx'",
@@ -1187,6 +1661,12 @@
       "successes": 0,
       "pass@1": 0.0,
       "pass@k": 0.0,
+      "witness_successes": 0,
+      "pass@1_witness": 0.0,
+      "pass@k_witness": null,
+      "lean_successes": 0,
+      "pass@1_lean": 0.0,
+      "pass@k_lean": 0.0,
       "logs": [
         "Proof contains 'sorry' or 'sorryAx'",
         "Proof contains 'sorry' or 'sorryAx'",
@@ -1202,6 +1682,12 @@
       "successes": 0,
       "pass@1": 0.0,
       "pass@k": 0.0,
+      "witness_successes": 0,
+      "pass@1_witness": 0.0,
+      "pass@k_witness": null,
+      "lean_successes": 0,
+      "pass@1_lean": 0.0,
+      "pass@k_lean": 0.0,
       "logs": [
         "Proof contains 'sorry' or 'sorryAx'",
         "Proof contains 'sorry' or 'sorryAx'",
@@ -1217,6 +1703,12 @@
       "successes": 0,
       "pass@1": 0.0,
       "pass@k": 0.0,
+      "witness_successes": 0,
+      "pass@1_witness": 0.0,
+      "pass@k_witness": null,
+      "lean_successes": 0,
+      "pass@1_lean": 0.0,
+      "pass@k_lean": 0.0,
       "logs": [
         "Proof contains 'sorry' or 'sorryAx'",
         "Proof contains 'sorry' or 'sorryAx'",
@@ -1232,6 +1724,12 @@
       "successes": 0,
       "pass@1": 0.0,
       "pass@k": 0.0,
+      "witness_successes": 0,
+      "pass@1_witness": 0.0,
+      "pass@k_witness": null,
+      "lean_successes": 0,
+      "pass@1_lean": 0.0,
+      "pass@k_lean": 0.0,
       "logs": [
         "Proof contains 'sorry' or 'sorryAx'",
         "Proof contains 'sorry' or 'sorryAx'",
@@ -1247,6 +1745,12 @@
       "successes": 0,
       "pass@1": 0.0,
       "pass@k": 0.0,
+      "witness_successes": 0,
+      "pass@1_witness": 0.0,
+      "pass@k_witness": null,
+      "lean_successes": 0,
+      "pass@1_lean": 0.0,
+      "pass@k_lean": 0.0,
       "logs": [
         "Proof contains 'sorry' or 'sorryAx'",
         "Proof contains 'sorry' or 'sorryAx'",
@@ -1262,6 +1766,12 @@
       "successes": 0,
       "pass@1": 0.0,
       "pass@k": 0.0,
+      "witness_successes": 0,
+      "pass@1_witness": 0.0,
+      "pass@k_witness": null,
+      "lean_successes": 0,
+      "pass@1_lean": 0.0,
+      "pass@k_lean": 0.0,
       "logs": [
         "Proof contains 'sorry' or 'sorryAx'",
         "Proof contains 'sorry' or 'sorryAx'",
@@ -1277,6 +1787,12 @@
       "successes": 0,
       "pass@1": 0.0,
       "pass@k": 0.0,
+      "witness_successes": 0,
+      "pass@1_witness": 0.0,
+      "pass@k_witness": null,
+      "lean_successes": 0,
+      "pass@1_lean": 0.0,
+      "pass@k_lean": 0.0,
       "logs": [
         "Proof contains 'sorry' or 'sorryAx'",
         "Proof contains 'sorry' or 'sorryAx'",
@@ -1292,6 +1808,12 @@
       "successes": 0,
       "pass@1": 0.0,
       "pass@k": 0.0,
+      "witness_successes": 0,
+      "pass@1_witness": 0.0,
+      "pass@k_witness": null,
+      "lean_successes": 0,
+      "pass@1_lean": 0.0,
+      "pass@k_lean": 0.0,
       "logs": [
         "Proof contains 'sorry' or 'sorryAx'",
         "Proof contains 'sorry' or 'sorryAx'",
@@ -1307,6 +1829,12 @@
       "successes": 0,
       "pass@1": 0.0,
       "pass@k": 0.0,
+      "witness_successes": 0,
+      "pass@1_witness": 0.0,
+      "pass@k_witness": null,
+      "lean_successes": 0,
+      "pass@1_lean": 0.0,
+      "pass@k_lean": 0.0,
       "logs": [
         "Proof contains 'sorry' or 'sorryAx'",
         "Proof contains 'sorry' or 'sorryAx'",
@@ -1322,6 +1850,12 @@
       "successes": 0,
       "pass@1": 0.0,
       "pass@k": 0.0,
+      "witness_successes": 0,
+      "pass@1_witness": 0.0,
+      "pass@k_witness": null,
+      "lean_successes": 0,
+      "pass@1_lean": 0.0,
+      "pass@k_lean": 0.0,
       "logs": [
         "Proof contains 'sorry' or 'sorryAx'",
         "Proof contains 'sorry' or 'sorryAx'",
@@ -1337,6 +1871,12 @@
       "successes": 0,
       "pass@1": 0.0,
       "pass@k": 0.0,
+      "witness_successes": 0,
+      "pass@1_witness": 0.0,
+      "pass@k_witness": null,
+      "lean_successes": 0,
+      "pass@1_lean": 0.0,
+      "pass@k_lean": 0.0,
       "logs": [
         "Proof contains 'sorry' or 'sorryAx'",
         "Proof contains 'sorry' or 'sorryAx'",
@@ -1352,6 +1892,12 @@
       "successes": 0,
       "pass@1": 0.0,
       "pass@k": 0.0,
+      "witness_successes": 0,
+      "pass@1_witness": 0.0,
+      "pass@k_witness": null,
+      "lean_successes": 0,
+      "pass@1_lean": 0.0,
+      "pass@k_lean": 0.0,
       "logs": [
         "Proof contains 'sorry' or 'sorryAx'",
         "Proof contains 'sorry' or 'sorryAx'",
@@ -1367,6 +1913,12 @@
       "successes": 0,
       "pass@1": 0.0,
       "pass@k": 0.0,
+      "witness_successes": 0,
+      "pass@1_witness": 0.0,
+      "pass@k_witness": null,
+      "lean_successes": 0,
+      "pass@1_lean": 0.0,
+      "pass@k_lean": 0.0,
       "logs": [
         "Proof contains 'sorry' or 'sorryAx'",
         "Proof contains 'sorry' or 'sorryAx'",
@@ -1382,6 +1934,12 @@
       "successes": 0,
       "pass@1": 0.0,
       "pass@k": 0.0,
+      "witness_successes": 0,
+      "pass@1_witness": 0.0,
+      "pass@k_witness": null,
+      "lean_successes": 0,
+      "pass@1_lean": 0.0,
+      "pass@k_lean": 0.0,
       "logs": [
         "Proof contains 'sorry' or 'sorryAx'",
         "Proof contains 'sorry' or 'sorryAx'",
@@ -1397,6 +1955,12 @@
       "successes": 0,
       "pass@1": 0.0,
       "pass@k": 0.0,
+      "witness_successes": 0,
+      "pass@1_witness": 0.0,
+      "pass@k_witness": null,
+      "lean_successes": 0,
+      "pass@1_lean": 0.0,
+      "pass@k_lean": 0.0,
       "logs": [
         "Proof contains 'sorry' or 'sorryAx'",
         "Proof contains 'sorry' or 'sorryAx'",
@@ -1412,6 +1976,12 @@
       "successes": 0,
       "pass@1": 0.0,
       "pass@k": 0.0,
+      "witness_successes": 0,
+      "pass@1_witness": 0.0,
+      "pass@k_witness": null,
+      "lean_successes": 0,
+      "pass@1_lean": 0.0,
+      "pass@k_lean": 0.0,
       "logs": [
         "Proof contains 'sorry' or 'sorryAx'",
         "Proof contains 'sorry' or 'sorryAx'",
@@ -1427,6 +1997,12 @@
       "successes": 0,
       "pass@1": 0.0,
       "pass@k": 0.0,
+      "witness_successes": 0,
+      "pass@1_witness": 0.0,
+      "pass@k_witness": null,
+      "lean_successes": 0,
+      "pass@1_lean": 0.0,
+      "pass@k_lean": 0.0,
       "logs": [
         "Proof contains 'sorry' or 'sorryAx'",
         "Proof contains 'sorry' or 'sorryAx'",
@@ -1442,6 +2018,12 @@
       "successes": 0,
       "pass@1": 0.0,
       "pass@k": 0.0,
+      "witness_successes": 0,
+      "pass@1_witness": 0.0,
+      "pass@k_witness": null,
+      "lean_successes": 0,
+      "pass@1_lean": 0.0,
+      "pass@k_lean": 0.0,
       "logs": [
         "Proof contains 'sorry' or 'sorryAx'",
         "Proof contains 'sorry' or 'sorryAx'",
@@ -1457,6 +2039,12 @@
       "successes": 0,
       "pass@1": 0.0,
       "pass@k": 0.0,
+      "witness_successes": 0,
+      "pass@1_witness": 0.0,
+      "pass@k_witness": null,
+      "lean_successes": 0,
+      "pass@1_lean": 0.0,
+      "pass@k_lean": 0.0,
       "logs": [
         "Proof contains 'sorry' or 'sorryAx'",
         "Proof contains 'sorry' or 'sorryAx'",
@@ -1472,6 +2060,12 @@
       "successes": 0,
       "pass@1": 0.0,
       "pass@k": 0.0,
+      "witness_successes": 0,
+      "pass@1_witness": 0.0,
+      "pass@k_witness": null,
+      "lean_successes": 0,
+      "pass@1_lean": 0.0,
+      "pass@k_lean": 0.0,
       "logs": [
         "Proof contains 'sorry' or 'sorryAx'",
         "Proof contains 'sorry' or 'sorryAx'",
@@ -1487,6 +2081,12 @@
       "successes": 0,
       "pass@1": 0.0,
       "pass@k": 0.0,
+      "witness_successes": 0,
+      "pass@1_witness": 0.0,
+      "pass@k_witness": null,
+      "lean_successes": 0,
+      "pass@1_lean": 0.0,
+      "pass@k_lean": 0.0,
       "logs": [
         "Proof contains 'sorry' or 'sorryAx'",
         "Proof contains 'sorry' or 'sorryAx'",
@@ -1502,6 +2102,12 @@
       "successes": 0,
       "pass@1": 0.0,
       "pass@k": 0.0,
+      "witness_successes": 0,
+      "pass@1_witness": 0.0,
+      "pass@k_witness": null,
+      "lean_successes": 0,
+      "pass@1_lean": 0.0,
+      "pass@k_lean": 0.0,
       "logs": [
         "Proof contains 'sorry' or 'sorryAx'",
         "Proof contains 'sorry' or 'sorryAx'",
@@ -1517,6 +2123,12 @@
       "successes": 0,
       "pass@1": 0.0,
       "pass@k": 0.0,
+      "witness_successes": 0,
+      "pass@1_witness": 0.0,
+      "pass@k_witness": null,
+      "lean_successes": 0,
+      "pass@1_lean": 0.0,
+      "pass@k_lean": 0.0,
       "logs": [
         "Proof contains 'sorry' or 'sorryAx'",
         "Proof contains 'sorry' or 'sorryAx'",

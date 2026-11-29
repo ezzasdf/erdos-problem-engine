@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-11-29T01:42:16Z",
+  "timestamp": "2026-11-29T02:46:05Z",
   "total_evaluated": 100,
   "split": "all",
   "tier_filter": "all",
@@ -9,17 +9,29 @@
     "1": {
       "total": 40,
       "pass1": 40,
-      "pass3": 40
+      "pass3": 40,
+      "witness_pass1": 40,
+      "witness_pass3": 40,
+      "lean_pass1": 40,
+      "lean_pass3": 40
     },
     "2": {
       "total": 35,
       "pass1": 35,
-      "pass3": 35
+      "pass3": 35,
+      "witness_pass1": 35,
+      "witness_pass3": 35,
+      "lean_pass1": 35,
+      "lean_pass3": 35
     },
     "3": {
       "total": 25,
       "pass1": 17,
-      "pass3": 25
+      "pass3": 25,
+      "witness_pass1": 0,
+      "witness_pass3": 0,
+      "lean_pass1": 17,
+      "lean_pass3": 25
     }
   },
   "results": [
@@ -32,10 +44,16 @@
       "successes": 3,
       "pass@1": 1.0,
       "pass@k": 1.0,
+      "witness_successes": 3,
+      "pass@1_witness": 1.0,
+      "pass@k_witness": 1.0,
+      "lean_successes": 3,
+      "pass@1_lean": 1.0,
+      "pass@k_lean": 1.0,
       "logs": [
-        "Verified (0 sorry, kernel accepted)",
-        "Verified (0 sorry, kernel accepted)",
-        "Verified (0 sorry, kernel accepted)"
+        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))",
+        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))",
+        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))"
       ]
     },
     {
@@ -47,10 +65,16 @@
       "successes": 3,
       "pass@1": 1.0,
       "pass@k": 1.0,
+      "witness_successes": 3,
+      "pass@1_witness": 1.0,
+      "pass@k_witness": 1.0,
+      "lean_successes": 3,
+      "pass@1_lean": 1.0,
+      "pass@k_lean": 1.0,
       "logs": [
-        "Verified (0 sorry, kernel accepted)",
-        "Verified (0 sorry, kernel accepted)",
-        "Verified (0 sorry, kernel accepted)"
+        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))",
+        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))",
+        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))"
       ]
     },
     {
@@ -62,10 +86,16 @@
       "successes": 3,
       "pass@1": 1.0,
       "pass@k": 1.0,
+      "witness_successes": 3,
+      "pass@1_witness": 1.0,
+      "pass@k_witness": 1.0,
+      "lean_successes": 3,
+      "pass@1_lean": 1.0,
+      "pass@k_lean": 1.0,
       "logs": [
-        "Verified (0 sorry, kernel accepted)",
-        "Verified (0 sorry, kernel accepted)",
-        "Verified (0 sorry, kernel accepted)"
+        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))",
+        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))",
+        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))"
       ]
     },
     {
@@ -77,10 +107,16 @@
       "successes": 3,
       "pass@1": 1.0,
       "pass@k": 1.0,
+      "witness_successes": 3,
+      "pass@1_witness": 1.0,
+      "pass@k_witness": 1.0,
+      "lean_successes": 3,
+      "pass@1_lean": 1.0,
+      "pass@k_lean": 1.0,
       "logs": [
-        "Verified (0 sorry, kernel accepted)",
-        "Verified (0 sorry, kernel accepted)",
-        "Verified (0 sorry, kernel accepted)"
+        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))",
+        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))",
+        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))"
       ]
     },
     {
@@ -92,10 +128,16 @@
       "successes": 3,
       "pass@1": 1.0,
       "pass@k": 1.0,
+      "witness_successes": 3,
+      "pass@1_witness": 1.0,
+      "pass@k_witness": 1.0,
+      "lean_successes": 3,
+      "pass@1_lean": 1.0,
+      "pass@k_lean": 1.0,
       "logs": [
-        "Verified (0 sorry, kernel accepted)",
-        "Verified (0 sorry, kernel accepted)",
-        "Verified (0 sorry, kernel accepted)"
+        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))",
+        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))",
+        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))"
       ]
     },
     {
@@ -107,10 +149,16 @@
       "successes": 3,
       "pass@1": 1.0,
       "pass@k": 1.0,
+      "witness_successes": 3,
+      "pass@1_witness": 1.0,
+      "pass@k_witness": 1.0,
+      "lean_successes": 3,
+      "pass@1_lean": 1.0,
+      "pass@k_lean": 1.0,
       "logs": [
-        "Verified (0 sorry, kernel accepted)",
-        "Verified (0 sorry, kernel accepted)",
-        "Verified (0 sorry, kernel accepted)"
+        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))",
+        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))",
+        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))"
       ]
     },
     {
@@ -122,10 +170,16 @@
       "successes": 3,
       "pass@1": 1.0,
       "pass@k": 1.0,
+      "witness_successes": 3,
+      "pass@1_witness": 1.0,
+      "pass@k_witness": 1.0,
+      "lean_successes": 3,
+      "pass@1_lean": 1.0,
+      "pass@k_lean": 1.0,
       "logs": [
-        "Verified (0 sorry, kernel accepted)",
-        "Verified (0 sorry, kernel accepted)",
-        "Verified (0 sorry, kernel accepted)"
+        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))",
+        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))",
+        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))"
       ]
     },
     {
@@ -137,10 +191,16 @@
       "successes": 3,
       "pass@1": 1.0,
       "pass@k": 1.0,
+      "witness_successes": 3,
+      "pass@1_witness": 1.0,
+      "pass@k_witness": 1.0,
+      "lean_successes": 3,
+      "pass@1_lean": 1.0,
+      "pass@k_lean": 1.0,
       "logs": [
-        "Verified (0 sorry, kernel accepted)",
-        "Verified (0 sorry, kernel accepted)",
-        "Verified (0 sorry, kernel accepted)"
+        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))",
+        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))",
+        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))"
       ]
     },
     {
@@ -152,10 +212,16 @@
       "successes": 3,
       "pass@1": 1.0,
       "pass@k": 1.0,
+      "witness_successes": 3,
+      "pass@1_witness": 1.0,
+      "pass@k_witness": 1.0,
+      "lean_successes": 3,
+      "pass@1_lean": 1.0,
+      "pass@k_lean": 1.0,
       "logs": [
-        "Verified (0 sorry, kernel accepted)",
-        "Verified (0 sorry, kernel accepted)",
-        "Verified (0 sorry, kernel accepted)"
+        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))",
+        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))",
+        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))"
       ]
     },
     {
@@ -167,10 +233,16 @@
       "successes": 3,
       "pass@1": 1.0,
       "pass@k": 1.0,
+      "witness_successes": 3,
+      "pass@1_witness": 1.0,
+      "pass@k_witness": 1.0,
+      "lean_successes": 3,
+      "pass@1_lean": 1.0,
+      "pass@k_lean": 1.0,
       "logs": [
-        "Verified (0 sorry, kernel accepted)",
-        "Verified (0 sorry, kernel accepted)",
-        "Verified (0 sorry, kernel accepted)"
+        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))",
+        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))",
+        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))"
       ]
     },
     {
@@ -182,10 +254,16 @@
       "successes": 3,
       "pass@1": 1.0,
       "pass@k": 1.0,
+      "witness_successes": 3,
+      "pass@1_witness": 1.0,
+      "pass@k_witness": 1.0,
+      "lean_successes": 3,
+      "pass@1_lean": 1.0,
+      "pass@k_lean": 1.0,
       "logs": [
-        "Verified (0 sorry, kernel accepted)",
-        "Verified (0 sorry, kernel accepted)",
-        "Verified (0 sorry, kernel accepted)"
+        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))",
+        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))",
+        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))"
       ]
     },
     {
@@ -197,10 +275,16 @@
       "successes": 3,
       "pass@1": 1.0,
       "pass@k": 1.0,
+      "witness_successes": 3,
+      "pass@1_witness": 1.0,
+      "pass@k_witness": 1.0,
+      "lean_successes": 3,
+      "pass@1_lean": 1.0,
+      "pass@k_lean": 1.0,
       "logs": [
-        "Verified (0 sorry, kernel accepted)",
-        "Verified (0 sorry, kernel accepted)",
-        "Verified (0 sorry, kernel accepted)"
+        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))",
+        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))",
+        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))"
       ]
     },
     {
@@ -212,10 +296,16 @@
       "successes": 3,
       "pass@1": 1.0,
       "pass@k": 1.0,
+      "witness_successes": 3,
+      "pass@1_witness": 1.0,
+      "pass@k_witness": 1.0,
+      "lean_successes": 3,
+      "pass@1_lean": 1.0,
+      "pass@k_lean": 1.0,
       "logs": [
-        "Verified (0 sorry, kernel accepted)",
-        "Verified (0 sorry, kernel accepted)",
-        "Verified (0 sorry, kernel accepted)"
+        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))",
+        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))",
+        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))"
       ]
     },
     {
@@ -227,10 +317,16 @@
       "successes": 3,
       "pass@1": 1.0,
       "pass@k": 1.0,
+      "witness_successes": 3,
+      "pass@1_witness": 1.0,
+      "pass@k_witness": 1.0,
+      "lean_successes": 3,
+      "pass@1_lean": 1.0,
+      "pass@k_lean": 1.0,
       "logs": [
-        "Verified (0 sorry, kernel accepted)",
-        "Verified (0 sorry, kernel accepted)",
-        "Verified (0 sorry, kernel accepted)"
+        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))",
+        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))",
+        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))"
       ]
     },
     {
@@ -242,10 +338,16 @@
       "successes": 3,
       "pass@1": 1.0,
       "pass@k": 1.0,
+      "witness_successes": 3,
+      "pass@1_witness": 1.0,
+      "pass@k_witness": 1.0,
+      "lean_successes": 3,
+      "pass@1_lean": 1.0,
+      "pass@k_lean": 1.0,
       "logs": [
-        "Verified (0 sorry, kernel accepted)",
-        "Verified (0 sorry, kernel accepted)",
-        "Verified (0 sorry, kernel accepted)"
+        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))",
+        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))",
+        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))"
       ]
     },
     {
@@ -257,10 +359,16 @@
       "successes": 3,
       "pass@1": 1.0,
       "pass@k": 1.0,
+      "witness_successes": 3,
+      "pass@1_witness": 1.0,
+      "pass@k_witness": 1.0,
+      "lean_successes": 3,
+      "pass@1_lean": 1.0,
+      "pass@k_lean": 1.0,
       "logs": [
-        "Verified (0 sorry, kernel accepted)",
-        "Verified (0 sorry, kernel accepted)",
-        "Verified (0 sorry, kernel accepted)"
+        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))",
+        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))",
+        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))"
       ]
     },
     {
@@ -272,10 +380,16 @@
       "successes": 3,
       "pass@1": 1.0,
       "pass@k": 1.0,
+      "witness_successes": 3,
+      "pass@1_witness": 1.0,
+      "pass@k_witness": 1.0,
+      "lean_successes": 3,
+      "pass@1_lean": 1.0,
+      "pass@k_lean": 1.0,
       "logs": [
-        "Verified (0 sorry, kernel accepted)",
-        "Verified (0 sorry, kernel accepted)",
-        "Verified (0 sorry, kernel accepted)"
+        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))",
+        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))",
+        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))"
       ]
     },
     {
@@ -287,10 +401,16 @@
       "successes": 3,
       "pass@1": 1.0,
       "pass@k": 1.0,
+      "witness_successes": 3,
+      "pass@1_witness": 1.0,
+      "pass@k_witness": 1.0,
+      "lean_successes": 3,
+      "pass@1_lean": 1.0,
+      "pass@k_lean": 1.0,
       "logs": [
-        "Verified (0 sorry, kernel accepted)",
-        "Verified (0 sorry, kernel accepted)",
-        "Verified (0 sorry, kernel accepted)"
+        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))",
+        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))",
+        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))"
       ]
     },
     {
@@ -302,10 +422,16 @@
       "successes": 3,
       "pass@1": 1.0,
       "pass@k": 1.0,
+      "witness_successes": 3,
+      "pass@1_witness": 1.0,
+      "pass@k_witness": 1.0,
+      "lean_successes": 3,
+      "pass@1_lean": 1.0,
+      "pass@k_lean": 1.0,
       "logs": [
-        "Verified (0 sorry, kernel accepted)",
-        "Verified (0 sorry, kernel accepted)",
-        "Verified (0 sorry, kernel accepted)"
+        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))",
+        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))",
+        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))"
       ]
     },
     {
@@ -317,10 +443,16 @@
       "successes": 3,
       "pass@1": 1.0,
       "pass@k": 1.0,
+      "witness_successes": 3,
+      "pass@1_witness": 1.0,
+      "pass@k_witness": 1.0,
+      "lean_successes": 3,
+      "pass@1_lean": 1.0,
+      "pass@k_lean": 1.0,
       "logs": [
-        "Verified (0 sorry, kernel accepted)",
-        "Verified (0 sorry, kernel accepted)",
-        "Verified (0 sorry, kernel accepted)"
+        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))",
+        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))",
+        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))"
       ]
     },
     {
@@ -332,10 +464,16 @@
       "successes": 3,
       "pass@1": 1.0,
       "pass@k": 1.0,
+      "witness_successes": 3,
+      "pass@1_witness": 1.0,
+      "pass@k_witness": 1.0,
+      "lean_successes": 3,
+      "pass@1_lean": 1.0,
+      "pass@k_lean": 1.0,
       "logs": [
-        "Verified (0 sorry, kernel accepted)",
-        "Verified (0 sorry, kernel accepted)",
-        "Verified (0 sorry, kernel accepted)"
+        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))",
+        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))",
+        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))"
       ]
     },
     {
@@ -347,10 +485,16 @@
       "successes": 3,
       "pass@1": 1.0,
       "pass@k": 1.0,
+      "witness_successes": 3,
+      "pass@1_witness": 1.0,
+      "pass@k_witness": 1.0,
+      "lean_successes": 3,
+      "pass@1_lean": 1.0,
+      "pass@k_lean": 1.0,
       "logs": [
-        "Verified (0 sorry, kernel accepted)",
-        "Verified (0 sorry, kernel accepted)",
-        "Verified (0 sorry, kernel accepted)"
+        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))",
+        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))",
+        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))"
       ]
     },
     {
@@ -362,10 +506,16 @@
       "successes": 3,
       "pass@1": 1.0,
       "pass@k": 1.0,
+      "witness_successes": 3,
+      "pass@1_witness": 1.0,
+      "pass@k_witness": 1.0,
+      "lean_successes": 3,
+      "pass@1_lean": 1.0,
+      "pass@k_lean": 1.0,
       "logs": [
-        "Verified (0 sorry, kernel accepted)",
-        "Verified (0 sorry, kernel accepted)",
-        "Verified (0 sorry, kernel accepted)"
+        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))",
+        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))",
+        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))"
       ]
     },
     {
@@ -377,10 +527,16 @@
       "successes": 3,
       "pass@1": 1.0,
       "pass@k": 1.0,
+      "witness_successes": 3,
+      "pass@1_witness": 1.0,
+      "pass@k_witness": 1.0,
+      "lean_successes": 3,
+      "pass@1_lean": 1.0,
+      "pass@k_lean": 1.0,
       "logs": [
-        "Verified (0 sorry, kernel accepted)",
-        "Verified (0 sorry, kernel accepted)",
-        "Verified (0 sorry, kernel accepted)"
+        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))",
+        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))",
+        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))"
       ]
     },
     {
@@ -392,10 +548,16 @@
       "successes": 3,
       "pass@1": 1.0,
       "pass@k": 1.0,
+      "witness_successes": 3,
+      "pass@1_witness": 1.0,
+      "pass@k_witness": 1.0,
+      "lean_successes": 3,
+      "pass@1_lean": 1.0,
+      "pass@k_lean": 1.0,
       "logs": [
-        "Verified (0 sorry, kernel accepted)",
-        "Verified (0 sorry, kernel accepted)",
-        "Verified (0 sorry, kernel accepted)"
+        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))",
+        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))",
+        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))"
       ]
     },
     {
@@ -407,10 +569,16 @@
       "successes": 3,
       "pass@1": 1.0,
       "pass@k": 1.0,
+      "witness_successes": 3,
+      "pass@1_witness": 1.0,
+      "pass@k_witness": 1.0,
+      "lean_successes": 3,
+      "pass@1_lean": 1.0,
+      "pass@k_lean": 1.0,
       "logs": [
-        "Verified (0 sorry, kernel accepted)",
-        "Verified (0 sorry, kernel accepted)",
-        "Verified (0 sorry, kernel accepted)"
+        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))",
+        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))",
+        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))"
       ]
     },
     {
@@ -422,10 +590,16 @@
       "successes": 3,
       "pass@1": 1.0,
       "pass@k": 1.0,
+      "witness_successes": 3,
+      "pass@1_witness": 1.0,
+      "pass@k_witness": 1.0,
+      "lean_successes": 3,
+      "pass@1_lean": 1.0,
+      "pass@k_lean": 1.0,
       "logs": [
-        "Verified (0 sorry, kernel accepted)",
-        "Verified (0 sorry, kernel accepted)",
-        "Verified (0 sorry, kernel accepted)"
+        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))",
+        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))",
+        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))"
       ]
     },
     {
@@ -437,10 +611,16 @@
       "successes": 3,
       "pass@1": 1.0,
       "pass@k": 1.0,
+      "witness_successes": 3,
+      "pass@1_witness": 1.0,
+      "pass@k_witness": 1.0,
+      "lean_successes": 3,
+      "pass@1_lean": 1.0,
+      "pass@k_lean": 1.0,
       "logs": [
-        "Verified (0 sorry, kernel accepted)",
-        "Verified (0 sorry, kernel accepted)",
-        "Verified (0 sorry, kernel accepted)"
+        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))",
+        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))",
+        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))"
       ]
     },
     {
@@ -452,10 +632,16 @@
       "successes": 3,
       "pass@1": 1.0,
       "pass@k": 1.0,
+      "witness_successes": 3,
+      "pass@1_witness": 1.0,
+      "pass@k_witness": 1.0,
+      "lean_successes": 3,
+      "pass@1_lean": 1.0,
+      "pass@k_lean": 1.0,
       "logs": [
-        "Verified (0 sorry, kernel accepted)",
-        "Verified (0 sorry, kernel accepted)",
-        "Verified (0 sorry, kernel accepted)"
+        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))",
+        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))",
+        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))"
       ]
     },
     {
@@ -467,10 +653,16 @@
       "successes": 3,
       "pass@1": 1.0,
       "pass@k": 1.0,
+      "witness_successes": 3,
+      "pass@1_witness": 1.0,
+      "pass@k_witness": 1.0,
+      "lean_successes": 3,
+      "pass@1_lean": 1.0,
+      "pass@k_lean": 1.0,
       "logs": [
-        "Verified (0 sorry, kernel accepted)",
-        "Verified (0 sorry, kernel accepted)",
-        "Verified (0 sorry, kernel accepted)"
+        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))",
+        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))",
+        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))"
       ]
     },
     {
@@ -482,10 +674,16 @@
       "successes": 3,
       "pass@1": 1.0,
       "pass@k": 1.0,
+      "witness_successes": 3,
+      "pass@1_witness": 1.0,
+      "pass@k_witness": 1.0,
+      "lean_successes": 3,
+      "pass@1_lean": 1.0,
+      "pass@k_lean": 1.0,
       "logs": [
-        "Verified (0 sorry, kernel accepted)",
-        "Verified (0 sorry, kernel accepted)",
-        "Verified (0 sorry, kernel accepted)"
+        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))",
+        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))",
+        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))"
       ]
     },
     {
@@ -497,10 +695,16 @@
       "successes": 3,
       "pass@1": 1.0,
       "pass@k": 1.0,
+      "witness_successes": 3,
+      "pass@1_witness": 1.0,
+      "pass@k_witness": 1.0,
+      "lean_successes": 3,
+      "pass@1_lean": 1.0,
+      "pass@k_lean": 1.0,
       "logs": [
-        "Verified (0 sorry, kernel accepted)",
-        "Verified (0 sorry, kernel accepted)",
-        "Verified (0 sorry, kernel accepted)"
+        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))",
+        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))",
+        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))"
       ]
     },
     {
@@ -512,10 +716,16 @@
       "successes": 3,
       "pass@1": 1.0,
       "pass@k": 1.0,
+      "witness_successes": 3,
+      "pass@1_witness": 1.0,
+      "pass@k_witness": 1.0,
+      "lean_successes": 3,
+      "pass@1_lean": 1.0,
+      "pass@k_lean": 1.0,
       "logs": [
-        "Verified (0 sorry, kernel accepted)",
-        "Verified (0 sorry, kernel accepted)",
-        "Verified (0 sorry, kernel accepted)"
+        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))",
+        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))",
+        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))"
       ]
     },
     {
@@ -527,10 +737,16 @@
       "successes": 3,
       "pass@1": 1.0,
       "pass@k": 1.0,
+      "witness_successes": 3,
+      "pass@1_witness": 1.0,
+      "pass@k_witness": 1.0,
+      "lean_successes": 3,
+      "pass@1_lean": 1.0,
+      "pass@k_lean": 1.0,
       "logs": [
-        "Verified (0 sorry, kernel accepted)",
-        "Verified (0 sorry, kernel accepted)",
-        "Verified (0 sorry, kernel accepted)"
+        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))",
+        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))",
+        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))"
       ]
     },
     {
@@ -542,10 +758,16 @@
       "successes": 3,
       "pass@1": 1.0,
       "pass@k": 1.0,
+      "witness_successes": 3,
+      "pass@1_witness": 1.0,
+      "pass@k_witness": 1.0,
+      "lean_successes": 3,
+      "pass@1_lean": 1.0,
+      "pass@k_lean": 1.0,
       "logs": [
-        "Verified (0 sorry, kernel accepted)",
-        "Verified (0 sorry, kernel accepted)",
-        "Verified (0 sorry, kernel accepted)"
+        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))",
+        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))",
+        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))"
       ]
     },
     {
@@ -557,10 +779,16 @@
       "successes": 3,
       "pass@1": 1.0,
       "pass@k": 1.0,
+      "witness_successes": 3,
+      "pass@1_witness": 1.0,
+      "pass@k_witness": 1.0,
+      "lean_successes": 3,
+      "pass@1_lean": 1.0,
+      "pass@k_lean": 1.0,
       "logs": [
-        "Verified (0 sorry, kernel accepted)",
-        "Verified (0 sorry, kernel accepted)",
-        "Verified (0 sorry, kernel accepted)"
+        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))",
+        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))",
+        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))"
       ]
     },
     {
@@ -572,10 +800,16 @@
       "successes": 3,
       "pass@1": 1.0,
       "pass@k": 1.0,
+      "witness_successes": 3,
+      "pass@1_witness": 1.0,
+      "pass@k_witness": 1.0,
+      "lean_successes": 3,
+      "pass@1_lean": 1.0,
+      "pass@k_lean": 1.0,
       "logs": [
-        "Verified (0 sorry, kernel accepted)",
-        "Verified (0 sorry, kernel accepted)",
-        "Verified (0 sorry, kernel accepted)"
+        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))",
+        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))",
+        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))"
       ]
     },
     {
@@ -587,10 +821,16 @@
       "successes": 3,
       "pass@1": 1.0,
       "pass@k": 1.0,
+      "witness_successes": 3,
+      "pass@1_witness": 1.0,
+      "pass@k_witness": 1.0,
+      "lean_successes": 3,
+      "pass@1_lean": 1.0,
+      "pass@k_lean": 1.0,
       "logs": [
-        "Verified (0 sorry, kernel accepted)",
-        "Verified (0 sorry, kernel accepted)",
-        "Verified (0 sorry, kernel accepted)"
+        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))",
+        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))",
+        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))"
       ]
     },
     {
@@ -602,10 +842,16 @@
       "successes": 3,
       "pass@1": 1.0,
       "pass@k": 1.0,
+      "witness_successes": 3,
+      "pass@1_witness": 1.0,
+      "pass@k_witness": 1.0,
+      "lean_successes": 3,
+      "pass@1_lean": 1.0,
+      "pass@k_lean": 1.0,
       "logs": [
-        "Verified (0 sorry, kernel accepted)",
-        "Verified (0 sorry, kernel accepted)",
-        "Verified (0 sorry, kernel accepted)"
+        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))",
+        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))",
+        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))"
       ]
     },
     {
@@ -617,10 +863,16 @@
       "successes": 3,
       "pass@1": 1.0,
       "pass@k": 1.0,
+      "witness_successes": 3,
+      "pass@1_witness": 1.0,
+      "pass@k_witness": 1.0,
+      "lean_successes": 3,
+      "pass@1_lean": 1.0,
+      "pass@k_lean": 1.0,
       "logs": [
-        "Verified (0 sorry, kernel accepted)",
-        "Verified (0 sorry, kernel accepted)",
-        "Verified (0 sorry, kernel accepted)"
+        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))",
+        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))",
+        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))"
       ]
     },
     {
@@ -632,10 +884,16 @@
       "successes": 3,
       "pass@1": 1.0,
       "pass@k": 1.0,
+      "witness_successes": 3,
+      "pass@1_witness": 1.0,
+      "pass@k_witness": 1.0,
+      "lean_successes": 3,
+      "pass@1_lean": 1.0,
+      "pass@k_lean": 1.0,
       "logs": [
-        "Verified (0 sorry, kernel accepted)",
-        "Verified (0 sorry, kernel accepted)",
-        "Verified (0 sorry, kernel accepted)"
+        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))",
+        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))",
+        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))"
       ]
     },
     {
@@ -647,10 +905,16 @@
       "successes": 3,
       "pass@1": 1.0,
       "pass@k": 1.0,
+      "witness_successes": 3,
+      "pass@1_witness": 1.0,
+      "pass@k_witness": 1.0,
+      "lean_successes": 3,
+      "pass@1_lean": 1.0,
+      "pass@k_lean": 1.0,
       "logs": [
-        "Verified (0 sorry, kernel accepted)",
-        "Verified (0 sorry, kernel accepted)",
-        "Verified (0 sorry, kernel accepted)"
+        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))",
+        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))",
+        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))"
       ]
     },
     {
@@ -662,10 +926,16 @@
       "successes": 3,
       "pass@1": 1.0,
       "pass@k": 1.0,
+      "witness_successes": 3,
+      "pass@1_witness": 1.0,
+      "pass@k_witness": 1.0,
+      "lean_successes": 3,
+      "pass@1_lean": 1.0,
+      "pass@k_lean": 1.0,
       "logs": [
-        "Verified (0 sorry, kernel accepted)",
-        "Verified (0 sorry, kernel accepted)",
-        "Verified (0 sorry, kernel accepted)"
+        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))",
+        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))",
+        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))"
       ]
     },
     {
@@ -677,10 +947,16 @@
       "successes": 3,
       "pass@1": 1.0,
       "pass@k": 1.0,
+      "witness_successes": 3,
+      "pass@1_witness": 1.0,
+      "pass@k_witness": 1.0,
+      "lean_successes": 3,
+      "pass@1_lean": 1.0,
+      "pass@k_lean": 1.0,
       "logs": [
-        "Verified (0 sorry, kernel accepted)",
-        "Verified (0 sorry, kernel accepted)",
-        "Verified (0 sorry, kernel accepted)"
+        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))",
+        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))",
+        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))"
       ]
     },
     {
@@ -692,10 +968,16 @@
       "successes": 3,
       "pass@1": 1.0,
       "pass@k": 1.0,
+      "witness_successes": 3,
+      "pass@1_witness": 1.0,
+      "pass@k_witness": 1.0,
+      "lean_successes": 3,
+      "pass@1_lean": 1.0,
+      "pass@k_lean": 1.0,
       "logs": [
-        "Verified (0 sorry, kernel accepted)",
-        "Verified (0 sorry, kernel accepted)",
-        "Verified (0 sorry, kernel accepted)"
+        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))",
+        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))",
+        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))"
       ]
     },
     {
@@ -707,10 +989,16 @@
       "successes": 3,
       "pass@1": 1.0,
       "pass@k": 1.0,
+      "witness_successes": 3,
+      "pass@1_witness": 1.0,
+      "pass@k_witness": 1.0,
+      "lean_successes": 3,
+      "pass@1_lean": 1.0,
+      "pass@k_lean": 1.0,
       "logs": [
-        "Verified (0 sorry, kernel accepted)",
-        "Verified (0 sorry, kernel accepted)",
-        "Verified (0 sorry, kernel accepted)"
+        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))",
+        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))",
+        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))"
       ]
     },
     {
@@ -722,10 +1010,16 @@
       "successes": 3,
       "pass@1": 1.0,
       "pass@k": 1.0,
+      "witness_successes": 3,
+      "pass@1_witness": 1.0,
+      "pass@k_witness": 1.0,
+      "lean_successes": 3,
+      "pass@1_lean": 1.0,
+      "pass@k_lean": 1.0,
       "logs": [
-        "Verified (0 sorry, kernel accepted)",
-        "Verified (0 sorry, kernel accepted)",
-        "Verified (0 sorry, kernel accepted)"
+        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))",
+        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))",
+        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))"
       ]
     },
     {
@@ -737,10 +1031,16 @@
       "successes": 3,
       "pass@1": 1.0,
       "pass@k": 1.0,
+      "witness_successes": 3,
+      "pass@1_witness": 1.0,
+      "pass@k_witness": 1.0,
+      "lean_successes": 3,
+      "pass@1_lean": 1.0,
+      "pass@k_lean": 1.0,
       "logs": [
-        "Verified (0 sorry, kernel accepted)",
-        "Verified (0 sorry, kernel accepted)",
-        "Verified (0 sorry, kernel accepted)"
+        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))",
+        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))",
+        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))"
       ]
     },
     {
@@ -752,10 +1052,16 @@
       "successes": 3,
       "pass@1": 1.0,
       "pass@k": 1.0,
+      "witness_successes": 3,
+      "pass@1_witness": 1.0,
+      "pass@k_witness": 1.0,
+      "lean_successes": 3,
+      "pass@1_lean": 1.0,
+      "pass@k_lean": 1.0,
       "logs": [
-        "Verified (0 sorry, kernel accepted)",
-        "Verified (0 sorry, kernel accepted)",
-        "Verified (0 sorry, kernel accepted)"
+        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))",
+        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))",
+        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))"
       ]
     },
     {
@@ -767,10 +1073,16 @@
       "successes": 3,
       "pass@1": 1.0,
       "pass@k": 1.0,
+      "witness_successes": 3,
+      "pass@1_witness": 1.0,
+      "pass@k_witness": 1.0,
+      "lean_successes": 3,
+      "pass@1_lean": 1.0,
+      "pass@k_lean": 1.0,
       "logs": [
-        "Verified (0 sorry, kernel accepted)",
-        "Verified (0 sorry, kernel accepted)",
-        "Verified (0 sorry, kernel accepted)"
+        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))",
+        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))",
+        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))"
       ]
     },
     {
@@ -782,10 +1094,16 @@
       "successes": 3,
       "pass@1": 1.0,
       "pass@k": 1.0,
+      "witness_successes": 3,
+      "pass@1_witness": 1.0,
+      "pass@k_witness": 1.0,
+      "lean_successes": 3,
+      "pass@1_lean": 1.0,
+      "pass@k_lean": 1.0,
       "logs": [
-        "Verified (0 sorry, kernel accepted)",
-        "Verified (0 sorry, kernel accepted)",
-        "Verified (0 sorry, kernel accepted)"
+        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))",
+        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))",
+        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))"
       ]
     },
     {
@@ -797,10 +1115,16 @@
       "successes": 3,
       "pass@1": 1.0,
       "pass@k": 1.0,
+      "witness_successes": 3,
+      "pass@1_witness": 1.0,
+      "pass@k_witness": 1.0,
+      "lean_successes": 3,
+      "pass@1_lean": 1.0,
+      "pass@k_lean": 1.0,
       "logs": [
-        "Verified (0 sorry, kernel accepted)",
-        "Verified (0 sorry, kernel accepted)",
-        "Verified (0 sorry, kernel accepted)"
+        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))",
+        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))",
+        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))"
       ]
     },
     {
@@ -812,10 +1136,16 @@
       "successes": 3,
       "pass@1": 1.0,
       "pass@k": 1.0,
+      "witness_successes": 3,
+      "pass@1_witness": 1.0,
+      "pass@k_witness": 1.0,
+      "lean_successes": 3,
+      "pass@1_lean": 1.0,
+      "pass@k_lean": 1.0,
       "logs": [
-        "Verified (0 sorry, kernel accepted)",
-        "Verified (0 sorry, kernel accepted)",
-        "Verified (0 sorry, kernel accepted)"
+        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))",
+        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))",
+        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))"
       ]
     },
     {
@@ -827,10 +1157,16 @@
       "successes": 3,
       "pass@1": 1.0,
       "pass@k": 1.0,
+      "witness_successes": 3,
+      "pass@1_witness": 1.0,
+      "pass@k_witness": 1.0,
+      "lean_successes": 3,
+      "pass@1_lean": 1.0,
+      "pass@k_lean": 1.0,
       "logs": [
-        "Verified (0 sorry, kernel accepted)",
-        "Verified (0 sorry, kernel accepted)",
-        "Verified (0 sorry, kernel accepted)"
+        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))",
+        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))",
+        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))"
       ]
     },
     {
@@ -842,10 +1178,16 @@
       "successes": 3,
       "pass@1": 1.0,
       "pass@k": 1.0,
+      "witness_successes": 3,
+      "pass@1_witness": 1.0,
+      "pass@k_witness": 1.0,
+      "lean_successes": 3,
+      "pass@1_lean": 1.0,
+      "pass@k_lean": 1.0,
       "logs": [
-        "Verified (0 sorry, kernel accepted)",
-        "Verified (0 sorry, kernel accepted)",
-        "Verified (0 sorry, kernel accepted)"
+        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))",
+        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))",
+        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))"
       ]
     },
     {
@@ -857,10 +1199,16 @@
       "successes": 3,
       "pass@1": 1.0,
       "pass@k": 1.0,
+      "witness_successes": 3,
+      "pass@1_witness": 1.0,
+      "pass@k_witness": 1.0,
+      "lean_successes": 3,
+      "pass@1_lean": 1.0,
+      "pass@k_lean": 1.0,
       "logs": [
-        "Verified (0 sorry, kernel accepted)",
-        "Verified (0 sorry, kernel accepted)",
-        "Verified (0 sorry, kernel accepted)"
+        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))",
+        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))",
+        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))"
       ]
     },
     {
@@ -872,10 +1220,16 @@
       "successes": 3,
       "pass@1": 1.0,
       "pass@k": 1.0,
+      "witness_successes": 3,
+      "pass@1_witness": 1.0,
+      "pass@k_witness": 1.0,
+      "lean_successes": 3,
+      "pass@1_lean": 1.0,
+      "pass@k_lean": 1.0,
       "logs": [
-        "Verified (0 sorry, kernel accepted)",
-        "Verified (0 sorry, kernel accepted)",
-        "Verified (0 sorry, kernel accepted)"
+        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))",
+        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))",
+        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))"
       ]
     },
     {
@@ -887,10 +1241,16 @@
       "successes": 3,
       "pass@1": 1.0,
       "pass@k": 1.0,
+      "witness_successes": 3,
+      "pass@1_witness": 1.0,
+      "pass@k_witness": 1.0,
+      "lean_successes": 3,
+      "pass@1_lean": 1.0,
+      "pass@k_lean": 1.0,
       "logs": [
-        "Verified (0 sorry, kernel accepted)",
-        "Verified (0 sorry, kernel accepted)",
-        "Verified (0 sorry, kernel accepted)"
+        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))",
+        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))",
+        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))"
       ]
     },
     {
@@ -902,10 +1262,16 @@
       "successes": 3,
       "pass@1": 1.0,
       "pass@k": 1.0,
+      "witness_successes": 3,
+      "pass@1_witness": 1.0,
+      "pass@k_witness": 1.0,
+      "lean_successes": 3,
+      "pass@1_lean": 1.0,
+      "pass@k_lean": 1.0,
       "logs": [
-        "Verified (0 sorry, kernel accepted)",
-        "Verified (0 sorry, kernel accepted)",
-        "Verified (0 sorry, kernel accepted)"
+        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))",
+        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))",
+        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))"
       ]
     },
     {
@@ -917,10 +1283,16 @@
       "successes": 3,
       "pass@1": 1.0,
       "pass@k": 1.0,
+      "witness_successes": 3,
+      "pass@1_witness": 1.0,
+      "pass@k_witness": 1.0,
+      "lean_successes": 3,
+      "pass@1_lean": 1.0,
+      "pass@k_lean": 1.0,
       "logs": [
-        "Verified (0 sorry, kernel accepted)",
-        "Verified (0 sorry, kernel accepted)",
-        "Verified (0 sorry, kernel accepted)"
+        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))",
+        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))",
+        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))"
       ]
     },
     {
@@ -932,10 +1304,16 @@
       "successes": 3,
       "pass@1": 1.0,
       "pass@k": 1.0,
+      "witness_successes": 3,
+      "pass@1_witness": 1.0,
+      "pass@k_witness": 1.0,
+      "lean_successes": 3,
+      "pass@1_lean": 1.0,
+      "pass@k_lean": 1.0,
       "logs": [
-        "Verified (0 sorry, kernel accepted)",
-        "Verified (0 sorry, kernel accepted)",
-        "Verified (0 sorry, kernel accepted)"
+        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))",
+        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))",
+        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))"
       ]
     },
     {
@@ -947,10 +1325,16 @@
       "successes": 3,
       "pass@1": 1.0,
       "pass@k": 1.0,
+      "witness_successes": 3,
+      "pass@1_witness": 1.0,
+      "pass@k_witness": 1.0,
+      "lean_successes": 3,
+      "pass@1_lean": 1.0,
+      "pass@k_lean": 1.0,
       "logs": [
-        "Verified (0 sorry, kernel accepted)",
-        "Verified (0 sorry, kernel accepted)",
-        "Verified (0 sorry, kernel accepted)"
+        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))",
+        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))",
+        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))"
       ]
     },
     {
@@ -962,10 +1346,16 @@
       "successes": 3,
       "pass@1": 1.0,
       "pass@k": 1.0,
+      "witness_successes": 3,
+      "pass@1_witness": 1.0,
+      "pass@k_witness": 1.0,
+      "lean_successes": 3,
+      "pass@1_lean": 1.0,
+      "pass@k_lean": 1.0,
       "logs": [
-        "Verified (0 sorry, kernel accepted)",
-        "Verified (0 sorry, kernel accepted)",
-        "Verified (0 sorry, kernel accepted)"
+        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))",
+        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))",
+        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))"
       ]
     },
     {
@@ -977,10 +1367,16 @@
       "successes": 3,
       "pass@1": 1.0,
       "pass@k": 1.0,
+      "witness_successes": 3,
+      "pass@1_witness": 1.0,
+      "pass@k_witness": 1.0,
+      "lean_successes": 3,
+      "pass@1_lean": 1.0,
+      "pass@k_lean": 1.0,
       "logs": [
-        "Verified (0 sorry, kernel accepted)",
-        "Verified (0 sorry, kernel accepted)",
-        "Verified (0 sorry, kernel accepted)"
+        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))",
+        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))",
+        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))"
       ]
     },
     {
@@ -992,10 +1388,16 @@
       "successes": 3,
       "pass@1": 1.0,
       "pass@k": 1.0,
+      "witness_successes": 3,
+      "pass@1_witness": 1.0,
+      "pass@k_witness": 1.0,
+      "lean_successes": 3,
+      "pass@1_lean": 1.0,
+      "pass@k_lean": 1.0,
       "logs": [
-        "Verified (0 sorry, kernel accepted)",
-        "Verified (0 sorry, kernel accepted)",
-        "Verified (0 sorry, kernel accepted)"
+        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))",
+        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))",
+        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))"
       ]
     },
     {
@@ -1007,10 +1409,16 @@
       "successes": 3,
       "pass@1": 1.0,
       "pass@k": 1.0,
+      "witness_successes": 3,
+      "pass@1_witness": 1.0,
+      "pass@k_witness": 1.0,
+      "lean_successes": 3,
+      "pass@1_lean": 1.0,
+      "pass@k_lean": 1.0,
       "logs": [
-        "Verified (0 sorry, kernel accepted)",
-        "Verified (0 sorry, kernel accepted)",
-        "Verified (0 sorry, kernel accepted)"
+        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))",
+        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))",
+        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))"
       ]
     },
     {
@@ -1022,10 +1430,16 @@
       "successes": 3,
       "pass@1": 1.0,
       "pass@k": 1.0,
+      "witness_successes": 3,
+      "pass@1_witness": 1.0,
+      "pass@k_witness": 1.0,
+      "lean_successes": 3,
+      "pass@1_lean": 1.0,
+      "pass@k_lean": 1.0,
       "logs": [
-        "Verified (0 sorry, kernel accepted)",
-        "Verified (0 sorry, kernel accepted)",
-        "Verified (0 sorry, kernel accepted)"
+        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))",
+        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))",
+        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))"
       ]
     },
     {
@@ -1037,10 +1451,16 @@
       "successes": 3,
       "pass@1": 1.0,
       "pass@k": 1.0,
+      "witness_successes": 3,
+      "pass@1_witness": 1.0,
+      "pass@k_witness": 1.0,
+      "lean_successes": 3,
+      "pass@1_lean": 1.0,
+      "pass@k_lean": 1.0,
       "logs": [
-        "Verified (0 sorry, kernel accepted)",
-        "Verified (0 sorry, kernel accepted)",
-        "Verified (0 sorry, kernel accepted)"
+        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))",
+        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))",
+        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))"
       ]
     },
     {
@@ -1052,10 +1472,16 @@
       "successes": 3,
       "pass@1": 1.0,
       "pass@k": 1.0,
+      "witness_successes": 3,
+      "pass@1_witness": 1.0,
+      "pass@k_witness": 1.0,
+      "lean_successes": 3,
+      "pass@1_lean": 1.0,
+      "pass@k_lean": 1.0,
       "logs": [
-        "Verified (0 sorry, kernel accepted)",
-        "Verified (0 sorry, kernel accepted)",
-        "Verified (0 sorry, kernel accepted)"
+        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))",
+        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))",
+        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))"
       ]
     },
     {
@@ -1067,10 +1493,16 @@
       "successes": 3,
       "pass@1": 1.0,
       "pass@k": 1.0,
+      "witness_successes": 3,
+      "pass@1_witness": 1.0,
+      "pass@k_witness": 1.0,
+      "lean_successes": 3,
+      "pass@1_lean": 1.0,
+      "pass@k_lean": 1.0,
       "logs": [
-        "Verified (0 sorry, kernel accepted)",
-        "Verified (0 sorry, kernel accepted)",
-        "Verified (0 sorry, kernel accepted)"
+        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))",
+        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))",
+        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))"
       ]
     },
     {
@@ -1082,10 +1514,16 @@
       "successes": 3,
       "pass@1": 1.0,
       "pass@k": 1.0,
+      "witness_successes": 3,
+      "pass@1_witness": 1.0,
+      "pass@k_witness": 1.0,
+      "lean_successes": 3,
+      "pass@1_lean": 1.0,
+      "pass@k_lean": 1.0,
       "logs": [
-        "Verified (0 sorry, kernel accepted)",
-        "Verified (0 sorry, kernel accepted)",
-        "Verified (0 sorry, kernel accepted)"
+        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))",
+        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))",
+        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))"
       ]
     },
     {
@@ -1097,10 +1535,16 @@
       "successes": 3,
       "pass@1": 1.0,
       "pass@k": 1.0,
+      "witness_successes": 3,
+      "pass@1_witness": 1.0,
+      "pass@k_witness": 1.0,
+      "lean_successes": 3,
+      "pass@1_lean": 1.0,
+      "pass@k_lean": 1.0,
       "logs": [
-        "Verified (0 sorry, kernel accepted)",
-        "Verified (0 sorry, kernel accepted)",
-        "Verified (0 sorry, kernel accepted)"
+        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))",
+        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))",
+        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))"
       ]
     },
     {
@@ -1112,10 +1556,16 @@
       "successes": 3,
       "pass@1": 1.0,
       "pass@k": 1.0,
+      "witness_successes": 3,
+      "pass@1_witness": 1.0,
+      "pass@k_witness": 1.0,
+      "lean_successes": 3,
+      "pass@1_lean": 1.0,
+      "pass@k_lean": 1.0,
       "logs": [
-        "Verified (0 sorry, kernel accepted)",
-        "Verified (0 sorry, kernel accepted)",
-        "Verified (0 sorry, kernel accepted)"
+        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))",
+        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))",
+        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))"
       ]
     },
     {
@@ -1127,10 +1577,16 @@
       "successes": 3,
       "pass@1": 1.0,
       "pass@k": 1.0,
+      "witness_successes": 3,
+      "pass@1_witness": 1.0,
+      "pass@k_witness": 1.0,
+      "lean_successes": 3,
+      "pass@1_lean": 1.0,
+      "pass@k_lean": 1.0,
       "logs": [
-        "Verified (0 sorry, kernel accepted)",
-        "Verified (0 sorry, kernel accepted)",
-        "Verified (0 sorry, kernel accepted)"
+        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))",
+        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))",
+        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))"
       ]
     },
     {
@@ -1142,10 +1598,16 @@
       "successes": 3,
       "pass@1": 1.0,
       "pass@k": 1.0,
+      "witness_successes": 3,
+      "pass@1_witness": 1.0,
+      "pass@k_witness": 1.0,
+      "lean_successes": 3,
+      "pass@1_lean": 1.0,
+      "pass@k_lean": 1.0,
       "logs": [
-        "Verified (0 sorry, kernel accepted)",
-        "Verified (0 sorry, kernel accepted)",
-        "Verified (0 sorry, kernel accepted)"
+        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))",
+        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))",
+        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))"
       ]
     },
     {
@@ -1157,6 +1619,12 @@
       "successes": 3,
       "pass@1": 1.0,
       "pass@k": 1.0,
+      "witness_successes": 0,
+      "pass@1_witness": 0.0,
+      "pass@k_witness": null,
+      "lean_successes": 3,
+      "pass@1_lean": 1.0,
+      "pass@k_lean": 1.0,
       "logs": [
         "Verified (0 sorry, kernel accepted)",
         "Verified (0 sorry, kernel accepted)",
@@ -1172,6 +1640,12 @@
       "successes": 3,
       "pass@1": 1.0,
       "pass@k": 1.0,
+      "witness_successes": 0,
+      "pass@1_witness": 0.0,
+      "pass@k_witness": null,
+      "lean_successes": 3,
+      "pass@1_lean": 1.0,
+      "pass@k_lean": 1.0,
       "logs": [
         "Verified (0 sorry, kernel accepted)",
         "Verified (0 sorry, kernel accepted)",
@@ -1187,6 +1661,12 @@
       "successes": 3,
       "pass@1": 1.0,
       "pass@k": 1.0,
+      "witness_successes": 0,
+      "pass@1_witness": 0.0,
+      "pass@k_witness": null,
+      "lean_successes": 3,
+      "pass@1_lean": 1.0,
+      "pass@k_lean": 1.0,
       "logs": [
         "Verified (0 sorry, kernel accepted)",
         "Verified (0 sorry, kernel accepted)",
@@ -1202,6 +1682,12 @@
       "successes": 3,
       "pass@1": 1.0,
       "pass@k": 1.0,
+      "witness_successes": 0,
+      "pass@1_witness": 0.0,
+      "pass@k_witness": null,
+      "lean_successes": 3,
+      "pass@1_lean": 1.0,
+      "pass@k_lean": 1.0,
       "logs": [
         "Verified (0 sorry, kernel accepted)",
         "Verified (0 sorry, kernel accepted)",
@@ -1217,6 +1703,12 @@
       "successes": 3,
       "pass@1": 1.0,
       "pass@k": 1.0,
+      "witness_successes": 0,
+      "pass@1_witness": 0.0,
+      "pass@k_witness": null,
+      "lean_successes": 3,
+      "pass@1_lean": 1.0,
+      "pass@k_lean": 1.0,
       "logs": [
         "Verified (0 sorry, kernel accepted)",
         "Verified (0 sorry, kernel accepted)",
@@ -1232,6 +1724,12 @@
       "successes": 3,
       "pass@1": 1.0,
       "pass@k": 1.0,
+      "witness_successes": 0,
+      "pass@1_witness": 0.0,
+      "pass@k_witness": null,
+      "lean_successes": 3,
+      "pass@1_lean": 1.0,
+      "pass@k_lean": 1.0,
       "logs": [
         "Verified (0 sorry, kernel accepted)",
         "Verified (0 sorry, kernel accepted)",
@@ -1247,6 +1745,12 @@
       "successes": 3,
       "pass@1": 1.0,
       "pass@k": 1.0,
+      "witness_successes": 0,
+      "pass@1_witness": 0.0,
+      "pass@k_witness": null,
+      "lean_successes": 3,
+      "pass@1_lean": 1.0,
+      "pass@k_lean": 1.0,
       "logs": [
         "Verified (0 sorry, kernel accepted)",
         "Verified (0 sorry, kernel accepted)",
@@ -1262,6 +1766,12 @@
       "successes": 3,
       "pass@1": 1.0,
       "pass@k": 1.0,
+      "witness_successes": 0,
+      "pass@1_witness": 0.0,
+      "pass@k_witness": null,
+      "lean_successes": 3,
+      "pass@1_lean": 1.0,
+      "pass@k_lean": 1.0,
       "logs": [
         "Verified (0 sorry, kernel accepted)",
         "Verified (0 sorry, kernel accepted)",
@@ -1277,6 +1787,12 @@
       "successes": 3,
       "pass@1": 1.0,
       "pass@k": 1.0,
+      "witness_successes": 0,
+      "pass@1_witness": 0.0,
+      "pass@k_witness": null,
+      "lean_successes": 3,
+      "pass@1_lean": 1.0,
+      "pass@k_lean": 1.0,
       "logs": [
         "Verified (0 sorry, kernel accepted)",
         "Verified (0 sorry, kernel accepted)",
@@ -1292,8 +1808,14 @@
       "successes": 2,
       "pass@1": 0.0,
       "pass@k": 1.0,
+      "witness_successes": 0,
+      "pass@1_witness": 0.0,
+      "pass@k_witness": null,
+      "lean_successes": 2,
+      "pass@1_lean": 0.0,
+      "pass@k_lean": 1.0,
       "logs": [
-        "Lean typecheck failed:\n\n/tmp/tmptjc9r6y1/TestChallenge.lean:6:2: error: The rfl tactic failed. Possible reasons:\n- The goal is not a reflexive relation (neither `=` nor a relation with a @[refl] lemma).\n- The arguments of the relation are not equal.\nTry using the reflexivity lemma for your relation explicitly, e.g. `exact Eq.refl _` or\n`exact HEq.rfl` etc.\n\u22a2 evalDigits3 [1, 2, 0] \u2264 3 ^ 3 * 0 + evalDigits3 [1, 2, 0]\n'emve_tier3_010_telescope' depends on axioms: [sorryAx]\n",
+        "Lean typecheck failed:\n\n/tmp/tmpxx33nqdh/TestChallenge.lean:7:2: error: The rfl tactic failed. Possible reasons:\n- The goal is not a reflexive relation (neither `=` nor a relation with a @[refl] lemma).\n- The arguments of the relation are not equal.\nTry using the reflexivity lemma for your relation explicitly, e.g. `exact Eq.refl _` or\n`exact HEq.rfl` etc.\n\u22a2 evalDigits3 [1, 2, 0] \u2264 3 ^ 3 * 0 + evalDigits3 [1, 2, 0]\n'emve_tier3_010_telescope' depends on axioms: [sorryAx]\n",
         "Verified (0 sorry, kernel accepted)",
         "Verified (0 sorry, kernel accepted)"
       ]
@@ -1307,8 +1829,14 @@
       "successes": 2,
       "pass@1": 0.0,
       "pass@k": 1.0,
+      "witness_successes": 0,
+      "pass@1_witness": 0.0,
+      "pass@k_witness": null,
+      "lean_successes": 2,
+      "pass@1_lean": 0.0,
+      "pass@k_lean": 1.0,
       "logs": [
-        "Lean typecheck failed:\n\n/tmp/tmp61osj7ti/TestChallenge.lean:6:2: error: The rfl tactic failed. Possible reasons:\n- The goal is not a reflexive relation (neither `=` nor a relation with a @[refl] lemma).\n- The arguments of the relation are not equal.\nTry using the reflexivity lemma for your relation explicitly, e.g. `exact Eq.refl _` or\n`exact HEq.rfl` etc.\n\u22a2 evalDigits3 [2, 1, 0, 1] \u2264 3 ^ 4 * 0 + evalDigits3 [2, 1, 0, 1]\n'emve_tier3_011_telescope' depends on axioms: [sorryAx]\n",
+        "Lean typecheck failed:\n\n/tmp/tmp561baorq/TestChallenge.lean:7:2: error: The rfl tactic failed. Possible reasons:\n- The goal is not a reflexive relation (neither `=` nor a relation with a @[refl] lemma).\n- The arguments of the relation are not equal.\nTry using the reflexivity lemma for your relation explicitly, e.g. `exact Eq.refl _` or\n`exact HEq.rfl` etc.\n\u22a2 evalDigits3 [2, 1, 0, 1] \u2264 3 ^ 4 * 0 + evalDigits3 [2, 1, 0, 1]\n'emve_tier3_011_telescope' depends on axioms: [sorryAx]\n",
         "Verified (0 sorry, kernel accepted)",
         "Verified (0 sorry, kernel accepted)"
       ]
@@ -1322,8 +1850,14 @@
       "successes": 2,
       "pass@1": 0.0,
       "pass@k": 1.0,
+      "witness_successes": 0,
+      "pass@1_witness": 0.0,
+      "pass@k_witness": null,
+      "lean_successes": 2,
+      "pass@1_lean": 0.0,
+      "pass@k_lean": 1.0,
       "logs": [
-        "Lean typecheck failed:\n\n/tmp/tmpw5qm585o/TestChallenge.lean:6:2: error: The rfl tactic failed. Possible reasons:\n- The goal is not a reflexive relation (neither `=` nor a relation with a @[refl] lemma).\n- The arguments of the relation are not equal.\nTry using the reflexivity lemma for your relation explicitly, e.g. `exact Eq.refl _` or\n`exact HEq.rfl` etc.\n\u22a2 evalDigits3 [0, 2, 1, 2] \u2264 3 ^ 4 * 0 + evalDigits3 [0, 2, 1, 2]\n'emve_tier3_012_telescope' depends on axioms: [sorryAx]\n",
+        "Lean typecheck failed:\n\n/tmp/tmp2t5dx_gw/TestChallenge.lean:7:2: error: The rfl tactic failed. Possible reasons:\n- The goal is not a reflexive relation (neither `=` nor a relation with a @[refl] lemma).\n- The arguments of the relation are not equal.\nTry using the reflexivity lemma for your relation explicitly, e.g. `exact Eq.refl _` or\n`exact HEq.rfl` etc.\n\u22a2 evalDigits3 [0, 2, 1, 2] \u2264 3 ^ 4 * 0 + evalDigits3 [0, 2, 1, 2]\n'emve_tier3_012_telescope' depends on axioms: [sorryAx]\n",
         "Verified (0 sorry, kernel accepted)",
         "Verified (0 sorry, kernel accepted)"
       ]
@@ -1337,8 +1871,14 @@
       "successes": 2,
       "pass@1": 0.0,
       "pass@k": 1.0,
+      "witness_successes": 0,
+      "pass@1_witness": 0.0,
+      "pass@k_witness": null,
+      "lean_successes": 2,
+      "pass@1_lean": 0.0,
+      "pass@k_lean": 1.0,
       "logs": [
-        "Lean typecheck failed:\n\n/tmp/tmpz_bzpjz4/TestChallenge.lean:6:2: error: The rfl tactic failed. Possible reasons:\n- The goal is not a reflexive relation (neither `=` nor a relation with a @[refl] lemma).\n- The arguments of the relation are not equal.\nTry using the reflexivity lemma for your relation explicitly, e.g. `exact Eq.refl _` or\n`exact HEq.rfl` etc.\n\u22a2 evalDigits3 [1, 1, 2, 0, 1] \u2264 3 ^ 5 * 0 + evalDigits3 [1, 1, 2, 0, 1]\n'emve_tier3_013_telescope' depends on axioms: [sorryAx]\n",
+        "Lean typecheck failed:\n\n/tmp/tmpze7sjf2h/TestChallenge.lean:7:2: error: The rfl tactic failed. Possible reasons:\n- The goal is not a reflexive relation (neither `=` nor a relation with a @[refl] lemma).\n- The arguments of the relation are not equal.\nTry using the reflexivity lemma for your relation explicitly, e.g. `exact Eq.refl _` or\n`exact HEq.rfl` etc.\n\u22a2 evalDigits3 [1, 1, 2, 0, 1] \u2264 3 ^ 5 * 0 + evalDigits3 [1, 1, 2, 0, 1]\n'emve_tier3_013_telescope' depends on axioms: [sorryAx]\n",
         "Verified (0 sorry, kernel accepted)",
         "Verified (0 sorry, kernel accepted)"
       ]
@@ -1352,10 +1892,16 @@
       "successes": 2,
       "pass@1": 1.0,
       "pass@k": 1.0,
+      "witness_successes": 0,
+      "pass@1_witness": 0.0,
+      "pass@k_witness": null,
+      "lean_successes": 2,
+      "pass@1_lean": 1.0,
+      "pass@k_lean": 1.0,
       "logs": [
         "Verified (0 sorry, kernel accepted)",
         "Verified (0 sorry, kernel accepted)",
-        "Lean typecheck failed:\n\n/tmp/tmpceihre4s/TestChallenge.lean:7:2: error: omega could not prove the goal:\na possible counterexample may satisfy the constraints\n  0 \u2264 a \u2264 3\nwhere\n a := \u2191(dotProduct [1, 2, 1] [1, 1, 1])\n'emve_tier3_014_dot_bound' depends on axioms: [sorryAx]\n"
+        "Lean typecheck failed:\n\n/tmp/tmphiv9t1zu/TestChallenge.lean:8:2: error: omega could not prove the goal:\na possible counterexample may satisfy the constraints\n  0 \u2264 a \u2264 3\nwhere\n a := \u2191(dotProduct [1, 2, 1] [1, 1, 1])\n'emve_tier3_014_dot_bound' depends on axioms: [sorryAx]\n"
       ]
     },
     {
@@ -1367,10 +1913,16 @@
       "successes": 2,
       "pass@1": 1.0,
       "pass@k": 1.0,
+      "witness_successes": 0,
+      "pass@1_witness": 0.0,
+      "pass@k_witness": null,
+      "lean_successes": 2,
+      "pass@1_lean": 1.0,
+      "pass@k_lean": 1.0,
       "logs": [
         "Verified (0 sorry, kernel accepted)",
         "Verified (0 sorry, kernel accepted)",
-        "Lean typecheck failed:\n\n/tmp/tmptpysocyn/TestChallenge.lean:7:2: error: omega could not prove the goal:\na possible counterexample may satisfy the constraints\n  0 \u2264 a \u2264 3\nwhere\n a := \u2191(dotProduct [2, 0, 2] [1, 1, 1])\n'emve_tier3_015_dot_bound' depends on axioms: [sorryAx]\n"
+        "Lean typecheck failed:\n\n/tmp/tmp7lq9k1r6/TestChallenge.lean:8:2: error: omega could not prove the goal:\na possible counterexample may satisfy the constraints\n  0 \u2264 a \u2264 3\nwhere\n a := \u2191(dotProduct [2, 0, 2] [1, 1, 1])\n'emve_tier3_015_dot_bound' depends on axioms: [sorryAx]\n"
       ]
     },
     {
@@ -1382,10 +1934,16 @@
       "successes": 2,
       "pass@1": 1.0,
       "pass@k": 1.0,
+      "witness_successes": 0,
+      "pass@1_witness": 0.0,
+      "pass@k_witness": null,
+      "lean_successes": 2,
+      "pass@1_lean": 1.0,
+      "pass@k_lean": 1.0,
       "logs": [
         "Verified (0 sorry, kernel accepted)",
         "Verified (0 sorry, kernel accepted)",
-        "Lean typecheck failed:\n\n/tmp/tmpwz01wqkn/TestChallenge.lean:7:2: error: omega could not prove the goal:\na possible counterexample may satisfy the constraints\n  0 \u2264 a \u2264 4\nwhere\n a := \u2191(dotProduct [1, 1, 1, 2] [1, 1, 1, 1])\n'emve_tier3_016_dot_bound' depends on axioms: [sorryAx]\n"
+        "Lean typecheck failed:\n\n/tmp/tmp8_w2373v/TestChallenge.lean:8:2: error: omega could not prove the goal:\na possible counterexample may satisfy the constraints\n  0 \u2264 a \u2264 4\nwhere\n a := \u2191(dotProduct [1, 1, 1, 2] [1, 1, 1, 1])\n'emve_tier3_016_dot_bound' depends on axioms: [sorryAx]\n"
       ]
     },
     {
@@ -1397,10 +1955,16 @@
       "successes": 2,
       "pass@1": 1.0,
       "pass@k": 1.0,
+      "witness_successes": 0,
+      "pass@1_witness": 0.0,
+      "pass@k_witness": null,
+      "lean_successes": 2,
+      "pass@1_lean": 1.0,
+      "pass@k_lean": 1.0,
       "logs": [
         "Verified (0 sorry, kernel accepted)",
         "Verified (0 sorry, kernel accepted)",
-        "Lean typecheck failed:\n\n/tmp/tmpjr0tf25m/TestChallenge.lean:7:2: error: omega could not prove the goal:\na possible counterexample may satisfy the constraints\n  0 \u2264 a \u2264 4\nwhere\n a := \u2191(dotProduct [2, 2, 1] [1, 1, 1])\n'emve_tier3_017_dot_bound' depends on axioms: [sorryAx]\n"
+        "Lean typecheck failed:\n\n/tmp/tmpokkbxaff/TestChallenge.lean:8:2: error: omega could not prove the goal:\na possible counterexample may satisfy the constraints\n  0 \u2264 a \u2264 4\nwhere\n a := \u2191(dotProduct [2, 2, 1] [1, 1, 1])\n'emve_tier3_017_dot_bound' depends on axioms: [sorryAx]\n"
       ]
     },
     {
@@ -1412,9 +1976,15 @@
       "successes": 1,
       "pass@1": 0.0,
       "pass@k": 1.0,
+      "witness_successes": 0,
+      "pass@1_witness": 0.0,
+      "pass@k_witness": null,
+      "lean_successes": 1,
+      "pass@1_lean": 0.0,
+      "pass@k_lean": 1.0,
       "logs": [
-        "Lean typecheck failed:\n\n/tmp/tmpn79ws2jq/TestChallenge.lean:3:2: error: The rfl tactic failed. Possible reasons:\n- The goal is not a reflexive relation (neither `=` nor a relation with a @[refl] lemma).\n- The arguments of the relation are not equal.\nTry using the reflexivity lemma for your relation explicitly, e.g. `exact Eq.refl _` or\n`exact HEq.rfl` etc.\nS : Nat\nhS : S \u2264 4 + 2\n\u22a2 S / 3 \u2264 2\n'emve_tier3_018_carry_bound' depends on axioms: [sorryAx]\n",
-        "Lean typecheck failed:\n\n/tmp/tmp1a72nbcx/TestChallenge.lean:3:2: error: expected type must not contain free or meta variables\n  S / 3 \u2264 2\n'emve_tier3_018_carry_bound' depends on axioms: [sorryAx]\n",
+        "Lean typecheck failed:\n\n/tmp/tmpea7c_tq9/TestChallenge.lean:3:2: error: The rfl tactic failed. Possible reasons:\n- The goal is not a reflexive relation (neither `=` nor a relation with a @[refl] lemma).\n- The arguments of the relation are not equal.\nTry using the reflexivity lemma for your relation explicitly, e.g. `exact Eq.refl _` or\n`exact HEq.rfl` etc.\nS : Nat\nhS : S \u2264 4 + 2\n\u22a2 S / 3 \u2264 2\n'emve_tier3_018_carry_bound' depends on axioms: [sorryAx]\n",
+        "Lean typecheck failed:\n\n/tmp/tmpoqtzlqv_/TestChallenge.lean:3:2: error: expected type must not contain free or meta variables\n  S / 3 \u2264 2\n'emve_tier3_018_carry_bound' depends on axioms: [sorryAx]\n",
         "Verified (0 sorry, kernel accepted)"
       ]
     },
@@ -1427,9 +1997,15 @@
       "successes": 1,
       "pass@1": 0.0,
       "pass@k": 1.0,
+      "witness_successes": 0,
+      "pass@1_witness": 0.0,
+      "pass@k_witness": null,
+      "lean_successes": 1,
+      "pass@1_lean": 0.0,
+      "pass@k_lean": 1.0,
       "logs": [
-        "Lean typecheck failed:\n\n/tmp/tmp41tjr84z/TestChallenge.lean:3:2: error: The rfl tactic failed. Possible reasons:\n- The goal is not a reflexive relation (neither `=` nor a relation with a @[refl] lemma).\n- The arguments of the relation are not equal.\nTry using the reflexivity lemma for your relation explicitly, e.g. `exact Eq.refl _` or\n`exact HEq.rfl` etc.\nS : Nat\nhS : S \u2264 6 + 3\n\u22a2 S / 3 \u2264 3\n'emve_tier3_019_carry_bound' depends on axioms: [sorryAx]\n",
-        "Lean typecheck failed:\n\n/tmp/tmp47nl9i_k/TestChallenge.lean:3:2: error: expected type must not contain free or meta variables\n  S / 3 \u2264 3\n'emve_tier3_019_carry_bound' depends on axioms: [sorryAx]\n",
+        "Lean typecheck failed:\n\n/tmp/tmpx5y24kid/TestChallenge.lean:3:2: error: The rfl tactic failed. Possible reasons:\n- The goal is not a reflexive relation (neither `=` nor a relation with a @[refl] lemma).\n- The arguments of the relation are not equal.\nTry using the reflexivity lemma for your relation explicitly, e.g. `exact Eq.refl _` or\n`exact HEq.rfl` etc.\nS : Nat\nhS : S \u2264 6 + 3\n\u22a2 S / 3 \u2264 3\n'emve_tier3_019_carry_bound' depends on axioms: [sorryAx]\n",
+        "Lean typecheck failed:\n\n/tmp/tmpmgoqkyfi/TestChallenge.lean:3:2: error: expected type must not contain free or meta variables\n  S / 3 \u2264 3\n'emve_tier3_019_carry_bound' depends on axioms: [sorryAx]\n",
         "Verified (0 sorry, kernel accepted)"
       ]
     },
@@ -1442,9 +2018,15 @@
       "successes": 1,
       "pass@1": 0.0,
       "pass@k": 1.0,
+      "witness_successes": 0,
+      "pass@1_witness": 0.0,
+      "pass@k_witness": null,
+      "lean_successes": 1,
+      "pass@1_lean": 0.0,
+      "pass@k_lean": 1.0,
       "logs": [
-        "Lean typecheck failed:\n\n/tmp/tmpt9po3g81/TestChallenge.lean:3:2: error: The rfl tactic failed. Possible reasons:\n- The goal is not a reflexive relation (neither `=` nor a relation with a @[refl] lemma).\n- The arguments of the relation are not equal.\nTry using the reflexivity lemma for your relation explicitly, e.g. `exact Eq.refl _` or\n`exact HEq.rfl` etc.\nS : Nat\nhS : S \u2264 8 + 4\n\u22a2 S / 3 \u2264 4\n'emve_tier3_020_carry_bound' depends on axioms: [sorryAx]\n",
-        "Lean typecheck failed:\n\n/tmp/tmpghd7pe5f/TestChallenge.lean:3:2: error: expected type must not contain free or meta variables\n  S / 3 \u2264 4\n'emve_tier3_020_carry_bound' depends on axioms: [sorryAx]\n",
+        "Lean typecheck failed:\n\n/tmp/tmpm34ph9yv/TestChallenge.lean:3:2: error: The rfl tactic failed. Possible reasons:\n- The goal is not a reflexive relation (neither `=` nor a relation with a @[refl] lemma).\n- The arguments of the relation are not equal.\nTry using the reflexivity lemma for your relation explicitly, e.g. `exact Eq.refl _` or\n`exact HEq.rfl` etc.\nS : Nat\nhS : S \u2264 8 + 4\n\u22a2 S / 3 \u2264 4\n'emve_tier3_020_carry_bound' depends on axioms: [sorryAx]\n",
+        "Lean typecheck failed:\n\n/tmp/tmpwl2zg3in/TestChallenge.lean:3:2: error: expected type must not contain free or meta variables\n  S / 3 \u2264 4\n'emve_tier3_020_carry_bound' depends on axioms: [sorryAx]\n",
         "Verified (0 sorry, kernel accepted)"
       ]
     },
@@ -1457,9 +2039,15 @@
       "successes": 1,
       "pass@1": 0.0,
       "pass@k": 1.0,
+      "witness_successes": 0,
+      "pass@1_witness": 0.0,
+      "pass@k_witness": null,
+      "lean_successes": 1,
+      "pass@1_lean": 0.0,
+      "pass@k_lean": 1.0,
       "logs": [
-        "Lean typecheck failed:\n\n/tmp/tmp9z1cj1qq/TestChallenge.lean:3:2: error: The rfl tactic failed. Possible reasons:\n- The goal is not a reflexive relation (neither `=` nor a relation with a @[refl] lemma).\n- The arguments of the relation are not equal.\nTry using the reflexivity lemma for your relation explicitly, e.g. `exact Eq.refl _` or\n`exact HEq.rfl` etc.\nS : Nat\nhS : S \u2264 10 + 5\n\u22a2 S / 3 \u2264 5\n'emve_tier3_021_carry_bound' depends on axioms: [sorryAx]\n",
-        "Lean typecheck failed:\n\n/tmp/tmpwhlnzt84/TestChallenge.lean:3:2: error: expected type must not contain free or meta variables\n  S / 3 \u2264 5\n'emve_tier3_021_carry_bound' depends on axioms: [sorryAx]\n",
+        "Lean typecheck failed:\n\n/tmp/tmpdfq6ie7o/TestChallenge.lean:3:2: error: The rfl tactic failed. Possible reasons:\n- The goal is not a reflexive relation (neither `=` nor a relation with a @[refl] lemma).\n- The arguments of the relation are not equal.\nTry using the reflexivity lemma for your relation explicitly, e.g. `exact Eq.refl _` or\n`exact HEq.rfl` etc.\nS : Nat\nhS : S \u2264 10 + 5\n\u22a2 S / 3 \u2264 5\n'emve_tier3_021_carry_bound' depends on axioms: [sorryAx]\n",
+        "Lean typecheck failed:\n\n/tmp/tmpjgzoiu33/TestChallenge.lean:3:2: error: expected type must not contain free or meta variables\n  S / 3 \u2264 5\n'emve_tier3_021_carry_bound' depends on axioms: [sorryAx]\n",
         "Verified (0 sorry, kernel accepted)"
       ]
     },
@@ -1472,6 +2060,12 @@
       "successes": 3,
       "pass@1": 1.0,
       "pass@k": 1.0,
+      "witness_successes": 0,
+      "pass@1_witness": 0.0,
+      "pass@k_witness": null,
+      "lean_successes": 3,
+      "pass@1_lean": 1.0,
+      "pass@k_lean": 1.0,
       "logs": [
         "Verified (0 sorry, kernel accepted)",
         "Verified (0 sorry, kernel accepted)",
@@ -1487,6 +2081,12 @@
       "successes": 3,
       "pass@1": 1.0,
       "pass@k": 1.0,
+      "witness_successes": 0,
+      "pass@1_witness": 0.0,
+      "pass@k_witness": null,
+      "lean_successes": 3,
+      "pass@1_lean": 1.0,
+      "pass@k_lean": 1.0,
       "logs": [
         "Verified (0 sorry, kernel accepted)",
         "Verified (0 sorry, kernel accepted)",
@@ -1502,6 +2102,12 @@
       "successes": 3,
       "pass@1": 1.0,
       "pass@k": 1.0,
+      "witness_successes": 0,
+      "pass@1_witness": 0.0,
+      "pass@k_witness": null,
+      "lean_successes": 3,
+      "pass@1_lean": 1.0,
+      "pass@k_lean": 1.0,
       "logs": [
         "Verified (0 sorry, kernel accepted)",
         "Verified (0 sorry, kernel accepted)",
@@ -1517,6 +2123,12 @@
       "successes": 3,
       "pass@1": 1.0,
       "pass@k": 1.0,
+      "witness_successes": 0,
+      "pass@1_witness": 0.0,
+      "pass@k_witness": null,
+      "lean_successes": 3,
+      "pass@1_lean": 1.0,
+      "pass@k_lean": 1.0,
       "logs": [
         "Verified (0 sorry, kernel accepted)",
         "Verified (0 sorry, kernel accepted)",

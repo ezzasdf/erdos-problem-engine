@@ -146,14 +146,14 @@ def run_all_baselines():
     generate_baseline_predictions()
 
     baselines = [
-        ("Random Search Prover", PREDICTIONS_DIR / "random_baseline.json"),
-        ("Heuristic Tactic & Linear Solver", PREDICTIONS_DIR / "heuristic_baseline.json"),
-        ("Oracle Reference Ceiling", PREDICTIONS_DIR / "reference_prover.json"),
+        ("Random Search Prover", PREDICTIONS_DIR / "random_baseline.json", False),
+        ("Heuristic Tactic & Linear Solver", PREDICTIONS_DIR / "heuristic_baseline.json", False),
+        ("Oracle Reference Ceiling", PREDICTIONS_DIR / "reference_prover.json", True),
     ]
 
     all_reports = {}
 
-    for name, pred_path in baselines:
+    for name, pred_path, is_oracle in baselines:
         print("\n" + "=" * 70)
         print(f"RUNNING EVALUATION: {name}")
         print("=" * 70)
@@ -163,7 +163,8 @@ def run_all_baselines():
             tier="all",
             trials=3,
             predictions_file=str(pred_path),
-            output_file=str(BENCHMARKS_DIR / f"results_{name.replace(' ', '_').lower()}.json")
+            output_file=str(BENCHMARKS_DIR / f"results_{name.replace(' ', '_').lower()}.json"),
+            oracle_mode=is_oracle
         )
         all_reports[name] = res
 
@@ -196,20 +197,23 @@ def generate_markdown_report(reports):
     md.append("")
     md.append("### Empirical Performance Matrix")
     md.append("")
-    md.append("| Prover Architecture | Overall Pass@1 | Overall Pass@3 | Tier 1 (Witness) Pass@1 | Tier 2 (Discovery) Pass@1 | Tier 3 (Induction) Pass@1 |")
-    md.append("| :--- | :---: | :---: | :---: | :---: | :---: |")
+    md.append("| Prover Architecture | Overall Pass@1 | Overall Pass@3 | Tier 1 Full Pass@1 | Tier 2 Witness Discovery | Tier 2 Full Lean Pass@1 | Tier 3 Lean Pass@1 |")
+    md.append("| :--- | :---: | :---: | :---: | :---: | :---: | :---: |")
 
     for name, rep in reports.items():
         p1_all = rep["overall_pass@1"] * 100
         p3_all = rep["overall_pass@3"] * 100
         tb = rep["tier_breakdown"]
-        t1 = tb.get(1) or tb.get("1", {"total": 0, "pass1": 0, "pass3": 0})
-        t2 = tb.get(2) or tb.get("2", {"total": 0, "pass1": 0, "pass3": 0})
-        t3 = tb.get(3) or tb.get("3", {"total": 0, "pass1": 0, "pass3": 0})
-        p1_t1 = (t1["pass1"] / t1["total"] * 100) if t1["total"] else 0
-        p1_t2 = (t2["pass1"] / t2["total"] * 100) if t2["total"] else 0
-        p1_t3 = (t3["pass1"] / t3["total"] * 100) if t3["total"] else 0
-        md.append(f"| **{name}** | {p1_all:.1f}% | {p3_all:.1f}% | {p1_t1:.1f}% | {p1_t2:.1f}% | {p1_t3:.1f}% |")
+        t1 = tb.get(1) or tb.get("1", {})
+        t2 = tb.get(2) or tb.get("2", {})
+        t3 = tb.get(3) or tb.get("3", {})
+        
+        p1_t1 = (t1.get("pass1", 0) / t1.get("total", 1) * 100) if t1.get("total") else 0
+        w_t2 = (t2.get("witness_pass1", 0) / t2.get("total", 1) * 100) if t2.get("total") else 0
+        p1_t2 = (t2.get("pass1", 0) / t2.get("total", 1) * 100) if t2.get("total") else 0
+        p1_t3 = (t3.get("lean_pass1", t3.get("pass1", 0)) / t3.get("total", 1) * 100) if t3.get("total") else 0
+        
+        md.append(f"| **{name}** | {p1_all:.1f}% | {p3_all:.1f}% | {p1_t1:.1f}% | {w_t2:.1f}% | {p1_t2:.1f}% | {p1_t3:.1f}% |")
 
     md.append("")
     md.append("---")

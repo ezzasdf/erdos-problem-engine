@@ -72,6 +72,7 @@ structure Multiplier where
   digits : List ℕ
   digits_nonempty : digits ≠ []
   digits_lt : ∀ t ∈ digits, t < 3
+  digits_last_ne_zero : digits.getLast digits_nonempty ≠ 0
 
 /-- Total raw coefficient sum A = \sum_{i=0}^{W-1} t_i. -/
 def rawSumBound (M : Multiplier) : ℕ :=
@@ -91,6 +92,16 @@ theorem carry_forward_invariant (A u_star S u : ℕ)
     (hS : S ≤ A + u) :
     S / 3 ≤ u_star := by
   have : A < 2 * (u_star + 1) := by omega
+  omega
+
+/-- Forward carry contraction lemma:
+If incoming carry satisfies u ≤ u*, raw multiplier sum is A with u* = ⌊A / 2⌋,
+and 3 * c' ≤ A + u, then the successor carry satisfies c' ≤ u*. -/
+lemma carry_bound_step (A u_star c' u : ℕ)
+    (hu_star : u_star = A / 2)
+    (hu : u ≤ u_star)
+    (hc : 3 * c' ≤ A + u) :
+    c' ≤ u_star := by
   omega
 
 /-- An augmented state holds:
@@ -125,10 +136,25 @@ Given current state $S_{m-1} = (c_{m-1}, (z_m, \dots, z_{m+W-2}))$,
 new incoming binary digit $z_{m+W-1} \in \{0, 1\}$,
 and target ternary digit $d_m \in \{0, 1\}$:
 The transition to $S_m = (c_m, (z_{m+1}, \dots, z_{m+W-1}))$ is valid if and only if:
-1. `u_m + c_m = d_m + 3 * c_{m-1}` (forward carry conservation),
+1. `3 * s'.carry + d = u_m + s.carry` (canonical forward carry recurrence / division by 3),
 2. The buffer shifts consistently: `buf' = buf.tail ++ [z_{m+W-1}]`,
 3. Both input and target digits are binary indicator values ($z \le 1, d \le 1$). -/
 def ValidTransition (M_digits : List ℕ) (s : State) (z_new : ℕ) (d : ℕ) (s' : State) : Prop :=
+  let window := s.buf ++ [z_new]
+  let u_m := dotProduct M_digits window
+  3 * s'.carry + d = u_m + s.carry ∧
+  s'.buf = s.buf.tail ++ [z_new] ∧
+  z_new ≤ 1 ∧ d ≤ 1
+
+instance (M_digits : List ℕ) (s : State) (z_new : ℕ) (d : ℕ) (s' : State) :
+    Decidable (ValidTransition M_digits s z_new d s') := by
+  dsimp [ValidTransition]
+  infer_instance
+
+/-- Single-step fractional / time-reversed transition relation:
+$u_m + s'.carry = d + 3 * s.carry$.
+This corresponds to base-3 fractional expansion / multiplication by 3 along paths. -/
+def ValidFractionalTransition (M_digits : List ℕ) (s : State) (z_new : ℕ) (d : ℕ) (s' : State) : Prop :=
   let window := s.buf ++ [z_new]
   let u_m := dotProduct M_digits window
   u_m + s'.carry = d + 3 * s.carry ∧
@@ -136,8 +162,8 @@ def ValidTransition (M_digits : List ℕ) (s : State) (z_new : ℕ) (d : ℕ) (s
   z_new ≤ 1 ∧ d ≤ 1
 
 instance (M_digits : List ℕ) (s : State) (z_new : ℕ) (d : ℕ) (s' : State) :
-    Decidable (ValidTransition M_digits s z_new d s') := by
-  dsimp [ValidTransition]
+    Decidable (ValidFractionalTransition M_digits s z_new d s') := by
+  dsimp [ValidFractionalTransition]
   infer_instance
 
 /-- Buffer propagation lemma:
@@ -187,6 +213,26 @@ theorem validTransition_dotProduct_le (M : Multiplier) (s : State) (z_new d : �
   · have : z = z_new := List.mem_singleton.mp hz_new
     subst this
     exact hz_bin
+
+/-- Fundamental Forward Invariance Theorem:
+Every valid transition from a bounded state produces a bounded state.
+Specifically, if $s \in [0, u^*] \times \{0, 1\}^{W-1}$ and $\text{ValidTransition}(M.\text{digits}, s, z, d, s')$,
+then $s' \in [0, u^*] \times \{0, 1\}^{W-1}$.
+This unconditionally establishes that the reachable carry automaton state space is finite. -/
+theorem validTransition_preserves_isBoundedState (M : Multiplier) (W : ℕ) (hW : 2 ≤ W)
+    (s s' : State) (z_new d : ℕ)
+    (hs : isBoundedState (carryBound M) W s)
+    (htrans : ValidTransition M.digits s z_new d s') :
+    isBoundedState (carryBound M) W s' := by
+  dsimp [isBoundedState] at hs ⊢
+  rcases hs with ⟨hs_carry, hs_len, hs_bin⟩
+  have h_buf' := validTransition_preserves_buf M.digits s s' z_new d W hW hs_len hs_bin htrans
+  refine ⟨?_, h_buf'.1, h_buf'.2⟩
+  have hu_le := validTransition_dotProduct_le M s z_new d s' hs_bin htrans
+  dsimp [ValidTransition] at htrans
+  rcases htrans with ⟨h_eq, _, _, _⟩
+  have h_bound : 3 * s'.carry ≤ rawSumBound M + s.carry := by omega
+  exact carry_bound_step (rawSumBound M) (carryBound M) s'.carry s.carry rfl hs_carry h_bound
 
 /-- Base-3 polynomial evaluation of digit list (most significant digit first):
 `evalDigits3 [d_0, d_1, ..., d_{N-1}] = d_0 * 3^{N-1} + ... + d_{N-1}`. -/
@@ -252,7 +298,7 @@ def transitionMultiplicity (M_digits : List ℕ) (s s' : State) : ℕ :=
     let d := p.2
     let window := s.buf ++ [z_new]
     let u_m := dotProduct M_digits window
-    u_m + s'.carry = d + 3 * s.carry ∧ s'.buf = s.buf.tail ++ [z_new]
+    3 * s'.carry + d = u_m + s.carry ∧ s'.buf = s.buf.tail ++ [z_new]
   )).length
 
 /-- The transition multiplicity between any two states is trivially bounded by 4. -/
@@ -269,6 +315,34 @@ inductive StateWalk (M_digits : List ℕ) : State → State → List ℕ → Lis
       (hwalk : StateWalk M_digits s_mid s_end zs ds) :
       StateWalk M_digits s_start s_end (z :: zs) (d :: ds)
 
+/-- All input digits along any valid state walk are binary (≤ 1). -/
+theorem stateWalk_inputs_binary (M_digits : List ℕ) {s_start s_end : State} {zs ds : List ℕ}
+    (hsw : StateWalk M_digits s_start s_end zs ds) :
+    ∀ z ∈ zs, z ≤ 1 := by
+  induction hsw with
+  | nil _ =>
+    intro z hz
+    cases hz
+  | cons htrans _ ih =>
+    intro z hz
+    rcases List.mem_cons.mp hz with rfl | hz_tail
+    · exact htrans.2.2.1
+    · exact ih z hz_tail
+
+/-- All target digits along any valid state walk are binary (≤ 1). -/
+theorem stateWalk_targets_binary (M_digits : List ℕ) {s_start s_end : State} {zs ds : List ℕ}
+    (hsw : StateWalk M_digits s_start s_end zs ds) :
+    ∀ d ∈ ds, d ≤ 1 := by
+  induction hsw with
+  | nil _ =>
+    intro d hd
+    cases hd
+  | cons htrans _ ih =>
+    intro d hd
+    rcases List.mem_cons.mp hd with rfl | hd_tail
+    · exact htrans.2.2.2
+    · exact ih d hd_tail
+
 /-- Bounded Transition Relation:
 A transition between states in the finite state space V = [0, u^*] × {0, 1}^{W-1}
 is bounded if both the predecessor and successor states satisfy `isBoundedState`. -/
@@ -281,6 +355,14 @@ instance (u_star W : ℕ) (M_digits : List ℕ) (s : State) (z_new : ℕ) (d : �
     Decidable (BoundedTransition u_star W M_digits s z_new d s') := by
   dsimp [BoundedTransition, isBoundedState]
   infer_instance
+
+/-- Every valid transition from a bounded state automatically satisfies `BoundedTransition`. -/
+theorem validTransition_to_boundedTransition (M : Multiplier) (W : ℕ) (hW : 2 ≤ W)
+    (s s' : State) (z_new d : ℕ)
+    (hs : isBoundedState (carryBound M) W s)
+    (htrans : ValidTransition M.digits s z_new d s') :
+    BoundedTransition (carryBound M) W M.digits s z_new d s' :=
+  ⟨hs, htrans, validTransition_preserves_isBoundedState M W hW s s' z_new d hs htrans⟩
 
 /-- An inductive sequence of bounded transitions preserving the finite state space V at every step. -/
 inductive BoundedStateWalk (u_star W : ℕ) (M_digits : List ℕ) : State → State → List ℕ → List ℕ → Prop where
@@ -308,33 +390,77 @@ theorem boundedStateWalk_end_isBounded (u_star W : ℕ) (M_digits : List ℕ) {s
   | nil _ hs => exact hs
   | cons _ _ ih => exact ih
 
-/-- Canonical Projection Theorem:
-Every state walk in the augmented automaton projects directly to an arithmetic carry walk
+/-- Preservation of state boundedness along any state walk:
+Every state reached along a valid walk from a bounded state is bounded. -/
+theorem stateWalk_preserves_isBoundedState (M : Multiplier) (W : ℕ) (hW : 2 ≤ W)
+    {s_start s_end : State} {zs ds : List ℕ}
+    (hs_start : isBoundedState (carryBound M) W s_start)
+    (hsw : StateWalk M.digits s_start s_end zs ds) :
+    isBoundedState (carryBound M) W s_end := by
+  induction hsw with
+  | nil s => exact hs_start
+  | @cons s_st s_mid _ z d _ _ htrans _ ih =>
+    have hs_mid := validTransition_preserves_isBoundedState M W hW s_st s_mid z d hs_start htrans
+    exact ih hs_mid
+
+/-- Inductive definition of a sequence of forward carry transitions from `c_start` to `c_end`. -/
+inductive ForwardCarryWalk : ℕ → ℕ → List ℕ → List ℕ → Prop where
+  | nil (c : ℕ) : ForwardCarryWalk c c [] []
+  | cons {c_start c_mid c_end : ℕ} {u d : ℕ} {us ds : List ℕ}
+      (hstep : 3 * c_mid + d = u + c_start)
+      (hwalk : ForwardCarryWalk c_mid c_end us ds) :
+      ForwardCarryWalk c_start c_end (u :: us) (d :: ds)
+
+/-- Canonical Forward Projection Theorem:
+Every state walk in the augmented automaton projects directly to a forward carry walk
 preserving step length and digit conservation. -/
-theorem stateWalk_to_carryWalk (M_digits : List ℕ) {s_start s_end : State} {zs ds : List ℕ}
+theorem stateWalk_to_forwardCarryWalk (M_digits : List ℕ) {s_start s_end : State} {zs ds : List ℕ}
     (hsw : StateWalk M_digits s_start s_end zs ds) :
+    ∃ (us : List ℕ), ForwardCarryWalk s_start.carry s_end.carry us ds ∧ us.length = zs.length := by
+  induction hsw with
+  | nil s =>
+    refine ⟨[], ForwardCarryWalk.nil s.carry, rfl⟩
+  | @cons s_start s_mid s_end z d zs ds htrans _hwalk ih =>
+    rcases ih with ⟨us, h_cw, h_len⟩
+    dsimp [ValidTransition] at htrans
+    rcases htrans with ⟨h_eq, _, _, _⟩
+    let u := dotProduct M_digits (s_start.buf ++ [z])
+    have hstep : 3 * s_mid.carry + d = u + s_start.carry := h_eq
+    refine ⟨u :: us, ForwardCarryWalk.cons hstep h_cw, by simp [h_len]⟩
+
+/-- Inductive path in the fractional / time-reversed state space. -/
+inductive FractionalStateWalk (M_digits : List ℕ) : State → State → List ℕ → List ℕ → Prop where
+  | nil (s : State) : FractionalStateWalk M_digits s s [] []
+  | cons {s_start s_mid s_end : State} {z d : ℕ} {zs ds : List ℕ}
+      (htrans : ValidFractionalTransition M_digits s_start z d s_mid)
+      (hwalk : FractionalStateWalk M_digits s_mid s_end zs ds) :
+      FractionalStateWalk M_digits s_start s_end (z :: zs) (d :: ds)
+
+/-- Fractional Projection Theorem:
+Every fractional state walk projects directly to an arithmetic carry walk. -/
+theorem fractionalStateWalk_to_carryWalk (M_digits : List ℕ) {s_start s_end : State} {zs ds : List ℕ}
+    (hsw : FractionalStateWalk M_digits s_start s_end zs ds) :
     ∃ (us : List ℕ), CarryWalk s_start.carry s_end.carry us ds ∧ us.length = zs.length := by
   induction hsw with
   | nil s =>
     refine ⟨[], CarryWalk.nil s.carry, rfl⟩
   | @cons s_start s_mid s_end z d zs ds htrans _hwalk ih =>
     rcases ih with ⟨us, h_cw, h_len⟩
-    dsimp [ValidTransition] at htrans
+    dsimp [ValidFractionalTransition] at htrans
     rcases htrans with ⟨h_eq, _, _, _⟩
     let u := dotProduct M_digits (s_start.buf ++ [z])
     have hstep : u + s_mid.carry = d + 3 * s_start.carry := h_eq
     refine ⟨u :: us, CarryWalk.cons hstep h_cw, by simp [h_len]⟩
 
-/-- State Walk Telescoping Arithmetic Identity:
-For any state walk from $s_{\text{start}}$ to $s_{\text{end}}$ over input stream $zs$ and target $ds$,
-there exists an associated convolution sum sequence $us$ satisfying:
+/-- Fractional State Walk Telescoping Arithmetic Identity:
+For any fractional state walk from $s_{\text{start}}$ to $s_{\text{end}}$,
 $$\text{evalDigits3}(us) + s_{\text{end}}.\text{carry} = 3^{zs.\text{length}} \cdot s_{\text{start}}.\text{carry} + \text{evalDigits3}(ds).$$ -/
-theorem stateWalk_telescoping (M_digits : List ℕ) {s_start s_end : State} {zs ds : List ℕ}
-    (hsw : StateWalk M_digits s_start s_end zs ds) :
+theorem fractionalStateWalk_telescoping (M_digits : List ℕ) {s_start s_end : State} {zs ds : List ℕ}
+    (hsw : FractionalStateWalk M_digits s_start s_end zs ds) :
     ∃ (us : List ℕ),
       evalDigits3 us + s_end.carry = 3 ^ zs.length * s_start.carry + evalDigits3 ds ∧
       us.length = zs.length := by
-  rcases stateWalk_to_carryWalk M_digits hsw with ⟨us, hcw, hlen⟩
+  rcases fractionalStateWalk_to_carryWalk M_digits hsw with ⟨us, hcw, hlen⟩
   have h_tel := telescoping_identity hcw
   rw [hlen] at h_tel
   exact ⟨us, h_tel, hlen⟩
@@ -342,6 +468,15 @@ theorem stateWalk_telescoping (M_digits : List ℕ) {s_start s_end : State} {zs 
 /-- Reachability from the canonical initial state $S_0$. -/
 def Reachable (M_digits : List ℕ) (W : ℕ) (s : State) : Prop :=
   ∃ (zs ds : List ℕ), StateWalk M_digits (mkInitialState W) s zs ds
+
+/-- Finite Reachability Invariant:
+Every state reachable from the canonical initial state S_0 is bounded. -/
+theorem reachable_isBounded (M : Multiplier) (W : ℕ) (hW : 2 ≤ W)
+    {s : State}
+    (hreach : Reachable M.digits W s) :
+    isBoundedState (carryBound M) W s := by
+  rcases hreach with ⟨zs, ds, hsw⟩
+  exact stateWalk_preserves_isBoundedState M W hW (mkInitialState_isBounded (carryBound M) W) hsw
 
 /-- Full input sequence associated with an automaton walk:
 Concatenation of the initial buffer lookahead digits with the incoming stream `zs`.
@@ -391,13 +526,190 @@ theorem projectPrefix_initial_zeroes (W L : ℕ) (zs : List ℕ) (hL : W - 1 ≤
   exact List.take_left' (by rw [List.length_replicate])
 
 /-- Admissible Cantor Prefix:
-A binary word w of length L is an admissible Cantor prefix if there exists a valid state walk
-from the canonical initial state S_0 such that w equals the canonical projection
-`projectPrefix (mkInitialState W) zs w.length`. -/
+A binary word w of length L is an admissible Cantor prefix if:
+1. Every digit in w is binary (`z ≤ 1`),
+2. There exists a valid state walk from the canonical initial state S_0
+   such that w equals the canonical projection `projectPrefix (mkInitialState W) zs w.length`. -/
 def AdmissiblePrefix (M_digits : List ℕ) (W : ℕ) (w : List ℕ) : Prop :=
+  (∀ z ∈ w, z ≤ 1) ∧
   ∃ (s_end : State) (zs ds : List ℕ),
     StateWalk M_digits (mkInitialState W) s_end zs ds ∧
     zs.length = w.length ∧
     w = projectPrefix (mkInitialState W) zs w.length
+
+/-- Carry Recurrence Invariance Lemma:
+Given the forward carry recurrence 3 * c' + d = u_m + c,
+with input convolution sum bounded by rawSumBound (u_m ≤ A),
+incoming carry bounded by carryBound (c ≤ u* = ⌊A / 2⌋),
+and target ternary digit d ≥ 0:
+the successor carry c' satisfies c' ≤ u*. -/
+theorem carry_recurrence_bound (A u_star c' c u_m d : ℕ)
+    (hu_star : u_star = A / 2)
+    (hu_m : u_m ≤ A)
+    (hc : c ≤ u_star)
+    (hrec : 3 * c' + d = u_m + c) :
+    c' ≤ u_star := by
+  have h_ineq : 3 * c' ≤ A + c := by omega
+  exact carry_bound_step A u_star c' c hu_star hc (by omega)
+
+/-- Binary indicator property of admissible Cantor prefixes:
+Every digit in an admissible prefix is bounded by 1. -/
+theorem admissiblePrefix_binary (M_digits : List ℕ) (W : ℕ) (w : List ℕ)
+    (hadm : AdmissiblePrefix M_digits W w) :
+    ∀ z ∈ w, z ≤ 1 :=
+  hadm.1
+
+/-- Transitivity of State Walks:
+Concatenating two valid state walks yields a valid state walk. -/
+theorem StateWalk.trans {M_digits : List ℕ} {s1 s2 s3 : State} {zs1 ds1 zs2 ds2 : List ℕ}
+    (h1 : StateWalk M_digits s1 s2 zs1 ds1)
+    (h2 : StateWalk M_digits s2 s3 zs2 ds2) :
+    StateWalk M_digits s1 s3 (zs1 ++ zs2) (ds1 ++ ds2) := by
+  induction h1 with
+  | nil _ => exact h2
+  | @cons s_st s_mid _ z d zs ds hstep _ ih =>
+    have := ih h2
+    exact StateWalk.cons hstep this
+
+/-- Snoc lemma for State Walks:
+Appending a single transition step to the end of a valid state walk produces a valid state walk. -/
+theorem StateWalk.snoc {M_digits : List ℕ} {s_st s_mid s_end : State} {zs ds : List ℕ} {z d : ℕ}
+    (hsw : StateWalk M_digits s_st s_mid zs ds)
+    (htrans : ValidTransition M_digits s_mid z d s_end) :
+    StateWalk M_digits s_st s_end (zs ++ [z]) (ds ++ [d]) := by
+  have hstep : StateWalk M_digits s_mid s_end [z] [d] :=
+    StateWalk.cons htrans (StateWalk.nil s_end)
+  exact StateWalk.trans hsw hstep
+
+/-- Length equality for state walks: input and target streams have identical length. -/
+theorem StateWalk.same_length {M_digits : List ℕ} {s_st s_end : State} {zs ds : List ℕ}
+    (hsw : StateWalk M_digits s_st s_end zs ds) :
+    zs.length = ds.length := by
+  induction hsw with
+  | nil _ => rfl
+  | cons _ _ ih => simp [ih]
+
+/-- Finite-Prefix Representation Theorem:
+A length-L binary word w is an admissible Cantor prefix if and only if
+all digits of w are binary (≤ 1) and there exists a valid automaton state walk
+from the initial state S_0 = mkInitialState W over lookahead stream zs and target stream ds
+such that w equals the canonical projection `projectPrefix (mkInitialState W) zs L`. -/
+theorem finite_prefix_representation (M_digits : List ℕ) (W L : ℕ) (w : List ℕ)
+    (hw_len : w.length = L) :
+    AdmissiblePrefix M_digits W w ↔
+    (∀ z ∈ w, z ≤ 1) ∧
+    ∃ (s_end : State) (zs ds : List ℕ),
+      StateWalk M_digits (mkInitialState W) s_end zs ds ∧
+      zs.length = L ∧
+      w = projectPrefix (mkInitialState W) zs L := by
+  dsimp [AdmissiblePrefix]
+  constructor
+  · intro ⟨h_bin, s_end, zs, ds, hsw, hlen, heq⟩
+    rw [hw_len] at hlen heq
+    exact ⟨h_bin, s_end, zs, ds, hsw, hlen, heq⟩
+  · intro ⟨h_bin, s_end, zs, ds, hsw, hlen, heq⟩
+    refine ⟨h_bin, s_end, zs, ds, hsw, ?_, ?_⟩
+    · rw [hw_len]; exact hlen
+    · rw [hw_len]; exact heq
+
+/-- An infinite trajectory of the carry automaton:
+A state sequence σ : ℕ → State, an input binary digit sequence z : ℕ → ℕ,
+and a target digit sequence d : ℕ → ℕ such that:
+1. σ(0) = mkInitialState W,
+2. For all n : ℕ, ValidTransition M_digits (σ n) (z n) (d n) (σ (n + 1)). -/
+structure InfiniteTrajectory (M_digits : List ℕ) (W : ℕ) where
+  state : ℕ → State
+  input : ℕ → ℕ
+  target : ℕ → ℕ
+  init_eq : state 0 = mkInitialState W
+  trans_step : ∀ n : ℕ, ValidTransition M_digits (state n) (input n) (target n) (state (n + 1))
+
+/-- Invariance of boundedness along infinite trajectories:
+Every state along an infinite trajectory unconditionally satisfies `isBoundedState`. -/
+theorem infiniteTrajectory_isBounded (M : Multiplier) (W : ℕ) (hW : 2 ≤ W)
+    (traj : InfiniteTrajectory M.digits W) :
+    ∀ n : ℕ, isBoundedState (carryBound M) W (traj.state n) := by
+  intro n
+  induction n with
+  | zero =>
+    rw [traj.init_eq]
+    exact mkInitialState_isBounded (carryBound M) W
+  | succ n ih =>
+    have hstep := traj.trans_step n
+    exact validTransition_preserves_isBoundedState M W hW (traj.state n) (traj.state (n + 1))
+      (traj.input n) (traj.target n) ih hstep
+
+/-- Every carry value along an infinite trajectory is bounded by u* = ⌊A / 2⌋. -/
+theorem infiniteTrajectory_carry_le (M : Multiplier) (W : ℕ) (hW : 2 ≤ W)
+    (traj : InfiniteTrajectory M.digits W) (n : ℕ) :
+    (traj.state n).carry ≤ carryBound M :=
+  (infiniteTrajectory_isBounded M W hW traj n).1
+
+/-- At every step of an infinite trajectory, the forward carry recurrence holds strictly. -/
+theorem infiniteTrajectory_recurrence (M_digits : List ℕ) (W : ℕ)
+    (traj : InfiniteTrajectory M_digits W) (n : ℕ) :
+    let window := (traj.state n).buf ++ [traj.input n]
+    let u_n := dotProduct M_digits window
+    3 * (traj.state (n + 1)).carry + traj.target n = u_n + (traj.state n).carry := by
+  have hstep := traj.trans_step n
+  dsimp [ValidTransition] at hstep
+  exact hstep.1
+
+/-- Every input lookahead digit along an infinite trajectory is binary (≤ 1). -/
+theorem infiniteTrajectory_input_binary (M_digits : List ℕ) (W : ℕ)
+    (traj : InfiniteTrajectory M_digits W) (n : ℕ) :
+    traj.input n ≤ 1 := by
+  have hstep := traj.trans_step n
+  dsimp [ValidTransition] at hstep
+  exact hstep.2.2.1
+
+/-- Every target ternary digit along an infinite trajectory is binary indicator (≤ 1). -/
+theorem infiniteTrajectory_target_binary (M_digits : List ℕ) (W : ℕ)
+    (traj : InfiniteTrajectory M_digits W) (n : ℕ) :
+    traj.target n ≤ 1 := by
+  have hstep := traj.trans_step n
+  dsimp [ValidTransition] at hstep
+  exact hstep.2.2.2
+
+/-- Finite prefix walk extraction:
+The first N steps of an infinite trajectory form a valid finite StateWalk of length N. -/
+theorem infiniteTrajectory_to_stateWalk (M_digits : List ℕ) (W : ℕ)
+    (traj : InfiniteTrajectory M_digits W) (N : ℕ) :
+    ∃ (zs ds : List ℕ),
+      StateWalk M_digits (mkInitialState W) (traj.state N) zs ds ∧
+      zs.length = N ∧
+      ds.length = N := by
+  induction N with
+  | zero =>
+    refine ⟨[], [], ?_, rfl, rfl⟩
+    rw [traj.init_eq]
+    exact StateWalk.nil _
+  | succ n ih =>
+    rcases ih with ⟨zs, ds, hsw, hlen_z, hlen_d⟩
+    have htrans := traj.trans_step n
+    refine ⟨zs ++ [traj.input n], ds ++ [traj.target n], ?_, by simp [hlen_z], by simp [hlen_d]⟩
+    exact StateWalk.snoc hsw htrans
+
+/-- Infinite Representation Equivalence Theorem:
+Every infinite trajectory of the carry automaton has the property that its projected prefix
+of any length L is an admissible Cantor prefix. -/
+theorem infinite_representation_theorem (M_digits : List ℕ) (W : ℕ)
+    (traj : InfiniteTrajectory M_digits W) (L : ℕ) :
+    ∃ (w : List ℕ), w.length = L ∧ AdmissiblePrefix M_digits W w := by
+  rcases infiniteTrajectory_to_stateWalk M_digits W traj L with ⟨zs, ds, hsw, hlen_z, _⟩
+  set w := projectPrefix (mkInitialState W) zs L
+  have hw_len : w.length = L := by
+    apply projectPrefix_length
+    rw [mkInitialState, List.length_replicate, hlen_z]
+    omega
+  refine ⟨w, hw_len, ?_⟩
+  dsimp [AdmissiblePrefix]
+  refine ⟨?_, traj.state L, zs, ds, hsw, by rw [hw_len]; exact hlen_z, by rw [hw_len]⟩
+  apply projectPrefix_all_le_one (mkInitialState W) zs L
+  · intro z hz
+    dsimp [mkInitialState] at hz
+    have : z = 0 := List.eq_of_mem_replicate hz
+    omega
+  · exact stateWalk_inputs_binary M_digits hsw
 
 end WP3.CarryAutomata

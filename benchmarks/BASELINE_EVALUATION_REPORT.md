@@ -20,11 +20,11 @@ This evaluation establishes the baseline validation of the benchmark evaluation 
 
 ### Empirical Performance Matrix
 
-| Prover Architecture | Overall Pass@1 | Overall Pass@3 | Tier 1 (Witness) Pass@1 | Tier 2 (Discovery) Pass@1 | Tier 3 (Induction) Pass@1 |
-| :--- | :---: | :---: | :---: | :---: | :---: |
-| **Random Search Prover** | 40.0% | 40.0% | 100.0% | 0.0% | 0.0% |
-| **Heuristic Tactic & Linear Solver** | 92.0% | 100.0% | 100.0% | 100.0% | 68.0% |
-| **Oracle Reference Ceiling** | 100.0% | 100.0% | 100.0% | 100.0% | 100.0% |
+| Prover Architecture | Overall Pass@1 | Overall Pass@3 | Tier 1 Full Pass@1 | Tier 2 Witness Discovery | Tier 2 Full Lean Pass@1 | Tier 3 Lean Pass@1 |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
+| **Random Search Prover** | 40.0% | 40.0% | 100.0% | 0.0% | 0.0% | 0.0% |
+| **Heuristic Tactic & Linear Solver** | 92.0% | 100.0% | 100.0% | 100.0% | 100.0% | 68.0% |
+| **Oracle Reference Ceiling** | 100.0% | 100.0% | 100.0% | 100.0% | 100.0% | 100.0% |
 
 ---
 
