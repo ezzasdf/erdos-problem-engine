@@ -17,13 +17,13 @@
 
 ## Upstream Contributions & Community PRs
 
-1. **Google DeepMind `formal-conjectures` PR #8370:**  
+1. **Google DeepMind `formal-conjectures` PR #8370 (Lead Credential):**  
    [google-deepmind/formal-conjectures#8370](https://github.com/google-deepmind/formal-conjectures/pull/8370) — *feat(ErdosProblems/406): add the strong (exact classification) form*  
-   Formalizes Erdős's 1979 conjecture on powers of 2 omitting digit 2 in base 3, distinguishing the weaker finiteness conjecture (`erdos_406`) from the exact classification (`erdos_406.strong`), citing Lagarias §1, Idowu Problems 2.2–2.3, and Saye's verification up to $2 \cdot 3^{45}$.
+   Formalizes Erdős's 1979 conjecture on powers of 2 omitting digit 2 in base 3, distinguishing the weaker finiteness conjecture (`erdos_406`) from the exact classification (`erdos_406.strong`), citing Lagarias §1, Idowu Problems 2.2–2.3, and Saye's verification up to $2 \cdot 3^{45}$. All CI checks passing.
 
-2. **Mathlib Upstream PR #46737:**  
+2. **Mathlib Upstream Work (PR #46737):**  
    [leanprover-community/mathlib4#46737](https://github.com/leanprover-community/mathlib4/pull/46737) — *feat(Data/ZMod/Units): universal order bound and exponent for units mod 2^n*  
-   Adds the universal exponent and multiplicative order bound for modular unit groups $(ZMod (2^n))^\times$ ($n \ge 3$) directly into Mathlib (`Mathlib/Data/ZMod/TwoAdicOrder.lean`).
+   In-progress draft contribution being reframed via community consultation on Zulip toward constructing the missing explicit direct product decomposition $(ZMod (2^n))^\times \cong ZMod 2 \times ZMod (2^{n-2})$ on top of `Mathlib.RingTheory.ZMod.UnitsCyclic`.
 
 ---
 
