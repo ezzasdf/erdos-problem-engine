@@ -643,4 +643,52 @@ def HausdorffDimensionBoundSpec (M : Multiplier) (mu : ℝ) : Prop :=
       ∃ (L : ℕ),
         hausdorffCoverSum (totalStreamWalkCount M.digits (carryBound M) M.width L) L s < ε
 
+/-- Admissible Cylinder Cover from Stream Trajectories:
+If every point x in CantorMultiplierSet M admits a coding stream z and valid trajectory
+satisfying the initial buffer and input sliding-window conditions, then the length-L
+cylinder intervals of stream-admissible prefixes cover CantorMultiplierSet M. -/
+theorem admissible_cylinder_cover_of_trajectory (M : Multiplier) (L : ℕ)
+    (h_traj : ∀ x ∈ CantorMultiplierSet M,
+      ∃ (z : ℕ → ℕ) (_hz : ∀ n, z n ≤ 1) (traj : StreamTrajectory M.digits M.width z),
+        RealCodingCorrespondence z x ∧
+        realCylinderBase ((List.range L).map z) ≤ x ∧
+        traj.state 0 = mkStreamInitialState M.width z ∧
+        (∀ n, traj.input n = z (n + (M.width - 1)))) :
+    IsAdmissibleCylinderCover M L := by
+  intro x hx
+  rcases h_traj x hx with ⟨z, hz, traj, h_corr, h_pos, _h_init, h_inp⟩
+  let w := (List.range L).map z
+  refine ⟨w, ?_, ?_, ?_⟩
+  · exact streamTrajectory_prefix_is_admissible M.digits M.width z hz traj L h_inp
+  · simp [w]
+  · exact mem_realCylinderInterval_of_coding z x h_corr L h_pos
+
+/-- Hausdorff Dimension Bound Specification Bridge Theorem:
+Combines the metric cylinder covering property and spectral path-growth bound
+to establish the full Hausdorff dimension upper bound specification
+HausdorffDimensionBoundSpec M mu for any safe growth rate mu > 1. -/
+theorem hausdorffDimensionBoundSpec_of_growth_and_cover
+    (M : Multiplier) (mu C : ℝ) (hC : 0 < C) (h_mu : 1 < mu)
+    (h_cover : ∀ L, IsAdmissibleCylinderCover M L)
+    (h_growth : ∀ L, (totalStreamWalkCount M.digits (carryBound M) M.width L : ℝ) ≤ C * mu ^ L) :
+    HausdorffDimensionBoundSpec M mu := by
+  refine ⟨h_mu, h_cover, ?_⟩
+  intro s hs ε hε
+  exact hausdorffCoverSum_tendsto_zero C mu hC h_mu s hs
+    (totalStreamWalkCount M.digits (carryBound M) M.width) h_growth ε hε
+
+/-- Hausdorff Dimension Bound Specification from Spectral Growth Target:
+Connects the formal spectral growth target SpectralGrowthTarget M M.width
+directly to HausdorffDimensionBoundSpec M mu for any mu > max(1, rho_A). -/
+theorem hausdorffDimensionBoundSpec_of_spectral_growth_and_cover
+    (M : Multiplier) (rho_A : ℝ) (_h_rho : 0 ≤ rho_A)
+    (h_growth : ∀ (mu : ℝ), rho_A < mu →
+      ∃ (C : ℝ), 0 < C ∧
+        ∀ (L : ℕ), (totalStreamWalkCount M.digits (carryBound M) M.width L : ℝ) ≤ C * mu ^ L)
+    (mu : ℝ) (h_mu_1 : 1 < mu) (h_mu_rho : rho_A < mu)
+    (h_cover : ∀ L, IsAdmissibleCylinderCover M L) :
+    HausdorffDimensionBoundSpec M mu := by
+  rcases h_growth mu h_mu_rho with ⟨C, hC, h_count⟩
+  exact hausdorffDimensionBoundSpec_of_growth_and_cover M mu C hC h_mu_1 h_cover h_count
+
 end WP3.CarryAutomata
