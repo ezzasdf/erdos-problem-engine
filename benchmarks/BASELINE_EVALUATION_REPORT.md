@@ -13,7 +13,7 @@ This evaluation establishes the baseline validation of the benchmark evaluation 
 
 > **Crucial Methodological Context:** This run serves strictly as **pipeline and harness infrastructure verification**. It verifies that the automated evaluation harness correctly enforces theorem signatures, catches invalid axioms (e.g. `sorryAx`), and isolates ground-truth references. 
 > - **No frontier AI reasoning models were tested in this run.** The test used three control baselines: (1) Random Search, (2) Deterministic Classical Tactic Automation (`linarith`/`omega`), and (3) Ground-Truth Oracle.
-> - Actual evaluations of frontier LLMs (e.g., DeepSeek-R1, o3-mini, Claude 3.7 Sonnet) will be executed under Work Package 2 using the grant's dedicated API compute budget.
+> - Actual evaluations of frontier reasoning models (the strongest open-weights automated theorem prover alongside two current frontier reasoning APIs at evaluation time) will be executed under Work Package 2 using the grant's dedicated API compute budget.
 
 ### Baseline Architectures Tested
 1. **Random Search Baseline:** Unguided integer coordinate sampling for Tier 1 & 2; randomized candidate proofs for Tier 3.
@@ -40,7 +40,7 @@ A natural question arises from the high baseline score (92%) of the deterministi
    - **Tier 1 (Sanity / Grounding, 20%):** Direct witness verification to confirm basic syntax and typing adherence.
    - **Tier 2 (Non-Convex Invariant Discovery, 40%):** Re-calibrated to state spaces where linear algebraic relaxation fails due to non-convex carry recurrence constraints, forcing combinatorial and discrete search.
    - **Tier 3 (Creative Structural Induction, 40%):** Formulated as multi-step inductive lemmas (e.g. prefix telescoping identities, carry bounds under sliding windows) where deterministic tactics (`omega`, `linarith`, `decide`) achieve **0.0% success**, requiring genuine premise selection and semantic lemma generation.
-3. **Frontier Model Execution:** In WP2, the hardened benchmark will be deployed via automated API harnesses against DeepSeek-R1, o3-mini, Claude 3.7 Sonnet, and open-weights reasoning models (e.g. Qwen-2.5-Math-72B), publishing the first comprehensive comparative report on frontier AI formal discrete reasoning.
+3. **Frontier Model Execution:** In WP2, the hardened benchmark will be deployed via automated API harnesses against the strongest available open-weights automated theorem prover alongside two current frontier reasoning APIs at evaluation time, publishing the first comprehensive comparative report on frontier AI formal discrete reasoning.
 
 ---
 
