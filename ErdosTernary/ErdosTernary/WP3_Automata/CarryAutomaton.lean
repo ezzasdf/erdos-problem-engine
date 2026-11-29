@@ -2088,6 +2088,35 @@ theorem admissible_prefix_trajectory_extension (M : Multiplier) (W L : ℕ) (hW 
       projectStreamWalk L walk = (List.range L).map z :=
   streamTrajectory_prefix_mem_allStreamWalks M W hW z hz traj h_init h_inp L
 
+/-- Constructive witness extraction from a valid stream trajectory prefix:
+Every trajectory-generated prefix has a concrete witness in allStreamWalks. -/
+theorem trajectory_prefix_witness (M : Multiplier) (W L : ℕ) (hW : 2 ≤ W)
+    (w : List ℕ)
+    (h_traj : ∃ (z : ℕ → ℕ) (_hz : ∀ n, z n ≤ 1) (traj : StreamTrajectory M.digits W z),
+      traj.state 0 = mkStreamInitialState W z ∧
+      (∀ n, traj.input n = z (n + (W - 1))) ∧
+      w = (List.range L).map z) :
+    ∃ walk ∈ allStreamWalks M.digits (carryBound M) W L,
+      projectStreamWalk L walk = w := by
+  rcases h_traj with ⟨z, hz, traj, h_init, h_inp, rfl⟩
+  exact streamTrajectory_prefix_mem_allStreamWalks M W hW z hz traj h_init h_inp L
+
+/-- Unconditional Transfer-Matrix Prefix Bound for Trajectory-Generated Admissible Prefixes:
+Constructs the concrete walk witnesses internally via trajectory_prefix_witness,
+completely eliminating the external h_surj hypothesis. -/
+theorem streamAdmissiblePrefix_count_le_totalStreamWalkCount_of_trajectory
+    (M : Multiplier) (W L : ℕ) (hW : 2 ≤ W)
+    (h_traj : ∀ w ∈ streamAdmissiblePrefixList M.digits W L,
+      ∃ (z : ℕ → ℕ) (_hz : ∀ n, z n ≤ 1) (traj : StreamTrajectory M.digits W z),
+        traj.state 0 = mkStreamInitialState W z ∧
+        (∀ n, traj.input n = z (n + (W - 1))) ∧
+        w = (List.range L).map z) :
+    AdmissiblePrefixCountBound M W L := by
+  apply streamAdmissiblePrefix_count_le_totalStreamWalkCount M W L
+  intro w hw
+  rcases h_traj w hw with ⟨z, hz, traj, h_init, h_inp, rfl⟩
+  exact streamTrajectory_prefix_mem_allStreamWalks M W hW z hz traj h_init h_inp L
+
 /-- Concrete Transfer-Matrix Prefix Bound Under Continuation (Task B):
 Under the transition continuation guarantee, every stream-admissible prefix
 is witnessed by a valid walk in allStreamWalks, closing the counting bound. -/

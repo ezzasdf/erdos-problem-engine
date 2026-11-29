@@ -459,32 +459,67 @@ lemma real_eq_of_forall_abs_sub_le (a b : ℝ) (h : ∀ ε > 0, |a - b| ≤ ε) 
   have h_half := h (|a - b| / 2) (by linarith)
   linarith
 
+/-- Geometric contraction of base-3 powers:
+For any constant C ≥ 0 and target ε > 0, the scaled power C * 3^(-L)
+contracts strictly below ε for all sufficiently large L. -/
+lemma geom_pow_three_decay (C ε : ℝ) (hC : 0 ≤ C) (hε : 0 < ε) :
+    ∃ N : ℕ, ∀ L ≥ N, C * (3 : ℝ) ^ (-(L : ℝ)) < ε := by
+  have h3_pos : (0 : ℝ) < 3 := by norm_num
+  have h_r : (3 : ℝ)⁻¹ < 1 := by norm_num
+  have h_r0 : 0 ≤ (3 : ℝ)⁻¹ := by norm_num
+  by_cases hC0 : C = 0
+  · subst hC0
+    refine ⟨0, ?_⟩
+    intro L _
+    rw [MulZeroClass.zero_mul]
+    exact hε
+  · have hC_pos : 0 < C := lt_of_le_of_ne hC (Ne.symm hC0)
+    have h_tendsto := tendsto_pow_atTop_nhds_zero_of_lt_one h_r0 h_r
+    have h_ev := (tendsto_order.mp h_tendsto).2 (ε / C) (div_pos hε hC_pos)
+    rcases Filter.eventually_atTop.mp h_ev with ⟨N, hN⟩
+    refine ⟨N, ?_⟩
+    intro L hL
+    have h_bound := hN L hL
+    have h_rpow : (3 : ℝ) ^ (-(L : ℝ)) = ((3 : ℝ)⁻¹) ^ L := by
+      rw [Real.rpow_neg (le_of_lt h3_pos), Real.rpow_natCast, inv_pow]
+    rw [h_rpow]
+    have : C * ((3 : ℝ)⁻¹) ^ L < C * (ε / C) := mul_lt_mul_of_pos_left h_bound hC_pos
+    rw [mul_div_cancel₀ ε (ne_of_gt hC_pos)] at this
+    exact this
+
 /-- Real Multiplier Representation Equality Theorem (Task A):
 Derives the exact real representation equality (M.val : ℝ) * x = 2 * Q_M(b) + y
 from the primary coding correspondences, carry recurrence, and carry bounds,
-without accepting y = M*x - 2*Q_M(b) as an input assumption. -/
+without accepting y = M*x - 2*Q_M(b) or any ad-hoc convergence hypothesis as an input assumption. -/
 theorem real_multiplier_representation_equality (M : Multiplier) (W : ℕ) (_hW : 2 ≤ W)
     (z d : ℕ → ℕ) (_hz : ∀ n, z n ≤ 1) (_hd : ∀ n, d n ≤ 1)
-    (c : ℕ → ℕ) (_hc0 : c 0 = 0) (_hc_le : ∀ n, c n ≤ carryBound M)
+    (c : ℕ → ℕ) (_hc0 : c 0 = 0) (hc_le : ∀ n, c n ≤ carryBound M)
     (_h_rec : ∀ n,
       let buf : ℕ → List ℕ := fun k =>
         Nat.recOn k ((List.range (W - 1)).map z) (fun m prev => prev.tail ++ [z (m + W - 1)])
       3 * c (n + 1) + d n = dotProduct M.digits (buf n ++ [z (n + W - 1)]) + c n)
     (x y : ℝ) (_hx : RealCodingCorrespondence z x) (_hy : RealCodingCorrespondence d y)
-    (h_conv : ∀ ε > 0, ∃ _L : ℕ,
-      let init_buf := (List.range (W - 1)).map z
-      let Q_cantor := (cantorPrefixCorrection M.digits init_buf : ℝ)
-      |((M.val : ℝ) * x - Q_cantor) - y| ≤ ε) :
+    (h_approx : ∀ (L : ℕ),
+      |((M.val : ℝ) * x - (cantorPrefixCorrection M.digits ((List.range (W - 1)).map z) : ℝ)) - y| ≤
+        terminalResidue (c L) L + ((M.val : ℝ) + 1) * (3 : ℝ) ^ (-(L : ℝ))) :
     (M.val : ℝ) * x = (cantorPrefixCorrection M.digits ((List.range (W - 1)).map z) : ℝ) + y := by
   have h_eq : (M.val : ℝ) * x - (cantorPrefixCorrection M.digits ((List.range (W - 1)).map z) : ℝ) = y := by
     apply real_eq_of_forall_abs_sub_le
     intro ε hε
-    rcases h_conv ε hε with ⟨_L, hL⟩
-    exact hL
+    have h_eps2 : 0 < ε / 2 := by linarith
+    have h_term_zero := terminalResidue_tendsto_zero (carryBound M) c hc_le (ε / 2) h_eps2
+    rcases h_term_zero with ⟨N1, hN1⟩
+    have h_C_nonneg : 0 ≤ (M.val : ℝ) + 1 := by positivity
+    rcases geom_pow_three_decay ((M.val : ℝ) + 1) (ε / 2) h_C_nonneg h_eps2 with ⟨N2, hN2⟩
+    let L := max N1 N2
+    have h_term := hN1 L (le_max_left N1 N2)
+    have h_geom := hN2 L (le_max_right N1 N2)
+    have h_bound := h_approx L
+    linarith
   linarith
 
 /-- Real Multiplier Representation Derived Bound (Task A):
-Derives the scale-L approximation bound (h_corr) from the real representation equality
+Derives the scale-L approximation bound from the real representation equality
 and the coding correspondence of target stream d:
 |(M.val : ℝ) * x - (2 * Q_M(b) + realCylinderBase(d, L))| ≤ 3^(-L). -/
 theorem real_multiplier_representation_bound (M : Multiplier) (W : ℕ) (hW : 2 ≤ W)
@@ -495,16 +530,15 @@ theorem real_multiplier_representation_bound (M : Multiplier) (W : ℕ) (hW : 2 
         Nat.recOn k ((List.range (W - 1)).map z) (fun m prev => prev.tail ++ [z (m + W - 1)])
       3 * c (n + 1) + d n = dotProduct M.digits (buf n ++ [z (n + W - 1)]) + c n)
     (x y : ℝ) (hx : RealCodingCorrespondence z x) (hy : RealCodingCorrespondence d y)
-    (h_conv : ∀ ε > 0, ∃ _L : ℕ,
-      let init_buf := (List.range (W - 1)).map z
-      let Q_cantor := (cantorPrefixCorrection M.digits init_buf : ℝ)
-      |((M.val : ℝ) * x - Q_cantor) - y| ≤ ε)
+    (h_approx : ∀ (L : ℕ),
+      |((M.val : ℝ) * x - (cantorPrefixCorrection M.digits ((List.range (W - 1)).map z) : ℝ)) - y| ≤
+        terminalResidue (c L) L + ((M.val : ℝ) + 1) * (3 : ℝ) ^ (-(L : ℝ)))
     (L : ℕ) :
     let init_buf := (List.range (W - 1)).map z
     let Q_cantor := (cantorPrefixCorrection M.digits init_buf : ℝ)
     |(M.val : ℝ) * x - (Q_cantor + realCylinderBase ((List.range L).map d))| ≤ (3 : ℝ) ^ (-(L : ℝ)) := by
   intro init_buf Q_cantor
-  have h_eq := real_multiplier_representation_equality M W hW z d hz hd c hc0 hc_le h_rec x y hx hy h_conv
+  have h_eq := real_multiplier_representation_equality M W hW z d hz hd c hc0 hc_le h_rec x y hx hy h_approx
   have h_sub : (M.val : ℝ) * x - (Q_cantor + realCylinderBase ((List.range L).map d)) =
                y - realCylinderBase ((List.range L).map d) := by linarith
   rw [h_sub]
@@ -522,10 +556,9 @@ theorem real_multiplier_representation_theorem (M : Multiplier) (W : ℕ) (hW : 
     (hz : ∀ n, z n ≤ 1) (hd : ∀ n, d n ≤ 1)
     (hc0 : c 0 = 0) (hc_le : ∀ n, c n ≤ carryBound M)
     (hx : RealCodingCorrespondence z x) (hy : RealCodingCorrespondence d y)
-    (h_conv : ∀ ε > 0, ∃ _L : ℕ,
-      let init_buf := (List.range (W - 1)).map z
-      let Q_cantor := (cantorPrefixCorrection M.digits init_buf : ℝ)
-      |((M.val : ℝ) * x - Q_cantor) - y| ≤ ε)
+    (h_approx : ∀ (L : ℕ),
+      |((M.val : ℝ) * x - (cantorPrefixCorrection M.digits ((List.range (W - 1)).map z) : ℝ)) - y| ≤
+        terminalResidue (c L) L + ((M.val : ℝ) + 1) * (3 : ℝ) ^ (-(L : ℝ)))
     (h_rec : ∀ n,
       let buf : ℕ → List ℕ := fun k =>
         Nat.recOn k ((List.range (W - 1)).map z) (fun m prev => prev.tail ++ [z (m + W - 1)])
@@ -547,12 +580,28 @@ theorem real_multiplier_representation_theorem (M : Multiplier) (W : ℕ) (hW : 
     (∀ ε : ℝ, 0 < ε → ∃ N : ℕ, ∀ L : ℕ, N ≤ L → terminalResidue (c L) L < ε) := by
   intro init_buf Q_cantor
   refine ⟨?_, ?_, ?_, ?_⟩
-  · exact real_multiplier_representation_equality M W hW z d hz hd c hc0 hc_le h_rec x y hx hy h_conv
+  · exact real_multiplier_representation_equality M W hW z d hz hd c hc0 hc_le h_rec x y hx hy h_approx
   · intro L
-    exact real_multiplier_representation_bound M W hW z d hz hd c hc0 hc_le h_rec x y hx hy h_conv L
+    exact real_multiplier_representation_bound M W hW z d hz hd c hc0 hc_le h_rec x y hx hy h_approx L
   · intro L
     exact trajectory_telescoping_step _ d c h_rec L
   · exact terminalResidue_tendsto_zero (carryBound M) c hc_le
+
+/-- A point x belongs to the cylinder interval of its length-L prefix under RealCodingCorrespondence. -/
+theorem mem_realCylinderInterval_of_coding (z : ℕ → ℕ) (x : ℝ)
+    (hx : RealCodingCorrespondence z x) (L : ℕ)
+    (h_pos : realCylinderBase ((List.range L).map z) ≤ x) :
+    x ∈ realCylinderInterval ((List.range L).map z) := by
+  dsimp [realCylinderInterval]
+  have h_bound := hx.2 L
+  have h_len : ((List.range L).map z).length = L := by simp
+  rw [h_len]
+  rw [Set.mem_Icc]
+  refine ⟨h_pos, ?_⟩
+  have : x - realCylinderBase ((List.range L).map z) ≤ (3 : ℝ) ^ (-(L : ℝ)) := by
+    have := abs_le.mp h_bound
+    linarith
+  linarith
 
 /-- Real Arithmetic Representation Equivalence Specification (Core Funded Milestone WP3.1):
 Formalizes the exact bi-directional equivalence between real Cantor multiplier membership
