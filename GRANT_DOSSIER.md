@@ -33,7 +33,7 @@ To maintain mathematical and scientific credibility, the table below clearly dis
 | :--- | :--- | :--- | :--- |
 | **WP1** | Standalone Lean 4 formalization of 2-adic LTE & units mod $2^n$ | `pow_two_sub_two_dvd_sq_sub_one_of_odd`, `orderOf_units_mod_two_pow_le` (0 sorry, `[propext, Quot.sound]`); branch `feat/zmod-units-order-mod-two-pow` ready | Upstream Mathlib PR submission, Zulip community review, generalization to odd prime valuations, upstream acceptance |
 | **WP2** | 100 formal challenges (70 train / 30 held-out), evaluation harness, and 900-trial baseline pipeline test | Challenge manifest, signature matching, Lean 4 `#print axioms` auditing; baseline test validating harness integrity | Frontier LLM & tree-search evaluations (e.g. DeepSeek-R1, Claude 3.7, o3-mini), task-specific prompt suites, reasoning benchmark report |
-| **WP3** | Discrete carry arithmetic, genuine forward carry invariance, finite-prefix representation, infinite trajectory representation, and geometric cylinder separation | `validTransition_preserves_isBoundedState`, `carry_recurrence_bound`, `validTransition_preserves_buf`, `telescoping_identity`, `finite_prefix_representation`, `admissiblePrefix_binary`, `infinite_representation_theorem`, `infiniteTrajectory_isBounded`, `cylinder_disjointness`, `cylinder_diameter_width` (0 sorry, `[propext, Quot.sound]`) | Transfer matrix SCC spectral radius bounds, machine-checked Hausdorff dimension limit |
+| **WP3** | Forward carry-bound invariance, finite state enumeration, transition multiplicities, finite-walk projection, infinite-trajectory prefix extraction, and geometric cylinder separation | `validTransition_preserves_isBoundedState`, `allBoundedStates`, `mem_allBoundedStates_iff`, `transferMatrix_le_four`, `finite_prefix_representation`, `admissiblePrefix_binary`, `infinite_representation_theorem`, `infiniteTrajectory_isBounded`, `cylinder_disjointness`, `cylinder_diameter_width`, `ratio_lt_one_of_dim_growth_lt` (0 sorry, `[propext, Quot.sound]`) | Equivalence between real Cantor multiplier membership and infinite automaton trajectories, reachable graph & spectral path-counting bounds ($\|A^L\| \le C \mu^L$), and formal Hausdorff covering dimension theorem |
 
 ---
 
@@ -83,7 +83,7 @@ All grant-funded deliverables are strictly decoupled from pre-existing source-av
 
 - **Months 1–2 (WP1):** Upstream Mathlib PR submissions, community review integration, and generalized 2-adic valuation lemmas.
 - **Months 3–4 (WP2):** Public release of the 100-challenge benchmark dataset (CC BY 4.0), automated harness, and frontier LLM reasoning evaluation report.
-- **Months 5–6 (WP3):** Completion of the formal Representation Theorem, transfer-matrix spectral bounds, and project synthesis report.
+- **Months 5–6 (WP3):** Completion of the full real arithmetic-to-automata Representation Theorem, transfer-matrix spectral bounds ($\|A^L\| \le C \mu^L$), and machine-checked Hausdorff dimension upper bound.
 
 ---
 

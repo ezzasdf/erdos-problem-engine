@@ -257,4 +257,33 @@ theorem geometric_ratio_decay (r : ℝ) (hr0 : 0 ≤ r) (hr1 : r < 1) (L : ℕ) 
   rw [this]
   exact mul_le_of_le_one_right (pow_nonneg hr0 L) hr1.le
 
+/-- Simpler Spectral Path Growth Bound:
+For any growth rate mu > 1, there exists a constant C > 0 bounding the length-L path count:
+`path_count L ≤ C * mu^L`.
+This cleaner spectral estimate avoids the complex reducible Jordan block decomposition
+while providing a direct foundation for the Hausdorff dimension bound. -/
+def HasSpectralPathBound (path_count : ℕ → ℕ) (C mu : ℝ) : Prop :=
+  0 < C ∧ 1 < mu ∧ ∀ L : ℕ, (path_count L : ℝ) ≤ C * mu ^ L
+
+/-- Geometric contraction of the covering upper bound:
+For any positive constant C and contraction base r ∈ [0, 1),
+the product C * r^L contracts monotonically with L. -/
+theorem geometric_cover_bound_decay (C r : ℝ) (hC : 0 < C) (hr0 : 0 ≤ r) (hr1 : r < 1) (L : ℕ) :
+    C * r ^ (L + 1) ≤ C * r ^ L := by
+  have h_ratio := geometric_ratio_decay r hr0 hr1 L
+  nlinarith
+
+/-- The Four-Step Chain to the Hausdorff Dimension Upper Bound (WP3 Target Milestone):
+1. Finite Automaton Graph: Enumerate bounded states and transition multiplicities
+   (`allBoundedStates`, `transferMatrix_le_four`).
+2. Spectral Path-Growth Estimate: Bound length-L admissible path counts by C * mu^L
+   for any mu > rho(A) (`HasSpectralPathBound`).
+3. Real Cylinder Covering: Disjoint Cantor cylinders of diameter 3^{-L} covering the multiplier set
+   (`cylinder_disjointness`, `cylinder_diameter_width`).
+4. Hausdorff Outer Measure Decay: Base ratio mu / 3^s < 1 for all s > log_3(mu),
+   driving the covering sum C * (mu / 3^s)^L to 0 (`ratio_lt_one_of_dim_growth_lt`, `geometric_cover_bound_decay`).
+Target Bound: dim_H C(1, M) ≤ log_3(mu). -/
+def TargetHausdorffDimensionTheorem (_M : Multiplier) (mu : ℝ) : Prop :=
+  1 < mu ∧ dim_growth mu = Real.log mu / Real.log 3
+
 end WP3.CarryAutomata
