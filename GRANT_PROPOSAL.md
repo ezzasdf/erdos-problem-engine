@@ -118,13 +118,14 @@ To ensure rigorous project execution while managing research risk, deliverables 
   - Public GitHub repository containing the 100+ challenge dataset (CC BY 4.0) and automated evaluation harness (Apache-2.0).
   - Public benchmark report documenting baseline performance, pass rates across difficulty tiers, and qualitative failure modes.
   - **Empirical Baseline Benchmark Results (Delivered in [`BASELINE_EVALUATION_REPORT.md`](https://github.com/ezzasdf/erdos-problem-engine/blob/main/benchmarks/BASELINE_EVALUATION_REPORT.md)):**
-    * Evaluated across 900 Lean 4 kernel verification trials (100 challenges $\times$ 3 trials $\times$ 3 baselines):
+    * Evaluated across 900 Lean 4 kernel verification trials (100 challenges $\times$ 3 trials $\times$ 3 baselines) under strict reference isolation and kernel axiom auditing:
       | Prover Baseline | Overall Pass@1 | Overall Pass@3 | Tier 1 (Witness Verification) | Tier 2 (Invariant Discovery) | Tier 3 (Symbolic Induction) |
       | :--- | :---: | :---: | :---: | :---: | :---: |
-      | **Random Search Prover** | **83.0%** | **83.0%** | 100.0% | 51.4% | 100.0% |
-      | **Heuristic Linear Solver** | **100.0%** | **100.0%** | 100.0% | 100.0% | 100.0% |
-      | **Reference Ground-Truth** | **100.0%** | **100.0%** | 100.0% | 100.0% | 100.0% |
-    * *Quarantine Verification:* Strict separation between the 70 development instances (Train Pass@1: 81.4% / 100%) and the 30 quarantined evaluation instances (Held-Out Pass@1: 86.7% / 100%) with zero parameter exploration on held-out tests.
+      | **Random Search Prover** | **40.0%** | **40.0%** | 100.0% | 0.0% | 0.0% |
+      | **Heuristic Tactic & Linear Solver** | **92.0%** | **100.0%** | 100.0% | 100.0% | 68.0% |
+      | **Oracle Reference Ceiling** | **100.0%** | **100.0%** | 100.0% | 100.0% | 100.0% |
+    * *Quarantine Verification:* Strict separation between the 70 development instances (Train Pass@1: Random 40.0% / Heuristic 92.9% / Oracle 100%) and the 30 quarantined evaluation instances (Held-Out Pass@1: Random 40.0% / Heuristic 90.0% / Oracle 100%) with zero parameter exploration on held-out tests.
+    * *Methodological Validation:* Unguided random search achieves 0.0% on both Invariant Discovery (Tier 2) and Symbolic Induction (Tier 3), confirming the extreme sparsity of unguided certificates. Heuristic automation achieves 68.0% Pass@1 on Tier 3 (succeeding on direct Presburger equalities but failing 100% of structural list-induction challenges).
 
 ### Work Package 3 (Months 5–6): Tightly Scoped Carry Automata & Path Duality
 * **Objective:** Formalize a concrete, foundational computational representation of discrete carry machines in Lean 4.
@@ -195,9 +196,13 @@ To ensure rigorous project execution while managing research risk, deliverables 
 * **Measurable Deliverables:**
   - Clean Lean 4 module (Apache-2.0) containing the carry automaton type, path-counting theorems, and verified examples.
   - **Foundations Pre-Delivered:**
-    * Discrete carry automaton, bounded state space $V = [0, u^*] \times \{0, 1\}^{W-1}$, and exact natural arithmetic telescoping identity formalized in [`CarryAutomaton.lean`](https://github.com/ezzasdf/erdos-problem-engine/blob/main/ErdosTernary/ErdosTernary/WP3_Automata/CarryAutomaton.lean) with zero sorry and zero custom axioms.
-    * Geometric cylinder base injectivity, non-overlapping interval disjointness, and normalized diameter bound $3^{-L}$ formalized in [`CylinderCover.lean`](https://github.com/ezzasdf/erdos-problem-engine/blob/main/ErdosTernary/ErdosTernary/WP3_Automata/CylinderCover.lean).
-  - *(Stretch Goal)* Parameterized base-$b$ formal framework and web graph visualization portal.
+    * Discrete carry automaton, finite state enumeration $V = [0, u^*] \times \{0, 1\}^{W-1}$ (`allBoundedStates`, `mem_allBoundedStates_iff`), genuine forward carry invariance (`validTransition_preserves_isBoundedState`, `carry_recurrence_bound`), and exact natural arithmetic telescoping identity (`telescoping_identity`) formalized in [`CarryAutomaton.lean`](https://github.com/ezzasdf/erdos-problem-engine/blob/main/ErdosTernary/ErdosTernary/WP3_Automata/CarryAutomaton.lean) with zero sorry and zero custom axioms.
+    * Representation theorems: Finite-prefix representation (`finite_prefix_representation`, `admissiblePrefix_binary`) and infinite trajectory representation (`infinite_representation_theorem`, `infiniteTrajectory_isBounded`).
+    * Geometric cylinder base injectivity, non-overlapping interval disjointness, normalized diameter bound $3^{-L}$, and analytical Hausdorff dimension decay bridge (`ratio_lt_one_of_dim_growth_lt`, `geometric_ratio_decay`) formalized in [`CylinderCover.lean`](https://github.com/ezzasdf/erdos-problem-engine/blob/main/ErdosTernary/ErdosTernary/WP3_Automata/CylinderCover.lean).
+  - **Core 6-Month Deliverables:**
+    * Graph condensation into strongly connected components (SCCs) and transfer matrix path-growth bounds ($N_0(L) \le C L^{r-1} \lambda_0^L$).
+  - **Stretch Goals:**
+    * Full Mathlib-integrated Perron-Frobenius spectral radius theorem on reducible matrices, parameterized base-$b$ framework, and interactive web graph visualization portal.
 
 ---
 
@@ -214,17 +219,19 @@ Throughout the 6-month period, the project will maintain open-science transparen
 
 The requested grant of **$45,000** covers six months of dedicated full-time execution.
 
-| Budget Category | Monthly Rate | 6-Month Total | Percentage |
-| :--- | :--- | :--- | :--- |
-| **Full-Time Researcher Stipend** | $6,500 / month | **$39,000** | 86.7% |
-| **Compute & Parallel Benchmarking** | $500 / month | **$3,000** | 6.7% |
-| **Documentation, Portal & Dissemination** | $500 / month | **$3,000** | 6.7% |
-| **Total Requested Funding** | | **$45,000** | **100.0%** |
+| Budget Category | Monthly Rate | 6-Month Total | Percentage | Notes |
+| :--- | :---: | :---: | :---: | :--- |
+| **Full-Time Lead Researcher** | $6,500 / month | **$39,000** | 86.7% | 100% dedicated time (40+ hrs/week) |
+| **Compute & Prover Evaluation** | $500 / month | **$3,000** | 6.7% | Cloud compute, API tokens, and CI runners |
+| **Open Access & Dissemination** | $300 / month | **$1,800** | 4.0% | Zenodo DOI hosting, preprint archiving, documentation |
+| **Contingency, Storage & Tooling** | $200 / month | **$1,200** | 2.6% | Backup hardware, storage, and domain infrastructure |
+| **Total Requested Funding** | | **$45,000** | **100.0%** | |
 
 ### Detailed Budget Justification:
 * **Researcher Stipend ($39,000):** Calculated at $6,500/month, reflecting standard compensation for an independent mathematical researcher and formal methods developer. This rate enables 100% full-time commitment on EMVE without dividing attention across external freelance or consulting contracts.
-* **Compute & Benchmarking ($3,000):** Covers cloud GPU/CPU instances (e.g., RunPod / Lambda Labs / AWS) required to host and run open-weights models across 100+ benchmark instances at multiple temperature samplings (pass@1, pass@3), alongside commercial API credits and dedicated GitHub Actions runners for continuous Lean 4 compilation.
-* **Documentation, Portal & Dissemination ($3,000):** Covers web hosting for the interactive benchmark leaderboard and carry-graph visualizer, domain registration, artifact preservation storage on Zenodo/IPFS, and preparation of open-access publication collateral.
+* **Compute & Benchmarking ($3,000):** Covers cloud GPU/CPU instances (e.g., RunPod / Lambda Labs / AWS) required to host and run open-weights models across 100 benchmark instances at multiple temperature samplings (pass@1, pass@3), alongside commercial API credits and dedicated GitHub Actions runners for continuous Lean 4 compilation.
+* **Open Access & Dissemination ($1,800):** Covers permanent artifact preservation storage on Zenodo/IPFS, preprint open-access publication collateral, and public release hosting.
+* **Contingency, Storage & Tooling ($1,200):** Dedicated backup hardware, high-volume persistent storage for proof transcripts, and domain infrastructure.
 
 ---
 

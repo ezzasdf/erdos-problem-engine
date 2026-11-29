@@ -712,4 +712,113 @@ theorem infinite_representation_theorem (M_digits : List ℕ) (W : ℕ)
     omega
   · exact stateWalk_inputs_binary M_digits hsw
 
+/-- Enumeration of all binary buffers of length `n`:
+Generates the list of all $2^n$ binary lookahead words $\{0, 1\}^n$. -/
+def allBinaryBuffers : ℕ → List (List ℕ)
+  | 0 => [[]]
+  | n + 1 =>
+    let prev := allBinaryBuffers n
+    prev.map (fun buf => 0 :: buf) ++ prev.map (fun buf => 1 :: buf)
+
+/-- Characterization of enumerated binary buffers:
+A list `l` belongs to `allBinaryBuffers n` if and only if its length is `n` and all its entries are $\le 1$. -/
+theorem mem_allBinaryBuffers_iff (n : ℕ) (l : List ℕ) :
+    l ∈ allBinaryBuffers n ↔ l.length = n ∧ ∀ z ∈ l, z ≤ 1 := by
+  induction n generalizing l with
+  | zero =>
+    dsimp [allBinaryBuffers]
+    rw [List.mem_singleton]
+    constructor
+    · rintro rfl
+      simp
+    · rintro ⟨hlen, _⟩
+      cases l with
+      | nil => rfl
+      | cons x xs => contradiction
+  | succ n ih =>
+    dsimp [allBinaryBuffers]
+    rw [List.mem_append, List.mem_map, List.mem_map]
+    constructor
+    · rintro (⟨buf, hbuf, rfl⟩ | ⟨buf, hbuf, rfl⟩)
+      · rw [ih] at hbuf
+        refine ⟨by simp [hbuf.1], ?_⟩
+        intro z hz
+        rcases List.mem_cons.mp hz with rfl | hz_tail
+        · omega
+        · exact hbuf.2 z hz_tail
+      · rw [ih] at hbuf
+        refine ⟨by simp [hbuf.1], ?_⟩
+        intro z hz
+        rcases List.mem_cons.mp hz with rfl | hz_tail
+        · omega
+        · exact hbuf.2 z hz_tail
+    · rintro ⟨hlen, hbin⟩
+      cases l with
+      | nil => contradiction
+      | cons x xs =>
+        have hx_bin : x ≤ 1 := hbin x (List.Mem.head xs)
+        have hxs_bin : ∀ z ∈ xs, z ≤ 1 := fun z hz => hbin z (List.Mem.tail x hz)
+        have hxs_len : xs.length = n := by simp at hlen; exact hlen
+        have hxs_mem : xs ∈ allBinaryBuffers n := (ih xs).mpr ⟨hxs_len, hxs_bin⟩
+        have : x = 0 ∨ x = 1 := by omega
+        rcases this with rfl | rfl
+        · left; exact ⟨xs, hxs_mem, rfl⟩
+        · right; exact ⟨xs, hxs_mem, rfl⟩
+
+/-- Helper to enumerate states for carries up to `c`: -/
+def allBoundedStatesHelper (c : ℕ) (bufs : List (List ℕ)) : List State :=
+  match c with
+  | 0 => bufs.map (fun buf => ⟨0, buf⟩)
+  | k + 1 => allBoundedStatesHelper k bufs ++ bufs.map (fun buf => ⟨k + 1, buf⟩)
+
+theorem mem_allBoundedStatesHelper_iff (c : ℕ) (bufs : List (List ℕ)) (s : State) :
+    s ∈ allBoundedStatesHelper c bufs ↔ s.carry ≤ c ∧ s.buf ∈ bufs := by
+  induction c generalizing s with
+  | zero =>
+    dsimp [allBoundedStatesHelper]
+    rw [List.mem_map]
+    constructor
+    · rintro ⟨buf, hbuf, rfl⟩
+      exact ⟨le_rfl, hbuf⟩
+    · rintro ⟨hc, hbuf⟩
+      have : s.carry = 0 := by omega
+      refine ⟨s.buf, hbuf, ?_⟩
+      cases s; dsimp at this; subst this; rfl
+  | succ k ih =>
+    dsimp [allBoundedStatesHelper]
+    rw [List.mem_append, List.mem_map, ih]
+    constructor
+    · rintro (⟨hc, hbuf⟩ | ⟨buf, hbuf, rfl⟩)
+      · refine ⟨by omega, hbuf⟩
+      · refine ⟨le_rfl, hbuf⟩
+    · rintro ⟨hc, hbuf⟩
+      have : s.carry ≤ k ∨ s.carry = k + 1 := by omega
+      rcases this with hle | heq
+      · left; exact ⟨hle, hbuf⟩
+      · right
+        refine ⟨s.buf, hbuf, ?_⟩
+        cases s; dsimp at heq; subst heq; rfl
+
+/-- Complete enumeration of the bounded state space $V = [0, u^*] \times \{0, 1\}^{W-1}$:
+Generates the finite list of all $(u^* + 1) \cdot 2^{W-1}$ candidate bounded states. -/
+def allBoundedStates (u_star W : ℕ) : List State :=
+  allBoundedStatesHelper u_star (allBinaryBuffers (W - 1))
+
+/-- Exact characterization of the enumerated state space:
+A state `s` belongs to `allBoundedStates u_star W` if and only if `isBoundedState u_star W s`. -/
+theorem mem_allBoundedStates_iff (u_star W : ℕ) (s : State) :
+    s ∈ allBoundedStates u_star W ↔ isBoundedState u_star W s := by
+  dsimp [allBoundedStates, isBoundedState]
+  rw [mem_allBoundedStatesHelper_iff, mem_allBinaryBuffers_iff]
+
+/-- Discrete Transfer Matrix entry $T(s, s')$:
+Counts the number of valid forward transitions connecting state $s$ to state $s'$. -/
+def transferMatrix (M_digits : List ℕ) (s s' : State) : ℕ :=
+  transitionMultiplicity M_digits s s'
+
+/-- Every entry of the transfer matrix is bounded by 4. -/
+theorem transferMatrix_le_four (M_digits : List ℕ) (s s' : State) :
+    transferMatrix M_digits s s' ≤ 4 :=
+  transitionMultiplicity_le_four M_digits s s'
+
 end WP3.CarryAutomata

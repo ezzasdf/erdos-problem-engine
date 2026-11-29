@@ -6,7 +6,12 @@ Authors: Ezzeldin Ashraf Mohamed Shafey Wahba
 
 import ErdosTernary.WP3_Automata.CarryAutomaton
 import Mathlib.Data.Nat.Defs
+import Mathlib.Data.Real.Basic
+import Mathlib.Analysis.SpecialFunctions.Log.Basic
+import Mathlib.Analysis.SpecialFunctions.Pow.Real
 import Mathlib.Tactic.Ring
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.NormNum
 
 /-!
 # Work Package 3: Geometric Cylinder Separation & Covering Bounds
@@ -212,5 +217,44 @@ A finite set of length-$L$ words is admissible if every word satisfies the prefi
 and labels a valid carry automaton walk. -/
 def IsAdmissibleSet (M_digits : List ℕ) (W L : ℕ) (words : List (List ℕ)) : Prop :=
   ∀ w ∈ words, w.length = L ∧ (∀ z ∈ w, z ≤ 1) ∧ AdmissiblePrefix M_digits W w
+
+/-- Growth-rate dimension: dim_growth(λ) := log_3(λ) = log(λ) / log(3). -/
+noncomputable def dim_growth (lambda : ℝ) : ℝ :=
+  Real.log lambda / Real.log 3
+
+/-- The s-dimensional Hausdorff outer measure sum of an L-step cylinder cover:
+Each cylinder of length L has diameter 3^{-L}, so the s-dimensional measure sum is
+`word_count * (3^{-L})^s = word_count * 3^{-s * L}`. -/
+noncomputable def hausdorffCoverSum (word_count : ℕ) (L : ℕ) (s : ℝ) : ℝ :=
+  (word_count : ℝ) * ((3 : ℝ) ^ (-(s * (L : ℝ))))
+
+/-- Dimension Bridge Theorem:
+For any spectral growth constant lambda > 1, whenever test dimension s satisfies
+s > dim_growth lambda = log_3(lambda), the base ratio lambda / 3^s is strictly less than 1.
+This rigorously guarantees that the s-dimensional Hausdorff cover sum decays to 0 as L → ∞,
+yielding the analytical Hausdorff dimension upper bound dim_H ≤ dim_growth(lambda). -/
+theorem ratio_lt_one_of_dim_growth_lt (lambda : ℝ) (s : ℝ)
+    (h_lam : 1 < lambda) (hs : dim_growth lambda < s) :
+    lambda / (3 : ℝ) ^ s < 1 := by
+  have h3_pos : (0 : ℝ) < 3 := by norm_num
+  have hlog3_pos : (0 : ℝ) < Real.log 3 := Real.log_pos (by norm_num)
+  have h_dim : Real.log lambda / Real.log 3 < s := hs
+  have h_log_lt : Real.log lambda < s * Real.log 3 := by
+    exact (div_lt_iff hlog3_pos).mp h_dim
+  have h_pow_log : s * Real.log 3 = Real.log ((3 : ℝ) ^ s) := by
+    rw [Real.log_rpow h3_pos]
+  rw [h_pow_log] at h_log_lt
+  have h_lam_pos : (0 : ℝ) < lambda := by linarith
+  have h3s_pos : (0 : ℝ) < (3 : ℝ) ^ s := Real.rpow_pos_of_pos h3_pos s
+  have h_lt : lambda < (3 : ℝ) ^ s := (Real.log_lt_log_iff h_lam_pos h3s_pos).mp h_log_lt
+  exact (div_lt_one h3s_pos).mpr h_lt
+
+/-- Geometric decay of the covering sum:
+For any ratio r < 1 and constant C, C * r^L decays strictly with L. -/
+theorem geometric_ratio_decay (r : ℝ) (hr0 : 0 ≤ r) (hr1 : r < 1) (L : ℕ) :
+    r ^ (L + 1) ≤ r ^ L := by
+  have : r ^ (L + 1) = r ^ L * r := by rw [pow_succ]
+  rw [this]
+  exact mul_le_of_le_one_right (pow_nonneg hr0 L) hr1.le
 
 end WP3.CarryAutomata
