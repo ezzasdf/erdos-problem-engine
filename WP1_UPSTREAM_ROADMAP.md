@@ -35,16 +35,16 @@ Work Package 1 (WP1) establishes the verified mathematical foundations required 
 
 ## 3. Mathlib Coverage Audit & Candidate Evaluation
 
-A theorem being useful to EMVE does not automatically mean it belongs in Mathlib. Upstream contributions must provide **reusable, minimal mathematics** that fits naturally into Mathlib's mathematical architecture.
+A theorem being useful to EMVE does not automatically mean it belongs in Mathlib. Upstream contributions must provide **reusable, minimal mathematics** that fits naturally into Mathlib's mathematical architecture. We do not open upstream PRs merely to meet the calendar; mathematical fit, maintainability, and clean review come first.
 
-### Mathlib Coverage Audit Findings (Conducted Nov 30, 2026)
+### Mathlib Coverage Audit Findings
 
 | Mathematical Fact | Existing Mathlib Status | Genuine Gap / Missing Reusable Result |
 | :--- | :--- | :--- |
 | **Odd squares $\equiv 1 \pmod 8$** | **Already in Mathlib:**<br>`Mathlib.Algebra.Ring.Parity.eight_dvd_sq_sub_one_of_odd` (`8 ∣ k^2 - 1` for odd `k`). | Do **not** duplicate in Mathlib; use existing lemma directly. |
 | **Order of $1 + 4a$ mod $2^{n+2}$** | **Already in Mathlib:**<br>`ZMod.orderOf_one_add_four_mul` and `ZMod.orderOf_five`. | Mathlib has element orders, but **lacks the universal exponent bound** on the unit group. |
-| **Universal Unit Exponent Mod $2^n$** | **Missing in Mathlib:**<br>Neither `Monoid.exponent (ZMod (2 ^ n))ˣ` nor `∀ u : (ZMod (2 ^ n))ˣ, u ^ (2 ^ (n - 2)) = 1` is formalized. | **Primary Candidate for PR 1 companion:** Direct corollary of PR #46737 direct product isomorphism. |
-| **Digit Truncation Mod $b^K$** | **Partially in Mathlib:**<br>`n % p ^ i = ofDigits p ((p.digits n).take i)` in `Mathlib.Data.Nat.Digits.Defs`, and `(digits b n).getD i 0 = n / b ^ i % b`. | **Candidate 2:** The explicit point-wise digit identity `(digits b (n % b ^ K)).getD i 0 = if i < K then (digits b n).getD i 0 else 0` is missing. |
+| **Universal Unit Exponent Mod $2^n$** | **Missing in Mathlib:**<br>Neither `Monoid.exponent (ZMod (2 ^ n))ˣ` nor `∀ u : (ZMod (2 ^ n))ˣ, u ^ (2 ^ (n - 2)) = 1` is formalized. | **Candidate A:** Direct corollary of PR #46737 for $n \ge 3$. |
+| **Digit Truncation Mod $b^K$** | **Partially in Mathlib:**<br>`n % p ^ i = ofDigits p ((p.digits n).take i)` in `Mathlib.Data.Nat.Digits.Defs`, and `(digits b n).getD i 0 = n / b ^ i % b`. | **Candidate B:** Pointwise digit identity testing $K=0$, $i=K$, and $i > K$. |
 
 ---
 
@@ -52,21 +52,30 @@ A theorem being useful to EMVE does not automatically mean it belongs in Mathlib
 
 ### Target Candidate A: Universal Unit Exponent Mod $2^n$ (`ZMod.UnitsCyclic`)
 - **Scope:** Natural companion lemma to PR #46737.
-- **Statement:**
+- **Mathematical Hypothesis & Edge Case Analysis:**
+  The bound $u^{2^{n-2}} = 1$ is **strictly valid for $n \ge 3$**.
+  > [!IMPORTANT]
+  > **The $n=2$ Exceptional Case:** For $n = 2$, $(\mathbb{Z}/4\mathbb{Z})^\times = \{1, 3\}$. The unit $u = 3$ has order 2, but the exponent formula yields $2^{2-2} = 2^0 = 1$. Since $3^1 \not\equiv 1 \pmod 4$, the hypothesis **must require $3 \le n$**.
+  For $n \ge 3$, $1 \le n - 2$, so $2 \mid 2^{n-2}$ is even. Thus $2^{n-2} = 2k$, which kills the order-2 $\mathbb{Z}/2\mathbb{Z}$ factor while $2^{n-2}$ kills the $\mathbb{Z}/(2^{n-2}\mathbb{Z})$ factor.
+- **Formal Statement:**
   ```lean
-  theorem units_two_pow_order_dvd (n : ℕ) (hn : 2 ≤ n) (u : (ZMod (2 ^ n))ˣ) :
+  theorem units_two_pow_order_dvd (n : ℕ) (hn : 3 ≤ n) (u : (ZMod (2 ^ n))ˣ) :
       u ^ (2 ^ (n - 2)) = 1
   ```
-- **Proof Mechanism:** An immediate 3-line corollary derived from `unitsTwoPowMulEquiv`: since $(x, y) \in \text{ZMod } 2 \times \text{ZMod } (2^{n-2})$, $x^2 = 1$ and $y^{2^{n-2}} = 1$. Since $2 \mid 2^{n-2}$ for $n \ge 3$, $(x, y)^{2^{n-2}} = 1$.
+- **Proof Status:** Verified on remote build environment with standard axioms only, derived cleanly via `unitsTwoPowMulEquiv`. Submission will occur after PR #46737 merges upstream.
 
 ### Target Candidate B: Pointwise Digit Modular Invariance (`Nat.Digits.Lemmas`)
 - **Scope:** Generalization to arbitrary base $b \ge 2$.
-- **Statement:**
+- **Formal Statement:**
   ```lean
   theorem getD_digits_mod_pow {b : ℕ} (hb : 2 ≤ b) (n K i : ℕ) :
       (digits b (n % b ^ K)).getD i 0 = if i < K then (digits b n).getD i 0 else 0
   ```
-- **Proof Mechanism:** Proved cleanly by combining `getD_digits` with the division algorithm $n = q \cdot b^K + r$.
+- **Edge-Case Test Protocol:**
+  - $K = 0$: $n \pmod{b^0} = 0$, `digits b 0 = []`, both sides reduce to `0`.
+  - $i = K$: $i < K$ is false (RHS = 0); $n \pmod{b^K} < b^K = b^i$, so quotient is 0 (LHS = 0).
+  - $i > K$: $i < K$ is false (RHS = 0); $n \pmod{b^K} < b^K < b^i$, so quotient is 0 (LHS = 0).
+  - $i < K$: $i < K$ is true (RHS = $(digits\ b\ n).getD\ i\ 0$); follows from $n = q \cdot b^K + r$ since $b \mid b^{K-i}$.
 
 ---
 
@@ -91,8 +100,8 @@ A theorem being useful to EMVE does not automatically mean it belongs in Mathlib
 | Timeline | Milestone Deliverable | Acceptance Criteria |
 | :--- | :--- | :--- |
 | **Month 1, Week 1–2** | **Mathlib PR #46737 Review & Merge** | Respond to maintainer review comments; PR merged by `bors` into Mathlib master. |
-| **Month 1, Week 3–4** | **Universal Exponent Lemma Companion** | Package minimal `units_two_pow_order_dvd` following PR #46737 merge. |
-| **Month 2, Week 1–2** | **Digit-Modular Invariance Submission** | Package generalized `getD_digits_mod_pow` into `Mathlib.Data.Nat.Digits.Lemmas`. |
+| **Month 1, Week 3–4** | **Universal Exponent Lemma Companion** | Package minimal `units_two_pow_order_dvd` ($3 \le n$) following PR #46737 merge. |
+| **Month 2, Week 1–2** | **Digit-Modular Invariance Submission** | Package generalized `getD_digits_mod_pow` into `Mathlib.Data.Nat.Digits.Lemmas` with all edge-case tests. |
 | **Month 2, Week 3–4** | **Engine Toolchain Migration** | Bump `ErdosTernary/lakefile.lean` from `v4.12.0` to modern stable Mathlib; zero deprecation warnings. |
 
 ---
