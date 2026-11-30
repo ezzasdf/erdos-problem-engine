@@ -4,7 +4,6 @@ Released under the Apache 2.0 license as described in the file LICENSE.
 Authors: Ezzeldin Ashraf Mohamed Shafey Wahba
 -/
 
-import Mathlib.Data.Nat.Defs
 import Mathlib.Data.Nat.ModEq
 import Mathlib.Tactic.Ring
 
