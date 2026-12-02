@@ -3,6 +3,7 @@
 **Modules:**
 - `ErdosTernary/ErdosTernary/WP3_Automata/UnconditionalHausdorffBound.lean` (universal `h_traj`, counting bridge, general `dimH` certificate theorem, rational bounds for $M = 4, 7$)
 - `ErdosTernary/ErdosTernary/WP3_Automata/ExactGoldenMeanDimension.lean` (exact `dimH(C(1,4)) = log_3 φ`, sharp `dimH(C(1,7)) ≤ log_3 φ`, width-3 instantiation `dimH(C(1,19)) ≤ log_3(25/17)`)
+- `ErdosTernary/ErdosTernary/WP3_Automata/ExactSevenDimension.lean` (matching lower bound and exact `dimH(C(1,7)) = log_3 φ` via the run-length-≥-2 Golden Mean subshift)
 
 **Toolchain:** `leanprover/lean4:v4.36.0` (Mathlib `v4.36.0`)  
 **Axiom Footprint:** `[propext, Classical.choice, Quot.sound]` (zero `sorry`, zero custom axioms)
@@ -31,12 +32,13 @@ No external trajectory-existence hypothesis (`h_traj`) or covering-count assumpt
 | `multiplierNineteen_dimH_le` | $M = 19$ | `[1, 0, 2]` (3) | 8 | $c=17, d=25, v=[68,100,47,32,32,47,100,68]$ | $\operatorname{dimH}(C(1, 19)) \le \log_3(25/17) \approx 0.3510$ |
 | `multiplierSeven_dimH_le_goldenRatio` | $M = 7$ | `[1, 2]` (2) | 4 | Exact real PF eigenvector $v=[\phi, 1, 1, \phi]$ | $\operatorname{dimH}(C(1, 7)) \le \log_3 \phi \approx 0.4380$ |
 | **`multiplierFour_dimH_eq_goldenRatio`** | **$M = 4$** | **`[1, 1]` (2)** | **4** | **Upper: $v_\varepsilon = [\phi, 1, \varepsilon, 1]$; Lower: Parry weights on compact $G \subseteq C(1,4)$** | **$\operatorname{dimH}(C(1, 4)) = \log_3 \phi \approx 0.4380$ (EXACT)** |
+| **`multiplierSeven_dimH_eq_goldenRatio`** | **$M = 7$** | **`[1, 2]` (2)** | **4** | **Upper: $v = [\phi, 1, 1, \phi]$; Lower: Parry weights on compact $G_7 \subseteq C(1,7)$** | **$\operatorname{dimH}(C(1, 7)) = \log_3 \phi \approx 0.4380$ (EXACT)** |
 
 ---
 
 ## 2. Three Important Scope Distinctions
 
-1. **Exact dimension for $M = 4$; upper bounds for $M = 7$ and $M = 19$.** `multiplierFour_dimH_eq_goldenRatio` proves **exact equality** $\operatorname{dimH}(C(1, 4)) = \operatorname{ENNReal.ofReal}(\log_3 \phi)$ by combining the sharp upper bound with a matching Parry-weight / middle-thirds separation lower bound (`multiplierFour_dimH_ge_goldenRatio`). For $M = 7$ ($\le \log_3 \phi$) and $M = 19$ ($\le \log_3(25/17)$), the theorems are **upper bounds only**; matching lower bounds remain separate work.
+1. **Exact dimension for $M = 4$ and $M = 7$; upper bound for $M = 19$.** `multiplierFour_dimH_eq_goldenRatio` and `multiplierSeven_dimH_eq_goldenRatio` both prove **exact equality** $\operatorname{dimH}(C(1, M)) = \operatorname{ENNReal.ofReal}(\log_3 \phi)$ by combining the sharp upper bounds with matching Parry-weight / middle-thirds separation lower bounds. For $M = 19$ ($\le \log_3(25/17)$), the theorem is an **upper bound only**; a matching lower bound remains separate work.
 2. **General theorem vs. concrete examples.** `unconditional_dimH_le_of_frac_int_cert` applies to every multiplier $M$ with $2 \le M.\text{width}$, while the concrete zero-hypothesis corollaries instantiate $M = 4$, $M = 7$, and $M = 19$. Other multipliers require supplying and verifying their own finite integer certificates $(v, c, d)$.
 3. **Kernel verification vs. CI verification.** Local kernel builds (`5469/5469` jobs) and `#print axioms` checks were run on `kali` under `leanprover/lean4:v4.36.0`. Independent GitHub Actions CI verification runs automatically via `.github/workflows/verify.yml` (`paper2-lean-package` and `python-audit`) on every pull request and push to `main`.
 
