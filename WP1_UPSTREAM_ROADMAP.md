@@ -12,7 +12,7 @@
 Work Package 1 (WP1) establishes the verified mathematical foundations required for both the Erdős ternary verification engine and its AI reasoning benchmark (WP2). Rather than keeping arithmetic lemmas isolated in an internal repository, WP1 packages and upstreams reusable modular arithmetic decompositions directly into Lean 4’s standard library (**Mathlib**), while preparing the repository for migration from its legacy pin (`v4.12.0`) to a modern stable Mathlib release.
 
 > [!NOTE]
-> **Toolchain Status Clarification:** The main repository `ErdosTernary/lakefile.lean` is currently pinned to `leanprover/lean4:v4.12.0`. Standalone core mathematical modules (`TwoAdicLTE`, `PowTwoDigitTwo`) have been ported and verified on remote build environments against modern Mathlib toolchains (`leanprover/lean4:v4.37.0-rc1`). Full repository migration will take place in Month 2.
+> **Toolchain Status:** Merged via [PR #1](https://github.com/ezzasdf/erdos-problem-engine/pull/1) (`0c60e12`). The entire `ErdosTernary` package, `WP1_LTE.TwoAdicLTE`, `WP3_Automata` (`CarryAutomaton`, `CylinderCover`), standalone `CertCheck.lean`, and GitHub Actions CI are now pinned to and passing on stable **`leanprover/lean4:v4.36.0`** (Mathlib `v4.36.0`).
 
 ---
 

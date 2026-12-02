@@ -4,8 +4,8 @@
 [![Paper 1 DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24595631.svg)](https://doi.org/10.5281/zenodo.24595631)
 [![Paper 2 DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24609635.svg)](https://doi.org/10.5281/zenodo.24609635)
 [![Software DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24609575.svg)](https://doi.org/10.5281/zenodo.24609575)
-[![Lean 4.12.0](https://img.shields.io/badge/Lean-4.12.0-blue.svg)](https://github.com/leanprover/lean4)
-[![Mathlib 4](https://img.shields.io/badge/Mathlib-v4.12.0-green.svg)](https://github.com/leanprover-community/mathlib4/tree/809c3fb3b5c8)
+[![Lean 4.36.0](https://img.shields.io/badge/Lean-4.36.0-blue.svg)](https://github.com/leanprover/lean4)
+[![Mathlib 4](https://img.shields.io/badge/Mathlib-v4.36.0-green.svg)](https://github.com/leanprover-community/mathlib4/tree/v4.36.0)
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](LICENSE)
 [![Docs: CC-BY-4.0](https://img.shields.io/badge/Docs-CC%20BY%204.0-lightgrey.svg)](LICENSE)
 
@@ -22,8 +22,8 @@
    Formalizes Erdős's 1979 conjecture on powers of 2 omitting digit 2 in base 3, distinguishing the weaker finiteness conjecture (`erdos_406`) from the exact classification (`erdos_406.strong`), citing Lagarias §1, Idowu Problems 2.2–2.3, and Saye's verification up to $2 \cdot 3^{45}$. All CI checks passing.
 
 2. **Mathlib Upstream Work (PR #46737):**  
-   [leanprover-community/mathlib4#46737](https://github.com/leanprover-community/mathlib4/pull/46737) — *feat(Data/ZMod/Units): universal order bound and exponent for units mod 2^n*  
-   In-progress draft contribution being reframed via community consultation on Zulip toward constructing the missing explicit direct product isomorphism $(\mathbb{Z}/2^n\mathbb{Z})^\times \simeq* \operatorname{Multiplicative}(\mathbb{Z}/2\mathbb{Z}) \times \operatorname{Multiplicative}(\mathbb{Z}/2^{n-2}\mathbb{Z})$ for $n \ge 2$ on top of Mathlib's complement foundations (`Mathlib.RingTheory.ZMod.UnitsCyclic`).
+   [leanprover-community/mathlib4#46737](https://github.com/leanprover-community/mathlib4/pull/46737) — *feat(RingTheory/ZMod/UnitsCyclic): explicit direct product decomposition of (ZMod (2^n))ˣ*  
+   Ready for review (`isDraft: false`), 100% green CI, constructing the explicit direct product isomorphism $(\mathbb{Z}/2^n\mathbb{Z})^\times \simeq* \operatorname{Multiplicative}(\mathbb{Z}/2\mathbb{Z}) \times \operatorname{Multiplicative}(\mathbb{Z}/2^{n-2}\mathbb{Z})$ for $n \ge 2$ on top of Mathlib's complement foundations (`Mathlib.RingTheory.ZMod.UnitsCyclic`).
 
 ---
 
@@ -63,8 +63,8 @@ erdos-problem-engine/
 ├── benchmarks/                    # AI mathematical reasoning evaluation harness & dataset
 ├── ErdosTernary/                  # Root Lean 4 package directory
 │   ├── lakefile.lean              # Lake package configuration
-│   ├── lean-toolchain             # Pinned: leanprover/lean4:v4.12.0
-│   ├── lake-manifest.json         # Pinned Mathlib commit 809c3fb3b5c8
+│   ├── lean-toolchain             # Pinned: leanprover/lean4:v4.36.0
+│   ├── lake-manifest.json         # Pinned Mathlib tag v4.36.0 (fc4f59e5)
 │   └── ErdosTernary/              # Lean source modules
 │       ├── RepunitBase4.lean           # 4^s = 3 R_s(4) + 1 & digit shift
 │       ├── RepunitLifting.lean         # Modular lifting & exact 2-of-3 branching

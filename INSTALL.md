@@ -49,7 +49,7 @@ so they need a completed Lean build first and have no standalone entry point.
 ## 2. Lean formalization
 
 Requires [elan](https://github.com/leanprover/elan). The toolchain is pinned to
-`leanprover/lean4:v4.12.0` in `ErdosTernary/lean-toolchain`.
+`leanprover/lean4:v4.36.0` in `ErdosTernary/lean-toolchain`.
 
 ```sh
 cd ErdosTernary
