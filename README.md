@@ -90,26 +90,26 @@ erdos-problem-engine/
 │       ├── TimeReversal.lean           # Matrix similarity P M P = M^T
 │       ├── PeriodicOrbit.lean          # Recurrent component primitivity & 2b-periodic orbit
 │       ├── Lemma41Finite.lean          # 957 finite-window certificates for C(1, M)
-│       ├── WP1_LTE/                    # Work Package 1: Unit orders mod 2^n
-│       └── WP3_Automata/               # Work Package 3: Discrete carry automata & Mathlib dimH
+│       ├── WP1_LTE/                    # 2-adic lifting & unit orders mod 2^n
+│       └── WP3_Automata/               # Discrete carry automata & Mathlib Hausdorff dimension
 │           ├── CarryAutomaton.lean     # Finite/infinite carry trajectories & fractional telescoping
 │           ├── CylinderCover.lean      # Big-endian cylinder bases & analytical representation equality
-│           ├── SpectralAndRepresentationBridges.lean # Bridges 1–4 (convolution, walk lifting, CW)
-│           ├── UnconditionalHausdorffBound.lean      # Universal h_traj, counting bridge & dimH cert theorem
+│           ├── SpectralAndRepresentationBridges.lean # Convolution, walk lifting & Collatz–Wielandt bridges
+│           ├── UnconditionalHausdorffBound.lean      # Universal trajectory, counting bridge & dimH cert theorem
 │           ├── ExactGoldenMeanDimension.lean         # Exact dimH(C(1,4))=log_3 φ, sharp M=7, & M=19
 │           └── ExactSevenDimension.lean              # Exact dimH(C(1,7))=log_3 φ (run-length ≥ 2 shift)
-│   └── verify_wp3_axioms.lean          # Automated #print axioms check for all WP3 dimH theorems
+│   └── verify_wp3_axioms.lean          # Automated #print axioms check for Hausdorff dimension theorems
 ├── docs/
-│   └── WP3_HAUSDORFF_DIMENSION_THEOREM.md # Mathematical write-up & reproduction guide for WP3
+│   └── WP3_HAUSDORFF_DIMENSION_THEOREM.md # Mathematical write-up & reproduction guide
 └── scripts/
     └── verify_wp3_certificates.py      # Zero-dependency stdlib verifier for M=4, 7, 19 certificates
 ```
 
 ---
 
-## Verified Work Package Results (Lean `v4.36.0`)
+## Verified Formalization & Benchmark Results (Lean `v4.36.0`)
 
-### WP3: Unconditional Mathlib `MeasureTheory.dimH` Theorems
+### Fractional Carry Automata & Mathlib `MeasureTheory.dimH` Theorems
 All theorems below depend strictly on standard Lean axioms (`[propext, Classical.choice, Quot.sound]`, zero `sorry`, zero custom axioms). See [`docs/WP3_HAUSDORFF_DIMENSION_THEOREM.md`](docs/WP3_HAUSDORFF_DIMENSION_THEOREM.md) for the complete mathematical write-up.
 
 | Theorem | Result | Scope |
@@ -119,7 +119,7 @@ All theorems below depend strictly on standard Lean axioms (`[propext, Classical
 | **`multiplierSeven_dimH_eq_goldenRatio`** | **$\operatorname{dimH}(C(1, 7)) = \operatorname{ENNReal.ofReal}(\log_3 \phi) \approx 0.438018$** | **Exact equality (real PF upper + run-length-$\ge$-2 lower bound)** |
 | `multiplierNineteen_dimH_le` | $\operatorname{dimH}(C(1, 19)) \le \operatorname{ENNReal.ofReal}(\log_3(25/17)) \approx 0.351045$ | Upper bound (width-3, 8-state integer cert) |
 
-### WP2: Hardened 100-Challenge Benchmark (`benchmarks/`)
+### EMVE Formal Verification Benchmark — Pilot Controls (`benchmarks/`)
 - **Dataset v2.0.0:** 100 distinct Lean 4 challenges (70 dev / 30 public held-out; 20 Tier 1 / 40 Tier 2 [20 single + 20 joint Lyapunov pairs] / 40 Tier 3 universally quantified induction families).
 - **Control Baseline Runs (900 runs = 3 controls × 100 challenges × 3 deterministic repetitions, Lean `v4.36.0`):** Random Search **20.0%**, Deterministic Two-Stage **40.0%** (Tier 3: **0.0%**), Oracle Reference-Proof Solvability Ceiling **100.0%** (not an AI model score). See [`benchmarks/BASELINE_EVALUATION_REPORT.md`](benchmarks/BASELINE_EVALUATION_REPORT.md).
 
@@ -145,7 +145,7 @@ lake exe cache get
 # Compile all modules and verify all proofs
 lake build
 
-# Verify WP3 #print axioms footprint ([propext, Classical.choice, Quot.sound] only)
+# Verify Hausdorff dimension #print axioms footprint ([propext, Classical.choice, Quot.sound] only)
 lake env lean verify_wp3_axioms.lean
 ```
 

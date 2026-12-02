@@ -1,4 +1,4 @@
-# Work Package 3: Certificate-Driven Hausdorff Dimension Upper Bounds via Fractional Carry Automata
+# Certificate-Driven Hausdorff Dimension Theorems via Fractional Carry Automata
 
 **Modules:**
 - `ErdosTernary/ErdosTernary/WP3_Automata/UnconditionalHausdorffBound.lean` (universal `h_traj`, counting bridge, general `dimH` certificate theorem, rational bounds for $M = 4, 7$)
