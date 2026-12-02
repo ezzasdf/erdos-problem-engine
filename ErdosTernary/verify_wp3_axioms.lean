@@ -28,3 +28,4 @@ Expected output: `[propext, Classical.choice, Quot.sound]` only (zero `sorry`, z
 #print axioms WP3.CarryAutomata.multiplierFour_dimH_le_goldenRatio
 #print axioms WP3.CarryAutomata.multiplierFour_dimH_ge_goldenRatio
 #print axioms WP3.CarryAutomata.multiplierFour_dimH_eq_goldenRatio
+#print axioms WP3.CarryAutomata.multiplierNineteen_dimH_le

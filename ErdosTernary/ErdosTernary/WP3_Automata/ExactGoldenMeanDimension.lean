@@ -1464,4 +1464,49 @@ theorem multiplierFour_dimH_eq_goldenRatio :
     dimH (CantorMultiplierSet multiplierFour) = ENNReal.ofReal (dim_growth Real.goldenRatio) :=
   le_antisymm multiplierFour_dimH_le_goldenRatio multiplierFour_dimH_ge_goldenRatio
 
+/-! ## 5. Larger Concrete Multiplier Instantiation: `M = 19` (Width 3, 8 Bounded States) -/
+
+/-- Multiplier `M = 19 = 1 + 0 * 3 + 2 * 9` (`digits = [1, 0, 2]`, width 3, 8 bounded states). -/
+def multiplierNineteen : Multiplier where
+  digits := [1, 0, 2]
+  digits_nonempty := by decide
+  digits_lt := by decide
+  digits_last_ne_zero := by decide
+
+/-- Integer Collatz–Wielandt witness for `M = 19`'s 8-state fractional automaton
+(`v = [68, 100, 47, 32, 32, 47, 100, 68]`, `17 * (A v)_s ≤ 25 * v_s`, `25 / 17 ≈ 1.470588`). -/
+def fracWitnessNineteen (s : State) : ℕ :=
+  match s.carry, s.buf with
+  | 0, [0, 0] => 68
+  | 0, [0, 1] => 100
+  | 0, [1, 0] => 47
+  | 0, [1, 1] => 32
+  | 1, [0, 0] => 32
+  | 1, [0, 1] => 47
+  | 1, [1, 0] => 100
+  | 1, [1, 1] => 68
+  | _, _      => 1
+
+theorem fracWitnessNineteen_pos :
+    ∀ s ∈ allBoundedStates (carryBound multiplierNineteen) multiplierNineteen.width,
+      1 ≤ fracWitnessNineteen s := by
+  decide
+
+theorem fracWitnessNineteen_collatz_wielandt :
+    ∀ s ∈ allBoundedStates (carryBound multiplierNineteen) multiplierNineteen.width,
+      17 * listSum ((allBoundedStates (carryBound multiplierNineteen) multiplierNineteen.width).map
+        (fun s' => fractionalTransferMatrix multiplierNineteen.digits s s' * fracWitnessNineteen s')) ≤
+      25 * fracWitnessNineteen s := by
+  decide
+
+/-- **Zero-Hypothesis Mathlib Hausdorff Dimension Upper Bound for `M = 19`:**
+`dimH (CantorMultiplierSet multiplierNineteen) ≤ ENNReal.ofReal (Real.log (25 / 17) / Real.log 3)`
+(`≈ 0.351045`, within `0.0032` of the supergolden spectral radius `log_3(ρ) ≈ 0.347934`),
+proved unconditionally with zero `sorry` and standard Lean axioms only. -/
+theorem multiplierNineteen_dimH_le :
+    dimH (CantorMultiplierSet multiplierNineteen) ≤ ENNReal.ofReal (dim_growth ((25 : ℝ) / 17)) :=
+  unconditional_dimH_le_of_frac_int_cert multiplierNineteen (by decide)
+    fracWitnessNineteen 17 25 (by norm_num) (by norm_num)
+    fracWitnessNineteen_pos fracWitnessNineteen_collatz_wielandt
+
 end WP3.CarryAutomata
