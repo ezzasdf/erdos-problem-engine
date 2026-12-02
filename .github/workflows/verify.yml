@@ -32,6 +32,10 @@ jobs:
         run: |
           python scripts/check_certificate.py eval_package/M19_collatz_wielandt.json
 
+      - name: Verify WP3 Integer Collatz-Wielandt Certificates (M=4, M=7)
+        run: |
+          python scripts/verify_wp3_certificates.py
+
       - name: Run Clean-Room Evaluation Suite (eval_package.zip Unpack & 23 Certs)
         run: |
           python scripts/test_clean_environment.py
@@ -100,3 +104,8 @@ jobs:
         run: |
           cd ErdosTernary
           $HOME/.elan/bin/lake build ErdosTernary ErdosTernary.WP1_LTE.TwoAdicLTE ErdosTernary.WP3_Automata.CarryAutomaton ErdosTernary.WP3_Automata.CylinderCover ErdosTernary.WP3_Automata.SpectralAndRepresentationBridges ErdosTernary.WP3_Automata.UnconditionalHausdorffBound
+
+      - name: Verify WP3 Axiom Dependencies (#print axioms)
+        run: |
+          cd ErdosTernary
+          $HOME/.elan/bin/lake env lean verify_wp3_axioms.lean
