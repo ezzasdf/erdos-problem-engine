@@ -627,4 +627,203 @@ theorem unconditional_real_multiplier_representation_equality
     (maxLookaheadCorrection M.digits : ℝ)
     hR_le h_rec h_conv x y hx hy
 
+/-! ## Part 3 (Bridge 2): Non-Dead-End Pruning & Finite-to-Infinite Trajectory Lifting -/
+
+/-- A subset `S : Set State` is a non-dead-end (viable) subgraph for multiplier `M` if every
+state `s ∈ S` has at least one valid transition staying inside `S`. -/
+def IsNonDeadEndSubgraph (M_digits : List ℕ) (S : Set State) : Prop :=
+  ∀ s ∈ S, ∃ (z d : ℕ) (s' : State),
+    z ≤ 1 ∧ d ≤ 1 ∧ s' ∈ S ∧ ValidTransition M_digits s z d s'
+
+/-- Every `TransitionContinuationGuarantee` makes `allBoundedStates` a non-dead-end subgraph. -/
+theorem isNonDeadEndSubgraph_of_continuation (M : Multiplier) (W : ℕ)
+    (h_cont : TransitionContinuationGuarantee M W) :
+    IsNonDeadEndSubgraph M.digits { s | s ∈ allBoundedStates (carryBound M) W } :=
+  h_cont
+
+/-- Coinductive Infinite Trajectory Construction on a Non-Dead-End Subgraph:
+From any state `s_0 ∈ S` in a non-dead-end subgraph `S`, there exists an infinite valid
+trajectory `traj : InfiniteTrajectoryFrom M_digits s_0` whose states all remain in `S`. -/
+theorem infiniteTrajectoryFrom_of_nonDeadEnd (M_digits : List ℕ) (S : Set State)
+    (hS : IsNonDeadEndSubgraph M_digits S) (s_0 : State) (hs_0 : s_0 ∈ S) :
+    ∃ (traj : InfiniteTrajectoryFrom M_digits s_0), ∀ n : ℕ, traj.state n ∈ S := by
+  classical
+  -- Dependent recursion producing (state n, proof state n ∈ S)
+  let nextSub : { s : State // s ∈ S } → { s : State // s ∈ S } := fun ⟨s, hs⟩ =>
+    let h := hS s hs
+    let z := Classical.choose h
+    let h1 := Classical.choose_spec h
+    let d := Classical.choose h1
+    let h2 := Classical.choose_spec h1
+    let s' := Classical.choose h2
+    let h3 := Classical.choose_spec h2
+    ⟨s', h3.2.2.1⟩
+  let seq : ℕ → { s : State // s ∈ S } := fun n => Nat.rec ⟨s_0, hs_0⟩ (fun _ prev => nextSub prev) n
+  let stepInput : ℕ → ℕ := fun n => Classical.choose (hS (seq n).1 (seq n).2)
+  let stepTarget : ℕ → ℕ := fun n =>
+    Classical.choose (Classical.choose_spec (hS (seq n).1 (seq n).2))
+  have h_step : ∀ n, ValidTransition M_digits (seq n).1 (stepInput n) (stepTarget n) (seq (n + 1)).1 := by
+    intro n
+    have h := hS (seq n).1 (seq n).2
+    have h1 := Classical.choose_spec h
+    have h2 := Classical.choose_spec h1
+    have h3 := Classical.choose_spec h2
+    exact h3.2.2.2
+  refine ⟨⟨fun n => (seq n).1, stepInput, stepTarget, rfl, h_step⟩, fun n => (seq n).2⟩
+
+/-- Helper: prepend a single valid transition onto an infinite trajectory. -/
+def InfiniteTrajectoryFrom.cons {M_digits : List ℕ} {s_0 s_1 : State} {z d : ℕ}
+    (htrans : ValidTransition M_digits s_0 z d s_1)
+    (tail : InfiniteTrajectoryFrom M_digits s_1) :
+    InfiniteTrajectoryFrom M_digits s_0 where
+  state
+    | 0 => s_0
+    | n + 1 => tail.state n
+  input
+    | 0 => z
+    | n + 1 => tail.input n
+  target
+    | 0 => d
+    | n + 1 => tail.target n
+  init_eq := rfl
+  trans_step := by
+    intro n
+    cases n with
+    | zero =>
+      dsimp
+      rw [tail.init_eq]
+      exact htrans
+    | succ k =>
+      exact tail.trans_step k
+
+/-- Finite-to-Infinite Trajectory Lifting Theorem (Bridge 2 Main Theorem):
+Every finite valid walk `StateWalk M_digits s_0 s_mid zs ds` terminating in a non-dead-end
+subgraph `S` lifts to an infinite trajectory `traj : InfiniteTrajectoryFrom M_digits s_0`
+whose prefix inputs equal `zs`, prefix targets equal `ds`, and `traj.state zs.length = s_mid`. -/
+theorem stateWalk_lift_to_infiniteTrajectory (M_digits : List ℕ) (S : Set State)
+    (hS : IsNonDeadEndSubgraph M_digits S)
+    {s_0 s_mid : State} {zs ds : List ℕ}
+    (hsw : StateWalk M_digits s_0 s_mid zs ds)
+    (h_mid : s_mid ∈ S) :
+    ∃ (traj : InfiniteTrajectoryFrom M_digits s_0),
+      (List.range zs.length).map traj.input = zs ∧
+      (List.range ds.length).map traj.target = ds ∧
+      traj.state zs.length = s_mid := by
+  induction hsw with
+  | nil s =>
+    rcases infiniteTrajectoryFrom_of_nonDeadEnd M_digits S hS s h_mid with ⟨tail, _⟩
+    exact ⟨tail, by simp, by simp, tail.init_eq⟩
+  | cons htrans rest ih =>
+    rcases ih h_mid with ⟨tail, h_in, h_out, h_end⟩
+    refine ⟨InfiniteTrajectoryFrom.cons htrans tail, ?_, ?_, ?_⟩
+    · simp only [List.length_cons, List.range_succ_eq_map, List.map_cons, List.map_map]
+      exact congrArg (List.cons _) h_in
+    · simp only [List.length_cons, List.range_succ_eq_map, List.map_cons, List.map_map]
+      exact congrArg (List.cons _) h_out
+    · simp only [List.length_cons]
+      exact h_end
+
+/-! ## Part 4 (Bridge 4): Monotone Coding Lower Bound & End-to-End Dimension Theorem -/
+
+/-- Step monotonicity of `realCylinderBase`: appending one more digit never decreases the base point. -/
+theorem realCylinderBase_range_mono_step (z : ℕ → ℕ) (L : ℕ) :
+    realCylinderBase ((List.range L).map z) ≤ realCylinderBase ((List.range (L + 1)).map z) := by
+  rw [realCylinderBase_eq_two_mul_evalDigits3, realCylinderBase_eq_two_mul_evalDigits3]
+  simp only [List.length_map, List.length_range]
+  rw [evalDigits3_range_succ]
+  push_cast
+  have h3L : (0 : ℝ) < (3 : ℝ) ^ L := by positivity
+  have h3L1 : (0 : ℝ) < (3 : ℝ) ^ (L + 1) := by positivity
+  rw [div_le_div_iff₀ h3L h3L1, pow_succ]
+  have hz : (0 : ℝ) ≤ (z L : ℝ) := Nat.cast_nonneg _
+  nlinarith
+
+/-- General monotonicity of `realCylinderBase` along a coding stream. -/
+theorem realCylinderBase_range_mono (z : ℕ → ℕ) {L K : ℕ} (hLK : L ≤ K) :
+    realCylinderBase ((List.range L).map z) ≤ realCylinderBase ((List.range K).map z) := by
+  induction hLK with
+  | refl => exact le_refl _
+  | step _ ih => exact ih.trans (realCylinderBase_range_mono_step z _)
+
+/-- Automatic Lower Bound from Real Coding Correspondence:
+Eliminates the external `realCylinderBase ((List.range L).map z) ≤ x` hypothesis in `CylinderCover`. -/
+theorem realCylinderBase_le_of_coding (z : ℕ → ℕ) (x : ℝ)
+    (h_corr : RealCodingCorrespondence z x) (L : ℕ) :
+    realCylinderBase ((List.range L).map z) ≤ x := by
+  by_contra h_not
+  have h_gt : x < realCylinderBase ((List.range L).map z) := lt_of_not_ge h_not
+  set ε := realCylinderBase ((List.range L).map z) - x
+  have hε : 0 < ε := by linarith
+  obtain ⟨K0, hK0⟩ := geom_pow_three_decay 1 ε (by norm_num) hε
+  let K := max L K0
+  have h_mono := realCylinderBase_range_mono z (le_max_left L K0)
+  have h_approx := h_corr.2 K
+  have h_upper : realCylinderBase ((List.range K).map z) - x ≤ (3 : ℝ) ^ (-(K : ℝ)) := by
+    have h1 := (abs_le.mp h_approx).1
+    linarith
+  have h_small : (3 : ℝ) ^ (-(K : ℝ)) < ε := by
+    have h1 := hK0 K (le_max_right L K0)
+    simpa [one_mul] using h1
+  linarith
+
+/-- Streamlined Admissible Cylinder Cover without the manual lower-bound hypothesis. -/
+theorem admissible_cylinder_cover_of_coding_trajectory (M : Multiplier) (L : ℕ)
+    (h_traj : ∀ x ∈ CantorMultiplierSet M,
+      ∃ (z : ℕ → ℕ) (traj : StreamTrajectory M.digits M.width z),
+        RealCodingCorrespondence z x ∧
+        traj.state 0 = mkStreamInitialState M.width z ∧
+        (∀ n, traj.input n = z (n + (M.width - 1)))) :
+    IsAdmissibleCylinderCover M L := by
+  apply admissible_cylinder_cover_of_trajectory M L
+  intro x hx
+  rcases h_traj x hx with ⟨z, traj, h_corr, h_init, h_inp⟩
+  exact ⟨z, h_corr.1, traj, h_corr, realCylinderBase_le_of_coding z x h_corr L, h_init, h_inp⟩
+
+/-- End-to-End Machine-Checked Hausdorff Dimension Bound from an Integer Collatz-Wielandt Certificate
+(Bridge 4 Master Theorem):
+Directly combines:
+1. Integer Collatz-Wielandt certificate `v : State → ℕ`, `c < d`, `c * (A v)_s ≤ d * v_s` (Bridge 3A),
+2. Automatic coding lower-bound monotonicity (`realCylinderBase_le_of_coding`),
+3. Stream-trajectory cylinder covering (`admissible_cylinder_cover_of_coding_trajectory`),
+to prove `HausdorffDimensionBoundSpec M (d / c)` unconditionally with zero external spectral assumptions. -/
+theorem hausdorffDimensionBoundSpec_of_int_collatz_wielandt (M : Multiplier)
+    (v : State → ℕ) (c d : ℕ) (hc : 0 < c) (hcd : c < d)
+    (hv_pos : ∀ s ∈ allBoundedStates (carryBound M) M.width, 1 ≤ v s)
+    (h_cw_int : ∀ s ∈ allBoundedStates (carryBound M) M.width,
+      c * listSum ((allBoundedStates (carryBound M) M.width).map
+        (fun s' => transferMatrix M.digits s s' * v s')) ≤ d * v s)
+    (h_traj : ∀ x ∈ CantorMultiplierSet M,
+      ∃ (z : ℕ → ℕ) (traj : StreamTrajectory M.digits M.width z),
+        RealCodingCorrespondence z x ∧
+        traj.state 0 = mkStreamInitialState M.width z ∧
+        (∀ n, traj.input n = z (n + (M.width - 1)))) :
+    HausdorffDimensionBoundSpec M ((d : ℝ) / (c : ℝ)) := by
+  have hcR : (0 : ℝ) < (c : ℝ) := Nat.cast_pos.mpr hc
+  have hcdR : (c : ℝ) < (d : ℝ) := Nat.cast_lt.mpr hcd
+  have h_mu : 1 < (d : ℝ) / (c : ℝ) := (one_lt_div hcR).mpr hcdR
+  have hv_ge : ∀ s ∈ allBoundedStates (carryBound M) M.width, (1 : ℝ) ≤ (v s : ℝ) := by
+    intro s hs; exact_mod_cast hv_pos s hs
+  have h_cw : ∀ s ∈ allBoundedStates (carryBound M) M.width,
+      ((allBoundedStates (carryBound M) M.width).map
+        (fun s' => (transferMatrix M.digits s s' : ℝ) * (v s' : ℝ))).sum ≤
+        ((d : ℝ) / (c : ℝ)) * (v s : ℝ) := by
+    intro s hs
+    have hint : ((c : ℝ) * (listSum ((allBoundedStates (carryBound M) M.width).map
+        (fun s' => transferMatrix M.digits s s' * v s')) : ℝ)) ≤ (d : ℝ) * (v s : ℝ) := by
+      exact_mod_cast h_cw_int s hs
+    have hsum : (listSum ((allBoundedStates (carryBound M) M.width).map
+        (fun s' => transferMatrix M.digits s s' * v s')) : ℝ) =
+        ((allBoundedStates (carryBound M) M.width).map
+          (fun s' => (transferMatrix M.digits s s' : ℝ) * (v s' : ℝ))).sum := by
+      rw [real_listSum_cast, List.map_map]
+      congr 1
+      apply List.map_congr_left
+      intro s' _; simp
+    rw [hsum] at hint
+    rw [div_mul_eq_mul_div, le_div_iff₀ hcR]
+    linarith
+  exact hausdorffDimensionBoundSpec_of_collatz_wielandt M
+    (fun s => (v s : ℝ)) 1 ((d : ℝ) / (c : ℝ)) (by norm_num) hv_ge h_mu h_cw
+    (fun L => admissible_cylinder_cover_of_coding_trajectory M L h_traj)
+
 end WP3.CarryAutomata
