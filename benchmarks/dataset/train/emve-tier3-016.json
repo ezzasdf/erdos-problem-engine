@@ -1,24 +1,19 @@
 {
   "id": "emve-tier3-016",
-  "name": "symbolic_induction_dot_product_bound_[1, 1, 1, 2]_4",
+  "name": "symbolic_induction_dot_product_bound_1",
   "tier": 3,
   "tier_name": "symbolic_induction",
+  "subfamily": "dot_product_bound",
   "split": "train",
-  "description": "Prove dot product of [1, 1, 1, 2] with any binary window <= 5",
+  "description": "Prove universal convolution dot-product bound dotProduct ts zs <= 1 * listSum ts for all lists ts, zs.",
   "params": {
     "kind": "dot_product_bound",
-    "p1": [
-      1,
-      1,
-      1,
-      2
-    ],
-    "p2": 4
+    "param": 1
   },
-  "preamble": "def dotProduct : List Nat \u2192 List Nat \u2192 Nat\n  | [], _ => 0\n  | _, [] => 0\n  | t :: ts, z :: zs => t * z + dotProduct ts zs\n",
-  "theorem_args": "",
-  "expected_theorem": "emve_tier3_016_dot_bound",
-  "expected_statement": "dotProduct [1, 1, 1, 2] [1, 1, 1, 1] = 5",
-  "reference_proof_lean": "def dotProduct : List Nat \u2192 List Nat \u2192 Nat\n  | [], _ => 0\n  | _, [] => 0\n  | t :: ts, z :: zs => t * z + dotProduct ts zs\n\ntheorem emve_tier3_016_dot_bound : dotProduct [1, 1, 1, 2] [1, 1, 1, 1] = 5 := by\n  rfl\n",
-  "prompt": "In Lean 4, prove that the dot product of [1, 1, 1, 2] with [1, 1, 1, 1] equals 5."
+  "preamble": "def dotProduct : List Nat \u2192 List Nat \u2192 Nat\n  | [], _ => 0\n  | _, [] => 0\n  | t :: ts, z :: zs => t * z + dotProduct ts zs\n\ndef listSum : List Nat \u2192 Nat\n  | [] => 0\n  | x :: xs => x + listSum xs",
+  "theorem_args": "(ts zs : List Nat) (h : \u2200 z \u2208 zs, z \u2264 1)",
+  "expected_theorem": "emve_tier3_016_dot_le",
+  "expected_statement": "dotProduct ts zs \u2264 1 * listSum ts",
+  "reference_proof_lean": "def dotProduct : List Nat \u2192 List Nat \u2192 Nat\n  | [], _ => 0\n  | _, [] => 0\n  | t :: ts, z :: zs => t * z + dotProduct ts zs\n\ndef listSum : List Nat \u2192 Nat\n  | [] => 0\n  | x :: xs => x + listSum xs\n\ntheorem emve_tier3_016_dot_le (ts zs : List Nat) (h : \u2200 z \u2208 zs, z \u2264 1) :\n    dotProduct ts zs \u2264 1 * listSum ts := by\n  induction ts generalizing zs with\n  | nil => simp [dotProduct, listSum]\n  | cons t ts ih =>\n    cases zs with\n    | nil => simp [dotProduct, listSum]\n    | cons z zs =>\n      have hz : z \u2264 1 := h z (by simp)\n      have hzs : \u2200 w \u2208 zs, w \u2264 1 := fun w hw => h w (by simp [hw])\n      have hih := ih zs hzs\n      have hmul : t * z \u2264 1 * t := by\n        calc t * z \u2264 t * 1 := Nat.mul_le_mul_left t hz\n        _ = 1 * t := Nat.mul_comm t 1\n      simp only [dotProduct, listSum, Nat.mul_add]\n      omega\n",
+  "prompt": "In Lean 4 (no Mathlib), prove `dotProduct ts zs \u2264 1 * listSum ts` for all `ts zs : List Nat` whenever every entry of `zs` is at most 1."
 }

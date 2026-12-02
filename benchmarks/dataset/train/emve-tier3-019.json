@@ -1,19 +1,19 @@
 {
   "id": "emve-tier3-019",
-  "name": "symbolic_induction_carry_invariant_6_3",
+  "name": "symbolic_induction_dot_product_bound_4",
   "tier": 3,
   "tier_name": "symbolic_induction",
+  "subfamily": "dot_product_bound",
   "split": "train",
-  "description": "Prove S/3 <= 3 for raw sum S <= 6 + 3",
+  "description": "Prove universal convolution dot-product bound dotProduct ts zs <= 4 * listSum ts for all lists ts, zs.",
   "params": {
-    "kind": "carry_invariant",
-    "p1": 6,
-    "p2": 3
+    "kind": "dot_product_bound",
+    "param": 4
   },
-  "preamble": "",
-  "theorem_args": "(S : Nat) (hS : S \u2264 6 + 3)",
-  "expected_theorem": "emve_tier3_019_carry_bound",
-  "expected_statement": "S / 3 \u2264 3",
-  "reference_proof_lean": "theorem emve_tier3_019_carry_bound (S : Nat) (hS : S \u2264 6 + 3) :\n    S / 3 \u2264 3 := by\n  omega\n",
-  "prompt": "In Lean 4, prove that for raw digit sum S \u2264 6 + 3, the next carry S / 3 \u2264 3."
+  "preamble": "def dotProduct : List Nat \u2192 List Nat \u2192 Nat\n  | [], _ => 0\n  | _, [] => 0\n  | t :: ts, z :: zs => t * z + dotProduct ts zs\n\ndef listSum : List Nat \u2192 Nat\n  | [] => 0\n  | x :: xs => x + listSum xs",
+  "theorem_args": "(ts zs : List Nat) (h : \u2200 z \u2208 zs, z \u2264 4)",
+  "expected_theorem": "emve_tier3_019_dot_le",
+  "expected_statement": "dotProduct ts zs \u2264 4 * listSum ts",
+  "reference_proof_lean": "def dotProduct : List Nat \u2192 List Nat \u2192 Nat\n  | [], _ => 0\n  | _, [] => 0\n  | t :: ts, z :: zs => t * z + dotProduct ts zs\n\ndef listSum : List Nat \u2192 Nat\n  | [] => 0\n  | x :: xs => x + listSum xs\n\ntheorem emve_tier3_019_dot_le (ts zs : List Nat) (h : \u2200 z \u2208 zs, z \u2264 4) :\n    dotProduct ts zs \u2264 4 * listSum ts := by\n  induction ts generalizing zs with\n  | nil => simp [dotProduct, listSum]\n  | cons t ts ih =>\n    cases zs with\n    | nil => simp [dotProduct, listSum]\n    | cons z zs =>\n      have hz : z \u2264 4 := h z (by simp)\n      have hzs : \u2200 w \u2208 zs, w \u2264 4 := fun w hw => h w (by simp [hw])\n      have hih := ih zs hzs\n      have hmul : t * z \u2264 4 * t := by\n        calc t * z \u2264 t * 4 := Nat.mul_le_mul_left t hz\n        _ = 4 * t := Nat.mul_comm t 4\n      simp only [dotProduct, listSum, Nat.mul_add]\n      omega\n",
+  "prompt": "In Lean 4 (no Mathlib), prove `dotProduct ts zs \u2264 4 * listSum ts` for all `ts zs : List Nat` whenever every entry of `zs` is at most 4."
 }

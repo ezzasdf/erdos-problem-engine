@@ -1,0 +1,22 @@
+{
+  "id": "emve-tier3-031",
+  "name": "symbolic_induction_carry_orbit_invariant_4_3",
+  "tier": 3,
+  "tier_name": "symbolic_induction",
+  "subfamily": "carry_orbit_invariant",
+  "split": "train",
+  "description": "Prove inductive forward carry invariance carryOrbit u n <= 2 for all n under base 3 and input bound 4.",
+  "params": {
+    "kind": "carry_orbit_invariant",
+    "param": [
+      4,
+      3
+    ]
+  },
+  "preamble": "def carryOrbit (u : Nat \u2192 Nat) : Nat \u2192 Nat\n  | 0 => 0\n  | n + 1 => (u n + carryOrbit u n) / 3",
+  "theorem_args": "(u : Nat \u2192 Nat) (hu : \u2200 k, u k \u2264 4) (n : Nat)",
+  "expected_theorem": "emve_tier3_031_carry_orbit",
+  "expected_statement": "carryOrbit u n \u2264 2",
+  "reference_proof_lean": "def carryOrbit (u : Nat \u2192 Nat) : Nat \u2192 Nat\n  | 0 => 0\n  | n + 1 => (u n + carryOrbit u n) / 3\n\ntheorem emve_tier3_031_carry_orbit (u : Nat \u2192 Nat) (hu : \u2200 k, u k \u2264 4) (n : Nat) :\n    carryOrbit u n \u2264 2 := by\n  induction n with\n  | zero => simp [carryOrbit]\n  | succ n ih =>\n    simp only [carryOrbit]\n    have h1 := hu n\n    omega\n",
+  "prompt": "In Lean 4 (no Mathlib), prove by induction on `n` that `carryOrbit u n \u2264 2` whenever `\u2200 k, u k \u2264 4`."
+}

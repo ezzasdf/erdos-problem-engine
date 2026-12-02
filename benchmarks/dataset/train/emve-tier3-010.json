@@ -1,27 +1,19 @@
 {
   "id": "emve-tier3-010",
-  "name": "symbolic_induction_telescoping_[1, 2, 0]_[0, 1, 1]",
+  "name": "symbolic_induction_eval_base_lt_pow_7",
   "tier": 3,
   "tier_name": "symbolic_induction",
+  "subfamily": "eval_base_lt_pow",
   "split": "train",
-  "description": "Prove telescoping conservation along 3-step carry walk",
+  "description": "Prove base-7 big-endian evaluation upper bound evalBase xs < 7^xs.length for all valid digit lists.",
   "params": {
-    "kind": "telescoping",
-    "p1": [
-      1,
-      2,
-      0
-    ],
-    "p2": [
-      0,
-      1,
-      1
-    ]
+    "kind": "eval_base_lt_pow",
+    "param": 7
   },
-  "preamble": "def evalDigits3 : List Nat \u2192 Nat\n  | [] => 0\n  | x :: xs => x * 3 ^ xs.length + evalDigits3 xs\n",
-  "theorem_args": "",
-  "expected_theorem": "emve_tier3_010_telescope",
-  "expected_statement": "evalDigits3 [1, 2, 0] \u2264 3^3 * 0 + evalDigits3 [1, 2, 0]",
-  "reference_proof_lean": "def evalDigits3 : List Nat \u2192 Nat\n  | [] => 0\n  | x :: xs => x * 3 ^ xs.length + evalDigits3 xs\n\ntheorem emve_tier3_010_telescope : evalDigits3 [1, 2, 0] \u2264 3^3 * 0 + evalDigits3 [1, 2, 0] := by\n  omega\n",
-  "prompt": "In Lean 4, formalize and prove the base-3 polynomial identity for input sequence [1, 2, 0]."
+  "preamble": "def evalBase : List Nat \u2192 Nat\n  | [] => 0\n  | x :: xs => x * 7 ^ xs.length + evalBase xs",
+  "theorem_args": "(xs : List Nat) (h : \u2200 d \u2208 xs, d < 7)",
+  "expected_theorem": "emve_tier3_010_eval_lt_pow",
+  "expected_statement": "evalBase xs < 7 ^ xs.length",
+  "reference_proof_lean": "def evalBase : List Nat \u2192 Nat\n  | [] => 0\n  | x :: xs => x * 7 ^ xs.length + evalBase xs\n\ntheorem emve_tier3_010_eval_lt_pow (xs : List Nat) (h : \u2200 d \u2208 xs, d < 7) :\n    evalBase xs < 7 ^ xs.length := by\n  induction xs with\n  | nil => simp [evalBase]\n  | cons x xs ih =>\n    have hx : x < 7 := h x (by simp)\n    have hxs : \u2200 d \u2208 xs, d < 7 := fun d hd => h d (by simp [hd])\n    have hih := ih hxs\n    simp only [evalBase, List.length_cons, Nat.pow_succ]\n    have h1 : x * 7 ^ xs.length \u2264 6 * 7 ^ xs.length := Nat.mul_le_mul_right _ (by omega)\n    omega\n",
+  "prompt": "In Lean 4 (no Mathlib), prove that for any list `xs : List Nat` whose digits are strictly less than 7, `evalBase xs < 7 ^ xs.length`."
 }

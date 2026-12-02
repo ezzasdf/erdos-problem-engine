@@ -1,0 +1,19 @@
+{
+  "id": "emve-tier3-028",
+  "name": "symbolic_induction_carry_telescoping_5",
+  "tier": 3,
+  "tier_name": "symbolic_induction",
+  "subfamily": "carry_telescoping",
+  "split": "train",
+  "description": "Prove exact base-5 forward carry telescoping identity for arbitrary length L and carry recurrence.",
+  "params": {
+    "kind": "carry_telescoping",
+    "param": 5
+  },
+  "preamble": "def evalPoly : List Nat \u2192 Nat\n  | [] => 0\n  | x :: xs => x + 5 * evalPoly xs",
+  "theorem_args": "(u d c : Nat \u2192 Nat) (h_rec : \u2200 k, 5 * c (k + 1) + d k = u k + c k) (L : Nat)",
+  "expected_theorem": "emve_tier3_028_telescoping",
+  "expected_statement": "evalPoly ((List.range L).map u) + c 0 = evalPoly ((List.range L).map d) + 5 ^ L * c L",
+  "reference_proof_lean": "def evalPoly : List Nat \u2192 Nat\n  | [] => 0\n  | x :: xs => x + 5 * evalPoly xs\n\nprivate theorem evalPoly_append (xs ys : List Nat) :\n    evalPoly (xs ++ ys) = evalPoly xs + 5 ^ xs.length * evalPoly ys := by\n  induction xs with\n  | nil => simp [evalPoly]\n  | cons x xs ih =>\n    simp only [List.cons_append, evalPoly, ih, List.length_cons, Nat.pow_succ]\n    rw [Nat.mul_add, Nat.mul_comm (5 ^ xs.length) 5, Nat.mul_assoc]\n    omega\n\ntheorem emve_tier3_028_telescoping (u d c : Nat \u2192 Nat) (h_rec : \u2200 k, 5 * c (k + 1) + d k = u k + c k) (L : Nat) :\n    evalPoly ((List.range L).map u) + c 0 = evalPoly ((List.range L).map d) + 5 ^ L * c L := by\n  induction L with\n  | zero => simp [evalPoly]\n  | succ L ih =>\n    rw [List.range_succ, List.map_append, List.map_append,\n        evalPoly_append, evalPoly_append, List.length_map, List.length_map,\n        List.length_range]\n    simp only [List.map_cons, List.map_nil, evalPoly, Nat.mul_zero, Nat.add_zero]\n    have hstep := h_rec L\n    have hpow : 5 ^ (L + 1) * c (L + 1) = 5 ^ L * (5 * c (L + 1)) := by\n      rw [Nat.pow_succ, Nat.mul_assoc]\n    have hmul : 5 ^ L * (5 * c (L + 1) + d L) = 5 ^ L * (u L + c L) :=\n      congrArg (5 ^ L * \u00b7) hstep\n    rw [Nat.mul_add, Nat.mul_add] at hmul\n    rw [hpow]\n    omega\n",
+  "prompt": "In Lean 4 (no Mathlib), prove the base-5 telescoping carry conservation identity `evalPoly ((List.range L).map u) + c 0 = evalPoly ((List.range L).map d) + 5 ^ L * c L` for all `L : Nat`."
+}

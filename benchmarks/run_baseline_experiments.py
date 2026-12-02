@@ -26,7 +26,11 @@ BENCHMARKS_DIR = Path(__file__).resolve().parent
 sys.path.insert(0, str(BENCHMARKS_DIR))
 
 from eval_harness import run_benchmark, evaluate_python_witness
-from generate_challenges import generate_lean4_tier1_proof, find_collatz_wielandt_vector
+from generate_challenges import (
+    generate_lean4_tier1_proof,
+    generate_lean4_joint_proof,
+    find_collatz_wielandt_vector,
+)
 
 DATASET_DIR = BENCHMARKS_DIR / "dataset"
 PREDICTIONS_DIR = BENCHMARKS_DIR / "predictions"
@@ -46,7 +50,7 @@ def generate_baseline_predictions():
 
     np.random.seed(1337)
 
-    tactics = ["rfl", "decide", "omega"]
+    tactics = ["simp", "omega", "decide"]
 
     for entry in manifest["challenges"]:
         cid = entry["id"]
@@ -85,8 +89,12 @@ def generate_baseline_predictions():
                 # Random integer vector in [1, 1000] for dim >= 3 state spaces
                 n = len(c["matrix"])
                 w = [int(x) for x in np.random.randint(1, 1000, size=n)]
+                if "matrix2" in c:
+                    code = generate_lean4_joint_proof(cid, c["matrix"], c["matrix2"], w, c["c"], c["d"])
+                else:
+                    code = generate_lean4_tier1_proof(cid, c["matrix"], w, c["c"], c["d"])
                 rnd_trials.append({
-                    "lean_code": generate_lean4_tier1_proof(cid, c["matrix"], w, c["c"], c["d"]),
+                    "lean_code": code,
                     "witness": w
                 })
             else:
@@ -111,10 +119,17 @@ theorem {expected_thm} {thm_args} : {expected_stmt} := by
                     "witness": c["witness"]
                 })
             elif tier == 2:
-                # Solve linear relaxation via Perron-Frobenius relaxation without oracle witness
+                # Solve linear relaxation via single-matrix Perron-Frobenius without oracle witness
                 w = find_collatz_wielandt_vector(c["matrix"], c=c["c"], d=c["d"])
+                if w:
+                    if "matrix2" in c:
+                        code = generate_lean4_joint_proof(cid, c["matrix"], c["matrix2"], w, c["c"], c["d"])
+                    else:
+                        code = generate_lean4_tier1_proof(cid, c["matrix"], w, c["c"], c["d"])
+                else:
+                    code = None
                 heur_trials.append({
-                    "lean_code": generate_lean4_tier1_proof(cid, c["matrix"], w, c["c"], c["d"]) if w else None,
+                    "lean_code": code,
                     "witness": w
                 })
             else:

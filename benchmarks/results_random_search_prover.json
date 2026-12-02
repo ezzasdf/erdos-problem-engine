@@ -1,22 +1,22 @@
 {
-  "timestamp": "2026-11-29T02:42:13Z",
+  "timestamp": "2026-12-02T05:14:51Z",
   "total_evaluated": 100,
   "split": "all",
   "tier_filter": "all",
-  "overall_pass@1": 0.4,
-  "overall_pass@3": 0.4,
+  "overall_pass@1": 0.2,
+  "overall_pass@3": 0.2,
   "tier_breakdown": {
     "1": {
-      "total": 40,
-      "pass1": 40,
-      "pass3": 40,
-      "witness_pass1": 40,
-      "witness_pass3": 40,
-      "lean_pass1": 40,
-      "lean_pass3": 40
+      "total": 20,
+      "pass1": 20,
+      "pass3": 20,
+      "witness_pass1": 20,
+      "witness_pass3": 20,
+      "lean_pass1": 20,
+      "lean_pass3": 20
     },
     "2": {
-      "total": 35,
+      "total": 40,
       "pass1": 0,
       "pass3": 0,
       "witness_pass1": 0,
@@ -25,7 +25,7 @@
       "lean_pass3": 0
     },
     "3": {
-      "total": 25,
+      "total": 40,
       "pass1": 0,
       "pass3": 0,
       "witness_pass1": 0,
@@ -456,428 +456,8 @@
       ]
     },
     {
-      "id": "emve-tier1-021",
-      "name": "witness_verification_M_26",
-      "tier": 1,
-      "split": "held_out",
-      "trials": 3,
-      "successes": 3,
-      "pass@1": 1.0,
-      "pass@k": 1.0,
-      "witness_successes": 3,
-      "pass@1_witness": 1.0,
-      "pass@k_witness": 1.0,
-      "lean_successes": 3,
-      "pass@1_lean": 1.0,
-      "pass@k_lean": 1.0,
-      "logs": [
-        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))",
-        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))",
-        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))"
-      ]
-    },
-    {
-      "id": "emve-tier1-022",
-      "name": "witness_verification_M_29",
-      "tier": 1,
-      "split": "train",
-      "trials": 3,
-      "successes": 3,
-      "pass@1": 1.0,
-      "pass@k": 1.0,
-      "witness_successes": 3,
-      "pass@1_witness": 1.0,
-      "pass@k_witness": 1.0,
-      "lean_successes": 3,
-      "pass@1_lean": 1.0,
-      "pass@k_lean": 1.0,
-      "logs": [
-        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))",
-        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))",
-        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))"
-      ]
-    },
-    {
-      "id": "emve-tier1-023",
-      "name": "witness_verification_M_31",
-      "tier": 1,
-      "split": "train",
-      "trials": 3,
-      "successes": 3,
-      "pass@1": 1.0,
-      "pass@k": 1.0,
-      "witness_successes": 3,
-      "pass@1_witness": 1.0,
-      "pass@k_witness": 1.0,
-      "lean_successes": 3,
-      "pass@1_lean": 1.0,
-      "pass@k_lean": 1.0,
-      "logs": [
-        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))",
-        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))",
-        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))"
-      ]
-    },
-    {
-      "id": "emve-tier1-024",
-      "name": "witness_verification_M_32",
-      "tier": 1,
-      "split": "held_out",
-      "trials": 3,
-      "successes": 3,
-      "pass@1": 1.0,
-      "pass@k": 1.0,
-      "witness_successes": 3,
-      "pass@1_witness": 1.0,
-      "pass@k_witness": 1.0,
-      "lean_successes": 3,
-      "pass@1_lean": 1.0,
-      "pass@k_lean": 1.0,
-      "logs": [
-        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))",
-        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))",
-        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))"
-      ]
-    },
-    {
-      "id": "emve-tier1-025",
-      "name": "witness_verification_M_34",
-      "tier": 1,
-      "split": "train",
-      "trials": 3,
-      "successes": 3,
-      "pass@1": 1.0,
-      "pass@k": 1.0,
-      "witness_successes": 3,
-      "pass@1_witness": 1.0,
-      "pass@k_witness": 1.0,
-      "lean_successes": 3,
-      "pass@1_lean": 1.0,
-      "pass@k_lean": 1.0,
-      "logs": [
-        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))",
-        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))",
-        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))"
-      ]
-    },
-    {
-      "id": "emve-tier1-026",
-      "name": "witness_verification_M_35",
-      "tier": 1,
-      "split": "train",
-      "trials": 3,
-      "successes": 3,
-      "pass@1": 1.0,
-      "pass@k": 1.0,
-      "witness_successes": 3,
-      "pass@1_witness": 1.0,
-      "pass@k_witness": 1.0,
-      "lean_successes": 3,
-      "pass@1_lean": 1.0,
-      "pass@k_lean": 1.0,
-      "logs": [
-        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))",
-        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))",
-        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))"
-      ]
-    },
-    {
-      "id": "emve-tier1-027",
-      "name": "witness_verification_M_37",
-      "tier": 1,
-      "split": "held_out",
-      "trials": 3,
-      "successes": 3,
-      "pass@1": 1.0,
-      "pass@k": 1.0,
-      "witness_successes": 3,
-      "pass@1_witness": 1.0,
-      "pass@k_witness": 1.0,
-      "lean_successes": 3,
-      "pass@1_lean": 1.0,
-      "pass@k_lean": 1.0,
-      "logs": [
-        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))",
-        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))",
-        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))"
-      ]
-    },
-    {
-      "id": "emve-tier1-028",
-      "name": "witness_verification_M_38",
-      "tier": 1,
-      "split": "train",
-      "trials": 3,
-      "successes": 3,
-      "pass@1": 1.0,
-      "pass@k": 1.0,
-      "witness_successes": 3,
-      "pass@1_witness": 1.0,
-      "pass@k_witness": 1.0,
-      "lean_successes": 3,
-      "pass@1_lean": 1.0,
-      "pass@k_lean": 1.0,
-      "logs": [
-        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))",
-        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))",
-        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))"
-      ]
-    },
-    {
-      "id": "emve-tier1-029",
-      "name": "witness_verification_M_40",
-      "tier": 1,
-      "split": "train",
-      "trials": 3,
-      "successes": 3,
-      "pass@1": 1.0,
-      "pass@k": 1.0,
-      "witness_successes": 3,
-      "pass@1_witness": 1.0,
-      "pass@k_witness": 1.0,
-      "lean_successes": 3,
-      "pass@1_lean": 1.0,
-      "pass@k_lean": 1.0,
-      "logs": [
-        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))",
-        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))",
-        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))"
-      ]
-    },
-    {
-      "id": "emve-tier1-030",
-      "name": "witness_verification_M_41",
-      "tier": 1,
-      "split": "held_out",
-      "trials": 3,
-      "successes": 3,
-      "pass@1": 1.0,
-      "pass@k": 1.0,
-      "witness_successes": 3,
-      "pass@1_witness": 1.0,
-      "pass@k_witness": 1.0,
-      "lean_successes": 3,
-      "pass@1_lean": 1.0,
-      "pass@k_lean": 1.0,
-      "logs": [
-        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))",
-        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))",
-        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))"
-      ]
-    },
-    {
-      "id": "emve-tier1-031",
-      "name": "witness_verification_M_43",
-      "tier": 1,
-      "split": "train",
-      "trials": 3,
-      "successes": 3,
-      "pass@1": 1.0,
-      "pass@k": 1.0,
-      "witness_successes": 3,
-      "pass@1_witness": 1.0,
-      "pass@k_witness": 1.0,
-      "lean_successes": 3,
-      "pass@1_lean": 1.0,
-      "pass@k_lean": 1.0,
-      "logs": [
-        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))",
-        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))",
-        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))"
-      ]
-    },
-    {
-      "id": "emve-tier1-032",
-      "name": "witness_verification_M_44",
-      "tier": 1,
-      "split": "train",
-      "trials": 3,
-      "successes": 3,
-      "pass@1": 1.0,
-      "pass@k": 1.0,
-      "witness_successes": 3,
-      "pass@1_witness": 1.0,
-      "pass@k_witness": 1.0,
-      "lean_successes": 3,
-      "pass@1_lean": 1.0,
-      "pass@k_lean": 1.0,
-      "logs": [
-        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))",
-        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))",
-        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))"
-      ]
-    },
-    {
-      "id": "emve-tier1-033",
-      "name": "witness_verification_M_46",
-      "tier": 1,
-      "split": "held_out",
-      "trials": 3,
-      "successes": 3,
-      "pass@1": 1.0,
-      "pass@k": 1.0,
-      "witness_successes": 3,
-      "pass@1_witness": 1.0,
-      "pass@k_witness": 1.0,
-      "lean_successes": 3,
-      "pass@1_lean": 1.0,
-      "pass@k_lean": 1.0,
-      "logs": [
-        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))",
-        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))",
-        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))"
-      ]
-    },
-    {
-      "id": "emve-tier1-034",
-      "name": "witness_verification_M_47",
-      "tier": 1,
-      "split": "train",
-      "trials": 3,
-      "successes": 3,
-      "pass@1": 1.0,
-      "pass@k": 1.0,
-      "witness_successes": 3,
-      "pass@1_witness": 1.0,
-      "pass@k_witness": 1.0,
-      "lean_successes": 3,
-      "pass@1_lean": 1.0,
-      "pass@k_lean": 1.0,
-      "logs": [
-        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))",
-        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))",
-        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))"
-      ]
-    },
-    {
-      "id": "emve-tier1-035",
-      "name": "witness_verification_M_50",
-      "tier": 1,
-      "split": "train",
-      "trials": 3,
-      "successes": 3,
-      "pass@1": 1.0,
-      "pass@k": 1.0,
-      "witness_successes": 3,
-      "pass@1_witness": 1.0,
-      "pass@k_witness": 1.0,
-      "lean_successes": 3,
-      "pass@1_lean": 1.0,
-      "pass@k_lean": 1.0,
-      "logs": [
-        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))",
-        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))",
-        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))"
-      ]
-    },
-    {
-      "id": "emve-tier1-036",
-      "name": "witness_verification_M_52",
-      "tier": 1,
-      "split": "held_out",
-      "trials": 3,
-      "successes": 3,
-      "pass@1": 1.0,
-      "pass@k": 1.0,
-      "witness_successes": 3,
-      "pass@1_witness": 1.0,
-      "pass@k_witness": 1.0,
-      "lean_successes": 3,
-      "pass@1_lean": 1.0,
-      "pass@k_lean": 1.0,
-      "logs": [
-        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))",
-        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))",
-        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))"
-      ]
-    },
-    {
-      "id": "emve-tier1-037",
-      "name": "witness_verification_M_53",
-      "tier": 1,
-      "split": "train",
-      "trials": 3,
-      "successes": 3,
-      "pass@1": 1.0,
-      "pass@k": 1.0,
-      "witness_successes": 3,
-      "pass@1_witness": 1.0,
-      "pass@k_witness": 1.0,
-      "lean_successes": 3,
-      "pass@1_lean": 1.0,
-      "pass@k_lean": 1.0,
-      "logs": [
-        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))",
-        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))",
-        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))"
-      ]
-    },
-    {
-      "id": "emve-tier1-038",
-      "name": "witness_verification_M_55",
-      "tier": 1,
-      "split": "train",
-      "trials": 3,
-      "successes": 3,
-      "pass@1": 1.0,
-      "pass@k": 1.0,
-      "witness_successes": 3,
-      "pass@1_witness": 1.0,
-      "pass@k_witness": 1.0,
-      "lean_successes": 3,
-      "pass@1_lean": 1.0,
-      "pass@k_lean": 1.0,
-      "logs": [
-        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))",
-        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))",
-        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))"
-      ]
-    },
-    {
-      "id": "emve-tier1-039",
-      "name": "witness_verification_M_56",
-      "tier": 1,
-      "split": "train",
-      "trials": 3,
-      "successes": 3,
-      "pass@1": 1.0,
-      "pass@k": 1.0,
-      "witness_successes": 3,
-      "pass@1_witness": 1.0,
-      "pass@k_witness": 1.0,
-      "lean_successes": 3,
-      "pass@1_lean": 1.0,
-      "pass@k_lean": 1.0,
-      "logs": [
-        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))",
-        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))",
-        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))"
-      ]
-    },
-    {
-      "id": "emve-tier1-040",
-      "name": "witness_verification_M_58",
-      "tier": 1,
-      "split": "train",
-      "trials": 3,
-      "successes": 3,
-      "pass@1": 1.0,
-      "pass@k": 1.0,
-      "witness_successes": 3,
-      "pass@1_witness": 1.0,
-      "pass@k_witness": 1.0,
-      "lean_successes": 3,
-      "pass@1_lean": 1.0,
-      "pass@k_lean": 1.0,
-      "logs": [
-        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))",
-        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))",
-        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))"
-      ]
-    },
-    {
       "id": "emve-tier2-001",
-      "name": "invariant_discovery_M_13",
+      "name": "invariant_discovery_single_M_16",
       "tier": 2,
       "split": "train",
       "trials": 3,
@@ -891,14 +471,14 @@
       "pass@1_lean": 0.0,
       "pass@k_lean": 0.0,
       "logs": [
-        "Witness verification failed: Inequality violated at row 1: 5 * 739 > 8 * 15; Lean verification failed: Lean typecheck failed:\n\n/tmp/tmpki0j3tp_/TestChallenge.lean:32:2: error: The rfl tactic failed. Possible reasons:\n- The goal is not a reflexive relation (neither `=` nor a relation with a @[refl] lemma).\n- The arguments of the relation are not equal.\nTry using the reflexivity lemma for your relation explicitly, e.g. `exact Eq.refl _` or\n`exact HEq.rfl` etc.\n\u22a2 verifyCollatzWielandt matrix witness 5 8 = true\n'emve_tier2_001_verified' depends on axioms: [sorryAx]\n",
-        "Witness verification failed: Inequality violated at row 0: 5 * 1002 > 8 * 83; Lean verification failed: Lean typecheck failed:\n\n/tmp/tmp4t843f21/TestChallenge.lean:32:2: error: The rfl tactic failed. Possible reasons:\n- The goal is not a reflexive relation (neither `=` nor a relation with a @[refl] lemma).\n- The arguments of the relation are not equal.\nTry using the reflexivity lemma for your relation explicitly, e.g. `exact Eq.refl _` or\n`exact HEq.rfl` etc.\n\u22a2 verifyCollatzWielandt matrix witness 5 8 = true\n'emve_tier2_001_verified' depends on axioms: [sorryAx]\n",
-        "Witness verification failed: Inequality violated at row 0: 5 * 1544 > 8 * 719; Lean verification failed: Lean typecheck failed:\n\n/tmp/tmpj7vz9pgr/TestChallenge.lean:32:2: error: The rfl tactic failed. Possible reasons:\n- The goal is not a reflexive relation (neither `=` nor a relation with a @[refl] lemma).\n- The arguments of the relation are not equal.\nTry using the reflexivity lemma for your relation explicitly, e.g. `exact Eq.refl _` or\n`exact HEq.rfl` etc.\n\u22a2 verifyCollatzWielandt matrix witness 5 8 = true\n'emve_tier2_001_verified' depends on axioms: [sorryAx]\n"
+        "Witness verification failed: Inequality violated at row 0: 5 * 716 > 8 * 133; Lean verification failed: Lean typecheck failed:\n\n/tmp/tmp1savc3l6/TestChallenge.lean:32:2: error: Tactic `rfl` failed: The left-hand side\n  verifyCollatzWielandt matrix witness 5 8\nis not definitionally equal to the right-hand side\n  true\n\n\u22a2 verifyCollatzWielandt matrix witness 5 8 = true\n'emve_tier2_001_verified' depends on axioms: [sorryAx]\n",
+        "Witness verification failed: Inequality violated at row 0: 5 * 595 > 8 * 32; Lean verification failed: Lean typecheck failed:\n\n/tmp/tmpua04o3fi/TestChallenge.lean:32:2: error: Tactic `rfl` failed: The left-hand side\n  verifyCollatzWielandt matrix witness 5 8\nis not definitionally equal to the right-hand side\n  true\n\n\u22a2 verifyCollatzWielandt matrix witness 5 8 = true\n'emve_tier2_001_verified' depends on axioms: [sorryAx]\n",
+        "Witness verification failed: Inequality violated at row 0: 5 * 1669 > 8 * 763; Lean verification failed: Lean typecheck failed:\n\n/tmp/tmpmbk5so3r/TestChallenge.lean:32:2: error: Tactic `rfl` failed: The left-hand side\n  verifyCollatzWielandt matrix witness 5 8\nis not definitionally equal to the right-hand side\n  true\n\n\u22a2 verifyCollatzWielandt matrix witness 5 8 = true\n'emve_tier2_001_verified' depends on axioms: [sorryAx]\n"
       ]
     },
     {
       "id": "emve-tier2-002",
-      "name": "invariant_discovery_M_16",
+      "name": "invariant_discovery_single_M_19",
       "tier": 2,
       "split": "train",
       "trials": 3,
@@ -912,14 +492,14 @@
       "pass@1_lean": 0.0,
       "pass@k_lean": 0.0,
       "logs": [
-        "Witness verification failed: Inequality violated at row 2: 5 * 820 > 8 * 221; Lean verification failed: Lean typecheck failed:\n\n/tmp/tmpsgngc5u2/TestChallenge.lean:32:2: error: The rfl tactic failed. Possible reasons:\n- The goal is not a reflexive relation (neither `=` nor a relation with a @[refl] lemma).\n- The arguments of the relation are not equal.\nTry using the reflexivity lemma for your relation explicitly, e.g. `exact Eq.refl _` or\n`exact HEq.rfl` etc.\n\u22a2 verifyCollatzWielandt matrix witness 5 8 = true\n'emve_tier2_002_verified' depends on axioms: [sorryAx]\n",
-        "Witness verification failed: Inequality violated at row 3: 5 * 1307 > 8 * 673; Lean verification failed: Lean typecheck failed:\n\n/tmp/tmpn62inpgx/TestChallenge.lean:32:2: error: The rfl tactic failed. Possible reasons:\n- The goal is not a reflexive relation (neither `=` nor a relation with a @[refl] lemma).\n- The arguments of the relation are not equal.\nTry using the reflexivity lemma for your relation explicitly, e.g. `exact Eq.refl _` or\n`exact HEq.rfl` etc.\n\u22a2 verifyCollatzWielandt matrix witness 5 8 = true\n'emve_tier2_002_verified' depends on axioms: [sorryAx]\n",
-        "Witness verification failed: Inequality violated at row 0: 5 * 443 > 8 * 228; Lean verification failed: Lean typecheck failed:\n\n/tmp/tmppsr3u6g4/TestChallenge.lean:32:2: error: The rfl tactic failed. Possible reasons:\n- The goal is not a reflexive relation (neither `=` nor a relation with a @[refl] lemma).\n- The arguments of the relation are not equal.\nTry using the reflexivity lemma for your relation explicitly, e.g. `exact Eq.refl _` or\n`exact HEq.rfl` etc.\n\u22a2 verifyCollatzWielandt matrix witness 5 8 = true\n'emve_tier2_002_verified' depends on axioms: [sorryAx]\n"
+        "Witness verification failed: Inequality violated at row 0: 5 * 1456 > 8 * 477; Lean verification failed: Lean typecheck failed:\n\n/tmp/tmp18e0g1hy/TestChallenge.lean:32:2: error: Tactic `rfl` failed: The left-hand side\n  verifyCollatzWielandt matrix witness 5 8\nis not definitionally equal to the right-hand side\n  true\n\n\u22a2 verifyCollatzWielandt matrix witness 5 8 = true\n'emve_tier2_002_verified' depends on axioms: [sorryAx]\n",
+        "Witness verification failed: Inequality violated at row 0: 5 * 655 > 8 * 291; Lean verification failed: Lean typecheck failed:\n\n/tmp/tmph5yu_pv6/TestChallenge.lean:32:2: error: Tactic `rfl` failed: The left-hand side\n  verifyCollatzWielandt matrix witness 5 8\nis not definitionally equal to the right-hand side\n  true\n\n\u22a2 verifyCollatzWielandt matrix witness 5 8 = true\n'emve_tier2_002_verified' depends on axioms: [sorryAx]\n",
+        "Witness verification failed: Inequality violated at row 1: 5 * 852 > 8 * 520; Lean verification failed: Lean typecheck failed:\n\n/tmp/tmpxnt93wbb/TestChallenge.lean:32:2: error: Tactic `rfl` failed: The left-hand side\n  verifyCollatzWielandt matrix witness 5 8\nis not definitionally equal to the right-hand side\n  true\n\n\u22a2 verifyCollatzWielandt matrix witness 5 8 = true\n'emve_tier2_002_verified' depends on axioms: [sorryAx]\n"
       ]
     },
     {
       "id": "emve-tier2-003",
-      "name": "invariant_discovery_M_19",
+      "name": "invariant_discovery_single_M_22",
       "tier": 2,
       "split": "held_out",
       "trials": 3,
@@ -933,14 +513,14 @@
       "pass@1_lean": 0.0,
       "pass@k_lean": 0.0,
       "logs": [
-        "Witness verification failed: Inequality violated at row 0: 5 * 1029 > 8 * 320; Lean verification failed: Lean typecheck failed:\n\n/tmp/tmpbbc71yls/TestChallenge.lean:32:2: error: The rfl tactic failed. Possible reasons:\n- The goal is not a reflexive relation (neither `=` nor a relation with a @[refl] lemma).\n- The arguments of the relation are not equal.\nTry using the reflexivity lemma for your relation explicitly, e.g. `exact Eq.refl _` or\n`exact HEq.rfl` etc.\n\u22a2 verifyCollatzWielandt matrix witness 5 8 = true\n'emve_tier2_003_verified' depends on axioms: [sorryAx]\n",
-        "Witness verification failed: Inequality violated at row 0: 5 * 931 > 8 * 202; Lean verification failed: Lean typecheck failed:\n\n/tmp/tmp1l8gctu1/TestChallenge.lean:32:2: error: The rfl tactic failed. Possible reasons:\n- The goal is not a reflexive relation (neither `=` nor a relation with a @[refl] lemma).\n- The arguments of the relation are not equal.\nTry using the reflexivity lemma for your relation explicitly, e.g. `exact Eq.refl _` or\n`exact HEq.rfl` etc.\n\u22a2 verifyCollatzWielandt matrix witness 5 8 = true\n'emve_tier2_003_verified' depends on axioms: [sorryAx]\n",
-        "Witness verification failed: Inequality violated at row 0: 5 * 678 > 8 * 420; Lean verification failed: Lean typecheck failed:\n\n/tmp/tmpruzorp82/TestChallenge.lean:32:2: error: The rfl tactic failed. Possible reasons:\n- The goal is not a reflexive relation (neither `=` nor a relation with a @[refl] lemma).\n- The arguments of the relation are not equal.\nTry using the reflexivity lemma for your relation explicitly, e.g. `exact Eq.refl _` or\n`exact HEq.rfl` etc.\n\u22a2 verifyCollatzWielandt matrix witness 5 8 = true\n'emve_tier2_003_verified' depends on axioms: [sorryAx]\n"
+        "Witness verification failed: Inequality violated at row 1: 5 * 557 > 8 * 263; Lean verification failed: Lean typecheck failed:\n\n/tmp/tmprplsi_80/TestChallenge.lean:32:2: error: Tactic `rfl` failed: The left-hand side\n  verifyCollatzWielandt matrix witness 5 8\nis not definitionally equal to the right-hand side\n  true\n\n\u22a2 verifyCollatzWielandt matrix witness 5 8 = true\n'emve_tier2_003_verified' depends on axioms: [sorryAx]\n",
+        "Witness verification failed: Inequality violated at row 0: 5 * 1452 > 8 * 741; Lean verification failed: Lean typecheck failed:\n\n/tmp/tmp8j9mo0pi/TestChallenge.lean:32:2: error: Tactic `rfl` failed: The left-hand side\n  verifyCollatzWielandt matrix witness 5 8\nis not definitionally equal to the right-hand side\n  true\n\n\u22a2 verifyCollatzWielandt matrix witness 5 8 = true\n'emve_tier2_003_verified' depends on axioms: [sorryAx]\n",
+        "Witness verification failed: Inequality violated at row 0: 5 * 624 > 8 * 223; Lean verification failed: Lean typecheck failed:\n\n/tmp/tmpnp05qxg_/TestChallenge.lean:32:2: error: Tactic `rfl` failed: The left-hand side\n  verifyCollatzWielandt matrix witness 5 8\nis not definitionally equal to the right-hand side\n  true\n\n\u22a2 verifyCollatzWielandt matrix witness 5 8 = true\n'emve_tier2_003_verified' depends on axioms: [sorryAx]\n"
       ]
     },
     {
       "id": "emve-tier2-004",
-      "name": "invariant_discovery_M_22",
+      "name": "invariant_discovery_single_M_25",
       "tier": 2,
       "split": "train",
       "trials": 3,
@@ -954,14 +534,14 @@
       "pass@1_lean": 0.0,
       "pass@k_lean": 0.0,
       "logs": [
-        "Witness verification failed: Inequality violated at row 0: 5 * 905 > 8 * 532; Lean verification failed: Lean typecheck failed:\n\n/tmp/tmpgm_jbynq/TestChallenge.lean:32:2: error: The rfl tactic failed. Possible reasons:\n- The goal is not a reflexive relation (neither `=` nor a relation with a @[refl] lemma).\n- The arguments of the relation are not equal.\nTry using the reflexivity lemma for your relation explicitly, e.g. `exact Eq.refl _` or\n`exact HEq.rfl` etc.\n\u22a2 verifyCollatzWielandt matrix witness 5 8 = true\n'emve_tier2_004_verified' depends on axioms: [sorryAx]\n",
-        "Witness verification failed: Inequality violated at row 2: 5 * 873 > 8 * 299; Lean verification failed: Lean typecheck failed:\n\n/tmp/tmpyyiwdz55/TestChallenge.lean:32:2: error: The rfl tactic failed. Possible reasons:\n- The goal is not a reflexive relation (neither `=` nor a relation with a @[refl] lemma).\n- The arguments of the relation are not equal.\nTry using the reflexivity lemma for your relation explicitly, e.g. `exact Eq.refl _` or\n`exact HEq.rfl` etc.\n\u22a2 verifyCollatzWielandt matrix witness 5 8 = true\n'emve_tier2_004_verified' depends on axioms: [sorryAx]\n",
-        "Witness verification failed: Inequality violated at row 0: 5 * 815 > 8 * 217; Lean verification failed: Lean typecheck failed:\n\n/tmp/tmpjgxl7ryq/TestChallenge.lean:32:2: error: The rfl tactic failed. Possible reasons:\n- The goal is not a reflexive relation (neither `=` nor a relation with a @[refl] lemma).\n- The arguments of the relation are not equal.\nTry using the reflexivity lemma for your relation explicitly, e.g. `exact Eq.refl _` or\n`exact HEq.rfl` etc.\n\u22a2 verifyCollatzWielandt matrix witness 5 8 = true\n'emve_tier2_004_verified' depends on axioms: [sorryAx]\n"
+        "Witness verification failed: Inequality violated at row 0: 5 * 368 > 8 * 20; Lean verification failed: Lean typecheck failed:\n\n/tmp/tmpnqp__iv0/TestChallenge.lean:32:2: error: Tactic `rfl` failed: The left-hand side\n  verifyCollatzWielandt matrix witness 5 8\nis not definitionally equal to the right-hand side\n  true\n\n\u22a2 verifyCollatzWielandt matrix witness 5 8 = true\n'emve_tier2_004_verified' depends on axioms: [sorryAx]\n",
+        "Witness verification failed: Inequality violated at row 0: 5 * 1222 > 8 * 322; Lean verification failed: Lean typecheck failed:\n\n/tmp/tmpexe8jspv/TestChallenge.lean:32:2: error: Tactic `rfl` failed: The left-hand side\n  verifyCollatzWielandt matrix witness 5 8\nis not definitionally equal to the right-hand side\n  true\n\n\u22a2 verifyCollatzWielandt matrix witness 5 8 = true\n'emve_tier2_004_verified' depends on axioms: [sorryAx]\n",
+        "Witness verification failed: Inequality violated at row 0: 5 * 835 > 8 * 99; Lean verification failed: Lean typecheck failed:\n\n/tmp/tmpqtdz46u5/TestChallenge.lean:32:2: error: Tactic `rfl` failed: The left-hand side\n  verifyCollatzWielandt matrix witness 5 8\nis not definitionally equal to the right-hand side\n  true\n\n\u22a2 verifyCollatzWielandt matrix witness 5 8 = true\n'emve_tier2_004_verified' depends on axioms: [sorryAx]\n"
       ]
     },
     {
       "id": "emve-tier2-005",
-      "name": "invariant_discovery_M_25",
+      "name": "invariant_discovery_single_M_31",
       "tier": 2,
       "split": "train",
       "trials": 3,
@@ -975,14 +555,14 @@
       "pass@1_lean": 0.0,
       "pass@k_lean": 0.0,
       "logs": [
-        "Witness verification failed: Inequality violated at row 0: 5 * 1166 > 8 * 570; Lean verification failed: Lean typecheck failed:\n\n/tmp/tmpy8i_1l6m/TestChallenge.lean:32:2: error: The rfl tactic failed. Possible reasons:\n- The goal is not a reflexive relation (neither `=` nor a relation with a @[refl] lemma).\n- The arguments of the relation are not equal.\nTry using the reflexivity lemma for your relation explicitly, e.g. `exact Eq.refl _` or\n`exact HEq.rfl` etc.\n\u22a2 verifyCollatzWielandt matrix witness 5 8 = true\n'emve_tier2_005_verified' depends on axioms: [sorryAx]\n",
-        "Witness verification failed: Inequality violated at row 0: 5 * 990 > 8 * 9; Lean verification failed: Lean typecheck failed:\n\n/tmp/tmp1m23dais/TestChallenge.lean:32:2: error: The rfl tactic failed. Possible reasons:\n- The goal is not a reflexive relation (neither `=` nor a relation with a @[refl] lemma).\n- The arguments of the relation are not equal.\nTry using the reflexivity lemma for your relation explicitly, e.g. `exact Eq.refl _` or\n`exact HEq.rfl` etc.\n\u22a2 verifyCollatzWielandt matrix witness 5 8 = true\n'emve_tier2_005_verified' depends on axioms: [sorryAx]\n",
-        "Witness verification failed: Inequality violated at row 0: 5 * 1479 > 8 * 633; Lean verification failed: Lean typecheck failed:\n\n/tmp/tmpl2xq_bx7/TestChallenge.lean:32:2: error: The rfl tactic failed. Possible reasons:\n- The goal is not a reflexive relation (neither `=` nor a relation with a @[refl] lemma).\n- The arguments of the relation are not equal.\nTry using the reflexivity lemma for your relation explicitly, e.g. `exact Eq.refl _` or\n`exact HEq.rfl` etc.\n\u22a2 verifyCollatzWielandt matrix witness 5 8 = true\n'emve_tier2_005_verified' depends on axioms: [sorryAx]\n"
+        "Witness verification failed: Inequality violated at row 0: 5 * 1469 > 8 * 662; Lean verification failed: Lean typecheck failed:\n\n/tmp/tmpo6axiasy/TestChallenge.lean:32:2: error: Tactic `rfl` failed: The left-hand side\n  verifyCollatzWielandt matrix witness 5 8\nis not definitionally equal to the right-hand side\n  true\n\n\u22a2 verifyCollatzWielandt matrix witness 5 8 = true\n'emve_tier2_005_verified' depends on axioms: [sorryAx]\n",
+        "Witness verification failed: Inequality violated at row 0: 5 * 1346 > 8 * 624; Lean verification failed: Lean typecheck failed:\n\n/tmp/tmp_xuv9sw7/TestChallenge.lean:32:2: error: Tactic `rfl` failed: The left-hand side\n  verifyCollatzWielandt matrix witness 5 8\nis not definitionally equal to the right-hand side\n  true\n\n\u22a2 verifyCollatzWielandt matrix witness 5 8 = true\n'emve_tier2_005_verified' depends on axioms: [sorryAx]\n",
+        "Witness verification failed: Inequality violated at row 0: 5 * 1346 > 8 * 746; Lean verification failed: Lean typecheck failed:\n\n/tmp/tmp77p3q1jn/TestChallenge.lean:32:2: error: Tactic `rfl` failed: The left-hand side\n  verifyCollatzWielandt matrix witness 5 8\nis not definitionally equal to the right-hand side\n  true\n\n\u22a2 verifyCollatzWielandt matrix witness 5 8 = true\n'emve_tier2_005_verified' depends on axioms: [sorryAx]\n"
       ]
     },
     {
       "id": "emve-tier2-006",
-      "name": "invariant_discovery_M_31",
+      "name": "invariant_discovery_single_M_34",
       "tier": 2,
       "split": "held_out",
       "trials": 3,
@@ -996,14 +576,14 @@
       "pass@1_lean": 0.0,
       "pass@k_lean": 0.0,
       "logs": [
-        "Witness verification failed: Inequality violated at row 1: 5 * 939 > 8 * 513; Lean verification failed: Lean typecheck failed:\n\n/tmp/tmp1d52y1lk/TestChallenge.lean:32:2: error: The rfl tactic failed. Possible reasons:\n- The goal is not a reflexive relation (neither `=` nor a relation with a @[refl] lemma).\n- The arguments of the relation are not equal.\nTry using the reflexivity lemma for your relation explicitly, e.g. `exact Eq.refl _` or\n`exact HEq.rfl` etc.\n\u22a2 verifyCollatzWielandt matrix witness 5 8 = true\n'emve_tier2_006_verified' depends on axioms: [sorryAx]\n",
-        "Witness verification failed: Inequality violated at row 2: 5 * 1386 > 8 * 537; Lean verification failed: Lean typecheck failed:\n\n/tmp/tmpa93uv6zg/TestChallenge.lean:32:2: error: The rfl tactic failed. Possible reasons:\n- The goal is not a reflexive relation (neither `=` nor a relation with a @[refl] lemma).\n- The arguments of the relation are not equal.\nTry using the reflexivity lemma for your relation explicitly, e.g. `exact Eq.refl _` or\n`exact HEq.rfl` etc.\n\u22a2 verifyCollatzWielandt matrix witness 5 8 = true\n'emve_tier2_006_verified' depends on axioms: [sorryAx]\n",
-        "Witness verification failed: Inequality violated at row 2: 5 * 1587 > 8 * 512; Lean verification failed: Lean typecheck failed:\n\n/tmp/tmpr5bldy55/TestChallenge.lean:32:2: error: The rfl tactic failed. Possible reasons:\n- The goal is not a reflexive relation (neither `=` nor a relation with a @[refl] lemma).\n- The arguments of the relation are not equal.\nTry using the reflexivity lemma for your relation explicitly, e.g. `exact Eq.refl _` or\n`exact HEq.rfl` etc.\n\u22a2 verifyCollatzWielandt matrix witness 5 8 = true\n'emve_tier2_006_verified' depends on axioms: [sorryAx]\n"
+        "Witness verification failed: Inequality violated at row 0: 5 * 1143 > 8 * 376; Lean verification failed: Lean typecheck failed:\n\n/tmp/tmp_86_naog/TestChallenge.lean:32:2: error: Tactic `rfl` failed: The left-hand side\n  verifyCollatzWielandt matrix witness 5 8\nis not definitionally equal to the right-hand side\n  true\n\n\u22a2 verifyCollatzWielandt matrix witness 5 8 = true\n'emve_tier2_006_verified' depends on axioms: [sorryAx]\n",
+        "Witness verification failed: Inequality violated at row 0: 5 * 1179 > 8 * 607; Lean verification failed: Lean typecheck failed:\n\n/tmp/tmp76r_5hyq/TestChallenge.lean:32:2: error: Tactic `rfl` failed: The left-hand side\n  verifyCollatzWielandt matrix witness 5 8\nis not definitionally equal to the right-hand side\n  true\n\n\u22a2 verifyCollatzWielandt matrix witness 5 8 = true\n'emve_tier2_006_verified' depends on axioms: [sorryAx]\n",
+        "Witness verification failed: Inequality violated at row 0: 5 * 1552 > 8 * 819; Lean verification failed: Lean typecheck failed:\n\n/tmp/tmp8zjt0arx/TestChallenge.lean:32:2: error: Tactic `rfl` failed: The left-hand side\n  verifyCollatzWielandt matrix witness 5 8\nis not definitionally equal to the right-hand side\n  true\n\n\u22a2 verifyCollatzWielandt matrix witness 5 8 = true\n'emve_tier2_006_verified' depends on axioms: [sorryAx]\n"
       ]
     },
     {
       "id": "emve-tier2-007",
-      "name": "invariant_discovery_M_34",
+      "name": "invariant_discovery_single_M_37",
       "tier": 2,
       "split": "train",
       "trials": 3,
@@ -1017,14 +597,14 @@
       "pass@1_lean": 0.0,
       "pass@k_lean": 0.0,
       "logs": [
-        "Witness verification failed: Inequality violated at row 0: 5 * 1557 > 8 * 770; Lean verification failed: Lean typecheck failed:\n\n/tmp/tmp8qyzfhcg/TestChallenge.lean:32:2: error: The rfl tactic failed. Possible reasons:\n- The goal is not a reflexive relation (neither `=` nor a relation with a @[refl] lemma).\n- The arguments of the relation are not equal.\nTry using the reflexivity lemma for your relation explicitly, e.g. `exact Eq.refl _` or\n`exact HEq.rfl` etc.\n\u22a2 verifyCollatzWielandt matrix witness 5 8 = true\n'emve_tier2_007_verified' depends on axioms: [sorryAx]\n",
-        "Witness verification failed: Inequality violated at row 5: 5 * 986 > 8 * 297; Lean verification failed: Lean typecheck failed:\n\n/tmp/tmps6n7squz/TestChallenge.lean:32:2: error: The rfl tactic failed. Possible reasons:\n- The goal is not a reflexive relation (neither `=` nor a relation with a @[refl] lemma).\n- The arguments of the relation are not equal.\nTry using the reflexivity lemma for your relation explicitly, e.g. `exact Eq.refl _` or\n`exact HEq.rfl` etc.\n\u22a2 verifyCollatzWielandt matrix witness 5 8 = true\n'emve_tier2_007_verified' depends on axioms: [sorryAx]\n",
-        "Witness verification failed: Inequality violated at row 0: 5 * 803 > 8 * 49; Lean verification failed: Lean typecheck failed:\n\n/tmp/tmpjqgpmbqz/TestChallenge.lean:32:2: error: The rfl tactic failed. Possible reasons:\n- The goal is not a reflexive relation (neither `=` nor a relation with a @[refl] lemma).\n- The arguments of the relation are not equal.\nTry using the reflexivity lemma for your relation explicitly, e.g. `exact Eq.refl _` or\n`exact HEq.rfl` etc.\n\u22a2 verifyCollatzWielandt matrix witness 5 8 = true\n'emve_tier2_007_verified' depends on axioms: [sorryAx]\n"
+        "Witness verification failed: Inequality violated at row 0: 5 * 1110 > 8 * 561; Lean verification failed: Lean typecheck failed:\n\n/tmp/tmp2hcu2g57/TestChallenge.lean:32:2: error: Tactic `rfl` failed: The left-hand side\n  verifyCollatzWielandt matrix witness 5 8\nis not definitionally equal to the right-hand side\n  true\n\n\u22a2 verifyCollatzWielandt matrix witness 5 8 = true\n'emve_tier2_007_verified' depends on axioms: [sorryAx]\n",
+        "Witness verification failed: Inequality violated at row 0: 5 * 1106 > 8 * 666; Lean verification failed: Lean typecheck failed:\n\n/tmp/tmptf_d6sey/TestChallenge.lean:32:2: error: Tactic `rfl` failed: The left-hand side\n  verifyCollatzWielandt matrix witness 5 8\nis not definitionally equal to the right-hand side\n  true\n\n\u22a2 verifyCollatzWielandt matrix witness 5 8 = true\n'emve_tier2_007_verified' depends on axioms: [sorryAx]\n",
+        "Witness verification failed: Inequality violated at row 6: 5 * 1189 > 8 * 89; Lean verification failed: Lean typecheck failed:\n\n/tmp/tmplvvx2ytg/TestChallenge.lean:32:2: error: Tactic `rfl` failed: The left-hand side\n  verifyCollatzWielandt matrix witness 5 8\nis not definitionally equal to the right-hand side\n  true\n\n\u22a2 verifyCollatzWielandt matrix witness 5 8 = true\n'emve_tier2_007_verified' depends on axioms: [sorryAx]\n"
       ]
     },
     {
       "id": "emve-tier2-008",
-      "name": "invariant_discovery_M_37",
+      "name": "invariant_discovery_single_M_40",
       "tier": 2,
       "split": "train",
       "trials": 3,
@@ -1038,14 +618,14 @@
       "pass@1_lean": 0.0,
       "pass@k_lean": 0.0,
       "logs": [
-        "Witness verification failed: Inequality violated at row 0: 5 * 880 > 8 * 11; Lean verification failed: Lean typecheck failed:\n\n/tmp/tmpulpiclb_/TestChallenge.lean:32:2: error: The rfl tactic failed. Possible reasons:\n- The goal is not a reflexive relation (neither `=` nor a relation with a @[refl] lemma).\n- The arguments of the relation are not equal.\nTry using the reflexivity lemma for your relation explicitly, e.g. `exact Eq.refl _` or\n`exact HEq.rfl` etc.\n\u22a2 verifyCollatzWielandt matrix witness 5 8 = true\n'emve_tier2_008_verified' depends on axioms: [sorryAx]\n",
-        "Witness verification failed: Inequality violated at row 0: 5 * 90 > 8 * 53; Lean verification failed: Lean typecheck failed:\n\n/tmp/tmphr_1hqcj/TestChallenge.lean:32:2: error: The rfl tactic failed. Possible reasons:\n- The goal is not a reflexive relation (neither `=` nor a relation with a @[refl] lemma).\n- The arguments of the relation are not equal.\nTry using the reflexivity lemma for your relation explicitly, e.g. `exact Eq.refl _` or\n`exact HEq.rfl` etc.\n\u22a2 verifyCollatzWielandt matrix witness 5 8 = true\n'emve_tier2_008_verified' depends on axioms: [sorryAx]\n",
-        "Witness verification failed: Inequality violated at row 0: 5 * 1265 > 8 * 770; Lean verification failed: Lean typecheck failed:\n\n/tmp/tmprggwqj8e/TestChallenge.lean:32:2: error: The rfl tactic failed. Possible reasons:\n- The goal is not a reflexive relation (neither `=` nor a relation with a @[refl] lemma).\n- The arguments of the relation are not equal.\nTry using the reflexivity lemma for your relation explicitly, e.g. `exact Eq.refl _` or\n`exact HEq.rfl` etc.\n\u22a2 verifyCollatzWielandt matrix witness 5 8 = true\n'emve_tier2_008_verified' depends on axioms: [sorryAx]\n"
+        "Witness verification failed: Inequality violated at row 1: 5 * 739 > 8 * 15; Lean verification failed: Lean typecheck failed:\n\n/tmp/tmpvubdzumi/TestChallenge.lean:32:2: error: Tactic `rfl` failed: The left-hand side\n  verifyCollatzWielandt matrix witness 5 8\nis not definitionally equal to the right-hand side\n  true\n\n\u22a2 verifyCollatzWielandt matrix witness 5 8 = true\n'emve_tier2_008_verified' depends on axioms: [sorryAx]\n",
+        "Witness verification failed: Inequality violated at row 0: 5 * 1158 > 8 * 360; Lean verification failed: Lean typecheck failed:\n\n/tmp/tmpqpp5b8oh/TestChallenge.lean:32:2: error: Tactic `rfl` failed: The left-hand side\n  verifyCollatzWielandt matrix witness 5 8\nis not definitionally equal to the right-hand side\n  true\n\n\u22a2 verifyCollatzWielandt matrix witness 5 8 = true\n'emve_tier2_008_verified' depends on axioms: [sorryAx]\n",
+        "Witness verification failed: Inequality violated at row 2: 5 * 907 > 8 * 531; Lean verification failed: Lean typecheck failed:\n\n/tmp/tmpj52z4s5i/TestChallenge.lean:32:2: error: Tactic `rfl` failed: The left-hand side\n  verifyCollatzWielandt matrix witness 5 8\nis not definitionally equal to the right-hand side\n  true\n\n\u22a2 verifyCollatzWielandt matrix witness 5 8 = true\n'emve_tier2_008_verified' depends on axioms: [sorryAx]\n"
       ]
     },
     {
       "id": "emve-tier2-009",
-      "name": "invariant_discovery_M_40",
+      "name": "invariant_discovery_single_M_43",
       "tier": 2,
       "split": "held_out",
       "trials": 3,
@@ -1059,14 +639,14 @@
       "pass@1_lean": 0.0,
       "pass@k_lean": 0.0,
       "logs": [
-        "Witness verification failed: Inequality violated at row 0: 5 * 1406 > 8 * 795; Lean verification failed: Lean typecheck failed:\n\n/tmp/tmpasxg9ahq/TestChallenge.lean:32:2: error: The rfl tactic failed. Possible reasons:\n- The goal is not a reflexive relation (neither `=` nor a relation with a @[refl] lemma).\n- The arguments of the relation are not equal.\nTry using the reflexivity lemma for your relation explicitly, e.g. `exact Eq.refl _` or\n`exact HEq.rfl` etc.\n\u22a2 verifyCollatzWielandt matrix witness 5 8 = true\n'emve_tier2_009_verified' depends on axioms: [sorryAx]\n",
-        "Witness verification failed: Inequality violated at row 0: 5 * 712 > 8 * 233; Lean verification failed: Lean typecheck failed:\n\n/tmp/tmpsludzhiz/TestChallenge.lean:32:2: error: The rfl tactic failed. Possible reasons:\n- The goal is not a reflexive relation (neither `=` nor a relation with a @[refl] lemma).\n- The arguments of the relation are not equal.\nTry using the reflexivity lemma for your relation explicitly, e.g. `exact Eq.refl _` or\n`exact HEq.rfl` etc.\n\u22a2 verifyCollatzWielandt matrix witness 5 8 = true\n'emve_tier2_009_verified' depends on axioms: [sorryAx]\n",
-        "Witness verification failed: Inequality violated at row 2: 5 * 765 > 8 * 157; Lean verification failed: Lean typecheck failed:\n\n/tmp/tmphr5he4_w/TestChallenge.lean:32:2: error: The rfl tactic failed. Possible reasons:\n- The goal is not a reflexive relation (neither `=` nor a relation with a @[refl] lemma).\n- The arguments of the relation are not equal.\nTry using the reflexivity lemma for your relation explicitly, e.g. `exact Eq.refl _` or\n`exact HEq.rfl` etc.\n\u22a2 verifyCollatzWielandt matrix witness 5 8 = true\n'emve_tier2_009_verified' depends on axioms: [sorryAx]\n"
+        "Witness verification failed: Inequality violated at row 0: 5 * 829 > 8 * 417; Lean verification failed: Lean typecheck failed:\n\n/tmp/tmpqnvuwv_q/TestChallenge.lean:32:2: error: Tactic `rfl` failed: The left-hand side\n  verifyCollatzWielandt matrix witness 5 8\nis not definitionally equal to the right-hand side\n  true\n\n\u22a2 verifyCollatzWielandt matrix witness 5 8 = true\n'emve_tier2_009_verified' depends on axioms: [sorryAx]\n",
+        "Witness verification failed: Inequality violated at row 1: 5 * 424 > 8 * 215; Lean verification failed: Lean typecheck failed:\n\n/tmp/tmpkieeyib6/TestChallenge.lean:32:2: error: Tactic `rfl` failed: The left-hand side\n  verifyCollatzWielandt matrix witness 5 8\nis not definitionally equal to the right-hand side\n  true\n\n\u22a2 verifyCollatzWielandt matrix witness 5 8 = true\n'emve_tier2_009_verified' depends on axioms: [sorryAx]\n",
+        "Witness verification failed: Inequality violated at row 3: 5 * 1824 > 8 * 24; Lean verification failed: Lean typecheck failed:\n\n/tmp/tmpwpbclr41/TestChallenge.lean:32:2: error: Tactic `rfl` failed: The left-hand side\n  verifyCollatzWielandt matrix witness 5 8\nis not definitionally equal to the right-hand side\n  true\n\n\u22a2 verifyCollatzWielandt matrix witness 5 8 = true\n'emve_tier2_009_verified' depends on axioms: [sorryAx]\n"
       ]
     },
     {
       "id": "emve-tier2-010",
-      "name": "invariant_discovery_M_43",
+      "name": "invariant_discovery_single_M_46",
       "tier": 2,
       "split": "train",
       "trials": 3,
@@ -1080,14 +660,14 @@
       "pass@1_lean": 0.0,
       "pass@k_lean": 0.0,
       "logs": [
-        "Witness verification failed: Inequality violated at row 0: 5 * 710 > 8 * 424; Lean verification failed: Lean typecheck failed:\n\n/tmp/tmpasm06l4e/TestChallenge.lean:32:2: error: The rfl tactic failed. Possible reasons:\n- The goal is not a reflexive relation (neither `=` nor a relation with a @[refl] lemma).\n- The arguments of the relation are not equal.\nTry using the reflexivity lemma for your relation explicitly, e.g. `exact Eq.refl _` or\n`exact HEq.rfl` etc.\n\u22a2 verifyCollatzWielandt matrix witness 5 8 = true\n'emve_tier2_010_verified' depends on axioms: [sorryAx]\n",
-        "Witness verification failed: Inequality violated at row 0: 5 * 1001 > 8 * 65; Lean verification failed: Lean typecheck failed:\n\n/tmp/tmpbioqxjbo/TestChallenge.lean:32:2: error: The rfl tactic failed. Possible reasons:\n- The goal is not a reflexive relation (neither `=` nor a relation with a @[refl] lemma).\n- The arguments of the relation are not equal.\nTry using the reflexivity lemma for your relation explicitly, e.g. `exact Eq.refl _` or\n`exact HEq.rfl` etc.\n\u22a2 verifyCollatzWielandt matrix witness 5 8 = true\n'emve_tier2_010_verified' depends on axioms: [sorryAx]\n",
-        "Witness verification failed: Inequality violated at row 0: 5 * 450 > 8 * 27; Lean verification failed: Lean typecheck failed:\n\n/tmp/tmpzoqc1za_/TestChallenge.lean:32:2: error: The rfl tactic failed. Possible reasons:\n- The goal is not a reflexive relation (neither `=` nor a relation with a @[refl] lemma).\n- The arguments of the relation are not equal.\nTry using the reflexivity lemma for your relation explicitly, e.g. `exact Eq.refl _` or\n`exact HEq.rfl` etc.\n\u22a2 verifyCollatzWielandt matrix witness 5 8 = true\n'emve_tier2_010_verified' depends on axioms: [sorryAx]\n"
+        "Witness verification failed: Inequality violated at row 4: 5 * 1594 > 8 * 420; Lean verification failed: Lean typecheck failed:\n\n/tmp/tmpjgfavz24/TestChallenge.lean:32:2: error: Tactic `rfl` failed: The left-hand side\n  verifyCollatzWielandt matrix witness 5 8\nis not definitionally equal to the right-hand side\n  true\n\n\u22a2 verifyCollatzWielandt matrix witness 5 8 = true\n'emve_tier2_010_verified' depends on axioms: [sorryAx]\n",
+        "Witness verification failed: Inequality violated at row 0: 5 * 305 > 8 * 119; Lean verification failed: Lean typecheck failed:\n\n/tmp/tmp2wqstf72/TestChallenge.lean:32:2: error: Tactic `rfl` failed: The left-hand side\n  verifyCollatzWielandt matrix witness 5 8\nis not definitionally equal to the right-hand side\n  true\n\n\u22a2 verifyCollatzWielandt matrix witness 5 8 = true\n'emve_tier2_010_verified' depends on axioms: [sorryAx]\n",
+        "Witness verification failed: Inequality violated at row 0: 5 * 1862 > 8 * 989; Lean verification failed: Lean typecheck failed:\n\n/tmp/tmpcyr3q9m9/TestChallenge.lean:32:2: error: Tactic `rfl` failed: The left-hand side\n  verifyCollatzWielandt matrix witness 5 8\nis not definitionally equal to the right-hand side\n  true\n\n\u22a2 verifyCollatzWielandt matrix witness 5 8 = true\n'emve_tier2_010_verified' depends on axioms: [sorryAx]\n"
       ]
     },
     {
       "id": "emve-tier2-011",
-      "name": "invariant_discovery_M_46",
+      "name": "invariant_discovery_single_M_52",
       "tier": 2,
       "split": "train",
       "trials": 3,
@@ -1101,14 +681,14 @@
       "pass@1_lean": 0.0,
       "pass@k_lean": 0.0,
       "logs": [
-        "Witness verification failed: Inequality violated at row 0: 5 * 110 > 8 * 43; Lean verification failed: Lean typecheck failed:\n\n/tmp/tmpmf2dlx8a/TestChallenge.lean:32:2: error: The rfl tactic failed. Possible reasons:\n- The goal is not a reflexive relation (neither `=` nor a relation with a @[refl] lemma).\n- The arguments of the relation are not equal.\nTry using the reflexivity lemma for your relation explicitly, e.g. `exact Eq.refl _` or\n`exact HEq.rfl` etc.\n\u22a2 verifyCollatzWielandt matrix witness 5 8 = true\n'emve_tier2_011_verified' depends on axioms: [sorryAx]\n",
-        "Witness verification failed: Inequality violated at row 0: 5 * 1043 > 8 * 163; Lean verification failed: Lean typecheck failed:\n\n/tmp/tmp7j4mnhvx/TestChallenge.lean:32:2: error: The rfl tactic failed. Possible reasons:\n- The goal is not a reflexive relation (neither `=` nor a relation with a @[refl] lemma).\n- The arguments of the relation are not equal.\nTry using the reflexivity lemma for your relation explicitly, e.g. `exact Eq.refl _` or\n`exact HEq.rfl` etc.\n\u22a2 verifyCollatzWielandt matrix witness 5 8 = true\n'emve_tier2_011_verified' depends on axioms: [sorryAx]\n",
-        "Witness verification failed: Inequality violated at row 0: 5 * 1648 > 8 * 775; Lean verification failed: Lean typecheck failed:\n\n/tmp/tmpw5okkq_d/TestChallenge.lean:32:2: error: The rfl tactic failed. Possible reasons:\n- The goal is not a reflexive relation (neither `=` nor a relation with a @[refl] lemma).\n- The arguments of the relation are not equal.\nTry using the reflexivity lemma for your relation explicitly, e.g. `exact Eq.refl _` or\n`exact HEq.rfl` etc.\n\u22a2 verifyCollatzWielandt matrix witness 5 8 = true\n'emve_tier2_011_verified' depends on axioms: [sorryAx]\n"
+        "Witness verification failed: Inequality violated at row 0: 5 * 1554 > 8 * 598; Lean verification failed: Lean typecheck failed:\n\n/tmp/tmpftc_wmvn/TestChallenge.lean:32:2: error: Tactic `rfl` failed: The left-hand side\n  verifyCollatzWielandt matrix witness 5 8\nis not definitionally equal to the right-hand side\n  true\n\n\u22a2 verifyCollatzWielandt matrix witness 5 8 = true\n'emve_tier2_011_verified' depends on axioms: [sorryAx]\n",
+        "Witness verification failed: Inequality violated at row 2: 5 * 945 > 8 * 9; Lean verification failed: Lean typecheck failed:\n\n/tmp/tmp_p4t_gqk/TestChallenge.lean:32:2: error: Tactic `rfl` failed: The left-hand side\n  verifyCollatzWielandt matrix witness 5 8\nis not definitionally equal to the right-hand side\n  true\n\n\u22a2 verifyCollatzWielandt matrix witness 5 8 = true\n'emve_tier2_011_verified' depends on axioms: [sorryAx]\n",
+        "Witness verification failed: Inequality violated at row 0: 5 * 764 > 8 * 337; Lean verification failed: Lean typecheck failed:\n\n/tmp/tmpe7qofjc6/TestChallenge.lean:32:2: error: Tactic `rfl` failed: The left-hand side\n  verifyCollatzWielandt matrix witness 5 8\nis not definitionally equal to the right-hand side\n  true\n\n\u22a2 verifyCollatzWielandt matrix witness 5 8 = true\n'emve_tier2_011_verified' depends on axioms: [sorryAx]\n"
       ]
     },
     {
       "id": "emve-tier2-012",
-      "name": "invariant_discovery_M_52",
+      "name": "invariant_discovery_single_M_55",
       "tier": 2,
       "split": "held_out",
       "trials": 3,
@@ -1122,14 +702,14 @@
       "pass@1_lean": 0.0,
       "pass@k_lean": 0.0,
       "logs": [
-        "Witness verification failed: Inequality violated at row 2: 5 * 806 > 8 * 62; Lean verification failed: Lean typecheck failed:\n\n/tmp/tmpg563k4jz/TestChallenge.lean:32:2: error: The rfl tactic failed. Possible reasons:\n- The goal is not a reflexive relation (neither `=` nor a relation with a @[refl] lemma).\n- The arguments of the relation are not equal.\nTry using the reflexivity lemma for your relation explicitly, e.g. `exact Eq.refl _` or\n`exact HEq.rfl` etc.\n\u22a2 verifyCollatzWielandt matrix witness 5 8 = true\n'emve_tier2_012_verified' depends on axioms: [sorryAx]\n",
-        "Witness verification failed: Inequality violated at row 2: 5 * 570 > 8 * 145; Lean verification failed: Lean typecheck failed:\n\n/tmp/tmp_dzvi95u/TestChallenge.lean:32:2: error: The rfl tactic failed. Possible reasons:\n- The goal is not a reflexive relation (neither `=` nor a relation with a @[refl] lemma).\n- The arguments of the relation are not equal.\nTry using the reflexivity lemma for your relation explicitly, e.g. `exact Eq.refl _` or\n`exact HEq.rfl` etc.\n\u22a2 verifyCollatzWielandt matrix witness 5 8 = true\n'emve_tier2_012_verified' depends on axioms: [sorryAx]\n",
-        "Witness verification failed: Inequality violated at row 3: 5 * 977 > 8 * 215; Lean verification failed: Lean typecheck failed:\n\n/tmp/tmprsau8r3q/TestChallenge.lean:32:2: error: The rfl tactic failed. Possible reasons:\n- The goal is not a reflexive relation (neither `=` nor a relation with a @[refl] lemma).\n- The arguments of the relation are not equal.\nTry using the reflexivity lemma for your relation explicitly, e.g. `exact Eq.refl _` or\n`exact HEq.rfl` etc.\n\u22a2 verifyCollatzWielandt matrix witness 5 8 = true\n'emve_tier2_012_verified' depends on axioms: [sorryAx]\n"
+        "Witness verification failed: Inequality violated at row 0: 5 * 1935 > 8 * 939; Lean verification failed: Lean typecheck failed:\n\n/tmp/tmprz6g0cuc/TestChallenge.lean:32:2: error: Tactic `rfl` failed: The left-hand side\n  verifyCollatzWielandt matrix witness 5 8\nis not definitionally equal to the right-hand side\n  true\n\n\u22a2 verifyCollatzWielandt matrix witness 5 8 = true\n'emve_tier2_012_verified' depends on axioms: [sorryAx]\n",
+        "Witness verification failed: Inequality violated at row 0: 5 * 1457 > 8 * 813; Lean verification failed: Lean typecheck failed:\n\n/tmp/tmpm_vt_vl3/TestChallenge.lean:32:2: error: Tactic `rfl` failed: The left-hand side\n  verifyCollatzWielandt matrix witness 5 8\nis not definitionally equal to the right-hand side\n  true\n\n\u22a2 verifyCollatzWielandt matrix witness 5 8 = true\n'emve_tier2_012_verified' depends on axioms: [sorryAx]\n",
+        "Witness verification failed: Inequality violated at row 0: 5 * 1765 > 8 * 779; Lean verification failed: Lean typecheck failed:\n\n/tmp/tmpzu_ar9s1/TestChallenge.lean:32:2: error: Tactic `rfl` failed: The left-hand side\n  verifyCollatzWielandt matrix witness 5 8\nis not definitionally equal to the right-hand side\n  true\n\n\u22a2 verifyCollatzWielandt matrix witness 5 8 = true\n'emve_tier2_012_verified' depends on axioms: [sorryAx]\n"
       ]
     },
     {
       "id": "emve-tier2-013",
-      "name": "invariant_discovery_M_55",
+      "name": "invariant_discovery_single_M_58",
       "tier": 2,
       "split": "train",
       "trials": 3,
@@ -1143,14 +723,14 @@
       "pass@1_lean": 0.0,
       "pass@k_lean": 0.0,
       "logs": [
-        "Witness verification failed: Inequality violated at row 1: 5 * 797 > 8 * 461; Lean verification failed: Lean typecheck failed:\n\n/tmp/tmp4v0olxd4/TestChallenge.lean:32:2: error: The rfl tactic failed. Possible reasons:\n- The goal is not a reflexive relation (neither `=` nor a relation with a @[refl] lemma).\n- The arguments of the relation are not equal.\nTry using the reflexivity lemma for your relation explicitly, e.g. `exact Eq.refl _` or\n`exact HEq.rfl` etc.\n\u22a2 verifyCollatzWielandt matrix witness 5 8 = true\n'emve_tier2_013_verified' depends on axioms: [sorryAx]\n",
-        "Witness verification failed: Inequality violated at row 0: 5 * 1027 > 8 * 331; Lean verification failed: Lean typecheck failed:\n\n/tmp/tmp1hfi_de_/TestChallenge.lean:32:2: error: The rfl tactic failed. Possible reasons:\n- The goal is not a reflexive relation (neither `=` nor a relation with a @[refl] lemma).\n- The arguments of the relation are not equal.\nTry using the reflexivity lemma for your relation explicitly, e.g. `exact Eq.refl _` or\n`exact HEq.rfl` etc.\n\u22a2 verifyCollatzWielandt matrix witness 5 8 = true\n'emve_tier2_013_verified' depends on axioms: [sorryAx]\n",
-        "Witness verification failed: Inequality violated at row 0: 5 * 1301 > 8 * 635; Lean verification failed: Lean typecheck failed:\n\n/tmp/tmptdbr4p3_/TestChallenge.lean:32:2: error: The rfl tactic failed. Possible reasons:\n- The goal is not a reflexive relation (neither `=` nor a relation with a @[refl] lemma).\n- The arguments of the relation are not equal.\nTry using the reflexivity lemma for your relation explicitly, e.g. `exact Eq.refl _` or\n`exact HEq.rfl` etc.\n\u22a2 verifyCollatzWielandt matrix witness 5 8 = true\n'emve_tier2_013_verified' depends on axioms: [sorryAx]\n"
+        "Witness verification failed: Inequality violated at row 0: 5 * 989 > 8 * 564; Lean verification failed: Lean typecheck failed:\n\n/tmp/tmp1peidf5w/TestChallenge.lean:32:2: error: Tactic `rfl` failed: The left-hand side\n  verifyCollatzWielandt matrix witness 5 8\nis not definitionally equal to the right-hand side\n  true\n\n\u22a2 verifyCollatzWielandt matrix witness 5 8 = true\n'emve_tier2_013_verified' depends on axioms: [sorryAx]\n",
+        "Witness verification failed: Inequality violated at row 0: 5 * 543 > 8 * 132; Lean verification failed: Lean typecheck failed:\n\n/tmp/tmp60it6djr/TestChallenge.lean:32:2: error: Tactic `rfl` failed: The left-hand side\n  verifyCollatzWielandt matrix witness 5 8\nis not definitionally equal to the right-hand side\n  true\n\n\u22a2 verifyCollatzWielandt matrix witness 5 8 = true\n'emve_tier2_013_verified' depends on axioms: [sorryAx]\n",
+        "Witness verification failed: Inequality violated at row 0: 5 * 884 > 8 * 298; Lean verification failed: Lean typecheck failed:\n\n/tmp/tmpt89lq7xi/TestChallenge.lean:32:2: error: Tactic `rfl` failed: The left-hand side\n  verifyCollatzWielandt matrix witness 5 8\nis not definitionally equal to the right-hand side\n  true\n\n\u22a2 verifyCollatzWielandt matrix witness 5 8 = true\n'emve_tier2_013_verified' depends on axioms: [sorryAx]\n"
       ]
     },
     {
       "id": "emve-tier2-014",
-      "name": "invariant_discovery_M_58",
+      "name": "invariant_discovery_single_M_61",
       "tier": 2,
       "split": "train",
       "trials": 3,
@@ -1164,14 +744,14 @@
       "pass@1_lean": 0.0,
       "pass@k_lean": 0.0,
       "logs": [
-        "Witness verification failed: Inequality violated at row 2: 5 * 594 > 8 * 312; Lean verification failed: Lean typecheck failed:\n\n/tmp/tmpcn9dffmv/TestChallenge.lean:32:2: error: The rfl tactic failed. Possible reasons:\n- The goal is not a reflexive relation (neither `=` nor a relation with a @[refl] lemma).\n- The arguments of the relation are not equal.\nTry using the reflexivity lemma for your relation explicitly, e.g. `exact Eq.refl _` or\n`exact HEq.rfl` etc.\n\u22a2 verifyCollatzWielandt matrix witness 5 8 = true\n'emve_tier2_014_verified' depends on axioms: [sorryAx]\n",
-        "Witness verification failed: Inequality violated at row 0: 5 * 535 > 8 * 288; Lean verification failed: Lean typecheck failed:\n\n/tmp/tmpkid34eyh/TestChallenge.lean:32:2: error: The rfl tactic failed. Possible reasons:\n- The goal is not a reflexive relation (neither `=` nor a relation with a @[refl] lemma).\n- The arguments of the relation are not equal.\nTry using the reflexivity lemma for your relation explicitly, e.g. `exact Eq.refl _` or\n`exact HEq.rfl` etc.\n\u22a2 verifyCollatzWielandt matrix witness 5 8 = true\n'emve_tier2_014_verified' depends on axioms: [sorryAx]\n",
-        "Witness verification failed: Inequality violated at row 0: 5 * 438 > 8 * 209; Lean verification failed: Lean typecheck failed:\n\n/tmp/tmp3zpl6b57/TestChallenge.lean:32:2: error: The rfl tactic failed. Possible reasons:\n- The goal is not a reflexive relation (neither `=` nor a relation with a @[refl] lemma).\n- The arguments of the relation are not equal.\nTry using the reflexivity lemma for your relation explicitly, e.g. `exact Eq.refl _` or\n`exact HEq.rfl` etc.\n\u22a2 verifyCollatzWielandt matrix witness 5 8 = true\n'emve_tier2_014_verified' depends on axioms: [sorryAx]\n"
+        "Witness verification failed: Inequality violated at row 1: 5 * 878 > 8 * 185; Lean verification failed: Lean typecheck failed:\n\n/tmp/tmpy3kfxgba/TestChallenge.lean:32:2: error: Tactic `rfl` failed: The left-hand side\n  verifyCollatzWielandt matrix witness 5 8\nis not definitionally equal to the right-hand side\n  true\n\n\u22a2 verifyCollatzWielandt matrix witness 5 8 = true\n'emve_tier2_014_verified' depends on axioms: [sorryAx]\n",
+        "Witness verification failed: Inequality violated at row 0: 5 * 1434 > 8 * 451; Lean verification failed: Lean typecheck failed:\n\n/tmp/tmpwp0t7ivc/TestChallenge.lean:32:2: error: Tactic `rfl` failed: The left-hand side\n  verifyCollatzWielandt matrix witness 5 8\nis not definitionally equal to the right-hand side\n  true\n\n\u22a2 verifyCollatzWielandt matrix witness 5 8 = true\n'emve_tier2_014_verified' depends on axioms: [sorryAx]\n",
+        "Witness verification failed: Inequality violated at row 0: 5 * 937 > 8 * 514; Lean verification failed: Lean typecheck failed:\n\n/tmp/tmpzwoixseb/TestChallenge.lean:32:2: error: Tactic `rfl` failed: The left-hand side\n  verifyCollatzWielandt matrix witness 5 8\nis not definitionally equal to the right-hand side\n  true\n\n\u22a2 verifyCollatzWielandt matrix witness 5 8 = true\n'emve_tier2_014_verified' depends on axioms: [sorryAx]\n"
       ]
     },
     {
       "id": "emve-tier2-015",
-      "name": "invariant_discovery_M_61",
+      "name": "invariant_discovery_single_M_64",
       "tier": 2,
       "split": "held_out",
       "trials": 3,
@@ -1185,14 +765,14 @@
       "pass@1_lean": 0.0,
       "pass@k_lean": 0.0,
       "logs": [
-        "Witness verification failed: Inequality violated at row 0: 5 * 1058 > 8 * 601; Lean verification failed: Lean typecheck failed:\n\n/tmp/tmpm7ooli7x/TestChallenge.lean:32:2: error: The rfl tactic failed. Possible reasons:\n- The goal is not a reflexive relation (neither `=` nor a relation with a @[refl] lemma).\n- The arguments of the relation are not equal.\nTry using the reflexivity lemma for your relation explicitly, e.g. `exact Eq.refl _` or\n`exact HEq.rfl` etc.\n\u22a2 verifyCollatzWielandt matrix witness 5 8 = true\n'emve_tier2_015_verified' depends on axioms: [sorryAx]\n",
-        "Witness verification failed: Inequality violated at row 0: 5 * 1135 > 8 * 483; Lean verification failed: Lean typecheck failed:\n\n/tmp/tmp4s2fginv/TestChallenge.lean:32:2: error: The rfl tactic failed. Possible reasons:\n- The goal is not a reflexive relation (neither `=` nor a relation with a @[refl] lemma).\n- The arguments of the relation are not equal.\nTry using the reflexivity lemma for your relation explicitly, e.g. `exact Eq.refl _` or\n`exact HEq.rfl` etc.\n\u22a2 verifyCollatzWielandt matrix witness 5 8 = true\n'emve_tier2_015_verified' depends on axioms: [sorryAx]\n",
-        "Witness verification failed: Inequality violated at row 1: 5 * 808 > 8 * 356; Lean verification failed: Lean typecheck failed:\n\n/tmp/tmp0l2j341d/TestChallenge.lean:32:2: error: The rfl tactic failed. Possible reasons:\n- The goal is not a reflexive relation (neither `=` nor a relation with a @[refl] lemma).\n- The arguments of the relation are not equal.\nTry using the reflexivity lemma for your relation explicitly, e.g. `exact Eq.refl _` or\n`exact HEq.rfl` etc.\n\u22a2 verifyCollatzWielandt matrix witness 5 8 = true\n'emve_tier2_015_verified' depends on axioms: [sorryAx]\n"
+        "Witness verification failed: Inequality violated at row 0: 5 * 1551 > 8 * 777; Lean verification failed: Lean typecheck failed:\n\n/tmp/tmp4a991yaj/TestChallenge.lean:32:2: error: Tactic `rfl` failed: The left-hand side\n  verifyCollatzWielandt matrix witness 5 8\nis not definitionally equal to the right-hand side\n  true\n\n\u22a2 verifyCollatzWielandt matrix witness 5 8 = true\n'emve_tier2_015_verified' depends on axioms: [sorryAx]\n",
+        "Witness verification failed: Inequality violated at row 0: 5 * 583 > 8 * 187; Lean verification failed: Lean typecheck failed:\n\n/tmp/tmp1hvcgy1i/TestChallenge.lean:32:2: error: Tactic `rfl` failed: The left-hand side\n  verifyCollatzWielandt matrix witness 5 8\nis not definitionally equal to the right-hand side\n  true\n\n\u22a2 verifyCollatzWielandt matrix witness 5 8 = true\n'emve_tier2_015_verified' depends on axioms: [sorryAx]\n",
+        "Witness verification failed: Inequality violated at row 1: 5 * 838 > 8 * 62; Lean verification failed: Lean typecheck failed:\n\n/tmp/tmpltk55gjr/TestChallenge.lean:32:2: error: Tactic `rfl` failed: The left-hand side\n  verifyCollatzWielandt matrix witness 5 8\nis not definitionally equal to the right-hand side\n  true\n\n\u22a2 verifyCollatzWielandt matrix witness 5 8 = true\n'emve_tier2_015_verified' depends on axioms: [sorryAx]\n"
       ]
     },
     {
       "id": "emve-tier2-016",
-      "name": "invariant_discovery_M_64",
+      "name": "invariant_discovery_single_M_67",
       "tier": 2,
       "split": "train",
       "trials": 3,
@@ -1206,14 +786,14 @@
       "pass@1_lean": 0.0,
       "pass@k_lean": 0.0,
       "logs": [
-        "Witness verification failed: Inequality violated at row 0: 5 * 276 > 8 * 143; Lean verification failed: Lean typecheck failed:\n\n/tmp/tmp_wuhbx4f/TestChallenge.lean:32:2: error: The rfl tactic failed. Possible reasons:\n- The goal is not a reflexive relation (neither `=` nor a relation with a @[refl] lemma).\n- The arguments of the relation are not equal.\nTry using the reflexivity lemma for your relation explicitly, e.g. `exact Eq.refl _` or\n`exact HEq.rfl` etc.\n\u22a2 verifyCollatzWielandt matrix witness 5 8 = true\n'emve_tier2_016_verified' depends on axioms: [sorryAx]\n",
-        "Witness verification failed: Inequality violated at row 1: 5 * 826 > 8 * 271; Lean verification failed: Lean typecheck failed:\n\n/tmp/tmpcq00g1fd/TestChallenge.lean:32:2: error: The rfl tactic failed. Possible reasons:\n- The goal is not a reflexive relation (neither `=` nor a relation with a @[refl] lemma).\n- The arguments of the relation are not equal.\nTry using the reflexivity lemma for your relation explicitly, e.g. `exact Eq.refl _` or\n`exact HEq.rfl` etc.\n\u22a2 verifyCollatzWielandt matrix witness 5 8 = true\n'emve_tier2_016_verified' depends on axioms: [sorryAx]\n",
-        "Witness verification failed: Inequality violated at row 0: 5 * 1023 > 8 * 466; Lean verification failed: Lean typecheck failed:\n\n/tmp/tmpp2dnh2ik/TestChallenge.lean:32:2: error: The rfl tactic failed. Possible reasons:\n- The goal is not a reflexive relation (neither `=` nor a relation with a @[refl] lemma).\n- The arguments of the relation are not equal.\nTry using the reflexivity lemma for your relation explicitly, e.g. `exact Eq.refl _` or\n`exact HEq.rfl` etc.\n\u22a2 verifyCollatzWielandt matrix witness 5 8 = true\n'emve_tier2_016_verified' depends on axioms: [sorryAx]\n"
+        "Witness verification failed: Inequality violated at row 0: 5 * 952 > 8 * 491; Lean verification failed: Lean typecheck failed:\n\n/tmp/tmpvytko_l7/TestChallenge.lean:32:2: error: Tactic `rfl` failed: The left-hand side\n  verifyCollatzWielandt matrix witness 5 8\nis not definitionally equal to the right-hand side\n  true\n\n\u22a2 verifyCollatzWielandt matrix witness 5 8 = true\n'emve_tier2_016_verified' depends on axioms: [sorryAx]\n",
+        "Witness verification failed: Inequality violated at row 0: 5 * 586 > 8 * 231; Lean verification failed: Lean typecheck failed:\n\n/tmp/tmp8up1nnq4/TestChallenge.lean:32:2: error: Tactic `rfl` failed: The left-hand side\n  verifyCollatzWielandt matrix witness 5 8\nis not definitionally equal to the right-hand side\n  true\n\n\u22a2 verifyCollatzWielandt matrix witness 5 8 = true\n'emve_tier2_016_verified' depends on axioms: [sorryAx]\n",
+        "Witness verification failed: Inequality violated at row 0: 5 * 416 > 8 * 195; Lean verification failed: Lean typecheck failed:\n\n/tmp/tmpo2xqn94m/TestChallenge.lean:32:2: error: Tactic `rfl` failed: The left-hand side\n  verifyCollatzWielandt matrix witness 5 8\nis not definitionally equal to the right-hand side\n  true\n\n\u22a2 verifyCollatzWielandt matrix witness 5 8 = true\n'emve_tier2_016_verified' depends on axioms: [sorryAx]\n"
       ]
     },
     {
       "id": "emve-tier2-017",
-      "name": "invariant_discovery_M_67",
+      "name": "invariant_discovery_single_M_70",
       "tier": 2,
       "split": "train",
       "trials": 3,
@@ -1227,14 +807,14 @@
       "pass@1_lean": 0.0,
       "pass@k_lean": 0.0,
       "logs": [
-        "Witness verification failed: Inequality violated at row 0: 5 * 1564 > 8 * 839; Lean verification failed: Lean typecheck failed:\n\n/tmp/tmpe7yu3moh/TestChallenge.lean:32:2: error: The rfl tactic failed. Possible reasons:\n- The goal is not a reflexive relation (neither `=` nor a relation with a @[refl] lemma).\n- The arguments of the relation are not equal.\nTry using the reflexivity lemma for your relation explicitly, e.g. `exact Eq.refl _` or\n`exact HEq.rfl` etc.\n\u22a2 verifyCollatzWielandt matrix witness 5 8 = true\n'emve_tier2_017_verified' depends on axioms: [sorryAx]\n",
-        "Witness verification failed: Inequality violated at row 0: 5 * 1107 > 8 * 246; Lean verification failed: Lean typecheck failed:\n\n/tmp/tmpzlszcoa8/TestChallenge.lean:32:2: error: The rfl tactic failed. Possible reasons:\n- The goal is not a reflexive relation (neither `=` nor a relation with a @[refl] lemma).\n- The arguments of the relation are not equal.\nTry using the reflexivity lemma for your relation explicitly, e.g. `exact Eq.refl _` or\n`exact HEq.rfl` etc.\n\u22a2 verifyCollatzWielandt matrix witness 5 8 = true\n'emve_tier2_017_verified' depends on axioms: [sorryAx]\n",
-        "Witness verification failed: Inequality violated at row 1: 5 * 837 > 8 * 190; Lean verification failed: Lean typecheck failed:\n\n/tmp/tmp8shvgmj2/TestChallenge.lean:32:2: error: The rfl tactic failed. Possible reasons:\n- The goal is not a reflexive relation (neither `=` nor a relation with a @[refl] lemma).\n- The arguments of the relation are not equal.\nTry using the reflexivity lemma for your relation explicitly, e.g. `exact Eq.refl _` or\n`exact HEq.rfl` etc.\n\u22a2 verifyCollatzWielandt matrix witness 5 8 = true\n'emve_tier2_017_verified' depends on axioms: [sorryAx]\n"
+        "Witness verification failed: Inequality violated at row 0: 5 * 1671 > 8 * 894; Lean verification failed: Lean typecheck failed:\n\n/tmp/tmpv51d4080/TestChallenge.lean:32:2: error: Tactic `rfl` failed: The left-hand side\n  verifyCollatzWielandt matrix witness 5 8\nis not definitionally equal to the right-hand side\n  true\n\n\u22a2 verifyCollatzWielandt matrix witness 5 8 = true\n'emve_tier2_017_verified' depends on axioms: [sorryAx]\n",
+        "Witness verification failed: Inequality violated at row 0: 5 * 915 > 8 * 312; Lean verification failed: Lean typecheck failed:\n\n/tmp/tmp7dpps37v/TestChallenge.lean:32:2: error: Tactic `rfl` failed: The left-hand side\n  verifyCollatzWielandt matrix witness 5 8\nis not definitionally equal to the right-hand side\n  true\n\n\u22a2 verifyCollatzWielandt matrix witness 5 8 = true\n'emve_tier2_017_verified' depends on axioms: [sorryAx]\n",
+        "Witness verification failed: Inequality violated at row 0: 5 * 979 > 8 * 287; Lean verification failed: Lean typecheck failed:\n\n/tmp/tmp5ue4r64z/TestChallenge.lean:32:2: error: Tactic `rfl` failed: The left-hand side\n  verifyCollatzWielandt matrix witness 5 8\nis not definitionally equal to the right-hand side\n  true\n\n\u22a2 verifyCollatzWielandt matrix witness 5 8 = true\n'emve_tier2_017_verified' depends on axioms: [sorryAx]\n"
       ]
     },
     {
       "id": "emve-tier2-018",
-      "name": "invariant_discovery_M_70",
+      "name": "invariant_discovery_single_M_76",
       "tier": 2,
       "split": "held_out",
       "trials": 3,
@@ -1248,14 +828,14 @@
       "pass@1_lean": 0.0,
       "pass@k_lean": 0.0,
       "logs": [
-        "Witness verification failed: Inequality violated at row 4: 5 * 1437 > 8 * 641; Lean verification failed: Lean typecheck failed:\n\n/tmp/tmp0ykv5rjb/TestChallenge.lean:32:2: error: The rfl tactic failed. Possible reasons:\n- The goal is not a reflexive relation (neither `=` nor a relation with a @[refl] lemma).\n- The arguments of the relation are not equal.\nTry using the reflexivity lemma for your relation explicitly, e.g. `exact Eq.refl _` or\n`exact HEq.rfl` etc.\n\u22a2 verifyCollatzWielandt matrix witness 5 8 = true\n'emve_tier2_018_verified' depends on axioms: [sorryAx]\n",
-        "Witness verification failed: Inequality violated at row 1: 5 * 593 > 8 * 77; Lean verification failed: Lean typecheck failed:\n\n/tmp/tmp38n0eeea/TestChallenge.lean:32:2: error: The rfl tactic failed. Possible reasons:\n- The goal is not a reflexive relation (neither `=` nor a relation with a @[refl] lemma).\n- The arguments of the relation are not equal.\nTry using the reflexivity lemma for your relation explicitly, e.g. `exact Eq.refl _` or\n`exact HEq.rfl` etc.\n\u22a2 verifyCollatzWielandt matrix witness 5 8 = true\n'emve_tier2_018_verified' depends on axioms: [sorryAx]\n",
-        "Witness verification failed: Inequality violated at row 0: 5 * 1480 > 8 * 776; Lean verification failed: Lean typecheck failed:\n\n/tmp/tmp5770i5z0/TestChallenge.lean:32:2: error: The rfl tactic failed. Possible reasons:\n- The goal is not a reflexive relation (neither `=` nor a relation with a @[refl] lemma).\n- The arguments of the relation are not equal.\nTry using the reflexivity lemma for your relation explicitly, e.g. `exact Eq.refl _` or\n`exact HEq.rfl` etc.\n\u22a2 verifyCollatzWielandt matrix witness 5 8 = true\n'emve_tier2_018_verified' depends on axioms: [sorryAx]\n"
+        "Witness verification failed: Inequality violated at row 0: 5 * 1643 > 8 * 706; Lean verification failed: Lean typecheck failed:\n\n/tmp/tmphmi73wh4/TestChallenge.lean:32:2: error: Tactic `rfl` failed: The left-hand side\n  verifyCollatzWielandt matrix witness 5 8\nis not definitionally equal to the right-hand side\n  true\n\n\u22a2 verifyCollatzWielandt matrix witness 5 8 = true\n'emve_tier2_018_verified' depends on axioms: [sorryAx]\n",
+        "Witness verification failed: Inequality violated at row 0: 5 * 1128 > 8 * 645; Lean verification failed: Lean typecheck failed:\n\n/tmp/tmpt70gaa7y/TestChallenge.lean:32:2: error: Tactic `rfl` failed: The left-hand side\n  verifyCollatzWielandt matrix witness 5 8\nis not definitionally equal to the right-hand side\n  true\n\n\u22a2 verifyCollatzWielandt matrix witness 5 8 = true\n'emve_tier2_018_verified' depends on axioms: [sorryAx]\n",
+        "Witness verification failed: Inequality violated at row 5: 5 * 1139 > 8 * 204; Lean verification failed: Lean typecheck failed:\n\n/tmp/tmp3nql15dk/TestChallenge.lean:32:2: error: Tactic `rfl` failed: The left-hand side\n  verifyCollatzWielandt matrix witness 5 8\nis not definitionally equal to the right-hand side\n  true\n\n\u22a2 verifyCollatzWielandt matrix witness 5 8 = true\n'emve_tier2_018_verified' depends on axioms: [sorryAx]\n"
       ]
     },
     {
       "id": "emve-tier2-019",
-      "name": "invariant_discovery_M_76",
+      "name": "invariant_discovery_single_M_79",
       "tier": 2,
       "split": "train",
       "trials": 3,
@@ -1269,14 +849,14 @@
       "pass@1_lean": 0.0,
       "pass@k_lean": 0.0,
       "logs": [
-        "Witness verification failed: Inequality violated at row 0: 5 * 1216 > 8 * 492; Lean verification failed: Lean typecheck failed:\n\n/tmp/tmpv8eipo92/TestChallenge.lean:32:2: error: The rfl tactic failed. Possible reasons:\n- The goal is not a reflexive relation (neither `=` nor a relation with a @[refl] lemma).\n- The arguments of the relation are not equal.\nTry using the reflexivity lemma for your relation explicitly, e.g. `exact Eq.refl _` or\n`exact HEq.rfl` etc.\n\u22a2 verifyCollatzWielandt matrix witness 5 8 = true\n'emve_tier2_019_verified' depends on axioms: [sorryAx]\n",
-        "Witness verification failed: Inequality violated at row 2: 5 * 1345 > 8 * 461; Lean verification failed: Lean typecheck failed:\n\n/tmp/tmp1g7146nn/TestChallenge.lean:32:2: error: The rfl tactic failed. Possible reasons:\n- The goal is not a reflexive relation (neither `=` nor a relation with a @[refl] lemma).\n- The arguments of the relation are not equal.\nTry using the reflexivity lemma for your relation explicitly, e.g. `exact Eq.refl _` or\n`exact HEq.rfl` etc.\n\u22a2 verifyCollatzWielandt matrix witness 5 8 = true\n'emve_tier2_019_verified' depends on axioms: [sorryAx]\n",
-        "Witness verification failed: Inequality violated at row 1: 5 * 917 > 8 * 110; Lean verification failed: Lean typecheck failed:\n\n/tmp/tmp2767zj9o/TestChallenge.lean:32:2: error: The rfl tactic failed. Possible reasons:\n- The goal is not a reflexive relation (neither `=` nor a relation with a @[refl] lemma).\n- The arguments of the relation are not equal.\nTry using the reflexivity lemma for your relation explicitly, e.g. `exact Eq.refl _` or\n`exact HEq.rfl` etc.\n\u22a2 verifyCollatzWielandt matrix witness 5 8 = true\n'emve_tier2_019_verified' depends on axioms: [sorryAx]\n"
+        "Witness verification failed: Inequality violated at row 2: 5 * 299 > 8 * 98; Lean verification failed: Lean typecheck failed:\n\n/tmp/tmplwn3d95i/TestChallenge.lean:32:2: error: Tactic `rfl` failed: The left-hand side\n  verifyCollatzWielandt matrix witness 5 8\nis not definitionally equal to the right-hand side\n  true\n\n\u22a2 verifyCollatzWielandt matrix witness 5 8 = true\n'emve_tier2_019_verified' depends on axioms: [sorryAx]\n",
+        "Witness verification failed: Inequality violated at row 0: 5 * 1799 > 8 * 855; Lean verification failed: Lean typecheck failed:\n\n/tmp/tmpq4u4quqs/TestChallenge.lean:32:2: error: Tactic `rfl` failed: The left-hand side\n  verifyCollatzWielandt matrix witness 5 8\nis not definitionally equal to the right-hand side\n  true\n\n\u22a2 verifyCollatzWielandt matrix witness 5 8 = true\n'emve_tier2_019_verified' depends on axioms: [sorryAx]\n",
+        "Witness verification failed: Inequality violated at row 0: 5 * 995 > 8 * 169; Lean verification failed: Lean typecheck failed:\n\n/tmp/tmpk6j3srqt/TestChallenge.lean:32:2: error: Tactic `rfl` failed: The left-hand side\n  verifyCollatzWielandt matrix witness 5 8\nis not definitionally equal to the right-hand side\n  true\n\n\u22a2 verifyCollatzWielandt matrix witness 5 8 = true\n'emve_tier2_019_verified' depends on axioms: [sorryAx]\n"
       ]
     },
     {
       "id": "emve-tier2-020",
-      "name": "invariant_discovery_M_79",
+      "name": "invariant_discovery_single_M_85",
       "tier": 2,
       "split": "train",
       "trials": 3,
@@ -1290,14 +870,14 @@
       "pass@1_lean": 0.0,
       "pass@k_lean": 0.0,
       "logs": [
-        "Witness verification failed: Inequality violated at row 3: 5 * 990 > 8 * 262; Lean verification failed: Lean typecheck failed:\n\n/tmp/tmpcfbi9i85/TestChallenge.lean:32:2: error: The rfl tactic failed. Possible reasons:\n- The goal is not a reflexive relation (neither `=` nor a relation with a @[refl] lemma).\n- The arguments of the relation are not equal.\nTry using the reflexivity lemma for your relation explicitly, e.g. `exact Eq.refl _` or\n`exact HEq.rfl` etc.\n\u22a2 verifyCollatzWielandt matrix witness 5 8 = true\n'emve_tier2_020_verified' depends on axioms: [sorryAx]\n",
-        "Witness verification failed: Inequality violated at row 0: 5 * 1600 > 8 * 693; Lean verification failed: Lean typecheck failed:\n\n/tmp/tmpjtsv0ql2/TestChallenge.lean:32:2: error: The rfl tactic failed. Possible reasons:\n- The goal is not a reflexive relation (neither `=` nor a relation with a @[refl] lemma).\n- The arguments of the relation are not equal.\nTry using the reflexivity lemma for your relation explicitly, e.g. `exact Eq.refl _` or\n`exact HEq.rfl` etc.\n\u22a2 verifyCollatzWielandt matrix witness 5 8 = true\n'emve_tier2_020_verified' depends on axioms: [sorryAx]\n",
-        "Witness verification failed: Inequality violated at row 2: 5 * 755 > 8 * 257; Lean verification failed: Lean typecheck failed:\n\n/tmp/tmpyyp8ofyg/TestChallenge.lean:32:2: error: The rfl tactic failed. Possible reasons:\n- The goal is not a reflexive relation (neither `=` nor a relation with a @[refl] lemma).\n- The arguments of the relation are not equal.\nTry using the reflexivity lemma for your relation explicitly, e.g. `exact Eq.refl _` or\n`exact HEq.rfl` etc.\n\u22a2 verifyCollatzWielandt matrix witness 5 8 = true\n'emve_tier2_020_verified' depends on axioms: [sorryAx]\n"
+        "Witness verification failed: Inequality violated at row 0: 5 * 1936 > 8 * 984; Lean verification failed: Lean typecheck failed:\n\n/tmp/tmp0ky2sw1p/TestChallenge.lean:32:2: error: Tactic `rfl` failed: The left-hand side\n  verifyCollatzWielandt matrix witness 5 8\nis not definitionally equal to the right-hand side\n  true\n\n\u22a2 verifyCollatzWielandt matrix witness 5 8 = true\n'emve_tier2_020_verified' depends on axioms: [sorryAx]\n",
+        "Witness verification failed: Inequality violated at row 0: 5 * 1200 > 8 * 557; Lean verification failed: Lean typecheck failed:\n\n/tmp/tmpym83mkcl/TestChallenge.lean:32:2: error: Tactic `rfl` failed: The left-hand side\n  verifyCollatzWielandt matrix witness 5 8\nis not definitionally equal to the right-hand side\n  true\n\n\u22a2 verifyCollatzWielandt matrix witness 5 8 = true\n'emve_tier2_020_verified' depends on axioms: [sorryAx]\n",
+        "Witness verification failed: Inequality violated at row 0: 5 * 1332 > 8 * 471; Lean verification failed: Lean typecheck failed:\n\n/tmp/tmpwfhs9g2l/TestChallenge.lean:32:2: error: Tactic `rfl` failed: The left-hand side\n  verifyCollatzWielandt matrix witness 5 8\nis not definitionally equal to the right-hand side\n  true\n\n\u22a2 verifyCollatzWielandt matrix witness 5 8 = true\n'emve_tier2_020_verified' depends on axioms: [sorryAx]\n"
       ]
     },
     {
       "id": "emve-tier2-021",
-      "name": "invariant_discovery_M_85",
+      "name": "invariant_discovery_joint_M_13_transpose",
       "tier": 2,
       "split": "held_out",
       "trials": 3,
@@ -1311,14 +891,14 @@
       "pass@1_lean": 0.0,
       "pass@k_lean": 0.0,
       "logs": [
-        "Witness verification failed: Inequality violated at row 0: 5 * 1022 > 8 * 364; Lean verification failed: Lean typecheck failed:\n\n/tmp/tmpeqlezo9t/TestChallenge.lean:32:2: error: The rfl tactic failed. Possible reasons:\n- The goal is not a reflexive relation (neither `=` nor a relation with a @[refl] lemma).\n- The arguments of the relation are not equal.\nTry using the reflexivity lemma for your relation explicitly, e.g. `exact Eq.refl _` or\n`exact HEq.rfl` etc.\n\u22a2 verifyCollatzWielandt matrix witness 5 8 = true\n'emve_tier2_021_verified' depends on axioms: [sorryAx]\n",
-        "Witness verification failed: Inequality violated at row 0: 5 * 635 > 8 * 114; Lean verification failed: Lean typecheck failed:\n\n/tmp/tmpflwic8xo/TestChallenge.lean:32:2: error: The rfl tactic failed. Possible reasons:\n- The goal is not a reflexive relation (neither `=` nor a relation with a @[refl] lemma).\n- The arguments of the relation are not equal.\nTry using the reflexivity lemma for your relation explicitly, e.g. `exact Eq.refl _` or\n`exact HEq.rfl` etc.\n\u22a2 verifyCollatzWielandt matrix witness 5 8 = true\n'emve_tier2_021_verified' depends on axioms: [sorryAx]\n",
-        "Witness verification failed: Inequality violated at row 0: 5 * 938 > 8 * 27; Lean verification failed: Lean typecheck failed:\n\n/tmp/tmp70bt41cj/TestChallenge.lean:32:2: error: The rfl tactic failed. Possible reasons:\n- The goal is not a reflexive relation (neither `=` nor a relation with a @[refl] lemma).\n- The arguments of the relation are not equal.\nTry using the reflexivity lemma for your relation explicitly, e.g. `exact Eq.refl _` or\n`exact HEq.rfl` etc.\n\u22a2 verifyCollatzWielandt matrix witness 5 8 = true\n'emve_tier2_021_verified' depends on axioms: [sorryAx]\n"
+        "Witness verification failed: Inequality violated at row 0: 4 * 606 > 7 * 247; Lean verification failed: Lean typecheck failed:\n\n/tmp/tmp67klgtq0/TestChallenge.lean:36:2: error: Tactic `rfl` failed: The left-hand side\n  verifyJointCollatzWielandt matrix1 matrix2 witness 4 7\nis not definitionally equal to the right-hand side\n  true\n\n\u22a2 verifyJointCollatzWielandt matrix1 matrix2 witness 4 7 = true\n'emve_tier2_021_verified' depends on axioms: [sorryAx]\n",
+        "Witness verification failed: Inequality violated at row 2: 4 * 544 > 7 * 60; Lean verification failed: Lean typecheck failed:\n\n/tmp/tmpk_1dsvnh/TestChallenge.lean:36:2: error: Tactic `rfl` failed: The left-hand side\n  verifyJointCollatzWielandt matrix1 matrix2 witness 4 7\nis not definitionally equal to the right-hand side\n  true\n\n\u22a2 verifyJointCollatzWielandt matrix1 matrix2 witness 4 7 = true\n'emve_tier2_021_verified' depends on axioms: [sorryAx]\n",
+        "Witness verification failed: Inequality violated at row 0: 4 * 1732 > 7 * 832; Lean verification failed: Lean typecheck failed:\n\n/tmp/tmp69yi1avc/TestChallenge.lean:36:2: error: Tactic `rfl` failed: The left-hand side\n  verifyJointCollatzWielandt matrix1 matrix2 witness 4 7\nis not definitionally equal to the right-hand side\n  true\n\n\u22a2 verifyJointCollatzWielandt matrix1 matrix2 witness 4 7 = true\n'emve_tier2_021_verified' depends on axioms: [sorryAx]\n"
       ]
     },
     {
       "id": "emve-tier2-022",
-      "name": "invariant_discovery_M_88",
+      "name": "invariant_discovery_joint_M_13_s1",
       "tier": 2,
       "split": "train",
       "trials": 3,
@@ -1332,14 +912,14 @@
       "pass@1_lean": 0.0,
       "pass@k_lean": 0.0,
       "logs": [
-        "Witness verification failed: Inequality violated at row 0: 5 * 1059 > 8 * 514; Lean verification failed: Lean typecheck failed:\n\n/tmp/tmp9ti7zpou/TestChallenge.lean:32:2: error: The rfl tactic failed. Possible reasons:\n- The goal is not a reflexive relation (neither `=` nor a relation with a @[refl] lemma).\n- The arguments of the relation are not equal.\nTry using the reflexivity lemma for your relation explicitly, e.g. `exact Eq.refl _` or\n`exact HEq.rfl` etc.\n\u22a2 verifyCollatzWielandt matrix witness 5 8 = true\n'emve_tier2_022_verified' depends on axioms: [sorryAx]\n",
-        "Witness verification failed: Inequality violated at row 0: 5 * 1212 > 8 * 458; Lean verification failed: Lean typecheck failed:\n\n/tmp/tmp8vazmkqh/TestChallenge.lean:32:2: error: The rfl tactic failed. Possible reasons:\n- The goal is not a reflexive relation (neither `=` nor a relation with a @[refl] lemma).\n- The arguments of the relation are not equal.\nTry using the reflexivity lemma for your relation explicitly, e.g. `exact Eq.refl _` or\n`exact HEq.rfl` etc.\n\u22a2 verifyCollatzWielandt matrix witness 5 8 = true\n'emve_tier2_022_verified' depends on axioms: [sorryAx]\n",
-        "Witness verification failed: Inequality violated at row 0: 5 * 1455 > 8 * 738; Lean verification failed: Lean typecheck failed:\n\n/tmp/tmpjjlb4_4m/TestChallenge.lean:32:2: error: The rfl tactic failed. Possible reasons:\n- The goal is not a reflexive relation (neither `=` nor a relation with a @[refl] lemma).\n- The arguments of the relation are not equal.\nTry using the reflexivity lemma for your relation explicitly, e.g. `exact Eq.refl _` or\n`exact HEq.rfl` etc.\n\u22a2 verifyCollatzWielandt matrix witness 5 8 = true\n'emve_tier2_022_verified' depends on axioms: [sorryAx]\n"
+        "Witness verification failed: Inequality violated at row 0: 5 * 761 > 9 * 120; Lean verification failed: Lean typecheck failed:\n\n/tmp/tmpbodlwkwj/TestChallenge.lean:36:2: error: Tactic `rfl` failed: The left-hand side\n  verifyJointCollatzWielandt matrix1 matrix2 witness 5 9\nis not definitionally equal to the right-hand side\n  true\n\n\u22a2 verifyJointCollatzWielandt matrix1 matrix2 witness 5 9 = true\n'emve_tier2_022_verified' depends on axioms: [sorryAx]\n",
+        "Witness verification failed: Inequality violated at row 0: 5 * 1747 > 9 * 756; Lean verification failed: Lean typecheck failed:\n\n/tmp/tmp91v3bngj/TestChallenge.lean:36:2: error: Tactic `rfl` failed: The left-hand side\n  verifyJointCollatzWielandt matrix1 matrix2 witness 5 9\nis not definitionally equal to the right-hand side\n  true\n\n\u22a2 verifyJointCollatzWielandt matrix1 matrix2 witness 5 9 = true\n'emve_tier2_022_verified' depends on axioms: [sorryAx]\n",
+        "Witness verification failed: Secondary matrix violated: Inequality violated at row 1: 5 * 1488 > 9 * 641; Lean verification failed: Lean typecheck failed:\n\n/tmp/tmpe52cgqbj/TestChallenge.lean:36:2: error: Tactic `rfl` failed: The left-hand side\n  verifyJointCollatzWielandt matrix1 matrix2 witness 5 9\nis not definitionally equal to the right-hand side\n  true\n\n\u22a2 verifyJointCollatzWielandt matrix1 matrix2 witness 5 9 = true\n'emve_tier2_022_verified' depends on axioms: [sorryAx]\n"
       ]
     },
     {
       "id": "emve-tier2-023",
-      "name": "invariant_discovery_M_91",
+      "name": "invariant_discovery_joint_M_16_s2",
       "tier": 2,
       "split": "train",
       "trials": 3,
@@ -1353,14 +933,14 @@
       "pass@1_lean": 0.0,
       "pass@k_lean": 0.0,
       "logs": [
-        "Witness verification failed: Inequality violated at row 0: 5 * 1114 > 8 * 327; Lean verification failed: Lean typecheck failed:\n\n/tmp/tmpt40zy4xo/TestChallenge.lean:32:2: error: The rfl tactic failed. Possible reasons:\n- The goal is not a reflexive relation (neither `=` nor a relation with a @[refl] lemma).\n- The arguments of the relation are not equal.\nTry using the reflexivity lemma for your relation explicitly, e.g. `exact Eq.refl _` or\n`exact HEq.rfl` etc.\n\u22a2 verifyCollatzWielandt matrix witness 5 8 = true\n'emve_tier2_023_verified' depends on axioms: [sorryAx]\n",
-        "Witness verification failed: Inequality violated at row 0: 5 * 980 > 8 * 229; Lean verification failed: Lean typecheck failed:\n\n/tmp/tmp4okxgqgh/TestChallenge.lean:32:2: error: The rfl tactic failed. Possible reasons:\n- The goal is not a reflexive relation (neither `=` nor a relation with a @[refl] lemma).\n- The arguments of the relation are not equal.\nTry using the reflexivity lemma for your relation explicitly, e.g. `exact Eq.refl _` or\n`exact HEq.rfl` etc.\n\u22a2 verifyCollatzWielandt matrix witness 5 8 = true\n'emve_tier2_023_verified' depends on axioms: [sorryAx]\n",
-        "Witness verification failed: Inequality violated at row 0: 5 * 909 > 8 * 296; Lean verification failed: Lean typecheck failed:\n\n/tmp/tmp2yy598n3/TestChallenge.lean:32:2: error: The rfl tactic failed. Possible reasons:\n- The goal is not a reflexive relation (neither `=` nor a relation with a @[refl] lemma).\n- The arguments of the relation are not equal.\nTry using the reflexivity lemma for your relation explicitly, e.g. `exact Eq.refl _` or\n`exact HEq.rfl` etc.\n\u22a2 verifyCollatzWielandt matrix witness 5 8 = true\n'emve_tier2_023_verified' depends on axioms: [sorryAx]\n"
+        "Witness verification failed: Inequality violated at row 0: 5 * 1118 > 8 * 428; Lean verification failed: Lean typecheck failed:\n\n/tmp/tmprm5okw66/TestChallenge.lean:36:2: error: Tactic `rfl` failed: The left-hand side\n  verifyJointCollatzWielandt matrix1 matrix2 witness 5 8\nis not definitionally equal to the right-hand side\n  true\n\n\u22a2 verifyJointCollatzWielandt matrix1 matrix2 witness 5 8 = true\n'emve_tier2_023_verified' depends on axioms: [sorryAx]\n",
+        "Witness verification failed: Inequality violated at row 3: 5 * 1049 > 8 * 593; Lean verification failed: Lean typecheck failed:\n\n/tmp/tmpp770ywbt/TestChallenge.lean:36:2: error: Tactic `rfl` failed: The left-hand side\n  verifyJointCollatzWielandt matrix1 matrix2 witness 5 8\nis not definitionally equal to the right-hand side\n  true\n\n\u22a2 verifyJointCollatzWielandt matrix1 matrix2 witness 5 8 = true\n'emve_tier2_023_verified' depends on axioms: [sorryAx]\n",
+        "Witness verification failed: Inequality violated at row 0: 5 * 720 > 8 * 44; Lean verification failed: Lean typecheck failed:\n\n/tmp/tmpbm1rix__/TestChallenge.lean:36:2: error: Tactic `rfl` failed: The left-hand side\n  verifyJointCollatzWielandt matrix1 matrix2 witness 5 8\nis not definitionally equal to the right-hand side\n  true\n\n\u22a2 verifyJointCollatzWielandt matrix1 matrix2 witness 5 8 = true\n'emve_tier2_023_verified' depends on axioms: [sorryAx]\n"
       ]
     },
     {
       "id": "emve-tier2-024",
-      "name": "invariant_discovery_M_94",
+      "name": "invariant_discovery_joint_M_18_transpose",
       "tier": 2,
       "split": "held_out",
       "trials": 3,
@@ -1374,14 +954,14 @@
       "pass@1_lean": 0.0,
       "pass@k_lean": 0.0,
       "logs": [
-        "Witness verification failed: Inequality violated at row 0: 5 * 822 > 8 * 250; Lean verification failed: Lean typecheck failed:\n\n/tmp/tmpsuayco5c/TestChallenge.lean:32:2: error: The rfl tactic failed. Possible reasons:\n- The goal is not a reflexive relation (neither `=` nor a relation with a @[refl] lemma).\n- The arguments of the relation are not equal.\nTry using the reflexivity lemma for your relation explicitly, e.g. `exact Eq.refl _` or\n`exact HEq.rfl` etc.\n\u22a2 verifyCollatzWielandt matrix witness 5 8 = true\n'emve_tier2_024_verified' depends on axioms: [sorryAx]\n",
-        "Witness verification failed: Inequality violated at row 0: 5 * 1506 > 8 * 802; Lean verification failed: Lean typecheck failed:\n\n/tmp/tmpo2t7c57q/TestChallenge.lean:32:2: error: The rfl tactic failed. Possible reasons:\n- The goal is not a reflexive relation (neither `=` nor a relation with a @[refl] lemma).\n- The arguments of the relation are not equal.\nTry using the reflexivity lemma for your relation explicitly, e.g. `exact Eq.refl _` or\n`exact HEq.rfl` etc.\n\u22a2 verifyCollatzWielandt matrix witness 5 8 = true\n'emve_tier2_024_verified' depends on axioms: [sorryAx]\n",
-        "Witness verification failed: Inequality violated at row 0: 5 * 831 > 8 * 212; Lean verification failed: Lean typecheck failed:\n\n/tmp/tmpavti2iwk/TestChallenge.lean:32:2: error: The rfl tactic failed. Possible reasons:\n- The goal is not a reflexive relation (neither `=` nor a relation with a @[refl] lemma).\n- The arguments of the relation are not equal.\nTry using the reflexivity lemma for your relation explicitly, e.g. `exact Eq.refl _` or\n`exact HEq.rfl` etc.\n\u22a2 verifyCollatzWielandt matrix witness 5 8 = true\n'emve_tier2_024_verified' depends on axioms: [sorryAx]\n"
+        "Witness verification failed: Inequality violated at row 0: 4 * 1132 > 7 * 320; Lean verification failed: Lean typecheck failed:\n\n/tmp/tmpnhb0g8vt/TestChallenge.lean:36:2: error: Tactic `rfl` failed: The left-hand side\n  verifyJointCollatzWielandt matrix1 matrix2 witness 4 7\nis not definitionally equal to the right-hand side\n  true\n\n\u22a2 verifyJointCollatzWielandt matrix1 matrix2 witness 4 7 = true\n'emve_tier2_024_verified' depends on axioms: [sorryAx]\n",
+        "Witness verification failed: Inequality violated at row 2: 4 * 830 > 7 * 319; Lean verification failed: Lean typecheck failed:\n\n/tmp/tmpnqa0zp02/TestChallenge.lean:36:2: error: Tactic `rfl` failed: The left-hand side\n  verifyJointCollatzWielandt matrix1 matrix2 witness 4 7\nis not definitionally equal to the right-hand side\n  true\n\n\u22a2 verifyJointCollatzWielandt matrix1 matrix2 witness 4 7 = true\n'emve_tier2_024_verified' depends on axioms: [sorryAx]\n",
+        "Witness verification failed: Inequality violated at row 0: 4 * 731 > 7 * 331; Lean verification failed: Lean typecheck failed:\n\n/tmp/tmp1lwh185l/TestChallenge.lean:36:2: error: Tactic `rfl` failed: The left-hand side\n  verifyJointCollatzWielandt matrix1 matrix2 witness 4 7\nis not definitionally equal to the right-hand side\n  true\n\n\u22a2 verifyJointCollatzWielandt matrix1 matrix2 witness 4 7 = true\n'emve_tier2_024_verified' depends on axioms: [sorryAx]\n"
       ]
     },
     {
       "id": "emve-tier2-025",
-      "name": "invariant_discovery_M_97",
+      "name": "invariant_discovery_joint_M_22_transpose",
       "tier": 2,
       "split": "train",
       "trials": 3,
@@ -1395,14 +975,14 @@
       "pass@1_lean": 0.0,
       "pass@k_lean": 0.0,
       "logs": [
-        "Witness verification failed: Inequality violated at row 1: 5 * 642 > 8 * 19; Lean verification failed: Lean typecheck failed:\n\n/tmp/tmpo6nxtybc/TestChallenge.lean:32:2: error: The rfl tactic failed. Possible reasons:\n- The goal is not a reflexive relation (neither `=` nor a relation with a @[refl] lemma).\n- The arguments of the relation are not equal.\nTry using the reflexivity lemma for your relation explicitly, e.g. `exact Eq.refl _` or\n`exact HEq.rfl` etc.\n\u22a2 verifyCollatzWielandt matrix witness 5 8 = true\n'emve_tier2_025_verified' depends on axioms: [sorryAx]\n",
-        "Witness verification failed: Inequality violated at row 0: 5 * 517 > 8 * 151; Lean verification failed: Lean typecheck failed:\n\n/tmp/tmpewiq2yqy/TestChallenge.lean:32:2: error: The rfl tactic failed. Possible reasons:\n- The goal is not a reflexive relation (neither `=` nor a relation with a @[refl] lemma).\n- The arguments of the relation are not equal.\nTry using the reflexivity lemma for your relation explicitly, e.g. `exact Eq.refl _` or\n`exact HEq.rfl` etc.\n\u22a2 verifyCollatzWielandt matrix witness 5 8 = true\n'emve_tier2_025_verified' depends on axioms: [sorryAx]\n",
-        "Witness verification failed: Inequality violated at row 2: 5 * 874 > 8 * 507; Lean verification failed: Lean typecheck failed:\n\n/tmp/tmpd37i440c/TestChallenge.lean:32:2: error: The rfl tactic failed. Possible reasons:\n- The goal is not a reflexive relation (neither `=` nor a relation with a @[refl] lemma).\n- The arguments of the relation are not equal.\nTry using the reflexivity lemma for your relation explicitly, e.g. `exact Eq.refl _` or\n`exact HEq.rfl` etc.\n\u22a2 verifyCollatzWielandt matrix witness 5 8 = true\n'emve_tier2_025_verified' depends on axioms: [sorryAx]\n"
+        "Witness verification failed: Inequality violated at row 0: 4 * 1502 > 7 * 629; Lean verification failed: Lean typecheck failed:\n\n/tmp/tmpxj2qns8p/TestChallenge.lean:36:2: error: Tactic `rfl` failed: The left-hand side\n  verifyJointCollatzWielandt matrix1 matrix2 witness 4 7\nis not definitionally equal to the right-hand side\n  true\n\n\u22a2 verifyJointCollatzWielandt matrix1 matrix2 witness 4 7 = true\n'emve_tier2_025_verified' depends on axioms: [sorryAx]\n",
+        "Witness verification failed: Inequality violated at row 0: 4 * 165 > 7 * 52; Lean verification failed: Lean typecheck failed:\n\n/tmp/tmpj_spiz0e/TestChallenge.lean:36:2: error: Tactic `rfl` failed: The left-hand side\n  verifyJointCollatzWielandt matrix1 matrix2 witness 4 7\nis not definitionally equal to the right-hand side\n  true\n\n\u22a2 verifyJointCollatzWielandt matrix1 matrix2 witness 4 7 = true\n'emve_tier2_025_verified' depends on axioms: [sorryAx]\n",
+        "Witness verification failed: Inequality violated at row 0: 4 * 1083 > 7 * 478; Lean verification failed: Lean typecheck failed:\n\n/tmp/tmpvcyva2ss/TestChallenge.lean:36:2: error: Tactic `rfl` failed: The left-hand side\n  verifyJointCollatzWielandt matrix1 matrix2 witness 4 7\nis not definitionally equal to the right-hand side\n  true\n\n\u22a2 verifyJointCollatzWielandt matrix1 matrix2 witness 4 7 = true\n'emve_tier2_025_verified' depends on axioms: [sorryAx]\n"
       ]
     },
     {
       "id": "emve-tier2-026",
-      "name": "invariant_discovery_M_100",
+      "name": "invariant_discovery_joint_M_22_s1",
       "tier": 2,
       "split": "train",
       "trials": 3,
@@ -1416,14 +996,14 @@
       "pass@1_lean": 0.0,
       "pass@k_lean": 0.0,
       "logs": [
-        "Witness verification failed: Inequality violated at row 0: 5 * 1949 > 8 * 987; Lean verification failed: Lean typecheck failed:\n\n/tmp/tmpe2vxg8fn/TestChallenge.lean:32:2: error: The rfl tactic failed. Possible reasons:\n- The goal is not a reflexive relation (neither `=` nor a relation with a @[refl] lemma).\n- The arguments of the relation are not equal.\nTry using the reflexivity lemma for your relation explicitly, e.g. `exact Eq.refl _` or\n`exact HEq.rfl` etc.\n\u22a2 verifyCollatzWielandt matrix witness 5 8 = true\n'emve_tier2_026_verified' depends on axioms: [sorryAx]\n",
-        "Witness verification failed: Inequality violated at row 0: 5 * 1319 > 8 * 531; Lean verification failed: Lean typecheck failed:\n\n/tmp/tmp92p_6g5v/TestChallenge.lean:32:2: error: The rfl tactic failed. Possible reasons:\n- The goal is not a reflexive relation (neither `=` nor a relation with a @[refl] lemma).\n- The arguments of the relation are not equal.\nTry using the reflexivity lemma for your relation explicitly, e.g. `exact Eq.refl _` or\n`exact HEq.rfl` etc.\n\u22a2 verifyCollatzWielandt matrix witness 5 8 = true\n'emve_tier2_026_verified' depends on axioms: [sorryAx]\n",
-        "Witness verification failed: Inequality violated at row 0: 5 * 835 > 8 * 71; Lean verification failed: Lean typecheck failed:\n\n/tmp/tmpeil4z37a/TestChallenge.lean:32:2: error: The rfl tactic failed. Possible reasons:\n- The goal is not a reflexive relation (neither `=` nor a relation with a @[refl] lemma).\n- The arguments of the relation are not equal.\nTry using the reflexivity lemma for your relation explicitly, e.g. `exact Eq.refl _` or\n`exact HEq.rfl` etc.\n\u22a2 verifyCollatzWielandt matrix witness 5 8 = true\n'emve_tier2_026_verified' depends on axioms: [sorryAx]\n"
+        "Witness verification failed: Inequality violated at row 0: 4 * 925 > 7 * 277; Lean verification failed: Lean typecheck failed:\n\n/tmp/tmplc5vb5vo/TestChallenge.lean:36:2: error: Tactic `rfl` failed: The left-hand side\n  verifyJointCollatzWielandt matrix1 matrix2 witness 4 7\nis not definitionally equal to the right-hand side\n  true\n\n\u22a2 verifyJointCollatzWielandt matrix1 matrix2 witness 4 7 = true\n'emve_tier2_026_verified' depends on axioms: [sorryAx]\n",
+        "Witness verification failed: Inequality violated at row 1: 4 * 389 > 7 * 204; Lean verification failed: Lean typecheck failed:\n\n/tmp/tmpqcjaw_er/TestChallenge.lean:36:2: error: Tactic `rfl` failed: The left-hand side\n  verifyJointCollatzWielandt matrix1 matrix2 witness 4 7\nis not definitionally equal to the right-hand side\n  true\n\n\u22a2 verifyJointCollatzWielandt matrix1 matrix2 witness 4 7 = true\n'emve_tier2_026_verified' depends on axioms: [sorryAx]\n",
+        "Witness verification failed: Inequality violated at row 0: 4 * 1655 > 7 * 738; Lean verification failed: Lean typecheck failed:\n\n/tmp/tmpdh67ee05/TestChallenge.lean:36:2: error: Tactic `rfl` failed: The left-hand side\n  verifyJointCollatzWielandt matrix1 matrix2 witness 4 7\nis not definitionally equal to the right-hand side\n  true\n\n\u22a2 verifyJointCollatzWielandt matrix1 matrix2 witness 4 7 = true\n'emve_tier2_026_verified' depends on axioms: [sorryAx]\n"
       ]
     },
     {
       "id": "emve-tier2-027",
-      "name": "invariant_discovery_M_103",
+      "name": "invariant_discovery_joint_M_22_s2",
       "tier": 2,
       "split": "held_out",
       "trials": 3,
@@ -1437,14 +1017,14 @@
       "pass@1_lean": 0.0,
       "pass@k_lean": 0.0,
       "logs": [
-        "Witness verification failed: Inequality violated at row 1: 5 * 504 > 8 * 175; Lean verification failed: Lean typecheck failed:\n\n/tmp/tmp043tu4rt/TestChallenge.lean:32:2: error: The rfl tactic failed. Possible reasons:\n- The goal is not a reflexive relation (neither `=` nor a relation with a @[refl] lemma).\n- The arguments of the relation are not equal.\nTry using the reflexivity lemma for your relation explicitly, e.g. `exact Eq.refl _` or\n`exact HEq.rfl` etc.\n\u22a2 verifyCollatzWielandt matrix witness 5 8 = true\n'emve_tier2_027_verified' depends on axioms: [sorryAx]\n",
-        "Witness verification failed: Inequality violated at row 0: 5 * 878 > 8 * 15; Lean verification failed: Lean typecheck failed:\n\n/tmp/tmp8_1rfjjk/TestChallenge.lean:32:2: error: The rfl tactic failed. Possible reasons:\n- The goal is not a reflexive relation (neither `=` nor a relation with a @[refl] lemma).\n- The arguments of the relation are not equal.\nTry using the reflexivity lemma for your relation explicitly, e.g. `exact Eq.refl _` or\n`exact HEq.rfl` etc.\n\u22a2 verifyCollatzWielandt matrix witness 5 8 = true\n'emve_tier2_027_verified' depends on axioms: [sorryAx]\n",
-        "Witness verification failed: Inequality violated at row 4: 5 * 999 > 8 * 33; Lean verification failed: Lean typecheck failed:\n\n/tmp/tmpekw07kai/TestChallenge.lean:32:2: error: The rfl tactic failed. Possible reasons:\n- The goal is not a reflexive relation (neither `=` nor a relation with a @[refl] lemma).\n- The arguments of the relation are not equal.\nTry using the reflexivity lemma for your relation explicitly, e.g. `exact Eq.refl _` or\n`exact HEq.rfl` etc.\n\u22a2 verifyCollatzWielandt matrix witness 5 8 = true\n'emve_tier2_027_verified' depends on axioms: [sorryAx]\n"
+        "Witness verification failed: Inequality violated at row 0: 4 * 1829 > 7 * 978; Lean verification failed: Lean typecheck failed:\n\n/tmp/tmpp3wcx7vv/TestChallenge.lean:36:2: error: Tactic `rfl` failed: The left-hand side\n  verifyJointCollatzWielandt matrix1 matrix2 witness 4 7\nis not definitionally equal to the right-hand side\n  true\n\n\u22a2 verifyJointCollatzWielandt matrix1 matrix2 witness 4 7 = true\n'emve_tier2_027_verified' depends on axioms: [sorryAx]\n",
+        "Witness verification failed: Inequality violated at row 0: 4 * 1279 > 7 * 504; Lean verification failed: Lean typecheck failed:\n\n/tmp/tmp3ear8k3k/TestChallenge.lean:36:2: error: Tactic `rfl` failed: The left-hand side\n  verifyJointCollatzWielandt matrix1 matrix2 witness 4 7\nis not definitionally equal to the right-hand side\n  true\n\n\u22a2 verifyJointCollatzWielandt matrix1 matrix2 witness 4 7 = true\n'emve_tier2_027_verified' depends on axioms: [sorryAx]\n",
+        "Witness verification failed: Inequality violated at row 0: 4 * 1896 > 7 * 990; Lean verification failed: Lean typecheck failed:\n\n/tmp/tmpld58v3tj/TestChallenge.lean:36:2: error: Tactic `rfl` failed: The left-hand side\n  verifyJointCollatzWielandt matrix1 matrix2 witness 4 7\nis not definitionally equal to the right-hand side\n  true\n\n\u22a2 verifyJointCollatzWielandt matrix1 matrix2 witness 4 7 = true\n'emve_tier2_027_verified' depends on axioms: [sorryAx]\n"
       ]
     },
     {
       "id": "emve-tier2-028",
-      "name": "invariant_discovery_M_106",
+      "name": "invariant_discovery_joint_M_25_transpose",
       "tier": 2,
       "split": "train",
       "trials": 3,
@@ -1458,14 +1038,14 @@
       "pass@1_lean": 0.0,
       "pass@k_lean": 0.0,
       "logs": [
-        "Witness verification failed: Inequality violated at row 0: 5 * 1433 > 8 * 443; Lean verification failed: Lean typecheck failed:\n\n/tmp/tmpmm4lyvvl/TestChallenge.lean:32:2: error: The rfl tactic failed. Possible reasons:\n- The goal is not a reflexive relation (neither `=` nor a relation with a @[refl] lemma).\n- The arguments of the relation are not equal.\nTry using the reflexivity lemma for your relation explicitly, e.g. `exact Eq.refl _` or\n`exact HEq.rfl` etc.\n\u22a2 verifyCollatzWielandt matrix witness 5 8 = true\n'emve_tier2_028_verified' depends on axioms: [sorryAx]\n",
-        "Witness verification failed: Inequality violated at row 1: 5 * 944 > 8 * 327; Lean verification failed: Lean typecheck failed:\n\n/tmp/tmpt8uzu1qv/TestChallenge.lean:32:2: error: The rfl tactic failed. Possible reasons:\n- The goal is not a reflexive relation (neither `=` nor a relation with a @[refl] lemma).\n- The arguments of the relation are not equal.\nTry using the reflexivity lemma for your relation explicitly, e.g. `exact Eq.refl _` or\n`exact HEq.rfl` etc.\n\u22a2 verifyCollatzWielandt matrix witness 5 8 = true\n'emve_tier2_028_verified' depends on axioms: [sorryAx]\n",
-        "Witness verification failed: Inequality violated at row 0: 5 * 551 > 8 * 263; Lean verification failed: Lean typecheck failed:\n\n/tmp/tmpe2fjv8im/TestChallenge.lean:32:2: error: The rfl tactic failed. Possible reasons:\n- The goal is not a reflexive relation (neither `=` nor a relation with a @[refl] lemma).\n- The arguments of the relation are not equal.\nTry using the reflexivity lemma for your relation explicitly, e.g. `exact Eq.refl _` or\n`exact HEq.rfl` etc.\n\u22a2 verifyCollatzWielandt matrix witness 5 8 = true\n'emve_tier2_028_verified' depends on axioms: [sorryAx]\n"
+        "Witness verification failed: Inequality violated at row 0: 4 * 1842 > 7 * 935; Lean verification failed: Lean typecheck failed:\n\n/tmp/tmp02gf89lr/TestChallenge.lean:36:2: error: Tactic `rfl` failed: The left-hand side\n  verifyJointCollatzWielandt matrix1 matrix2 witness 4 7\nis not definitionally equal to the right-hand side\n  true\n\n\u22a2 verifyJointCollatzWielandt matrix1 matrix2 witness 4 7 = true\n'emve_tier2_028_verified' depends on axioms: [sorryAx]\n",
+        "Witness verification failed: Inequality violated at row 1: 4 * 892 > 7 * 355; Lean verification failed: Lean typecheck failed:\n\n/tmp/tmpjit4rxwk/TestChallenge.lean:36:2: error: Tactic `rfl` failed: The left-hand side\n  verifyJointCollatzWielandt matrix1 matrix2 witness 4 7\nis not definitionally equal to the right-hand side\n  true\n\n\u22a2 verifyJointCollatzWielandt matrix1 matrix2 witness 4 7 = true\n'emve_tier2_028_verified' depends on axioms: [sorryAx]\n",
+        "Witness verification failed: Inequality violated at row 0: 4 * 440 > 7 * 76; Lean verification failed: Lean typecheck failed:\n\n/tmp/tmpe6p5kcy4/TestChallenge.lean:36:2: error: Tactic `rfl` failed: The left-hand side\n  verifyJointCollatzWielandt matrix1 matrix2 witness 4 7\nis not definitionally equal to the right-hand side\n  true\n\n\u22a2 verifyJointCollatzWielandt matrix1 matrix2 witness 4 7 = true\n'emve_tier2_028_verified' depends on axioms: [sorryAx]\n"
       ]
     },
     {
       "id": "emve-tier2-029",
-      "name": "invariant_discovery_M_109",
+      "name": "invariant_discovery_joint_M_25_s1",
       "tier": 2,
       "split": "train",
       "trials": 3,
@@ -1479,14 +1059,14 @@
       "pass@1_lean": 0.0,
       "pass@k_lean": 0.0,
       "logs": [
-        "Witness verification failed: Inequality violated at row 0: 5 * 392 > 8 * 184; Lean verification failed: Lean typecheck failed:\n\n/tmp/tmphkyf5wek/TestChallenge.lean:32:2: error: The rfl tactic failed. Possible reasons:\n- The goal is not a reflexive relation (neither `=` nor a relation with a @[refl] lemma).\n- The arguments of the relation are not equal.\nTry using the reflexivity lemma for your relation explicitly, e.g. `exact Eq.refl _` or\n`exact HEq.rfl` etc.\n\u22a2 verifyCollatzWielandt matrix witness 5 8 = true\n'emve_tier2_029_verified' depends on axioms: [sorryAx]\n",
-        "Witness verification failed: Inequality violated at row 6: 5 * 1215 > 8 * 250; Lean verification failed: Lean typecheck failed:\n\n/tmp/tmpg0lzmyfb/TestChallenge.lean:32:2: error: The rfl tactic failed. Possible reasons:\n- The goal is not a reflexive relation (neither `=` nor a relation with a @[refl] lemma).\n- The arguments of the relation are not equal.\nTry using the reflexivity lemma for your relation explicitly, e.g. `exact Eq.refl _` or\n`exact HEq.rfl` etc.\n\u22a2 verifyCollatzWielandt matrix witness 5 8 = true\n'emve_tier2_029_verified' depends on axioms: [sorryAx]\n",
-        "Witness verification failed: Inequality violated at row 1: 5 * 793 > 8 * 474; Lean verification failed: Lean typecheck failed:\n\n/tmp/tmp5yrli46z/TestChallenge.lean:32:2: error: The rfl tactic failed. Possible reasons:\n- The goal is not a reflexive relation (neither `=` nor a relation with a @[refl] lemma).\n- The arguments of the relation are not equal.\nTry using the reflexivity lemma for your relation explicitly, e.g. `exact Eq.refl _` or\n`exact HEq.rfl` etc.\n\u22a2 verifyCollatzWielandt matrix witness 5 8 = true\n'emve_tier2_029_verified' depends on axioms: [sorryAx]\n"
+        "Witness verification failed: Inequality violated at row 2: 4 * 904 > 7 * 441; Lean verification failed: Lean typecheck failed:\n\n/tmp/tmpnqtb5a1u/TestChallenge.lean:36:2: error: Tactic `rfl` failed: The left-hand side\n  verifyJointCollatzWielandt matrix1 matrix2 witness 4 7\nis not definitionally equal to the right-hand side\n  true\n\n\u22a2 verifyJointCollatzWielandt matrix1 matrix2 witness 4 7 = true\n'emve_tier2_029_verified' depends on axioms: [sorryAx]\n",
+        "Witness verification failed: Inequality violated at row 1: 4 * 658 > 7 * 350; Lean verification failed: Lean typecheck failed:\n\n/tmp/tmp8gv_rdse/TestChallenge.lean:36:2: error: Tactic `rfl` failed: The left-hand side\n  verifyJointCollatzWielandt matrix1 matrix2 witness 4 7\nis not definitionally equal to the right-hand side\n  true\n\n\u22a2 verifyJointCollatzWielandt matrix1 matrix2 witness 4 7 = true\n'emve_tier2_029_verified' depends on axioms: [sorryAx]\n",
+        "Witness verification failed: Inequality violated at row 1: 4 * 417 > 7 * 5; Lean verification failed: Lean typecheck failed:\n\n/tmp/tmpknez6vv8/TestChallenge.lean:36:2: error: Tactic `rfl` failed: The left-hand side\n  verifyJointCollatzWielandt matrix1 matrix2 witness 4 7\nis not definitionally equal to the right-hand side\n  true\n\n\u22a2 verifyJointCollatzWielandt matrix1 matrix2 witness 4 7 = true\n'emve_tier2_029_verified' depends on axioms: [sorryAx]\n"
       ]
     },
     {
       "id": "emve-tier2-030",
-      "name": "invariant_discovery_M_112",
+      "name": "invariant_discovery_joint_M_28_transpose",
       "tier": 2,
       "split": "held_out",
       "trials": 3,
@@ -1500,14 +1080,14 @@
       "pass@1_lean": 0.0,
       "pass@k_lean": 0.0,
       "logs": [
-        "Witness verification failed: Inequality violated at row 0: 5 * 1424 > 8 * 524; Lean verification failed: Lean typecheck failed:\n\n/tmp/tmpuyrjkkji/TestChallenge.lean:32:2: error: The rfl tactic failed. Possible reasons:\n- The goal is not a reflexive relation (neither `=` nor a relation with a @[refl] lemma).\n- The arguments of the relation are not equal.\nTry using the reflexivity lemma for your relation explicitly, e.g. `exact Eq.refl _` or\n`exact HEq.rfl` etc.\n\u22a2 verifyCollatzWielandt matrix witness 5 8 = true\n'emve_tier2_030_verified' depends on axioms: [sorryAx]\n",
-        "Witness verification failed: Inequality violated at row 0: 5 * 745 > 8 * 254; Lean verification failed: Lean typecheck failed:\n\n/tmp/tmp_xkgxb5a/TestChallenge.lean:32:2: error: The rfl tactic failed. Possible reasons:\n- The goal is not a reflexive relation (neither `=` nor a relation with a @[refl] lemma).\n- The arguments of the relation are not equal.\nTry using the reflexivity lemma for your relation explicitly, e.g. `exact Eq.refl _` or\n`exact HEq.rfl` etc.\n\u22a2 verifyCollatzWielandt matrix witness 5 8 = true\n'emve_tier2_030_verified' depends on axioms: [sorryAx]\n",
-        "Witness verification failed: Inequality violated at row 0: 5 * 1404 > 8 * 527; Lean verification failed: Lean typecheck failed:\n\n/tmp/tmp33migbe2/TestChallenge.lean:32:2: error: The rfl tactic failed. Possible reasons:\n- The goal is not a reflexive relation (neither `=` nor a relation with a @[refl] lemma).\n- The arguments of the relation are not equal.\nTry using the reflexivity lemma for your relation explicitly, e.g. `exact Eq.refl _` or\n`exact HEq.rfl` etc.\n\u22a2 verifyCollatzWielandt matrix witness 5 8 = true\n'emve_tier2_030_verified' depends on axioms: [sorryAx]\n"
+        "Witness verification failed: Inequality violated at row 2: 4 * 697 > 7 * 216; Lean verification failed: Lean typecheck failed:\n\n/tmp/tmpvgsbvgdb/TestChallenge.lean:36:2: error: Tactic `rfl` failed: The left-hand side\n  verifyJointCollatzWielandt matrix1 matrix2 witness 4 7\nis not definitionally equal to the right-hand side\n  true\n\n\u22a2 verifyJointCollatzWielandt matrix1 matrix2 witness 4 7 = true\n'emve_tier2_030_verified' depends on axioms: [sorryAx]\n",
+        "Witness verification failed: Inequality violated at row 1: 4 * 798 > 7 * 36; Lean verification failed: Lean typecheck failed:\n\n/tmp/tmpv41ms0bv/TestChallenge.lean:36:2: error: Tactic `rfl` failed: The left-hand side\n  verifyJointCollatzWielandt matrix1 matrix2 witness 4 7\nis not definitionally equal to the right-hand side\n  true\n\n\u22a2 verifyJointCollatzWielandt matrix1 matrix2 witness 4 7 = true\n'emve_tier2_030_verified' depends on axioms: [sorryAx]\n",
+        "Witness verification failed: Inequality violated at row 0: 4 * 1340 > 7 * 431; Lean verification failed: Lean typecheck failed:\n\n/tmp/tmpbl5xbe36/TestChallenge.lean:36:2: error: Tactic `rfl` failed: The left-hand side\n  verifyJointCollatzWielandt matrix1 matrix2 witness 4 7\nis not definitionally equal to the right-hand side\n  true\n\n\u22a2 verifyJointCollatzWielandt matrix1 matrix2 witness 4 7 = true\n'emve_tier2_030_verified' depends on axioms: [sorryAx]\n"
       ]
     },
     {
       "id": "emve-tier2-031",
-      "name": "invariant_discovery_M_115",
+      "name": "invariant_discovery_joint_M_31_transpose",
       "tier": 2,
       "split": "train",
       "trials": 3,
@@ -1521,14 +1101,14 @@
       "pass@1_lean": 0.0,
       "pass@k_lean": 0.0,
       "logs": [
-        "Witness verification failed: Inequality violated at row 0: 5 * 815 > 8 * 303; Lean verification failed: Lean typecheck failed:\n\n/tmp/tmp_sea4xj1/TestChallenge.lean:32:2: error: The rfl tactic failed. Possible reasons:\n- The goal is not a reflexive relation (neither `=` nor a relation with a @[refl] lemma).\n- The arguments of the relation are not equal.\nTry using the reflexivity lemma for your relation explicitly, e.g. `exact Eq.refl _` or\n`exact HEq.rfl` etc.\n\u22a2 verifyCollatzWielandt matrix witness 5 8 = true\n'emve_tier2_031_verified' depends on axioms: [sorryAx]\n",
-        "Witness verification failed: Inequality violated at row 0: 5 * 1757 > 8 * 973; Lean verification failed: Lean typecheck failed:\n\n/tmp/tmpnwox67_t/TestChallenge.lean:32:2: error: The rfl tactic failed. Possible reasons:\n- The goal is not a reflexive relation (neither `=` nor a relation with a @[refl] lemma).\n- The arguments of the relation are not equal.\nTry using the reflexivity lemma for your relation explicitly, e.g. `exact Eq.refl _` or\n`exact HEq.rfl` etc.\n\u22a2 verifyCollatzWielandt matrix witness 5 8 = true\n'emve_tier2_031_verified' depends on axioms: [sorryAx]\n",
-        "Witness verification failed: Inequality violated at row 0: 5 * 943 > 8 * 26; Lean verification failed: Lean typecheck failed:\n\n/tmp/tmpxi63ow4p/TestChallenge.lean:32:2: error: The rfl tactic failed. Possible reasons:\n- The goal is not a reflexive relation (neither `=` nor a relation with a @[refl] lemma).\n- The arguments of the relation are not equal.\nTry using the reflexivity lemma for your relation explicitly, e.g. `exact Eq.refl _` or\n`exact HEq.rfl` etc.\n\u22a2 verifyCollatzWielandt matrix witness 5 8 = true\n'emve_tier2_031_verified' depends on axioms: [sorryAx]\n"
+        "Witness verification failed: Inequality violated at row 1: 4 * 911 > 7 * 65; Lean verification failed: Lean typecheck failed:\n\n/tmp/tmp3rafs7cv/TestChallenge.lean:36:2: error: Tactic `rfl` failed: The left-hand side\n  verifyJointCollatzWielandt matrix1 matrix2 witness 4 7\nis not definitionally equal to the right-hand side\n  true\n\n\u22a2 verifyJointCollatzWielandt matrix1 matrix2 witness 4 7 = true\n'emve_tier2_031_verified' depends on axioms: [sorryAx]\n",
+        "Witness verification failed: Inequality violated at row 0: 4 * 839 > 7 * 294; Lean verification failed: Lean typecheck failed:\n\n/tmp/tmpgkav49e4/TestChallenge.lean:36:2: error: Tactic `rfl` failed: The left-hand side\n  verifyJointCollatzWielandt matrix1 matrix2 witness 4 7\nis not definitionally equal to the right-hand side\n  true\n\n\u22a2 verifyJointCollatzWielandt matrix1 matrix2 witness 4 7 = true\n'emve_tier2_031_verified' depends on axioms: [sorryAx]\n",
+        "Witness verification failed: Inequality violated at row 0: 4 * 686 > 7 * 216; Lean verification failed: Lean typecheck failed:\n\n/tmp/tmpkzb79b_m/TestChallenge.lean:36:2: error: Tactic `rfl` failed: The left-hand side\n  verifyJointCollatzWielandt matrix1 matrix2 witness 4 7\nis not definitionally equal to the right-hand side\n  true\n\n\u22a2 verifyJointCollatzWielandt matrix1 matrix2 witness 4 7 = true\n'emve_tier2_031_verified' depends on axioms: [sorryAx]\n"
       ]
     },
     {
       "id": "emve-tier2-032",
-      "name": "invariant_discovery_M_118",
+      "name": "invariant_discovery_joint_M_31_s1",
       "tier": 2,
       "split": "train",
       "trials": 3,
@@ -1542,16 +1122,16 @@
       "pass@1_lean": 0.0,
       "pass@k_lean": 0.0,
       "logs": [
-        "Witness verification failed: Inequality violated at row 0: 5 * 1149 > 8 * 339; Lean verification failed: Lean typecheck failed:\n\n/tmp/tmptff_w55o/TestChallenge.lean:32:2: error: The rfl tactic failed. Possible reasons:\n- The goal is not a reflexive relation (neither `=` nor a relation with a @[refl] lemma).\n- The arguments of the relation are not equal.\nTry using the reflexivity lemma for your relation explicitly, e.g. `exact Eq.refl _` or\n`exact HEq.rfl` etc.\n\u22a2 verifyCollatzWielandt matrix witness 5 8 = true\n'emve_tier2_032_verified' depends on axioms: [sorryAx]\n",
-        "Witness verification failed: Inequality violated at row 0: 5 * 1352 > 8 * 717; Lean verification failed: Lean typecheck failed:\n\n/tmp/tmpj9gplj_a/TestChallenge.lean:32:2: error: The rfl tactic failed. Possible reasons:\n- The goal is not a reflexive relation (neither `=` nor a relation with a @[refl] lemma).\n- The arguments of the relation are not equal.\nTry using the reflexivity lemma for your relation explicitly, e.g. `exact Eq.refl _` or\n`exact HEq.rfl` etc.\n\u22a2 verifyCollatzWielandt matrix witness 5 8 = true\n'emve_tier2_032_verified' depends on axioms: [sorryAx]\n",
-        "Witness verification failed: Inequality violated at row 0: 5 * 1752 > 8 * 975; Lean verification failed: Lean typecheck failed:\n\n/tmp/tmph0gk05cn/TestChallenge.lean:32:2: error: The rfl tactic failed. Possible reasons:\n- The goal is not a reflexive relation (neither `=` nor a relation with a @[refl] lemma).\n- The arguments of the relation are not equal.\nTry using the reflexivity lemma for your relation explicitly, e.g. `exact Eq.refl _` or\n`exact HEq.rfl` etc.\n\u22a2 verifyCollatzWielandt matrix witness 5 8 = true\n'emve_tier2_032_verified' depends on axioms: [sorryAx]\n"
+        "Witness verification failed: Inequality violated at row 0: 5 * 1483 > 9 * 745; Lean verification failed: Lean typecheck failed:\n\n/tmp/tmpaqhrdfhs/TestChallenge.lean:36:2: error: Tactic `rfl` failed: The left-hand side\n  verifyJointCollatzWielandt matrix1 matrix2 witness 5 9\nis not definitionally equal to the right-hand side\n  true\n\n\u22a2 verifyJointCollatzWielandt matrix1 matrix2 witness 5 9 = true\n'emve_tier2_032_verified' depends on axioms: [sorryAx]\n",
+        "Witness verification failed: Inequality violated at row 0: 5 * 1479 > 9 * 590; Lean verification failed: Lean typecheck failed:\n\n/tmp/tmp9e9w1nyt/TestChallenge.lean:36:2: error: Tactic `rfl` failed: The left-hand side\n  verifyJointCollatzWielandt matrix1 matrix2 witness 5 9\nis not definitionally equal to the right-hand side\n  true\n\n\u22a2 verifyJointCollatzWielandt matrix1 matrix2 witness 5 9 = true\n'emve_tier2_032_verified' depends on axioms: [sorryAx]\n",
+        "Witness verification failed: Inequality violated at row 0: 5 * 1059 > 9 * 520; Lean verification failed: Lean typecheck failed:\n\n/tmp/tmpfiuioccq/TestChallenge.lean:36:2: error: Tactic `rfl` failed: The left-hand side\n  verifyJointCollatzWielandt matrix1 matrix2 witness 5 9\nis not definitionally equal to the right-hand side\n  true\n\n\u22a2 verifyJointCollatzWielandt matrix1 matrix2 witness 5 9 = true\n'emve_tier2_032_verified' depends on axioms: [sorryAx]\n"
       ]
     },
     {
       "id": "emve-tier2-033",
-      "name": "invariant_discovery_M_121",
+      "name": "invariant_discovery_joint_M_31_s2",
       "tier": 2,
-      "split": "train",
+      "split": "held_out",
       "trials": 3,
       "successes": 0,
       "pass@1": 0.0,
@@ -1563,14 +1143,14 @@
       "pass@1_lean": 0.0,
       "pass@k_lean": 0.0,
       "logs": [
-        "Witness verification failed: Inequality violated at row 1: 5 * 861 > 8 * 296; Lean verification failed: Lean typecheck failed:\n\n/tmp/tmppudyl7n0/TestChallenge.lean:32:2: error: The rfl tactic failed. Possible reasons:\n- The goal is not a reflexive relation (neither `=` nor a relation with a @[refl] lemma).\n- The arguments of the relation are not equal.\nTry using the reflexivity lemma for your relation explicitly, e.g. `exact Eq.refl _` or\n`exact HEq.rfl` etc.\n\u22a2 verifyCollatzWielandt matrix witness 5 8 = true\n'emve_tier2_033_verified' depends on axioms: [sorryAx]\n",
-        "Witness verification failed: Inequality violated at row 0: 5 * 782 > 8 * 348; Lean verification failed: Lean typecheck failed:\n\n/tmp/tmpbpaa36l9/TestChallenge.lean:32:2: error: The rfl tactic failed. Possible reasons:\n- The goal is not a reflexive relation (neither `=` nor a relation with a @[refl] lemma).\n- The arguments of the relation are not equal.\nTry using the reflexivity lemma for your relation explicitly, e.g. `exact Eq.refl _` or\n`exact HEq.rfl` etc.\n\u22a2 verifyCollatzWielandt matrix witness 5 8 = true\n'emve_tier2_033_verified' depends on axioms: [sorryAx]\n",
-        "Witness verification failed: Inequality violated at row 0: 5 * 1274 > 8 * 495; Lean verification failed: Lean typecheck failed:\n\n/tmp/tmpb2q1difm/TestChallenge.lean:32:2: error: The rfl tactic failed. Possible reasons:\n- The goal is not a reflexive relation (neither `=` nor a relation with a @[refl] lemma).\n- The arguments of the relation are not equal.\nTry using the reflexivity lemma for your relation explicitly, e.g. `exact Eq.refl _` or\n`exact HEq.rfl` etc.\n\u22a2 verifyCollatzWielandt matrix witness 5 8 = true\n'emve_tier2_033_verified' depends on axioms: [sorryAx]\n"
+        "Witness verification failed: Inequality violated at row 2: 4 * 737 > 7 * 399; Lean verification failed: Lean typecheck failed:\n\n/tmp/tmpmh6pko_y/TestChallenge.lean:36:2: error: Tactic `rfl` failed: The left-hand side\n  verifyJointCollatzWielandt matrix1 matrix2 witness 4 7\nis not definitionally equal to the right-hand side\n  true\n\n\u22a2 verifyJointCollatzWielandt matrix1 matrix2 witness 4 7 = true\n'emve_tier2_033_verified' depends on axioms: [sorryAx]\n",
+        "Witness verification failed: Inequality violated at row 1: 4 * 483 > 7 * 237; Lean verification failed: Lean typecheck failed:\n\n/tmp/tmpfqf9qimk/TestChallenge.lean:36:2: error: Tactic `rfl` failed: The left-hand side\n  verifyJointCollatzWielandt matrix1 matrix2 witness 4 7\nis not definitionally equal to the right-hand side\n  true\n\n\u22a2 verifyJointCollatzWielandt matrix1 matrix2 witness 4 7 = true\n'emve_tier2_033_verified' depends on axioms: [sorryAx]\n",
+        "Witness verification failed: Inequality violated at row 0: 4 * 1214 > 7 * 642; Lean verification failed: Lean typecheck failed:\n\n/tmp/tmp4d1w3e3d/TestChallenge.lean:36:2: error: Tactic `rfl` failed: The left-hand side\n  verifyJointCollatzWielandt matrix1 matrix2 witness 4 7\nis not definitionally equal to the right-hand side\n  true\n\n\u22a2 verifyJointCollatzWielandt matrix1 matrix2 witness 4 7 = true\n'emve_tier2_033_verified' depends on axioms: [sorryAx]\n"
       ]
     },
     {
       "id": "emve-tier2-034",
-      "name": "invariant_discovery_M_124",
+      "name": "invariant_discovery_joint_M_34_transpose",
       "tier": 2,
       "split": "train",
       "trials": 3,
@@ -1584,14 +1164,14 @@
       "pass@1_lean": 0.0,
       "pass@k_lean": 0.0,
       "logs": [
-        "Witness verification failed: Inequality violated at row 0: 5 * 1557 > 8 * 863; Lean verification failed: Lean typecheck failed:\n\n/tmp/tmpi452_xhk/TestChallenge.lean:32:2: error: The rfl tactic failed. Possible reasons:\n- The goal is not a reflexive relation (neither `=` nor a relation with a @[refl] lemma).\n- The arguments of the relation are not equal.\nTry using the reflexivity lemma for your relation explicitly, e.g. `exact Eq.refl _` or\n`exact HEq.rfl` etc.\n\u22a2 verifyCollatzWielandt matrix witness 5 8 = true\n'emve_tier2_034_verified' depends on axioms: [sorryAx]\n",
-        "Witness verification failed: Inequality violated at row 0: 5 * 721 > 8 * 216; Lean verification failed: Lean typecheck failed:\n\n/tmp/tmpvlpiu4qn/TestChallenge.lean:32:2: error: The rfl tactic failed. Possible reasons:\n- The goal is not a reflexive relation (neither `=` nor a relation with a @[refl] lemma).\n- The arguments of the relation are not equal.\nTry using the reflexivity lemma for your relation explicitly, e.g. `exact Eq.refl _` or\n`exact HEq.rfl` etc.\n\u22a2 verifyCollatzWielandt matrix witness 5 8 = true\n'emve_tier2_034_verified' depends on axioms: [sorryAx]\n",
-        "Witness verification failed: Inequality violated at row 2: 5 * 761 > 8 * 435; Lean verification failed: Lean typecheck failed:\n\n/tmp/tmp3t1bnttr/TestChallenge.lean:32:2: error: The rfl tactic failed. Possible reasons:\n- The goal is not a reflexive relation (neither `=` nor a relation with a @[refl] lemma).\n- The arguments of the relation are not equal.\nTry using the reflexivity lemma for your relation explicitly, e.g. `exact Eq.refl _` or\n`exact HEq.rfl` etc.\n\u22a2 verifyCollatzWielandt matrix witness 5 8 = true\n'emve_tier2_034_verified' depends on axioms: [sorryAx]\n"
+        "Witness verification failed: Inequality violated at row 0: 4 * 1323 > 7 * 521; Lean verification failed: Lean typecheck failed:\n\n/tmp/tmpxrbhou03/TestChallenge.lean:36:2: error: Tactic `rfl` failed: The left-hand side\n  verifyJointCollatzWielandt matrix1 matrix2 witness 4 7\nis not definitionally equal to the right-hand side\n  true\n\n\u22a2 verifyJointCollatzWielandt matrix1 matrix2 witness 4 7 = true\n'emve_tier2_034_verified' depends on axioms: [sorryAx]\n",
+        "Witness verification failed: Inequality violated at row 0: 4 * 1292 > 7 * 733; Lean verification failed: Lean typecheck failed:\n\n/tmp/tmpp3vvfjf8/TestChallenge.lean:36:2: error: Tactic `rfl` failed: The left-hand side\n  verifyJointCollatzWielandt matrix1 matrix2 witness 4 7\nis not definitionally equal to the right-hand side\n  true\n\n\u22a2 verifyJointCollatzWielandt matrix1 matrix2 witness 4 7 = true\n'emve_tier2_034_verified' depends on axioms: [sorryAx]\n",
+        "Witness verification failed: Inequality violated at row 0: 4 * 926 > 7 * 154; Lean verification failed: Lean typecheck failed:\n\n/tmp/tmpihwgqway/TestChallenge.lean:36:2: error: Tactic `rfl` failed: The left-hand side\n  verifyJointCollatzWielandt matrix1 matrix2 witness 4 7\nis not definitionally equal to the right-hand side\n  true\n\n\u22a2 verifyJointCollatzWielandt matrix1 matrix2 witness 4 7 = true\n'emve_tier2_034_verified' depends on axioms: [sorryAx]\n"
       ]
     },
     {
       "id": "emve-tier2-035",
-      "name": "invariant_discovery_M_127",
+      "name": "invariant_discovery_joint_M_34_s1",
       "tier": 2,
       "split": "train",
       "trials": 3,
@@ -1605,14 +1185,119 @@
       "pass@1_lean": 0.0,
       "pass@k_lean": 0.0,
       "logs": [
-        "Witness verification failed: Inequality violated at row 0: 5 * 1542 > 8 * 761; Lean verification failed: Lean typecheck failed:\n\n/tmp/tmp2nvgkn9n/TestChallenge.lean:32:2: error: The rfl tactic failed. Possible reasons:\n- The goal is not a reflexive relation (neither `=` nor a relation with a @[refl] lemma).\n- The arguments of the relation are not equal.\nTry using the reflexivity lemma for your relation explicitly, e.g. `exact Eq.refl _` or\n`exact HEq.rfl` etc.\n\u22a2 verifyCollatzWielandt matrix witness 5 8 = true\n'emve_tier2_035_verified' depends on axioms: [sorryAx]\n",
-        "Witness verification failed: Inequality violated at row 0: 5 * 1367 > 8 * 696; Lean verification failed: Lean typecheck failed:\n\n/tmp/tmp5f9a1mxw/TestChallenge.lean:32:2: error: The rfl tactic failed. Possible reasons:\n- The goal is not a reflexive relation (neither `=` nor a relation with a @[refl] lemma).\n- The arguments of the relation are not equal.\nTry using the reflexivity lemma for your relation explicitly, e.g. `exact Eq.refl _` or\n`exact HEq.rfl` etc.\n\u22a2 verifyCollatzWielandt matrix witness 5 8 = true\n'emve_tier2_035_verified' depends on axioms: [sorryAx]\n",
-        "Witness verification failed: Inequality violated at row 0: 5 * 1076 > 8 * 363; Lean verification failed: Lean typecheck failed:\n\n/tmp/tmpuwvo82vv/TestChallenge.lean:32:2: error: The rfl tactic failed. Possible reasons:\n- The goal is not a reflexive relation (neither `=` nor a relation with a @[refl] lemma).\n- The arguments of the relation are not equal.\nTry using the reflexivity lemma for your relation explicitly, e.g. `exact Eq.refl _` or\n`exact HEq.rfl` etc.\n\u22a2 verifyCollatzWielandt matrix witness 5 8 = true\n'emve_tier2_035_verified' depends on axioms: [sorryAx]\n"
+        "Witness verification failed: Inequality violated at row 0: 5 * 378 > 8 * 48; Lean verification failed: Lean typecheck failed:\n\n/tmp/tmp9l9w_l6z/TestChallenge.lean:36:2: error: Tactic `rfl` failed: The left-hand side\n  verifyJointCollatzWielandt matrix1 matrix2 witness 5 8\nis not definitionally equal to the right-hand side\n  true\n\n\u22a2 verifyJointCollatzWielandt matrix1 matrix2 witness 5 8 = true\n'emve_tier2_035_verified' depends on axioms: [sorryAx]\n",
+        "Witness verification failed: Inequality violated at row 0: 5 * 1548 > 8 * 771; Lean verification failed: Lean typecheck failed:\n\n/tmp/tmphos79j7m/TestChallenge.lean:36:2: error: Tactic `rfl` failed: The left-hand side\n  verifyJointCollatzWielandt matrix1 matrix2 witness 5 8\nis not definitionally equal to the right-hand side\n  true\n\n\u22a2 verifyJointCollatzWielandt matrix1 matrix2 witness 5 8 = true\n'emve_tier2_035_verified' depends on axioms: [sorryAx]\n",
+        "Witness verification failed: Inequality violated at row 0: 5 * 932 > 8 * 172; Lean verification failed: Lean typecheck failed:\n\n/tmp/tmphldmtq4b/TestChallenge.lean:36:2: error: Tactic `rfl` failed: The left-hand side\n  verifyJointCollatzWielandt matrix1 matrix2 witness 5 8\nis not definitionally equal to the right-hand side\n  true\n\n\u22a2 verifyJointCollatzWielandt matrix1 matrix2 witness 5 8 = true\n'emve_tier2_035_verified' depends on axioms: [sorryAx]\n"
+      ]
+    },
+    {
+      "id": "emve-tier2-036",
+      "name": "invariant_discovery_joint_M_34_s2",
+      "tier": 2,
+      "split": "held_out",
+      "trials": 3,
+      "successes": 0,
+      "pass@1": 0.0,
+      "pass@k": 0.0,
+      "witness_successes": 0,
+      "pass@1_witness": 0.0,
+      "pass@k_witness": 0.0,
+      "lean_successes": 0,
+      "pass@1_lean": 0.0,
+      "pass@k_lean": 0.0,
+      "logs": [
+        "Witness verification failed: Inequality violated at row 0: 4 * 905 > 7 * 385; Lean verification failed: Lean typecheck failed:\n\n/tmp/tmp5u92zd46/TestChallenge.lean:36:2: error: Tactic `rfl` failed: The left-hand side\n  verifyJointCollatzWielandt matrix1 matrix2 witness 4 7\nis not definitionally equal to the right-hand side\n  true\n\n\u22a2 verifyJointCollatzWielandt matrix1 matrix2 witness 4 7 = true\n'emve_tier2_036_verified' depends on axioms: [sorryAx]\n",
+        "Witness verification failed: Inequality violated at row 0: 4 * 1426 > 7 * 695; Lean verification failed: Lean typecheck failed:\n\n/tmp/tmpsgkxla3k/TestChallenge.lean:36:2: error: Tactic `rfl` failed: The left-hand side\n  verifyJointCollatzWielandt matrix1 matrix2 witness 4 7\nis not definitionally equal to the right-hand side\n  true\n\n\u22a2 verifyJointCollatzWielandt matrix1 matrix2 witness 4 7 = true\n'emve_tier2_036_verified' depends on axioms: [sorryAx]\n",
+        "Witness verification failed: Inequality violated at row 0: 4 * 1257 > 7 * 468; Lean verification failed: Lean typecheck failed:\n\n/tmp/tmp8myy211k/TestChallenge.lean:36:2: error: Tactic `rfl` failed: The left-hand side\n  verifyJointCollatzWielandt matrix1 matrix2 witness 4 7\nis not definitionally equal to the right-hand side\n  true\n\n\u22a2 verifyJointCollatzWielandt matrix1 matrix2 witness 4 7 = true\n'emve_tier2_036_verified' depends on axioms: [sorryAx]\n"
+      ]
+    },
+    {
+      "id": "emve-tier2-037",
+      "name": "invariant_discovery_joint_M_37_transpose",
+      "tier": 2,
+      "split": "train",
+      "trials": 3,
+      "successes": 0,
+      "pass@1": 0.0,
+      "pass@k": 0.0,
+      "witness_successes": 0,
+      "pass@1_witness": 0.0,
+      "pass@k_witness": 0.0,
+      "lean_successes": 0,
+      "pass@1_lean": 0.0,
+      "pass@k_lean": 0.0,
+      "logs": [
+        "Witness verification failed: Inequality violated at row 4: 4 * 919 > 7 * 507; Lean verification failed: Lean typecheck failed:\n\n/tmp/tmplo5nhk30/TestChallenge.lean:36:2: error: Tactic `rfl` failed: The left-hand side\n  verifyJointCollatzWielandt matrix1 matrix2 witness 4 7\nis not definitionally equal to the right-hand side\n  true\n\n\u22a2 verifyJointCollatzWielandt matrix1 matrix2 witness 4 7 = true\n'emve_tier2_037_verified' depends on axioms: [sorryAx]\n",
+        "Witness verification failed: Inequality violated at row 0: 4 * 1510 > 7 * 523; Lean verification failed: Lean typecheck failed:\n\n/tmp/tmpxppdr2pw/TestChallenge.lean:36:2: error: Tactic `rfl` failed: The left-hand side\n  verifyJointCollatzWielandt matrix1 matrix2 witness 4 7\nis not definitionally equal to the right-hand side\n  true\n\n\u22a2 verifyJointCollatzWielandt matrix1 matrix2 witness 4 7 = true\n'emve_tier2_037_verified' depends on axioms: [sorryAx]\n",
+        "Witness verification failed: Inequality violated at row 0: 4 * 1528 > 7 * 694; Lean verification failed: Lean typecheck failed:\n\n/tmp/tmpndm_u6cg/TestChallenge.lean:36:2: error: Tactic `rfl` failed: The left-hand side\n  verifyJointCollatzWielandt matrix1 matrix2 witness 4 7\nis not definitionally equal to the right-hand side\n  true\n\n\u22a2 verifyJointCollatzWielandt matrix1 matrix2 witness 4 7 = true\n'emve_tier2_037_verified' depends on axioms: [sorryAx]\n"
+      ]
+    },
+    {
+      "id": "emve-tier2-038",
+      "name": "invariant_discovery_joint_M_37_s1",
+      "tier": 2,
+      "split": "train",
+      "trials": 3,
+      "successes": 0,
+      "pass@1": 0.0,
+      "pass@k": 0.0,
+      "witness_successes": 0,
+      "pass@1_witness": 0.0,
+      "pass@k_witness": 0.0,
+      "lean_successes": 0,
+      "pass@1_lean": 0.0,
+      "pass@k_lean": 0.0,
+      "logs": [
+        "Witness verification failed: Inequality violated at row 0: 4 * 1343 > 7 * 493; Lean verification failed: Lean typecheck failed:\n\n/tmp/tmpf9bpdjbm/TestChallenge.lean:36:2: error: Tactic `rfl` failed: The left-hand side\n  verifyJointCollatzWielandt matrix1 matrix2 witness 4 7\nis not definitionally equal to the right-hand side\n  true\n\n\u22a2 verifyJointCollatzWielandt matrix1 matrix2 witness 4 7 = true\n'emve_tier2_038_verified' depends on axioms: [sorryAx]\n",
+        "Witness verification failed: Inequality violated at row 0: 4 * 1225 > 7 * 292; Lean verification failed: Lean typecheck failed:\n\n/tmp/tmp5z6ndaot/TestChallenge.lean:36:2: error: Tactic `rfl` failed: The left-hand side\n  verifyJointCollatzWielandt matrix1 matrix2 witness 4 7\nis not definitionally equal to the right-hand side\n  true\n\n\u22a2 verifyJointCollatzWielandt matrix1 matrix2 witness 4 7 = true\n'emve_tier2_038_verified' depends on axioms: [sorryAx]\n",
+        "Witness verification failed: Inequality violated at row 3: 4 * 856 > 7 * 261; Lean verification failed: Lean typecheck failed:\n\n/tmp/tmp8h1o_wrl/TestChallenge.lean:36:2: error: Tactic `rfl` failed: The left-hand side\n  verifyJointCollatzWielandt matrix1 matrix2 witness 4 7\nis not definitionally equal to the right-hand side\n  true\n\n\u22a2 verifyJointCollatzWielandt matrix1 matrix2 witness 4 7 = true\n'emve_tier2_038_verified' depends on axioms: [sorryAx]\n"
+      ]
+    },
+    {
+      "id": "emve-tier2-039",
+      "name": "invariant_discovery_joint_M_39_s1",
+      "tier": 2,
+      "split": "train",
+      "trials": 3,
+      "successes": 0,
+      "pass@1": 0.0,
+      "pass@k": 0.0,
+      "witness_successes": 0,
+      "pass@1_witness": 0.0,
+      "pass@k_witness": 0.0,
+      "lean_successes": 0,
+      "pass@1_lean": 0.0,
+      "pass@k_lean": 0.0,
+      "logs": [
+        "Witness verification failed: Inequality violated at row 0: 5 * 152 > 9 * 78; Lean verification failed: Lean typecheck failed:\n\n/tmp/tmplduglqsj/TestChallenge.lean:36:2: error: Tactic `rfl` failed: The left-hand side\n  verifyJointCollatzWielandt matrix1 matrix2 witness 5 9\nis not definitionally equal to the right-hand side\n  true\n\n\u22a2 verifyJointCollatzWielandt matrix1 matrix2 witness 5 9 = true\n'emve_tier2_039_verified' depends on axioms: [sorryAx]\n",
+        "Witness verification failed: Inequality violated at row 2: 5 * 1707 > 9 * 796; Lean verification failed: Lean typecheck failed:\n\n/tmp/tmpzk0tb38c/TestChallenge.lean:36:2: error: Tactic `rfl` failed: The left-hand side\n  verifyJointCollatzWielandt matrix1 matrix2 witness 5 9\nis not definitionally equal to the right-hand side\n  true\n\n\u22a2 verifyJointCollatzWielandt matrix1 matrix2 witness 5 9 = true\n'emve_tier2_039_verified' depends on axioms: [sorryAx]\n",
+        "Witness verification failed: Inequality violated at row 0: 5 * 1659 > 9 * 796; Lean verification failed: Lean typecheck failed:\n\n/tmp/tmp9z338jbg/TestChallenge.lean:36:2: error: Tactic `rfl` failed: The left-hand side\n  verifyJointCollatzWielandt matrix1 matrix2 witness 5 9\nis not definitionally equal to the right-hand side\n  true\n\n\u22a2 verifyJointCollatzWielandt matrix1 matrix2 witness 5 9 = true\n'emve_tier2_039_verified' depends on axioms: [sorryAx]\n"
+      ]
+    },
+    {
+      "id": "emve-tier2-040",
+      "name": "invariant_discovery_joint_M_40_transpose",
+      "tier": 2,
+      "split": "train",
+      "trials": 3,
+      "successes": 0,
+      "pass@1": 0.0,
+      "pass@k": 0.0,
+      "witness_successes": 0,
+      "pass@1_witness": 0.0,
+      "pass@k_witness": 0.0,
+      "lean_successes": 0,
+      "pass@1_lean": 0.0,
+      "pass@k_lean": 0.0,
+      "logs": [
+        "Witness verification failed: Inequality violated at row 0: 4 * 1380 > 7 * 561; Lean verification failed: Lean typecheck failed:\n\n/tmp/tmpcihc73r3/TestChallenge.lean:36:2: error: Tactic `rfl` failed: The left-hand side\n  verifyJointCollatzWielandt matrix1 matrix2 witness 4 7\nis not definitionally equal to the right-hand side\n  true\n\n\u22a2 verifyJointCollatzWielandt matrix1 matrix2 witness 4 7 = true\n'emve_tier2_040_verified' depends on axioms: [sorryAx]\n",
+        "Witness verification failed: Inequality violated at row 2: 4 * 999 > 7 * 422; Lean verification failed: Lean typecheck failed:\n\n/tmp/tmp_v171ml1/TestChallenge.lean:36:2: error: Tactic `rfl` failed: The left-hand side\n  verifyJointCollatzWielandt matrix1 matrix2 witness 4 7\nis not definitionally equal to the right-hand side\n  true\n\n\u22a2 verifyJointCollatzWielandt matrix1 matrix2 witness 4 7 = true\n'emve_tier2_040_verified' depends on axioms: [sorryAx]\n",
+        "Witness verification failed: Inequality violated at row 0: 4 * 652 > 7 * 130; Lean verification failed: Lean typecheck failed:\n\n/tmp/tmpl0y26j7k/TestChallenge.lean:36:2: error: Tactic `rfl` failed: The left-hand side\n  verifyJointCollatzWielandt matrix1 matrix2 witness 4 7\nis not definitionally equal to the right-hand side\n  true\n\n\u22a2 verifyJointCollatzWielandt matrix1 matrix2 witness 4 7 = true\n'emve_tier2_040_verified' depends on axioms: [sorryAx]\n"
       ]
     },
     {
       "id": "emve-tier3-001",
-      "name": "symbolic_induction_lte_order_3_3",
+      "name": "symbolic_induction_eval_base_append_3",
       "tier": 3,
       "split": "train",
       "trials": 3,
@@ -1633,7 +1318,7 @@
     },
     {
       "id": "emve-tier3-002",
-      "name": "symbolic_induction_lte_order_3_4",
+      "name": "symbolic_induction_eval_base_append_4",
       "tier": 3,
       "split": "train",
       "trials": 3,
@@ -1654,7 +1339,7 @@
     },
     {
       "id": "emve-tier3-003",
-      "name": "symbolic_induction_lte_order_3_5",
+      "name": "symbolic_induction_eval_base_append_5",
       "tier": 3,
       "split": "held_out",
       "trials": 3,
@@ -1675,7 +1360,7 @@
     },
     {
       "id": "emve-tier3-004",
-      "name": "symbolic_induction_lte_order_3_6",
+      "name": "symbolic_induction_eval_base_append_6",
       "tier": 3,
       "split": "train",
       "trials": 3,
@@ -1696,7 +1381,7 @@
     },
     {
       "id": "emve-tier3-005",
-      "name": "symbolic_induction_lte_order_5_3",
+      "name": "symbolic_induction_eval_base_append_7",
       "tier": 3,
       "split": "train",
       "trials": 3,
@@ -1717,7 +1402,7 @@
     },
     {
       "id": "emve-tier3-006",
-      "name": "symbolic_induction_lte_order_5_4",
+      "name": "symbolic_induction_eval_base_lt_pow_3",
       "tier": 3,
       "split": "held_out",
       "trials": 3,
@@ -1738,7 +1423,7 @@
     },
     {
       "id": "emve-tier3-007",
-      "name": "symbolic_induction_lte_order_5_5",
+      "name": "symbolic_induction_eval_base_lt_pow_4",
       "tier": 3,
       "split": "train",
       "trials": 3,
@@ -1759,7 +1444,7 @@
     },
     {
       "id": "emve-tier3-008",
-      "name": "symbolic_induction_lte_order_7_3",
+      "name": "symbolic_induction_eval_base_lt_pow_5",
       "tier": 3,
       "split": "train",
       "trials": 3,
@@ -1780,7 +1465,7 @@
     },
     {
       "id": "emve-tier3-009",
-      "name": "symbolic_induction_lte_order_7_4",
+      "name": "symbolic_induction_eval_base_lt_pow_6",
       "tier": 3,
       "split": "held_out",
       "trials": 3,
@@ -1801,7 +1486,7 @@
     },
     {
       "id": "emve-tier3-010",
-      "name": "symbolic_induction_telescoping_[1, 2, 0]_[0, 1, 1]",
+      "name": "symbolic_induction_eval_base_lt_pow_7",
       "tier": 3,
       "split": "train",
       "trials": 3,
@@ -1822,7 +1507,7 @@
     },
     {
       "id": "emve-tier3-011",
-      "name": "symbolic_induction_telescoping_[2, 1, 0, 1]_[1, 0, 1, 0]",
+      "name": "symbolic_induction_eval_base_scale_2",
       "tier": 3,
       "split": "train",
       "trials": 3,
@@ -1843,7 +1528,7 @@
     },
     {
       "id": "emve-tier3-012",
-      "name": "symbolic_induction_telescoping_[0, 2, 1, 2]_[0, 0, 1, 1]",
+      "name": "symbolic_induction_eval_base_scale_3",
       "tier": 3,
       "split": "held_out",
       "trials": 3,
@@ -1864,7 +1549,7 @@
     },
     {
       "id": "emve-tier3-013",
-      "name": "symbolic_induction_telescoping_[1, 1, 2, 0, 1]_[0, 1, 0, 1, 0]",
+      "name": "symbolic_induction_eval_base_scale_4",
       "tier": 3,
       "split": "train",
       "trials": 3,
@@ -1885,7 +1570,7 @@
     },
     {
       "id": "emve-tier3-014",
-      "name": "symbolic_induction_dot_product_bound_[1, 2, 1]_3",
+      "name": "symbolic_induction_eval_base_scale_5",
       "tier": 3,
       "split": "train",
       "trials": 3,
@@ -1906,7 +1591,7 @@
     },
     {
       "id": "emve-tier3-015",
-      "name": "symbolic_induction_dot_product_bound_[2, 0, 2]_3",
+      "name": "symbolic_induction_eval_base_scale_7",
       "tier": 3,
       "split": "held_out",
       "trials": 3,
@@ -1927,7 +1612,7 @@
     },
     {
       "id": "emve-tier3-016",
-      "name": "symbolic_induction_dot_product_bound_[1, 1, 1, 2]_4",
+      "name": "symbolic_induction_dot_product_bound_1",
       "tier": 3,
       "split": "train",
       "trials": 3,
@@ -1948,7 +1633,7 @@
     },
     {
       "id": "emve-tier3-017",
-      "name": "symbolic_induction_dot_product_bound_[2, 2, 1]_3",
+      "name": "symbolic_induction_dot_product_bound_2",
       "tier": 3,
       "split": "train",
       "trials": 3,
@@ -1969,7 +1654,7 @@
     },
     {
       "id": "emve-tier3-018",
-      "name": "symbolic_induction_carry_invariant_4_2",
+      "name": "symbolic_induction_dot_product_bound_3",
       "tier": 3,
       "split": "held_out",
       "trials": 3,
@@ -1990,7 +1675,7 @@
     },
     {
       "id": "emve-tier3-019",
-      "name": "symbolic_induction_carry_invariant_6_3",
+      "name": "symbolic_induction_dot_product_bound_4",
       "tier": 3,
       "split": "train",
       "trials": 3,
@@ -2011,7 +1696,7 @@
     },
     {
       "id": "emve-tier3-020",
-      "name": "symbolic_induction_carry_invariant_8_4",
+      "name": "symbolic_induction_dot_product_bound_5",
       "tier": 3,
       "split": "train",
       "trials": 3,
@@ -2032,7 +1717,7 @@
     },
     {
       "id": "emve-tier3-021",
-      "name": "symbolic_induction_carry_invariant_10_5",
+      "name": "symbolic_induction_two_adic_lift_3",
       "tier": 3,
       "split": "held_out",
       "trials": 3,
@@ -2053,7 +1738,7 @@
     },
     {
       "id": "emve-tier3-022",
-      "name": "symbolic_induction_sq_mod_succ_3_1",
+      "name": "symbolic_induction_two_adic_lift_5",
       "tier": 3,
       "split": "train",
       "trials": 3,
@@ -2074,7 +1759,7 @@
     },
     {
       "id": "emve-tier3-023",
-      "name": "symbolic_induction_sq_mod_succ_4_1",
+      "name": "symbolic_induction_two_adic_lift_7",
       "tier": 3,
       "split": "train",
       "trials": 3,
@@ -2095,7 +1780,7 @@
     },
     {
       "id": "emve-tier3-024",
-      "name": "symbolic_induction_sq_mod_succ_5_2",
+      "name": "symbolic_induction_two_adic_lift_9",
       "tier": 3,
       "split": "held_out",
       "trials": 3,
@@ -2116,7 +1801,322 @@
     },
     {
       "id": "emve-tier3-025",
-      "name": "symbolic_induction_sq_mod_succ_6_3",
+      "name": "symbolic_induction_two_adic_lift_11",
+      "tier": 3,
+      "split": "train",
+      "trials": 3,
+      "successes": 0,
+      "pass@1": 0.0,
+      "pass@k": 0.0,
+      "witness_successes": 0,
+      "pass@1_witness": 0.0,
+      "pass@k_witness": null,
+      "lean_successes": 0,
+      "pass@1_lean": 0.0,
+      "pass@k_lean": 0.0,
+      "logs": [
+        "Proof contains 'sorry' or 'sorryAx'",
+        "Proof contains 'sorry' or 'sorryAx'",
+        "Proof contains 'sorry' or 'sorryAx'"
+      ]
+    },
+    {
+      "id": "emve-tier3-026",
+      "name": "symbolic_induction_carry_telescoping_3",
+      "tier": 3,
+      "split": "train",
+      "trials": 3,
+      "successes": 0,
+      "pass@1": 0.0,
+      "pass@k": 0.0,
+      "witness_successes": 0,
+      "pass@1_witness": 0.0,
+      "pass@k_witness": null,
+      "lean_successes": 0,
+      "pass@1_lean": 0.0,
+      "pass@k_lean": 0.0,
+      "logs": [
+        "Proof contains 'sorry' or 'sorryAx'",
+        "Proof contains 'sorry' or 'sorryAx'",
+        "Proof contains 'sorry' or 'sorryAx'"
+      ]
+    },
+    {
+      "id": "emve-tier3-027",
+      "name": "symbolic_induction_carry_telescoping_4",
+      "tier": 3,
+      "split": "held_out",
+      "trials": 3,
+      "successes": 0,
+      "pass@1": 0.0,
+      "pass@k": 0.0,
+      "witness_successes": 0,
+      "pass@1_witness": 0.0,
+      "pass@k_witness": null,
+      "lean_successes": 0,
+      "pass@1_lean": 0.0,
+      "pass@k_lean": 0.0,
+      "logs": [
+        "Proof contains 'sorry' or 'sorryAx'",
+        "Proof contains 'sorry' or 'sorryAx'",
+        "Proof contains 'sorry' or 'sorryAx'"
+      ]
+    },
+    {
+      "id": "emve-tier3-028",
+      "name": "symbolic_induction_carry_telescoping_5",
+      "tier": 3,
+      "split": "train",
+      "trials": 3,
+      "successes": 0,
+      "pass@1": 0.0,
+      "pass@k": 0.0,
+      "witness_successes": 0,
+      "pass@1_witness": 0.0,
+      "pass@k_witness": null,
+      "lean_successes": 0,
+      "pass@1_lean": 0.0,
+      "pass@k_lean": 0.0,
+      "logs": [
+        "Proof contains 'sorry' or 'sorryAx'",
+        "Proof contains 'sorry' or 'sorryAx'",
+        "Proof contains 'sorry' or 'sorryAx'"
+      ]
+    },
+    {
+      "id": "emve-tier3-029",
+      "name": "symbolic_induction_carry_telescoping_6",
+      "tier": 3,
+      "split": "train",
+      "trials": 3,
+      "successes": 0,
+      "pass@1": 0.0,
+      "pass@k": 0.0,
+      "witness_successes": 0,
+      "pass@1_witness": 0.0,
+      "pass@k_witness": null,
+      "lean_successes": 0,
+      "pass@1_lean": 0.0,
+      "pass@k_lean": 0.0,
+      "logs": [
+        "Proof contains 'sorry' or 'sorryAx'",
+        "Proof contains 'sorry' or 'sorryAx'",
+        "Proof contains 'sorry' or 'sorryAx'"
+      ]
+    },
+    {
+      "id": "emve-tier3-030",
+      "name": "symbolic_induction_carry_telescoping_7",
+      "tier": 3,
+      "split": "held_out",
+      "trials": 3,
+      "successes": 0,
+      "pass@1": 0.0,
+      "pass@k": 0.0,
+      "witness_successes": 0,
+      "pass@1_witness": 0.0,
+      "pass@k_witness": null,
+      "lean_successes": 0,
+      "pass@1_lean": 0.0,
+      "pass@k_lean": 0.0,
+      "logs": [
+        "Proof contains 'sorry' or 'sorryAx'",
+        "Proof contains 'sorry' or 'sorryAx'",
+        "Proof contains 'sorry' or 'sorryAx'"
+      ]
+    },
+    {
+      "id": "emve-tier3-031",
+      "name": "symbolic_induction_carry_orbit_invariant_4_3",
+      "tier": 3,
+      "split": "train",
+      "trials": 3,
+      "successes": 0,
+      "pass@1": 0.0,
+      "pass@k": 0.0,
+      "witness_successes": 0,
+      "pass@1_witness": 0.0,
+      "pass@k_witness": null,
+      "lean_successes": 0,
+      "pass@1_lean": 0.0,
+      "pass@k_lean": 0.0,
+      "logs": [
+        "Proof contains 'sorry' or 'sorryAx'",
+        "Proof contains 'sorry' or 'sorryAx'",
+        "Proof contains 'sorry' or 'sorryAx'"
+      ]
+    },
+    {
+      "id": "emve-tier3-032",
+      "name": "symbolic_induction_carry_orbit_invariant_6_3",
+      "tier": 3,
+      "split": "train",
+      "trials": 3,
+      "successes": 0,
+      "pass@1": 0.0,
+      "pass@k": 0.0,
+      "witness_successes": 0,
+      "pass@1_witness": 0.0,
+      "pass@k_witness": null,
+      "lean_successes": 0,
+      "pass@1_lean": 0.0,
+      "pass@k_lean": 0.0,
+      "logs": [
+        "Proof contains 'sorry' or 'sorryAx'",
+        "Proof contains 'sorry' or 'sorryAx'",
+        "Proof contains 'sorry' or 'sorryAx'"
+      ]
+    },
+    {
+      "id": "emve-tier3-033",
+      "name": "symbolic_induction_carry_orbit_invariant_8_3",
+      "tier": 3,
+      "split": "held_out",
+      "trials": 3,
+      "successes": 0,
+      "pass@1": 0.0,
+      "pass@k": 0.0,
+      "witness_successes": 0,
+      "pass@1_witness": 0.0,
+      "pass@k_witness": null,
+      "lean_successes": 0,
+      "pass@1_lean": 0.0,
+      "pass@k_lean": 0.0,
+      "logs": [
+        "Proof contains 'sorry' or 'sorryAx'",
+        "Proof contains 'sorry' or 'sorryAx'",
+        "Proof contains 'sorry' or 'sorryAx'"
+      ]
+    },
+    {
+      "id": "emve-tier3-034",
+      "name": "symbolic_induction_carry_orbit_invariant_9_4",
+      "tier": 3,
+      "split": "train",
+      "trials": 3,
+      "successes": 0,
+      "pass@1": 0.0,
+      "pass@k": 0.0,
+      "witness_successes": 0,
+      "pass@1_witness": 0.0,
+      "pass@k_witness": null,
+      "lean_successes": 0,
+      "pass@1_lean": 0.0,
+      "pass@k_lean": 0.0,
+      "logs": [
+        "Proof contains 'sorry' or 'sorryAx'",
+        "Proof contains 'sorry' or 'sorryAx'",
+        "Proof contains 'sorry' or 'sorryAx'"
+      ]
+    },
+    {
+      "id": "emve-tier3-035",
+      "name": "symbolic_induction_carry_orbit_invariant_12_5",
+      "tier": 3,
+      "split": "train",
+      "trials": 3,
+      "successes": 0,
+      "pass@1": 0.0,
+      "pass@k": 0.0,
+      "witness_successes": 0,
+      "pass@1_witness": 0.0,
+      "pass@k_witness": null,
+      "lean_successes": 0,
+      "pass@1_lean": 0.0,
+      "pass@k_lean": 0.0,
+      "logs": [
+        "Proof contains 'sorry' or 'sorryAx'",
+        "Proof contains 'sorry' or 'sorryAx'",
+        "Proof contains 'sorry' or 'sorryAx'"
+      ]
+    },
+    {
+      "id": "emve-tier3-036",
+      "name": "symbolic_induction_repunit_closed_form_4",
+      "tier": 3,
+      "split": "held_out",
+      "trials": 3,
+      "successes": 0,
+      "pass@1": 0.0,
+      "pass@k": 0.0,
+      "witness_successes": 0,
+      "pass@1_witness": 0.0,
+      "pass@k_witness": null,
+      "lean_successes": 0,
+      "pass@1_lean": 0.0,
+      "pass@k_lean": 0.0,
+      "logs": [
+        "Proof contains 'sorry' or 'sorryAx'",
+        "Proof contains 'sorry' or 'sorryAx'",
+        "Proof contains 'sorry' or 'sorryAx'"
+      ]
+    },
+    {
+      "id": "emve-tier3-037",
+      "name": "symbolic_induction_repunit_closed_form_5",
+      "tier": 3,
+      "split": "train",
+      "trials": 3,
+      "successes": 0,
+      "pass@1": 0.0,
+      "pass@k": 0.0,
+      "witness_successes": 0,
+      "pass@1_witness": 0.0,
+      "pass@k_witness": null,
+      "lean_successes": 0,
+      "pass@1_lean": 0.0,
+      "pass@k_lean": 0.0,
+      "logs": [
+        "Proof contains 'sorry' or 'sorryAx'",
+        "Proof contains 'sorry' or 'sorryAx'",
+        "Proof contains 'sorry' or 'sorryAx'"
+      ]
+    },
+    {
+      "id": "emve-tier3-038",
+      "name": "symbolic_induction_repunit_closed_form_6",
+      "tier": 3,
+      "split": "train",
+      "trials": 3,
+      "successes": 0,
+      "pass@1": 0.0,
+      "pass@k": 0.0,
+      "witness_successes": 0,
+      "pass@1_witness": 0.0,
+      "pass@k_witness": null,
+      "lean_successes": 0,
+      "pass@1_lean": 0.0,
+      "pass@k_lean": 0.0,
+      "logs": [
+        "Proof contains 'sorry' or 'sorryAx'",
+        "Proof contains 'sorry' or 'sorryAx'",
+        "Proof contains 'sorry' or 'sorryAx'"
+      ]
+    },
+    {
+      "id": "emve-tier3-039",
+      "name": "symbolic_induction_repunit_closed_form_7",
+      "tier": 3,
+      "split": "train",
+      "trials": 3,
+      "successes": 0,
+      "pass@1": 0.0,
+      "pass@k": 0.0,
+      "witness_successes": 0,
+      "pass@1_witness": 0.0,
+      "pass@k_witness": null,
+      "lean_successes": 0,
+      "pass@1_lean": 0.0,
+      "pass@k_lean": 0.0,
+      "logs": [
+        "Proof contains 'sorry' or 'sorryAx'",
+        "Proof contains 'sorry' or 'sorryAx'",
+        "Proof contains 'sorry' or 'sorryAx'"
+      ]
+    },
+    {
+      "id": "emve-tier3-040",
+      "name": "symbolic_induction_repunit_closed_form_8",
       "tier": 3,
       "split": "train",
       "trials": 3,
