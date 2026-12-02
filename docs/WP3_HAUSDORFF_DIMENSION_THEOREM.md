@@ -104,7 +104,7 @@ python3 scripts/verify_wp3_certificates.py
 ```bash
 cd ErdosTernary
 lake exe cache get
-lake build ErdosTernary.WP3_Automata.UnconditionalHausdorffBound ErdosTernary.WP3_Automata.ExactGoldenMeanDimension
+lake build ErdosTernary.WP3_Automata.UnconditionalHausdorffBound ErdosTernary.WP3_Automata.ExactGoldenMeanDimension ErdosTernary.WP3_Automata.ExactSevenDimension
 lake env lean verify_wp3_axioms.lean
 ```
 
@@ -117,5 +117,7 @@ Expected `#print axioms` output for the flagship theorems:
 'WP3.CarryAutomata.multiplierFour_dimH_le_goldenRatio' depends on axioms: [propext, Classical.choice, Quot.sound]
 'WP3.CarryAutomata.multiplierFour_dimH_ge_goldenRatio' depends on axioms: [propext, Classical.choice, Quot.sound]
 'WP3.CarryAutomata.multiplierFour_dimH_eq_goldenRatio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WP3.CarryAutomata.multiplierSeven_dimH_ge_goldenRatio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WP3.CarryAutomata.multiplierSeven_dimH_eq_goldenRatio' depends on axioms: [propext, Classical.choice, Quot.sound]
 'WP3.CarryAutomata.multiplierNineteen_dimH_le' depends on axioms: [propext, Classical.choice, Quot.sound]
 ```

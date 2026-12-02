@@ -161,7 +161,7 @@ python3 scripts/verify_wp3_certificates.py
 We maintain a strict distinction between foundational mathematical proofs and computational decision procedures:
 
 ### 1. Foundational Kernel Theorems (TCB = Lean 4 Kernel)
-All core theoretical modules (`RepunitBase4.lean` through `RepunitCarryConnection.lean`, `WP1_LTE/TwoAdicLTE.lean`, and the entire `WP3_Automata/` suite: `CarryAutomaton.lean`, `CylinderCover.lean`, `SpectralAndRepresentationBridges.lean`, `UnconditionalHausdorffBound.lean`, `ExactGoldenMeanDimension.lean`) depend exclusively on standard foundation axioms:
+All core theoretical modules (`RepunitBase4.lean` through `RepunitCarryConnection.lean`, `WP1_LTE/TwoAdicLTE.lean`, and the entire `WP3_Automata/` suite: `CarryAutomaton.lean`, `CylinderCover.lean`, `SpectralAndRepresentationBridges.lean`, `UnconditionalHausdorffBound.lean`, `ExactGoldenMeanDimension.lean`, `ExactSevenDimension.lean`) depend exclusively on standard foundation axioms:
 - `propext` (Propositional Extensionality)
 - `Classical.choice` (Axiom of Choice)
 - `Quot.sound` (Quotient Soundness)
