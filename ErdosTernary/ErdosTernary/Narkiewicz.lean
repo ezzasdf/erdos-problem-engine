@@ -66,7 +66,7 @@ theorem one_mem_cantor : memCantorNat 1 := by
   | k + 1 =>
     have h := three_pow_succ_ge_three k
     have h0 : 1 / 3 ^ (k + 1) = 0 :=
-      (Nat.div_eq_zero_iff (three_pow_pos (k + 1))).mpr (by omega)
+      Nat.div_eq_of_lt (by omega)
     omega
 
 /-- 4 is in the Cantor set (ternary: 11) -/
@@ -79,7 +79,7 @@ theorem four_mem_cantor : memCantorNat 4 := by
   | k + 2 =>
     have h := three_pow_succ_succ_ge_nine k
     have h0 : 4 / 3 ^ (k + 2) = 0 :=
-      (Nat.div_eq_zero_iff (three_pow_pos (k + 2))).mpr (by omega)
+      Nat.div_eq_of_lt (by omega)
     omega
 
 /-! ## Core Lemmas for Cantor Set -/
@@ -150,7 +150,7 @@ theorem cantor_set_mod3k_card (k : ℕ) :
         rintro y ⟨n, hn, rfl⟩
         exact ⟨div_three_lt hn.1, cantor_div_three hn.2.1⟩
       calc A.ncard = ((fun n : ℕ => n / 3) '' A).ncard :=
-        (Set.ncard_image_of_injOn h_inj).symm
+        h_inj.ncard_image.symm
       _ ≤ T.ncard := Set.ncard_le_ncard h_img hT_fin
     have hB_le : B.ncard ≤ T.ncard := by
       have h_inj : Set.InjOn (fun n : ℕ => n / 3) B := by
@@ -160,7 +160,7 @@ theorem cantor_set_mod3k_card (k : ℕ) :
         rintro y ⟨n, hn, rfl⟩
         exact ⟨div_three_lt hn.1, cantor_div_three hn.2.1⟩
       calc B.ncard = ((fun n : ℕ => n / 3) '' B).ncard :=
-        (Set.ncard_image_of_injOn h_inj).symm
+        h_inj.ncard_image.symm
       _ ≤ T.ncard := Set.ncard_le_ncard h_img hT_fin
     have hST : S.ncard ≤ T.ncard + T.ncard :=
       hS_le.trans (add_le_add hA_le hB_le)
@@ -196,7 +196,7 @@ theorem cantor_extend (n : ℕ) (hn : memCantorNat n) :
 
 /-- Helper: 3n+2 is NOT in Cantor set (digit 0 is 2) -/
 theorem cantor_not_extend_2 (n : ℕ) : ¬memCantorNat (3 * n + 2) := by
-  intro h; have := h 0; simp [digit₃] at this; omega
+  intro h; have := h 0; simp [digit₃] at this
 
 /-! ## Connection to Erdős Conjecture -/
 
@@ -223,7 +223,7 @@ theorem pow2_8_mem_cantor : memCantorNat (2 ^ 8) := by
   · have h3k : 3 ^ 6 ≤ 3 ^ k := Nat.pow_le_pow_right (by norm_num) hk
     have h256_lt : 256 < 3 ^ k := h256.trans_le h3k
     have h_div : 256 / 3 ^ k = 0 :=
-      (Nat.div_eq_zero_iff (three_pow_pos k)).mpr h256_lt
+      Nat.div_eq_of_lt h256_lt
     omega
 
 /-- Computational verification: 2^n omits digit 2 only for n = 0, 2, 8 -/

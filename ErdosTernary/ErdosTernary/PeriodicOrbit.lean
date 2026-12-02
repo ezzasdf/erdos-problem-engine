@@ -331,10 +331,7 @@ theorem witness_g_ge_2_occurs (b : ℕ) (hb : 2 ≤ b) :
   have hw1 := witness_g_eq_1_occurs b (by omega)
   refine ⟨fun i hi => hw1.1 i hi.2, hw1.2, ?_⟩
   dsimp [periodicSeq]
-  have h1 : (0 : ℤ) ≤ ((b + 1 : ℕ) : ℤ) := by omega
-  have h2 : ((b + 1 : ℕ) : ℤ) < 2 * (b : ℤ) := by omega
-  have hmod : ((b + 1 : ℕ) : ℤ) % (2 * (b : ℤ)) = ((b + 1 : ℕ) : ℤ) := Int.emod_eq_of_lt h1 h2
-  rw [hmod]
+  rw [Int.emod_eq_of_lt (by omega) (by omega)]
   apply decide_eq_true
   omega
 

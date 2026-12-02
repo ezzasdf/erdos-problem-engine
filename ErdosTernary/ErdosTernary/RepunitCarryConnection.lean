@@ -4,7 +4,7 @@ Released under the PolyForm Strict License 1.0.0 as described in the file LICENS
 Authors: Ezzeldin Ashraf Mohamed Shafey Wahba
 -/
 
-import Mathlib
+import Mathlib.Tactic
 import ErdosTernary.CantorMultiplier
 import ErdosTernary.RepunitCarryPacket
 

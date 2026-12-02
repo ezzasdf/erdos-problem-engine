@@ -32,7 +32,7 @@ theorem digit₃_mod_pow (m K i : ℕ) (hi : i < K) :
     omega
   rw [hpow]
   rw [Nat.mod_mul_right_div_self]
-  rw [Nat.mod_mod_of_dvd (m / 3 ^ i) (by simpa using pow_dvd_pow 3 (by omega : 1 ≤ K - i))]
+  rw [Nat.mod_mod_of_dvd (m / 3 ^ i) (dvd_pow_self 3 (by omega))]
 
 /-- High ternary digits of `m % 3^K` (indices at least `K`) are all zero. -/
 theorem digit₃_mod_pow_high (m K i : ℕ) (hiK : K ≤ i) :
@@ -40,7 +40,7 @@ theorem digit₃_mod_pow_high (m K i : ℕ) (hiK : K ≤ i) :
   unfold digit₃
   have hlt : m % 3 ^ K < 3 ^ i :=
     lt_of_lt_of_le (Nat.mod_lt m (by positivity : 0 < 3 ^ K))
-      (pow_le_pow_right (by norm_num : 1 ≤ (3 : ℕ)) hiK)
+      (Nat.pow_le_pow_right (by norm_num) hiK)
   rw [Nat.div_eq_of_lt hlt]
 
 /-- Reducing a Cantor-set number modulo `3^K` keeps it in the Cantor set. -/
@@ -66,7 +66,7 @@ open NarkiewiczBound
 theorem one_mod_pow_three (k : ℕ) (hk : k ≥ 1) : 1 % 3 ^ k = 1 := by
   apply Nat.mod_eq_of_lt
   have hle : 3 ≤ 3 ^ k := by
-    simpa using (pow_le_pow_right (by norm_num : 1 ≤ (3 : ℕ)) (by omega : 1 ≤ k))
+    simpa using (Nat.pow_le_pow_right (by norm_num) (by omega : 1 ≤ k))
   omega
 
 /-- For `1 ≤ j ≤ 2`, `1` is not congruent to `1 + j·3^k` modulo `3^(k+1)`. -/
@@ -79,7 +79,7 @@ theorem not_one_add_mod_three_pow (k j : ℕ) (hk : k ≥ 1) (hj : 1 ≤ j) (hj2
     apply Nat.mod_eq_of_lt
     have hx1 : 1 < 3 ^ k := by
       have hle : 3 ≤ 3 ^ k := by
-        simpa using (pow_le_pow_right (by norm_num : 1 ≤ (3 : ℕ)) (by omega : 1 ≤ k))
+        simpa using (Nat.pow_le_pow_right (by norm_num) (by omega : 1 ≤ k))
       omega
     rw [pow_succ]
     nlinarith] at h
@@ -93,7 +93,7 @@ theorem pow_u_mod_strong_modEq (k : ℕ) (hk : k ≥ 1) :
   rw [show (1 + 3 ^ k) % 3 ^ (k + 1) = 1 + 3 ^ k from by
     apply Nat.mod_eq_of_lt
     have hle : 3 ≤ 3 ^ k := by
-      simpa using (pow_le_pow_right (by norm_num : 1 ≤ (3 : ℕ)) (by omega : 1 ≤ k))
+      simpa using (Nat.pow_le_pow_right (by norm_num) (by omega : 1 ≤ k))
     rw [pow_succ]
     omega]
   exact pow_u_mod_strong k hk
@@ -342,7 +342,7 @@ theorem narkiewicz_fiber_bound (x k : ℕ) (hk : k ≥ 1) :
   let Fiber : ℕ → Finset ℕ := fun v => (Finset.range (x + 1)).filter (fun n => 2 ^ n % 3 ^ k = v)
   let Sf : Finset ℕ := (Finset.range (3 ^ k)).filter (fun v => memCantorNat v)
   have hSf_card : Sf.card ≤ 2 ^ k := by
-    rw [← Set.ncard_coe_Finset]
+    rw [← Set.ncard_coe_finset]
     have hS : (↑Sf : Set ℕ) = {v : ℕ | v < 3 ^ k ∧ memCantorNat v} := by
       ext v
       constructor
@@ -368,7 +368,7 @@ theorem narkiewicz_fiber_bound (x k : ℕ) (hk : k ≥ 1) :
     · exact Finset.mem_filter.mpr ⟨Finset.mem_range.mpr hv_lt, hv_cant⟩
     · exact Finset.mem_filter.mpr ⟨hn_range, rfl⟩
   have hGood_le : Good.card ≤ (Sf.biUnion Fiber).card := Finset.card_le_card hGood_sub
-  have hUnion_le : (Sf.biUnion Fiber).card ≤ ∑ v in Sf, (Fiber v).card :=
+  have hUnion_le : (Sf.biUnion Fiber).card ≤ ∑ v ∈ Sf, (Fiber v).card :=
     Finset.card_biUnion_le (s := Sf) (t := Fiber)
   have hu_pos : 0 < u k := by unfold u; positivity
   have hFiber_le : ∀ v : ℕ, (Fiber v).card ≤ x / u k + 1 := by
@@ -398,14 +398,14 @@ theorem narkiewicz_fiber_bound (x k : ℕ) (hk : k ≥ 1) :
         Finset.card_eq_zero.mpr (Finset.not_nonempty_iff_eq_empty.mp hnon)
       rw [hcard0]
       positivity
-  have hSum_le : (∑ v in Sf, (Fiber v).card) ≤ Sf.card * (x / u k + 1) := by
+  have hSum_le : (∑ v ∈ Sf, (Fiber v).card) ≤ Sf.card * (x / u k + 1) := by
     simpa using (Finset.sum_le_card_nsmul Sf (fun v => (Fiber v).card) (x / u k + 1) (by
       intro v _
       exact hFiber_le v))
   calc
     N x = Good.card := hN
     _ ≤ (Sf.biUnion Fiber).card := hGood_le
-    _ ≤ ∑ v in Sf, (Fiber v).card := hUnion_le
+    _ ≤ ∑ v ∈ Sf, (Fiber v).card := hUnion_le
     _ ≤ Sf.card * (x / u k + 1) := hSum_le
     _ ≤ 2 ^ k * (x / u k + 1) := by
       exact Nat.mul_le_mul_right _ hSf_card
@@ -454,13 +454,9 @@ theorem narkiewicz_real_bound (x : ℕ) (hx : 1 ≤ x) :
   have hthree : (3 : ℝ) ^ alpha = 2 := by
     dsimp [alpha]
     rw [Real.rpow_def_of_pos (by norm_num : 0 < (3 : ℝ))]
-    rw [← Real.exp_log (by norm_num : 0 < (2 : ℝ))]
-    congr 1
-    have hne : Real.log (3 : ℝ) ≠ 0 := by
-      have : 0 < Real.log (3 : ℝ) := Real.log_pos (by norm_num : 1 < (3 : ℝ))
-      linarith
-    field_simp [hne]
-  have hgrows : ∃ k : ℕ, x < 3 ^ k := ⟨x, Nat.lt_pow_self (by norm_num : 1 < 3) x⟩
+    have hne : Real.log (3 : ℝ) ≠ 0 := (Real.log_pos (by norm_num : 1 < (3 : ℝ))).ne'
+    rw [mul_div_cancel₀ _ hne, Real.exp_log (by norm_num)]
+  have hgrows : ∃ k : ℕ, x < 3 ^ k := ⟨x, Nat.lt_pow_self (by norm_num : 1 < 3)⟩
   let k : ℕ := Nat.find hgrows
   have hk_spec : x < 3 ^ k := by
     simpa [k] using (Nat.find_spec (p := fun m : ℕ => x < 3 ^ m) hgrows)
@@ -522,7 +518,7 @@ theorem digit₃_small_pow_lt (n k : ℕ) (hk : n < k) : digit₃ (2 ^ n) k = 0 
     by_cases hn0 : n = 0
     · subst hn0
       have hk1 : k ≠ 0 := by omega
-      exact one_lt_pow (by norm_num : (1 : ℕ) < 3) hk1
+      exact one_lt_pow₀ (by norm_num : (1 : ℕ) < 3) hk1
     · have hn1 : n ≠ 0 := hn0
       have h1 : 2 ^ n < 3 ^ n := Nat.pow_lt_pow_left (by norm_num : (2 : ℕ) < 3) hn1
       have h2 : 3 ^ n ≤ 3 ^ k := Nat.pow_le_pow_right (by norm_num : (3 : ℕ) > 0) (by omega : n ≤ k)

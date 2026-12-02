@@ -481,7 +481,7 @@ theorem saye_main_lemma (k : Nat) (i j : Nat) (hk : k ≥ 1) (hi : i ≤ 2) :
   rw [show (k + 1) - 1 = k from by omega]
   rw [show 3 ^ (1 - 1) = 1 from by norm_num]
   rw [Nat.div_one]
-  rw [Nat.div_mod_eq_mod_mul_div]
+  rw [← Nat.mod_mul_right_div_self]
   rw [show 3 ^ k * 3 = 3 ^ (k + 1) from by rw [← pow_succ]]
   have hcong : 2 ^ (i * (2 * 3 ^ (k - 1)) + j) % 3 ^ (k + 1) =
       (2 ^ j + i * (2 ^ j % 3) * 3 ^ k) % 3 ^ (k + 1) := by
@@ -546,8 +546,8 @@ private theorem affine_inj_mod3 (base d : Nat) (hd : d % 3 ≠ 0) :
     exact_mod_cast h₁₂
   have hd0 : (d : ZMod 3) ≠ 0 := by
     intro h
-    have hdvd : 3 ∣ d := (ZMod.natCast_zmod_eq_zero_iff_dvd d 3).mp h
-    have : d % 3 = 0 := (Nat.dvd_iff_mod_eq_zero 3 d).mp hdvd
+    have hdvd : 3 ∣ d := (ZMod.natCast_eq_zero_iff d 3).mp h
+    have : d % 3 = 0 := Nat.dvd_iff_mod_eq_zero.mp hdvd
     exact hd this
   have hi : (i₁ : ZMod 3) = (i₂ : ZMod 3) := by
     exact mul_right_cancel₀ hd0 hz

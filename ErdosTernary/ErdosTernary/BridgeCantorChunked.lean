@@ -61,8 +61,7 @@ theorem checkBridgeCantorPow2_of_chunked (K chunk_size num_chunks : Nat)
     rw [List.mem_filter, List.mem_range]
     constructor
     · exact hmod
-    · dsimp
-      rw [rmod_div_cancel, hr_false]
+    · rw [rmod_div_cancel, hr_false]
       rfl
   have hresult := hall _ hmem
   rw [rmod_div_cancel] at hresult

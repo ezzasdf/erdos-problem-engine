@@ -10,6 +10,7 @@ import ErdosTernary.BridgeCompute
 open ErdosTernary.BridgeCompute
 
 set_option maxHeartbeats 4000000 in
+set_option maxRecDepth 50000 in
 private def NK_14_candidates : List Nat := [
   332, 864, 1134, 1644, 1878, 3336, 3482, 5246, 6830, 6876, 7686, 8120, 8664, 8966, 9384, 9396,
   9776, 9936, 10206, 10422, 10692, 10694, 11510, 11522, 12894, 13194, 13202, 13310, 13362, 13772, 14114, 14600,

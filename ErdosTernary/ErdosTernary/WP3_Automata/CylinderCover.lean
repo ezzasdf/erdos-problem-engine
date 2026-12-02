@@ -5,11 +5,10 @@ Authors: Ezzeldin Ashraf Mohamed Shafey Wahba
 -/
 
 import ErdosTernary.WP3_Automata.CarryAutomaton
-import Mathlib.Data.Nat.Defs
 import Mathlib.Data.Real.Basic
 import Mathlib.Analysis.SpecialFunctions.Log.Basic
 import Mathlib.Analysis.SpecialFunctions.Pow.Real
-import Mathlib.Topology.Instances.Real
+import Mathlib.Topology.Instances.Real.Lemmas
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum

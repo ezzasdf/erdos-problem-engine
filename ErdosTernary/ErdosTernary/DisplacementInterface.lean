@@ -24,7 +24,7 @@ Authors: Ezzeldin Ashraf Mohamed Shafey Wahba
 -/
 
 import Mathlib.Tactic
-import Mathlib.Data.Real.Irrational
+import Mathlib.NumberTheory.Real.Irrational
 import ErdosTernary.Narkiewicz
 import ErdosTernary.BridgeCompute
 import ErdosTernary.LeadingDigits

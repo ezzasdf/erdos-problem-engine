@@ -3,7 +3,7 @@ Copyright (c) 2026. All rights reserved.
 Released under the PolyForm Strict License 1.0.0 as described in the file LICENSE-CODE.
 Authors: Mathematical Research Handoff
 -/
-import Mathlib
+import Mathlib.Tactic
 
 /-!
 # Chain SFT Lemma 4.1: Finite-State Verification Lemmas
