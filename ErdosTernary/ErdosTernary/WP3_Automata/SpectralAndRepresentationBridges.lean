@@ -1,0 +1,630 @@
+/-
+Copyright (c) 2026 Ezzeldin Ashraf Mohamed Shafey Wahba. All rights reserved.
+Released under the Apache 2.0 license as described in the file LICENSE.
+Authors: Ezzeldin Ashraf Mohamed Shafey Wahba
+-/
+
+import ErdosTernary.WP3_Automata.CarryAutomaton
+import ErdosTernary.WP3_Automata.CylinderCover
+
+/-!
+# Work Package 3: Spectral Growth (Bridge 3A) and Unconditional Representation (Bridge 1)
+
+This module closes two core mathematical bridges of Work Package 3 on Lean 4.36.0:
+
+1. **Bridge 3A (Unconditional Collatz-Wielandt Matrix-Power Growth Bound):**
+   From any positive Collatz-Wielandt witness `v : State → ℝ` (or integer certificate `v : State → ℕ`)
+   satisfying `(A v)_s ≤ mu * v_s` on the bounded state space `V`, we prove by induction on `L`:
+   - `matrixPow_mul_vec_le`: `(A^L v)_s ≤ mu^L * v_s`
+   - `totalStreamWalkCount_le_of_collatz_wielandt`: `totalStreamWalkCount(L) ≤ C * mu^L`
+   - `hausdorffDimensionBoundSpec_of_collatz_wielandt`: unconditional `HausdorffDimensionBoundSpec M mu`
+     directly from a Collatz-Wielandt witness without assuming external spectral-radius asymptotics.
+
+2. **Bridge 1 (Unconditional Convolution Prefix Identity & Real Multiplier Representation):**
+   Proves the exact natural-number lookahead convolution identity for arbitrary multiplier `M`,
+   stream `z : ℕ → ℕ`, and prefix length `L : ℕ`:
+   `M.val * evalDigits3 (z|_L) + Q_M(z|_{[L, L+W-1)}) = Q_M(z|_{[0, W-1)}) * 3^L + evalDigits3 (u|_L)`.
+   Combining this with the uniform right-edge bound `Q_M(z|_{[L, L+W-1)}) ≤ R_max` eliminates the
+   `h_conv` / `h_finite_step` hypothesis from `CylinderCover.lean`, yielding the unconditional
+   real representation equality `M.val * x = cantorPrefixCorrection M.digits b + y`.
+-/
+
+namespace WP3.CarryAutomata
+
+/-! ## Helper Lemmas for Real List Sums -/
+
+private lemma listSum_eq_sum (l : List ℕ) : listSum l = l.sum := by
+  induction l with
+  | nil => rfl
+  | cons x xs ih => simp [listSum, ih]
+
+private lemma real_listSum_cast (l : List ℕ) :
+    (listSum l : ℝ) = (l.map (fun n : ℕ => (n : ℝ))).sum := by
+  rw [listSum_eq_sum]
+  induction l with
+  | nil => simp
+  | cons x xs ih => simp [ih]
+
+private lemma list_sum_map_le {α : Type*} (l : List α) (f g : α → ℝ)
+    (h : ∀ x ∈ l, f x ≤ g x) :
+    (l.map f).sum ≤ (l.map g).sum := by
+  induction l with
+  | nil => simp
+  | cons x xs ih =>
+    simp only [List.map_cons, List.sum_cons]
+    have hx := h x (by simp)
+    have hxs := ih (fun y hy => h y (by simp [hy]))
+    linarith
+
+private lemma list_sum_map_mul_left {α : Type*} (l : List α) (c : ℝ) (f : α → ℝ) :
+    (l.map (fun x => c * f x)).sum = c * (l.map f).sum := by
+  induction l with
+  | nil => simp
+  | cons x xs ih =>
+    simp only [List.map_cons, List.sum_cons, ih]
+    ring
+
+private lemma list_sum_map_mul_right {α : Type*} (l : List α) (c : ℝ) (f : α → ℝ) :
+    (l.map (fun x => f x * c)).sum = (l.map f).sum * c := by
+  induction l with
+  | nil => simp
+  | cons x xs ih =>
+    simp only [List.map_cons, List.sum_cons, ih]
+    ring
+
+private lemma list_sum_map_add {α : Type*} (l : List α) (f g : α → ℝ) :
+    (l.map (fun x => f x + g x)).sum = (l.map f).sum + (l.map g).sum := by
+  induction l with
+  | nil => simp
+  | cons x xs ih =>
+    simp only [List.map_cons, List.sum_cons, ih]
+    ring
+
+private lemma list_sum_swap {α β : Type*} (l1 : List α) (l2 : List β) (f : α → β → ℝ) :
+    (l1.map (fun a => (l2.map (fun b => f a b)).sum)).sum =
+      (l2.map (fun b => (l1.map (fun a => f a b)).sum)).sum := by
+  induction l1 with
+  | nil =>
+    simp only [List.map_nil, List.sum_nil]
+    induction l2 with
+    | nil => simp
+    | cons b bs ih2 =>
+      simp only [List.map_cons, List.sum_cons, zero_add]
+      exact ih2
+  | cons a as ih =>
+    simp only [List.map_cons, List.sum_cons, ih]
+    rw [← list_sum_map_add]
+
+private lemma list_sum_indicator_zero {α : Type*} [DecidableEq α] (s : α) (l : List α)
+    (v : α → ℝ) (h_not : s ∉ l) :
+    (l.map (fun s' => ((if s = s' then (1 : ℕ) else 0 : ℕ) : ℝ) * v s')).sum = 0 := by
+  induction l with
+  | nil => simp
+  | cons x xs ih =>
+    simp only [List.map_cons, List.sum_cons]
+    have hne : s ≠ x := fun h => h_not (by simp [h])
+    have hxs : s ∉ xs := fun h => h_not (by simp [h])
+    rw [ite_eq_right_iff.mpr (fun h => absurd h hne), Nat.cast_zero, zero_mul, zero_add]
+    exact ih hxs
+
+private lemma list_sum_indicator_mem {α : Type*} [DecidableEq α] (s : α) (l : List α)
+    (v : α → ℝ) (h_mem : s ∈ l) (h_nd : l.Nodup) :
+    (l.map (fun s' => ((if s = s' then (1 : ℕ) else 0 : ℕ) : ℝ) * v s')).sum = v s := by
+  induction l with
+  | nil => cases h_mem
+  | cons x xs ih =>
+    rw [List.nodup_cons] at h_nd
+    simp only [List.map_cons, List.sum_cons]
+    rcases List.mem_cons.mp h_mem with rfl | h_in
+    · rw [ite_eq_left_iff.mpr (fun h => absurd rfl h), Nat.cast_one, one_mul,
+          list_sum_indicator_zero s xs v h_nd.1, add_zero]
+    · have hne : s ≠ x := fun h => h_nd.1 (h ▸ h_in)
+      rw [ite_eq_right_iff.mpr (fun h => absurd h hne), Nat.cast_zero, zero_mul, zero_add]
+      exact ih h_in h_nd.2
+
+/-! ## Part 1 (Bridge 3A): Unconditional Collatz-Wielandt Spectral Growth Bound -/
+
+/-- Matrix-power Collatz-Wielandt propagation:
+If `v : State → ℝ` satisfies `(A v)_s ≤ mu * v_s` for all `s ∈ V` with `0 ≤ mu`,
+then for every step count `L : ℕ` and every `s ∈ V`:
+  `\sum_{s' ∈ V} (A^L)(s, s') * v(s') ≤ mu^L * v(s)`. -/
+theorem matrixPow_mul_vec_le (V : List State) (h_nd : V.Nodup)
+    (A : State → State → ℕ) (v : State → ℝ) (mu : ℝ) (h_mu : 0 ≤ mu)
+    (h_cw : ∀ s ∈ V, (V.map (fun s' => (A s s' : ℝ) * v s')).sum ≤ mu * v s)
+    (L : ℕ) :
+    ∀ s ∈ V, (V.map (fun s' => (matrixPow V A L s s' : ℝ) * v s')).sum ≤ mu ^ L * v s := by
+  induction L with
+  | zero =>
+    intro s hs
+    simp only [matrixPow_zero, pow_zero, one_mul]
+    exact le_of_eq (list_sum_indicator_mem s V v hs h_nd)
+  | succ L ih =>
+    intro s hs
+    have h_expand :
+        (V.map (fun s' => (matrixPow V A (L + 1) s s' : ℝ) * v s')).sum =
+        (V.map (fun mid => (matrixPow V A L s mid : ℝ) *
+          (V.map (fun s' => (A mid s' : ℝ) * v s')).sum)).sum := by
+      have h_each : ∀ s' ∈ V,
+          (matrixPow V A (L + 1) s s' : ℝ) * v s' =
+          (V.map (fun mid => (matrixPow V A L s mid : ℝ) * ((A mid s' : ℝ) * v s'))).sum := by
+        intro s' _
+        rw [matrixPow_succ, real_listSum_cast, List.map_map, ← list_sum_map_mul_right]
+        congr 1
+        apply List.map_congr_left
+        intro mid _
+        simp only [Function.comp_apply, Nat.cast_mul]
+        ring
+      have h_congr :
+          V.map (fun s' => (matrixPow V A (L + 1) s s' : ℝ) * v s') =
+          V.map (fun s' => (V.map (fun mid => (matrixPow V A L s mid : ℝ) * ((A mid s' : ℝ) * v s'))).sum) :=
+        List.map_congr_left h_each
+      rw [h_congr, list_sum_swap]
+      congr 1
+      apply List.map_congr_left
+      intro mid _
+      rw [list_sum_map_mul_left]
+    rw [h_expand]
+    have h_step1 :
+        (V.map (fun mid => (matrixPow V A L s mid : ℝ) *
+          (V.map (fun s' => (A mid s' : ℝ) * v s')).sum)).sum ≤
+        (V.map (fun mid => (matrixPow V A L s mid : ℝ) * (mu * v mid))).sum := by
+      apply list_sum_map_le
+      intro mid hmid
+      exact mul_le_mul_of_nonneg_left (h_cw mid hmid) (Nat.cast_nonneg _)
+    have h_step2 :
+        (V.map (fun mid => (matrixPow V A L s mid : ℝ) * (mu * v mid))).sum =
+        mu * (V.map (fun mid => (matrixPow V A L s mid : ℝ) * v mid)).sum := by
+      rw [← list_sum_map_mul_left]
+      congr 1
+      apply List.map_congr_left
+      intro mid _
+      ring
+    calc (V.map (fun mid => (matrixPow V A L s mid : ℝ) *
+            (V.map (fun s' => (A mid s' : ℝ) * v s')).sum)).sum
+      _ ≤ mu * (V.map (fun mid => (matrixPow V A L s mid : ℝ) * v mid)).sum := by
+            rw [← h_step2]; exact h_step1
+      _ ≤ mu * (mu ^ L * v s) := mul_le_mul_of_nonneg_left (ih s hs) h_mu
+      _ = mu ^ (L + 1) * v s := by rw [pow_succ]; ring
+
+/-- Row-sum growth bound from a positive Collatz-Wielandt witness `v(s) ≥ v_min > 0`. -/
+theorem matrixPow_row_sum_le (V : List State) (h_nd : V.Nodup)
+    (A : State → State → ℕ) (v : State → ℝ) (v_min mu : ℝ)
+    (hv_min : 0 < v_min) (hv_ge : ∀ s ∈ V, v_min ≤ v s) (h_mu : 0 ≤ mu)
+    (h_cw : ∀ s ∈ V, (V.map (fun s' => (A s s' : ℝ) * v s')).sum ≤ mu * v s)
+    (L : ℕ) (s : State) (hs : s ∈ V) :
+    (listSum (V.map (fun s' => matrixPow V A L s s')) : ℝ) ≤ (v s / v_min) * mu ^ L := by
+  have h1 : v_min * (listSum (V.map (fun s' => matrixPow V A L s s')) : ℝ) ≤
+      (V.map (fun s' => (matrixPow V A L s s' : ℝ) * v s')).sum := by
+    rw [real_listSum_cast, List.map_map, ← list_sum_map_mul_left]
+    apply list_sum_map_le
+    intro s' hs'
+    simp only [Function.comp_apply]
+    rw [mul_comm]
+    exact mul_le_mul_of_nonneg_left (hv_ge s' hs') (Nat.cast_nonneg _)
+  have h2 := matrixPow_mul_vec_le V h_nd A v mu h_mu h_cw L s hs
+  have h3 : v_min * (listSum (V.map (fun s' => matrixPow V A L s s')) : ℝ) ≤ mu ^ L * v s :=
+    h1.trans h2
+  rw [show (v s / v_min) * mu ^ L = (mu ^ L * v s) / v_min by ring]
+  rw [le_div_iff₀ hv_min]
+  linarith
+
+/-- Unconditional Total Stream Walk Count Growth Bound (Bridge 3A):
+Any strictly positive Collatz-Wielandt witness `v` on `V = allBoundedStates (carryBound M) M.width`
+yields an explicit exponential upper bound `totalStreamWalkCount(L) ≤ C * mu^L` for all `L`. -/
+theorem totalStreamWalkCount_le_of_collatz_wielandt (M : Multiplier)
+    (v : State → ℝ) (v_min mu : ℝ)
+    (hv_min : 0 < v_min)
+    (hv_ge : ∀ s ∈ allBoundedStates (carryBound M) M.width, v_min ≤ v s)
+    (h_mu : 0 ≤ mu)
+    (h_cw : ∀ s ∈ allBoundedStates (carryBound M) M.width,
+      ((allBoundedStates (carryBound M) M.width).map
+        (fun s' => (transferMatrix M.digits s s' : ℝ) * v s')).sum ≤ mu * v s)
+    (L : ℕ) :
+    (totalStreamWalkCount M.digits (carryBound M) M.width L : ℝ) ≤
+      ((allBinaryBuffers (M.width - 1)).map (fun b => v ⟨0, b⟩ / v_min)).sum * mu ^ L := by
+  unfold totalStreamWalkCount
+  rw [real_listSum_cast, List.map_map, ← list_sum_map_mul_right]
+  apply list_sum_map_le
+  intro b hb
+  simp only [Function.comp_apply]
+  have h_mem : (⟨0, b⟩ : State) ∈ allBoundedStates (carryBound M) M.width :=
+    mem_allBoundedStates_init (carryBound M) M.width b hb
+  exact matrixPow_row_sum_le
+    (allBoundedStates (carryBound M) M.width)
+    (allBoundedStates_nodup (carryBound M) M.width)
+    (transferMatrix M.digits) v v_min mu hv_min hv_ge h_mu h_cw L ⟨0, b⟩ h_mem
+
+/-- Integer Collatz-Wielandt Certificate Bridge:
+Directly converts an integer Collatz-Wielandt certificate `v : State → ℕ`
+with `1 ≤ v s` and `c * (A v)_s ≤ d * v_s` into the real spectral growth bound with `mu = d / c`. -/
+theorem totalStreamWalkCount_le_of_int_collatz_wielandt (M : Multiplier)
+    (v : State → ℕ) (c d : ℕ) (hc : 0 < c)
+    (hv_pos : ∀ s ∈ allBoundedStates (carryBound M) M.width, 1 ≤ v s)
+    (h_cw_int : ∀ s ∈ allBoundedStates (carryBound M) M.width,
+      c * listSum ((allBoundedStates (carryBound M) M.width).map
+        (fun s' => transferMatrix M.digits s s' * v s')) ≤ d * v s)
+    (L : ℕ) :
+    (totalStreamWalkCount M.digits (carryBound M) M.width L : ℝ) ≤
+      ((allBinaryBuffers (M.width - 1)).map (fun b => (v ⟨0, b⟩ : ℝ))).sum *
+        ((d : ℝ) / (c : ℝ)) ^ L := by
+  have hcR : (0 : ℝ) < (c : ℝ) := Nat.cast_pos.mpr hc
+  have h_mu : 0 ≤ (d : ℝ) / (c : ℝ) := by positivity
+  have hv_ge : ∀ s ∈ allBoundedStates (carryBound M) M.width, (1 : ℝ) ≤ (v s : ℝ) := by
+    intro s hs; exact_mod_cast hv_pos s hs
+  have h_cw : ∀ s ∈ allBoundedStates (carryBound M) M.width,
+      ((allBoundedStates (carryBound M) M.width).map
+        (fun s' => (transferMatrix M.digits s s' : ℝ) * (v s' : ℝ))).sum ≤
+        ((d : ℝ) / (c : ℝ)) * (v s : ℝ) := by
+    intro s hs
+    have hint : ((c : ℝ) * (listSum ((allBoundedStates (carryBound M) M.width).map
+        (fun s' => transferMatrix M.digits s s' * v s')) : ℝ)) ≤ (d : ℝ) * (v s : ℝ) := by
+      exact_mod_cast h_cw_int s hs
+    have hsum : (listSum ((allBoundedStates (carryBound M) M.width).map
+        (fun s' => transferMatrix M.digits s s' * v s')) : ℝ) =
+        ((allBoundedStates (carryBound M) M.width).map
+          (fun s' => (transferMatrix M.digits s s' : ℝ) * (v s' : ℝ))).sum := by
+      rw [real_listSum_cast, List.map_map]
+      congr 1
+      apply List.map_congr_left
+      intro s' _; simp
+    rw [hsum] at hint
+    rw [div_mul_eq_mul_div, le_div_iff₀ hcR]
+    linarith
+  have h_res := totalStreamWalkCount_le_of_collatz_wielandt M
+    (fun s => (v s : ℝ)) 1 ((d : ℝ) / (c : ℝ)) (by norm_num) hv_ge h_mu h_cw L
+  simpa using h_res
+
+/-- Unconditional Hausdorff Dimension Bound Specification from a Collatz-Wielandt Witness:
+Plugs Bridge 3A directly into `hausdorffDimensionBoundSpec_of_growth_and_cover`. -/
+theorem hausdorffDimensionBoundSpec_of_collatz_wielandt (M : Multiplier)
+    (v : State → ℝ) (v_min mu : ℝ)
+    (hv_min : 0 < v_min)
+    (hv_ge : ∀ s ∈ allBoundedStates (carryBound M) M.width, v_min ≤ v s)
+    (h_mu : 1 < mu)
+    (h_cw : ∀ s ∈ allBoundedStates (carryBound M) M.width,
+      ((allBoundedStates (carryBound M) M.width).map
+        (fun s' => (transferMatrix M.digits s s' : ℝ) * v s')).sum ≤ mu * v s)
+    (h_cover : ∀ L, IsAdmissibleCylinderCover M L) :
+    HausdorffDimensionBoundSpec M mu := by
+  let C := ((allBinaryBuffers (M.width - 1)).map (fun b => v ⟨0, b⟩ / v_min)).sum
+  have hC_pos : 0 < C := by
+    have h_ne : allBinaryBuffers (M.width - 1) ≠ [] := by
+      intro h_emp
+      have hlen := allBinaryBuffers_length (M.width - 1)
+      rw [h_emp, List.length_nil] at hlen
+      have hpos : 0 < 2 ^ (M.width - 1) := by positivity
+      omega
+    obtain ⟨b0, bs, h_eq⟩ := List.exists_cons_of_ne_nil h_ne
+    have hb0 : b0 ∈ allBinaryBuffers (M.width - 1) := by rw [h_eq]; simp
+    have hmem0 : (⟨0, b0⟩ : State) ∈ allBoundedStates (carryBound M) M.width :=
+      mem_allBoundedStates_init (carryBound M) M.width b0 hb0
+    have hv0 : 0 < v ⟨0, b0⟩ / v_min := div_pos (lt_of_lt_of_le hv_min (hv_ge _ hmem0)) hv_min
+    have h_nonneg : ∀ b ∈ bs, 0 ≤ v ⟨0, b⟩ / v_min := by
+      intro b hb
+      have hb' : b ∈ allBinaryBuffers (M.width - 1) := by rw [h_eq]; simp [hb]
+      have hm := mem_allBoundedStates_init (carryBound M) M.width b hb'
+      exact div_nonneg (le_of_lt (lt_of_lt_of_le hv_min (hv_ge _ hm))) (le_of_lt hv_min)
+    have h_bs_nonneg : 0 ≤ (bs.map (fun b => v ⟨0, b⟩ / v_min)).sum := by
+      have h0 : (bs.map (fun _ => (0 : ℝ))).sum = 0 := by
+        induction bs with
+        | nil => simp
+        | cons _ _ _ => simp
+      rw [← h0]
+      exact list_sum_map_le bs (fun _ => 0) (fun b => v ⟨0, b⟩ / v_min) h_nonneg
+    dsimp [C]
+    rw [h_eq, List.map_cons, List.sum_cons]
+    linarith
+  exact hausdorffDimensionBoundSpec_of_growth_and_cover M mu C hC_pos h_mu h_cover
+    (totalStreamWalkCount_le_of_collatz_wielandt M v v_min mu hv_min hv_ge (by linarith) h_cw)
+
+/-! ## Part 2 (Bridge 1): Unconditional Convolution Prefix Identity & Real Representation -/
+
+/-- Single-digit lookahead window sum at offset `L` of width `k`:
+`shiftedWindowSum z k L = \sum_{i=0}^{k-1} z(L + i) * 3^(k - 1 - i)`. -/
+def shiftedWindowSum (z : ℕ → ℕ) (k L : ℕ) : ℕ :=
+  listSum ((List.range k).map (fun i => z (L + i) * 3 ^ (k - 1 - i)))
+
+private lemma evalDigits3_append_singleton (xs : List ℕ) (a : ℕ) :
+    evalDigits3 (xs ++ [a]) = 3 * evalDigits3 xs + a := by
+  induction xs with
+  | nil => simp [evalDigits3]
+  | cons x xs ih =>
+    simp only [List.cons_append, evalDigits3, List.length_append, List.length_singleton, ih,
+      pow_succ]
+    ring
+
+private lemma evalDigits3_range_succ (f : ℕ → ℕ) (L : ℕ) :
+    evalDigits3 ((List.range (L + 1)).map f) =
+      3 * evalDigits3 ((List.range L).map f) + f L := by
+  rw [List.range_succ, List.map_append, List.map_cons, List.map_nil, evalDigits3_append_singleton]
+
+private lemma listSum_map_add_nat {α : Type*} (l : List α) (f g : α → ℕ) :
+    listSum (l.map (fun x => f x + g x)) = listSum (l.map f) + listSum (l.map g) := by
+  induction l with
+  | nil => rfl
+  | cons x xs ih =>
+    simp only [List.map_cons, listSum, ih]
+    omega
+
+private lemma listSum_map_mul_left_nat {α : Type*} (l : List α) (c : ℕ) (f : α → ℕ) :
+    listSum (l.map (fun x => c * f x)) = c * listSum (l.map f) := by
+  induction l with
+  | nil => simp [listSum]
+  | cons x xs ih =>
+    simp only [List.map_cons, listSum, ih]
+    ring
+
+private lemma listSum_append_nat (l1 l2 : List ℕ) :
+    listSum (l1 ++ l2) = listSum l1 + listSum l2 := by
+  induction l1 with
+  | nil => simp [listSum]
+  | cons x xs ih =>
+    simp only [List.cons_append, listSum, ih]
+    omega
+
+private lemma shiftedWindowSum_step (z : ℕ → ℕ) (k L : ℕ) :
+    3 * shiftedWindowSum z k L + z (L + k) =
+      z L * 3 ^ k + shiftedWindowSum z k (L + 1) := by
+  cases k with
+  | zero =>
+    simp [shiftedWindowSum, listSum]
+  | succ k =>
+    unfold shiftedWindowSum
+    have h_lhs :
+        listSum ((List.range (k + 1)).map (fun i => z (L + i) * 3 ^ (k + 1 - 1 - i))) =
+        z L * 3 ^ k +
+        listSum ((List.range k).map (fun j => z (L + (j + 1)) * 3 ^ (k - 1 - j))) := by
+      rw [List.range_succ_eq_map, List.map_cons, List.map_map, listSum]
+      simp only [Nat.add_zero, Nat.add_sub_cancel, Nat.sub_zero]
+      congr 1
+      congr 1
+      apply List.map_congr_left
+      intro j _
+      simp only [Function.comp_apply]
+      have : k - (j + 1) = k - 1 - j := by omega
+      rw [this]
+    have h_rhs :
+        listSum ((List.range (k + 1)).map (fun i => z (L + 1 + i) * 3 ^ (k + 1 - 1 - i))) =
+        3 * listSum ((List.range k).map (fun j => z (L + (j + 1)) * 3 ^ (k - 1 - j))) +
+          z (L + (k + 1)) := by
+      rw [List.range_succ, List.map_append, listSum_append_nat]
+      simp only [List.map_cons, List.map_nil, listSum, Nat.add_zero, Nat.add_sub_cancel,
+        Nat.sub_self, pow_zero, mul_one]
+      have h_last : L + 1 + k = L + (k + 1) := by omega
+      rw [h_last]
+      congr 1
+      rw [← listSum_map_mul_left_nat]
+      congr 1
+      apply List.map_congr_left
+      intro j hj
+      rw [List.mem_range] at hj
+      have hidx : L + 1 + j = L + (j + 1) := by omega
+      have hexp : k - j = (k - 1 - j) + 1 := by omega
+      rw [hidx, hexp, pow_succ]
+      ring
+    rw [h_lhs, h_rhs, pow_succ]
+    ring
+
+/-- Fundamental Shifted Evaluation Identity (for any digit shift `k` and prefix length `L`):
+`3^k * evalDigits3 (z|_L) + shiftedWindowSum z k L = shiftedWindowSum z k 0 * 3^L + evalDigits3 (z(·+k)|_L)`. -/
+theorem shifted_evalDigits3_identity (z : ℕ → ℕ) (k L : ℕ) :
+    3 ^ k * evalDigits3 ((List.range L).map z) + shiftedWindowSum z k L =
+      shiftedWindowSum z k 0 * 3 ^ L + evalDigits3 ((List.range L).map (fun n => z (n + k))) := by
+  induction L with
+  | zero =>
+    simp [evalDigits3]
+  | succ L ih =>
+    rw [evalDigits3_range_succ, evalDigits3_range_succ]
+    have hstep := shiftedWindowSum_step z k L
+    have hmul :
+        3 * (3 ^ k * evalDigits3 ((List.range L).map z) + shiftedWindowSum z k L) =
+        3 * (shiftedWindowSum z k 0 * 3 ^ L +
+          evalDigits3 ((List.range L).map (fun n => z (n + k)))) :=
+      congrArg (3 * ·) ih
+    rw [pow_succ]
+    linarith
+
+/-- Right-edge lookahead correction at offset `L`: `Q_M([z_L, ..., z_{L+W-2}])`. -/
+def rightEdgeCorrection (M_digits : List ℕ) (z : ℕ → ℕ) (L : ℕ) : ℕ :=
+  initialPrefixCorrection M_digits ((List.range (M_digits.length - 1)).map (fun i => z (L + i)))
+
+private lemma initialPrefixCorrection_eq_sum_shifted (M_digits : List ℕ) (z : ℕ → ℕ) (L : ℕ) :
+    rightEdgeCorrection M_digits z L =
+      listSum ((List.range M_digits.length).map
+        (fun k => M_digits.getD k 0 * shiftedWindowSum z k L)) := by
+  unfold rightEdgeCorrection initialPrefixCorrection shiftedWindowSum
+  cases hW : M_digits.length with
+  | zero => simp [listSum]
+  | succ W' =>
+    rw [Nat.add_sub_cancel, List.range_succ_eq_map, List.map_cons, List.map_map, listSum]
+    simp only [List.range_zero, List.map_nil, listSum, mul_zero, zero_add]
+    congr 1
+    apply List.map_congr_left
+    intro idx hidx
+    rw [List.mem_range] at hidx
+    congr 1
+    congr 1
+    apply List.map_congr_left
+    intro j hj
+    rw [List.mem_range] at hj
+    have hj_lt : j < W' := by omega
+    have hget : ((List.range W').map (fun i => z (L + i))).getD j 0 = z (L + j) := by
+      rw [List.getD_eq_getElem?_getD, List.getElem?_map, List.getElem?_range hj_lt]
+      rfl
+    rw [hget]
+
+private lemma evalPoly3_eq_sum_getD (ds : List ℕ) :
+    evalPoly3 ds = listSum ((List.range ds.length).map (fun k => ds.getD k 0 * 3 ^ k)) := by
+  induction ds with
+  | nil => rfl
+  | cons d ds ih =>
+    simp only [evalPoly3, List.length_cons, List.range_succ_eq_map, List.map_cons, List.map_map,
+      listSum, List.getD_cons_zero, pow_zero, mul_one]
+    rw [ih, ← listSum_map_mul_left_nat]
+    congr 1
+    congr 1
+    apply List.map_congr_left
+    intro k _
+    simp only [Function.comp_apply, List.getD_cons_succ]
+    rw [pow_succ]
+    ring
+
+private lemma evalDigits3_linear_sum {α : Type*} (l : List α) (f : α → ℕ → ℕ) (L : ℕ) :
+    evalDigits3 ((List.range L).map (fun n => listSum (l.map (fun a => f a n)))) =
+      listSum (l.map (fun a => evalDigits3 ((List.range L).map (fun n => f a n)))) := by
+  induction L with
+  | zero =>
+    simp only [List.range_zero, List.map_nil, evalDigits3]
+    induction l with
+    | nil => rfl
+    | cons _ _ ih =>
+      simp only [List.map_cons, listSum, zero_add]
+      exact ih
+  | succ L ih =>
+    rw [evalDigits3_range_succ, ih, ← listSum_map_mul_left_nat, ← listSum_map_add_nat]
+    congr 1
+    apply List.map_congr_left
+    intro a _
+    rw [evalDigits3_range_succ]
+
+private lemma evalDigits3_scale_nat (c : ℕ) (f : ℕ → ℕ) (L : ℕ) :
+    evalDigits3 ((List.range L).map (fun n => c * f n)) =
+      c * evalDigits3 ((List.range L).map f) := by
+  induction L with
+  | zero => simp [evalDigits3]
+  | succ L ih =>
+    rw [evalDigits3_range_succ, evalDigits3_range_succ, ih]
+    ring
+
+/-- Unconditional Discrete Convolution Prefix Identity (Bridge 1 Core):
+For ANY multiplier `M`, ANY digit stream `z : ℕ → ℕ`, and ANY prefix length `L : ℕ`,
+with sliding convolution `u n = listSum ((List.range M.digits.length).map (fun k => M.digits.getD k 0 * z (n + k)))`:
+  `M.val * evalDigits3 (z|_L) + rightEdgeCorrection M.digits z L =
+     initialPrefixCorrection M.digits (z|_{[0, W-1)}) * 3^L + evalDigits3 (u|_L)`. -/
+theorem convolution_prefix_identity_nat (M : Multiplier) (z : ℕ → ℕ) (L : ℕ) :
+    M.val * evalDigits3 ((List.range L).map z) + rightEdgeCorrection M.digits z L =
+      initialPrefixCorrection M.digits ((List.range (M.width - 1)).map z) * 3 ^ L +
+        evalDigits3 ((List.range L).map (fun n =>
+          listSum ((List.range M.digits.length).map (fun k => M.digits.getD k 0 * z (n + k))))) := by
+  have h0 : initialPrefixCorrection M.digits ((List.range (M.width - 1)).map z) =
+      rightEdgeCorrection M.digits z 0 := by
+    unfold rightEdgeCorrection Multiplier.width
+    congr 1
+    apply List.map_congr_left
+    intro i _; simp
+  rw [h0, Multiplier.val, evalPoly3_eq_sum_getD, initialPrefixCorrection_eq_sum_shifted,
+      initialPrefixCorrection_eq_sum_shifted, evalDigits3_linear_sum]
+  rw [mul_comm _ (evalDigits3 ((List.range L).map z)), ← listSum_map_mul_left_nat]
+  rw [mul_comm _ (3 ^ L), ← listSum_map_mul_left_nat]
+  rw [← listSum_map_add_nat, ← listSum_map_add_nat]
+  congr 1
+  apply List.map_congr_left
+  intro k _
+  rw [evalDigits3_scale_nat]
+  have hshift := shifted_evalDigits3_identity z k L
+  have hmul := congrArg (M.digits.getD k 0 * ·) hshift
+  linarith
+
+private lemma listSum_map_le_nat (l : List ℕ) (f g : ℕ → ℕ)
+    (h : ∀ x ∈ l, f x ≤ g x) : listSum (l.map f) ≤ listSum (l.map g) := by
+  induction l with
+  | nil => exact le_refl 0
+  | cons x xs ih =>
+    simp only [List.map_cons, listSum]
+    have hx := h x (by simp)
+    have hxs := ih (fun y hy => h y (by simp [hy]))
+    omega
+
+/-- Uniform upper bound on the right-edge lookahead correction for any binary stream `z n ≤ 1`. -/
+def maxLookaheadCorrection (M_digits : List ℕ) : ℕ :=
+  initialPrefixCorrection M_digits (List.replicate (M_digits.length - 1) 1)
+
+theorem rightEdgeCorrection_le_max (M_digits : List ℕ) (z : ℕ → ℕ) (hz : ∀ n, z n ≤ 1) (L : ℕ) :
+    rightEdgeCorrection M_digits z L ≤ maxLookaheadCorrection M_digits := by
+  unfold rightEdgeCorrection maxLookaheadCorrection initialPrefixCorrection
+  dsimp only
+  apply listSum_map_le_nat
+  intro idx hidx
+  apply Nat.mul_le_mul_left
+  apply listSum_map_le_nat
+  intro j hj
+  rw [List.mem_range] at hidx hj
+  have hj_lt : j < M_digits.length - 1 := by omega
+  have hget1 : ((List.range (M_digits.length - 1)).map (fun i => z (L + i))).getD j 0 = z (L + j) := by
+    rw [List.getD_eq_getElem?_getD, List.getElem?_map, List.getElem?_range hj_lt]
+    rfl
+  have hget2 : (List.replicate (M_digits.length - 1) 1).getD j 0 = 1 := by
+    rw [List.getD_eq_getElem?_getD, List.getElem?_replicate]
+    simp [hj_lt]
+  rw [hget1, hget2]
+  exact Nat.mul_le_mul_right _ (hz (L + j))
+
+/-- Unconditional Real Cylinder Estimate (Bridge 1):
+Derives the finite-scale real approximation bound directly from the fractional carry recurrence
+and sliding convolution, with ZERO `h_conv` or `h_finite_step` assumption. -/
+theorem unconditional_real_cylinder_bound
+    (M : Multiplier) (z d : ℕ → ℕ) (c : ℕ → ℕ) (hc0 : c 0 = 0)
+    (h_rec : ∀ n,
+      listSum ((List.range M.digits.length).map (fun k => M.digits.getD k 0 * z (n + k))) + c (n + 1) =
+        d n + 3 * c n)
+    (L : ℕ) :
+    |((M.val : ℝ) * realCylinderBase ((List.range L).map z) -
+      (cantorPrefixCorrection M.digits ((List.range (M.width - 1)).map z) : ℝ)) -
+      realCylinderBase ((List.range L).map d)| ≤
+      2 * (((c L : ℝ) + (rightEdgeCorrection M.digits z L : ℝ)) / (3 : ℝ) ^ L) := by
+  let u : ℕ → ℕ := fun n =>
+    listSum ((List.range M.digits.length).map (fun k => M.digits.getD k 0 * z (n + k)))
+  have h_conv : ∀ k : ℕ,
+      (M.val : ℝ) * (evalDigits3 ((List.range k).map z) : ℝ) -
+        (initialPrefixCorrection M.digits ((List.range (M.width - 1)).map z) : ℝ) * (3 : ℝ) ^ k =
+        (evalDigits3 ((List.range k).map u) : ℝ) - (rightEdgeCorrection M.digits z k : ℝ) := by
+    intro k
+    have hnat : ((M.val * evalDigits3 ((List.range k).map z) + rightEdgeCorrection M.digits z k : ℕ) : ℝ) =
+        ((initialPrefixCorrection M.digits ((List.range (M.width - 1)).map z) * 3 ^ k +
+          evalDigits3 ((List.range k).map u) : ℕ) : ℝ) :=
+      congrArg (Nat.cast : ℕ → ℝ) (convolution_prefix_identity_nat M z k)
+    push_cast at hnat
+    linarith
+  exact real_cylinder_bound_of_fractional_tel M M.width z d u c
+    (fun k => (rightEdgeCorrection M.digits z k : ℝ))
+    (fun k => Nat.cast_nonneg _) hc0 h_rec h_conv L
+
+/-- Unconditional Real Multiplier Representation Equality (Bridge 1 Main Theorem):
+Proves `(M.val : ℝ) * x = cantorPrefixCorrection M.digits b + y` unconditionally from:
+1. Binary real coding correspondences `RealCodingCorrespondence z x` and `RealCodingCorrespondence d y`,
+2. Bounded fractional carry recurrence `u(n) + c(n+1) = d(n) + 3*c(n)` with `c(0) = 0` and `c(n) ≤ C`,
+with ZERO external `h_conv` or `h_finite_step` hypothesis. -/
+theorem unconditional_real_multiplier_representation_equality
+    (M : Multiplier) (hW : 2 ≤ M.width)
+    (x y : ℝ) (z d : ℕ → ℕ) (hz : ∀ n, z n ≤ 1) (hd : ∀ n, d n ≤ 1)
+    (c : ℕ → ℕ) (hc0 : c 0 = 0) (C : ℝ) (hc_le : ∀ n, (c n : ℝ) ≤ C)
+    (h_rec : ∀ n,
+      listSum ((List.range M.digits.length).map (fun k => M.digits.getD k 0 * z (n + k))) + c (n + 1) =
+        d n + 3 * c n)
+    (hx : RealCodingCorrespondence z x) (hy : RealCodingCorrespondence d y) :
+    (M.val : ℝ) * x =
+      (cantorPrefixCorrection M.digits ((List.range (M.width - 1)).map z) : ℝ) + y := by
+  let u : ℕ → ℕ := fun n =>
+    listSum ((List.range M.digits.length).map (fun k => M.digits.getD k 0 * z (n + k)))
+  have h_conv : ∀ k : ℕ,
+      (M.val : ℝ) * (evalDigits3 ((List.range k).map z) : ℝ) -
+        (initialPrefixCorrection M.digits ((List.range (M.width - 1)).map z) : ℝ) * (3 : ℝ) ^ k =
+        (evalDigits3 ((List.range k).map u) : ℝ) - (rightEdgeCorrection M.digits z k : ℝ) := by
+    intro k
+    have hnat : ((M.val * evalDigits3 ((List.range k).map z) + rightEdgeCorrection M.digits z k : ℕ) : ℝ) =
+        ((initialPrefixCorrection M.digits ((List.range (M.width - 1)).map z) * 3 ^ k +
+          evalDigits3 ((List.range k).map u) : ℕ) : ℝ) :=
+      congrArg (Nat.cast : ℕ → ℝ) (convolution_prefix_identity_nat M z k)
+    push_cast at hnat
+    linarith
+  have hR_le : ∀ k : ℕ, (rightEdgeCorrection M.digits z k : ℝ) ≤ (maxLookaheadCorrection M.digits : ℝ) := by
+    intro k
+    exact_mod_cast rightEdgeCorrection_le_max M.digits z hz k
+  exact real_multiplier_representation_equality_of_lookahead_bound
+    M M.width hW z d u hz hd c hc0 C hc_le
+    (fun k => (rightEdgeCorrection M.digits z k : ℝ))
+    (fun k => Nat.cast_nonneg _)
+    (maxLookaheadCorrection M.digits : ℝ)
+    hR_le h_rec h_conv x y hx hy
+
+end WP3.CarryAutomata
