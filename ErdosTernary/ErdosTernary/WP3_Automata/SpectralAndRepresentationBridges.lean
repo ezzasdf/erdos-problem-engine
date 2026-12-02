@@ -8,25 +8,29 @@ import ErdosTernary.WP3_Automata.CarryAutomaton
 import ErdosTernary.WP3_Automata.CylinderCover
 
 /-!
-# Work Package 3: Spectral Growth (Bridge 3A) and Unconditional Representation (Bridge 1)
+# Work Package 3: Spectral Growth, Representation, Trajectory Lifting, and Certificate Bridges
 
-This module closes two core mathematical bridges of Work Package 3 on Lean 4.36.0:
+This module formalizes four core algebraic/combinatorial bridges of Work Package 3 on Lean 4.36.0
+and instantiates them concretely for the Golden-Mean multiplier `M = 5` (`digits = [2, 1]`):
 
-1. **Bridge 3A (Unconditional Collatz-Wielandt Matrix-Power Growth Bound):**
-   From any positive Collatz-Wielandt witness `v : State → ℝ` (or integer certificate `v : State → ℕ`)
-   satisfying `(A v)_s ≤ mu * v_s` on the bounded state space `V`, we prove by induction on `L`:
-   - `matrixPow_mul_vec_le`: `(A^L v)_s ≤ mu^L * v_s`
-   - `totalStreamWalkCount_le_of_collatz_wielandt`: `totalStreamWalkCount(L) ≤ C * mu^L`
-   - `hausdorffDimensionBoundSpec_of_collatz_wielandt`: unconditional `HausdorffDimensionBoundSpec M mu`
-     directly from a Collatz-Wielandt witness without assuming external spectral-radius asymptotics.
-
-2. **Bridge 1 (Unconditional Convolution Prefix Identity & Real Multiplier Representation):**
-   Proves the exact natural-number lookahead convolution identity for arbitrary multiplier `M`,
-   stream `z : ℕ → ℕ`, and prefix length `L : ℕ`:
-   `M.val * evalDigits3 (z|_L) + Q_M(z|_{[L, L+W-1)}) = Q_M(z|_{[0, W-1)}) * 3^L + evalDigits3 (u|_L)`.
-   Combining this with the uniform right-edge bound `Q_M(z|_{[L, L+W-1)}) ≤ R_max` eliminates the
-   `h_conv` / `h_finite_step` hypothesis from `CylinderCover.lean`, yielding the unconditional
-   real representation equality `M.val * x = cantorPrefixCorrection M.digits b + y`.
+1. **Bridge 3A (Collatz-Wielandt Matrix-Power Growth Bound):**
+   Given a positive Collatz-Wielandt witness `v : State → ℝ` (or integer certificate `v : State → ℕ`)
+   satisfying `(A v)_s ≤ mu * v_s` on `V`, proves `totalStreamWalkCount(L) ≤ C * mu^L` for all `L`.
+2. **Bridge 1 (Convolution Prefix Identity & Representation Equality):**
+   Proves the exact natural-number lookahead convolution identity and uniform right-edge bound,
+   eliminating the external `h_conv` / `h_finite_step` hypothesis from `CylinderCover.lean`
+   (still taking the bounded fractional carry recurrence and real coding correspondences).
+3. **Bridge 2 (Non-Dead-End Subgraph Pruning & Finite-to-Infinite Trajectory Lifting):**
+   Proves that any finite valid walk terminating in a non-dead-end viable subgraph `S` lifts to
+   an infinite valid trajectory preserving its prefix inputs and targets.
+4. **Bridge 4 (End-to-End Conditional Certificate Theorem):**
+   Composes Bridges 3A and coding monotonicity into `hausdorffDimensionBoundSpec_of_int_collatz_wielandt`,
+   explicitly isolating the two remaining obligations: (i) an integer Collatz-Wielandt certificate
+   `(v, c, d)` and (ii) the universal coding/trajectory hypothesis `h_traj`.
+5. **Concrete Instantiation (`M = 5`, `digits = [2, 1]`):**
+   Discharges obligation (i) and the continuation guarantee unconditionally by kernel reduction,
+   yielding the concrete exponential walk-count bound
+   `totalStreamWalkCount M5 L ≤ 5 * (5 / 3)^L` for all `L : ℕ`.
 -/
 
 namespace WP3.CarryAutomata
@@ -779,13 +783,13 @@ theorem admissible_cylinder_cover_of_coding_trajectory (M : Multiplier) (L : ℕ
   rcases h_traj x hx with ⟨z, traj, h_corr, h_init, h_inp⟩
   exact ⟨z, h_corr.1, traj, h_corr, realCylinderBase_le_of_coding z x h_corr L, h_init, h_inp⟩
 
-/-- End-to-End Machine-Checked Hausdorff Dimension Bound from an Integer Collatz-Wielandt Certificate
+/-- End-to-End Conditional Certificate Theorem for Hausdorff Dimension Bounds
 (Bridge 4 Master Theorem):
-Directly combines:
-1. Integer Collatz-Wielandt certificate `v : State → ℕ`, `c < d`, `c * (A v)_s ≤ d * v_s` (Bridge 3A),
-2. Automatic coding lower-bound monotonicity (`realCylinderBase_le_of_coding`),
-3. Stream-trajectory cylinder covering (`admissible_cylinder_cover_of_coding_trajectory`),
-to prove `HausdorffDimensionBoundSpec M (d / c)` unconditionally with zero external spectral assumptions. -/
+Given:
+1. An integer Collatz-Wielandt certificate `(v : State → ℕ, c, d)` with `0 < c < d` and
+   `c * (A v)_s ≤ d * v_s` on all bounded states `V` (discharged concretely below for `M = 5`),
+2. The universal trajectory/coding hypothesis `h_traj` for `x ∈ CantorMultiplierSet M`,
+establishes `HausdorffDimensionBoundSpec M (d / c)` without external spectral-radius assumptions. -/
 theorem hausdorffDimensionBoundSpec_of_int_collatz_wielandt (M : Multiplier)
     (v : State → ℕ) (c d : ℕ) (hc : 0 < c) (hcd : c < d)
     (hv_pos : ∀ s ∈ allBoundedStates (carryBound M) M.width, 1 ≤ v s)
@@ -825,5 +829,83 @@ theorem hausdorffDimensionBoundSpec_of_int_collatz_wielandt (M : Multiplier)
   exact hausdorffDimensionBoundSpec_of_collatz_wielandt M
     (fun s => (v s : ℝ)) 1 ((d : ℝ) / (c : ℝ)) (by norm_num) hv_ge h_mu h_cw
     (fun L => admissible_cylinder_cover_of_coding_trajectory M L h_traj)
+
+/-! ## Part 5: Concrete Kernel-Verified Instantiation for Multiplier `M = 5` (`[2, 1]`) -/
+
+/-- Concrete multiplier `M = 5 = 2 + 1 * 3` (`digits = [2, 1]`, `width = 2`, `carryBound = 1`). -/
+def multiplierFive : Multiplier where
+  digits := [2, 1]
+  digits_nonempty := by decide
+  digits_lt := by decide
+  digits_last_ne_zero := by decide
+
+/-- Concrete integer Collatz-Wielandt witness for `M = 5` on its 4-state carry automaton:
+`v(0, [0]) = 3`, `v(0, [1]) = 2`, `v(1, [0]) = 2`, `v(1, [1]) = 3`, achieving `3 * (A v)_s ≤ 5 * v_s`. -/
+def witnessFive (s : State) : ℕ :=
+  match s.carry, s.buf with
+  | 0, [0] => 3
+  | 0, [1] => 2
+  | 1, [0] => 2
+  | 1, [1] => 3
+  | _, _   => 1
+
+/-- Kernel-verified positivity of `witnessFive` on all 4 bounded states of `M = 5`. -/
+theorem witnessFive_pos :
+    ∀ s ∈ allBoundedStates (carryBound multiplierFive) multiplierFive.width,
+      1 ≤ witnessFive s := by
+  decide
+
+/-- Kernel-verified integer Collatz-Wielandt inequality `3 * (A v)_s ≤ 5 * v_s` for `M = 5`. -/
+theorem witnessFive_collatz_wielandt :
+    ∀ s ∈ allBoundedStates (carryBound multiplierFive) multiplierFive.width,
+      3 * listSum ((allBoundedStates (carryBound multiplierFive) multiplierFive.width).map
+        (fun s' => transferMatrix multiplierFive.digits s s' * witnessFive s')) ≤
+      5 * witnessFive s := by
+  decide
+
+/-- Unconditional kernel-verified continuation guarantee for `M = 5`:
+every bounded state of `M = 5` has at least one valid successor transition (no dead ends). -/
+theorem multiplierFive_continuation_guarantee :
+    TransitionContinuationGuarantee multiplierFive multiplierFive.width := by
+  intro s hs
+  have hV : allBoundedStates (carryBound multiplierFive) multiplierFive.width =
+      [⟨0, [0]⟩, ⟨0, [1]⟩, ⟨1, [0]⟩, ⟨1, [1]⟩] := by
+    decide
+  rw [hV] at hs
+  have hs_cases : s = ⟨0, [0]⟩ ∨ s = ⟨0, [1]⟩ ∨ s = ⟨1, [0]⟩ ∨ s = ⟨1, [1]⟩ := by
+    simpa using hs
+  rcases hs_cases with rfl | rfl | rfl | rfl
+  · exact ⟨0, 0, ⟨0, [0]⟩, by decide, by decide, by decide, by decide⟩
+  · exact ⟨1, 0, ⟨1, [1]⟩, by decide, by decide, by decide, by decide⟩
+  · exact ⟨0, 1, ⟨0, [0]⟩, by decide, by decide, by decide, by decide⟩
+  · exact ⟨0, 0, ⟨1, [0]⟩, by decide, by decide, by decide, by decide⟩
+
+/-- Unconditional Concrete Walk-Count Bound for `M = 5`:
+For EVERY `L : ℕ`, the total number of valid length-`L` carry walks of `M = 5` is strictly bounded
+by `5 * (5 / 3)^L` — proved with ZERO hypotheses beyond standard Lean axioms. -/
+theorem multiplierFive_totalStreamWalkCount_bound (L : ℕ) :
+    (totalStreamWalkCount multiplierFive.digits (carryBound multiplierFive) multiplierFive.width L : ℝ) ≤
+      5 * ((5 : ℝ) / 3) ^ L := by
+  have h := totalStreamWalkCount_le_of_int_collatz_wielandt multiplierFive
+    witnessFive 3 5 (by norm_num) witnessFive_pos witnessFive_collatz_wielandt L
+  have hC : ((allBinaryBuffers (multiplierFive.width - 1)).map
+      (fun b => (witnessFive ⟨0, b⟩ : ℝ))).sum = 5 := by
+    norm_num [multiplierFive, Multiplier.width, allBinaryBuffers, witnessFive]
+  rw [hC] at h
+  exact h
+
+/-- Concrete Hausdorff Dimension Bound for `M = 5` (`mu = 5/3`, `log_3(5/3) ≈ 0.4650`):
+Discharges the integer Collatz-Wielandt certificate obligation completely by kernel verification,
+isolating `h_traj` as the single remaining obligation for `C(1, 5)`. -/
+theorem multiplierFive_hausdorffDimensionBound_of_trajectory
+    (h_traj : ∀ x ∈ CantorMultiplierSet multiplierFive,
+      ∃ (z : ℕ → ℕ) (traj : StreamTrajectory multiplierFive.digits multiplierFive.width z),
+        RealCodingCorrespondence z x ∧
+        traj.state 0 = mkStreamInitialState multiplierFive.width z ∧
+        (∀ n, traj.input n = z (n + (multiplierFive.width - 1)))) :
+    HausdorffDimensionBoundSpec multiplierFive ((5 : ℝ) / 3) :=
+  hausdorffDimensionBoundSpec_of_int_collatz_wielandt multiplierFive
+    witnessFive 3 5 (by norm_num) (by norm_num)
+    witnessFive_pos witnessFive_collatz_wielandt h_traj
 
 end WP3.CarryAutomata
