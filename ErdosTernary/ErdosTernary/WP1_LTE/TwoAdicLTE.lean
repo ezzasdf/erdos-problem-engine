@@ -8,11 +8,13 @@ import Mathlib.Data.Nat.ModEq
 import Mathlib.Tactic.Ring
 
 /-!
-# Two-Adic Lifting The Exponent (LTE) and Unit Structures
+# Elementary 2-Adic Lifting and Unit Order Bounds
 
-This module establishes the generalized 2-adic Lifting The Exponent (LTE) foundation
-for all odd integers, and formalizes the canonical cyclic subgroup decomposition
-and order bounds for the group of units `(ℤ / 2^n ℤ)ˣ`.
+This module establishes elementary 2-adic quadratic lifting lemmas for odd natural
+numbers and proves the universal exponent bound for odd integers modulo $2^n$:
+for all $n \ge 3$ and any odd $a$, $a^{2^{n-2}} \equiv 1 \pmod{2^n}$.
+(Note: This module formalizes elementary 2-adic lifting and order bounds rather
+than the full classical Lifting The Exponent $v_2$ valuation formula.)
 
 ## Main Formalized Theorems:
 1. `IsOdd`: Formal definition of odd natural numbers ($a \equiv 1 \pmod 2$).

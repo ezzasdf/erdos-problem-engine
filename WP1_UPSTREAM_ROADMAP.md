@@ -84,14 +84,14 @@ A theorem being useful to EMVE does not automatically mean it belongs in Mathlib
 ### Elimination of Custom Axioms & `native_decide`
 - **Previous Legacy State:** `ErdosTernary/ErdosTernary/PowTwoDigitTwo.lean` relied on custom recursive `toTernary`, external C++ evaluation (`by native_decide`), and `#eval` workarounds.
 - **Modernized Status:**
-  - Refactored to standard `Mathlib.Data.Nat.Digits.Lemmas` and `Mathlib.Tactic.IntervalCases`.
-  - Kernel-verified classification:
+  - Refactored to standard `Mathlib.Data.Nat.Digits` (migrating to `Mathlib.Data.Nat.Digits.Lemmas` in the `v4.36.0` toolchain bump) and `Mathlib.Tactic.IntervalCases`.
+  - Kernel-verified classification (rewriting with Mathlib's `Nat.digits` equations via `simp`):
     ```lean
     theorem erdos_classification_up_to_16 (k : ℕ) (hk : k ≤ 16) :
         omitsDigitTwo (2 ^ k) ↔ k = 0 ∨ k = 2 ∨ k = 8 := by
-      interval_cases k <;> decide
+      interval_cases k <;> simp [omitsDigitTwo]
     ```
-  - Standard axioms only (`[propext, Classical.choice, Quot.sound]`), 0 custom axioms, runs in $<1$ second.
+  - Standard axioms only (`[propext, Classical.choice, Quot.sound]`), 0 custom axioms, 0 `native_decide`.
 
 ---
 
