@@ -99,4 +99,4 @@ jobs:
       - name: Build ErdosTernary Package (Core Theory, WP1_LTE, & Bridge Suite through K=18)
         run: |
           cd ErdosTernary
-          $HOME/.elan/bin/lake build ErdosTernary ErdosTernary.WP1_LTE.TwoAdicLTE
+          $HOME/.elan/bin/lake build ErdosTernary ErdosTernary.WP1_LTE.TwoAdicLTE ErdosTernary.WP3_Automata.CarryAutomaton ErdosTernary.WP3_Automata.CylinderCover

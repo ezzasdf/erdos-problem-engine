@@ -145,7 +145,7 @@ theorem mkInitialState_isBounded (u_star W : ℕ) :
     isBoundedState u_star W (mkInitialState W) := by
   dsimp [isBoundedState, mkInitialState]
   refine ⟨by omega, ?_, ?_⟩
-  · exact List.length_replicate (W - 1) 0
+  · exact List.length_replicate
   · intro z hz
     have : z = 0 := List.eq_of_mem_replicate hz
     omega
@@ -377,8 +377,7 @@ theorem telescoping_identity {c_start c_end : ℕ} {us ds : List ℕ}
     evalPoly3 us + c_start = evalPoly3 ds + 3 ^ us.length * c_end := by
   induction hw with
   | nil c =>
-    dsimp [evalPoly3]
-    omega
+    simp [evalPoly3]
   | @cons c_start c_mid c_end u d us ds hstep _hwalk ih =>
     dsimp [evalPoly3]
     have h1 : u + 3 * evalPoly3 us + c_start = (u + c_start) + 3 * evalPoly3 us := by omega
@@ -404,8 +403,7 @@ theorem trajectory_telescoping_step (u d : ℕ → ℕ) (c : ℕ → ℕ)
     evalPoly3 ((List.range L).map d) + 3 ^ L * c L := by
   induction L with
   | zero =>
-    dsimp [evalPoly3]
-    omega
+    simp [evalPoly3]
   | succ L ih =>
     have hu_map : (List.range (L + 1)).map u = (List.range L).map u ++ [u L] := by
       simp [List.range_succ]
@@ -446,8 +444,7 @@ theorem fractional_trajectory_telescoping_step (u d : ℕ → ℕ) (c : ℕ → 
     3 ^ L * c 0 + evalDigits3 ((List.range L).map d) := by
   induction L generalizing u d c with
   | zero =>
-    dsimp [evalDigits3]
-    omega
+    simp [evalDigits3]
   | succ L ih =>
     rw [map_range_succ_head u L, map_range_succ_head d L]
     dsimp [evalDigits3]
@@ -706,8 +703,7 @@ theorem list_range_append_map {α : Type} (f : ℕ → α) (A B : ℕ) :
     have h_add : A + (B + 1) = (A + B) + 1 := by omega
     have h_comm : B + A = A + B := by omega
     rw [h_add, List.range_succ, List.map_append]
-    dsimp
-    rw [h_comm]
+    simp [h_comm]
 
 /-- Taking the first L elements from concatenated stream range maps produces range L. -/
 theorem list_range_append_take {α : Type} (f : ℕ → α) (A B : ℕ) (L : ℕ) (hL : L ≤ A + B) :
@@ -1239,7 +1235,7 @@ theorem allBoundedStates_nodup (u_star W : ℕ) :
 theorem mem_allBinaryBuffers_replicate_zero (n : ℕ) :
     List.replicate n 0 ∈ allBinaryBuffers n := by
   rw [mem_allBinaryBuffers_iff]
-  refine ⟨List.length_replicate n 0, ?_⟩
+  refine ⟨List.length_replicate, ?_⟩
   intro x hx
   rw [List.mem_replicate] at hx
   omega
@@ -1334,39 +1330,39 @@ deriving DecidableEq, Repr
 lemma listSum_map_const {α : Type} (l : List α) (c : ℕ) :
     listSum (l.map (fun _ => c)) = l.length * c := by
   induction l with
-  | nil => dsimp [listSum]; omega
-  | cons x xs ih => dsimp [listSum]; rw [ih]; ring
+  | nil => simp [listSum]
+  | cons x xs ih => simp [listSum, ih]; ring
 
 /-- Helper lemma: length of join across a nested list. -/
 lemma list_length_join {α : Type} (l : List (List α)) :
-    l.join.length = listSum (l.map List.length) := by
+    l.flatten.length = listSum (l.map List.length) := by
   induction l with
   | nil => rfl
-  | cons x xs ih => dsimp [List.join, listSum]; rw [List.length_append, ih]
+  | cons x xs ih => simp [List.flatten, listSum, ih]
 
 /-- Helper lemma: length of bind across a list. -/
 lemma list_length_bind {α β : Type} (l : List α) (f : α → List β) :
-    (l.bind f).length = listSum (l.map (fun x => (f x).length)) := by
-  dsimp [List.bind]
-  rw [list_length_join, List.map_map]
-  rfl
+    (l.flatMap f).length = listSum (l.map (fun x => (f x).length)) := by
+  induction l with
+  | nil => rfl
+  | cons x xs ih => simp [List.flatMap_cons, List.length_append, listSum, ih]
 
 /-- Helper lemma: length of nested bind mapping each element to a constant list product. -/
 lemma list_length_bind_const {α β γ : Type} (l : List α) (c : List β) (f : α → β → γ) :
-    (l.bind (fun x => c.map (fun y => f x y))).length = l.length * c.length := by
+    (l.flatMap (fun x => c.map (fun y => f x y))).length = l.length * c.length := by
   rw [list_length_bind]
   have h_map : (l.map (fun x => (c.map (fun y => f x y)).length)) = l.map (fun _ => c.length) := by
     apply List.map_congr_left
     intro x _
-    exact List.length_map c (f x)
+    simp
   rw [h_map, listSum_map_const]
 
 /-- Finite enumeration of all length-L valid paths from state `s` to state `s'` through `V`. -/
 def pathsBetween (M_digits : List ℕ) (V : List State) : ℕ → State → State → List (List Step)
   | 0, s, s' => if s = s' then [[]] else []
   | L + 1, s, s' =>
-    V.bind (fun mid =>
-      (pathsBetween M_digits V L s mid).bind (fun p =>
+    V.flatMap (fun mid =>
+      (pathsBetween M_digits V L s mid).flatMap (fun p =>
         (validTransitionPairs M_digits mid s').map (fun (z, d) =>
           p ++ [⟨mid, z, d, s'⟩])))
 
@@ -1403,7 +1399,7 @@ lemma listSum_map_indicator_eq_zero {α : Type} [DecidableEq α] (target : α) (
   induction l with
   | nil => rfl
   | cons z zs ih =>
-    dsimp [listSum]
+    simp only [List.map_cons, listSum]
     rw [List.mem_cons] at h_not
     have hz_ne : target ≠ z := by intro h; apply h_not; left; exact h
     have hzs_not : target ∉ zs := by intro h; apply h_not; right; exact h
@@ -1420,7 +1416,7 @@ lemma listSum_map_indicator_eq_one {α : Type} [DecidableEq α] (target : α) (l
   | cons y ys ih =>
     rw [List.mem_cons] at h_mem
     rw [List.nodup_cons] at h_nd
-    dsimp [listSum]
+    simp only [List.map_cons, listSum]
     rcases h_mem with rfl | h_in
     · rw [if_pos rfl]
       have h_zero := listSum_map_indicator_eq_zero target ys h_nd.1
@@ -1469,8 +1465,7 @@ theorem totalStreamWalkCount_zero (M_digits : List ℕ) (u_star W : ℕ) :
     induction l with
     | nil => rfl
     | cons x xs ih =>
-      dsimp [listSum]
-      omega
+      simp [listSum, ih]; omega
   rw [h_sum_ones, allBinaryBuffers_length]
 
 /-- A full stream walk of length L across state space V starting from initial buffer b. -/
@@ -1484,8 +1479,8 @@ deriving DecidableEq, Repr
 def allStreamWalks (M_digits : List ℕ) (u_star W L : ℕ) : List StreamWalk :=
   let V := allBoundedStates u_star W
   let init_buffers := allBinaryBuffers (W - 1)
-  init_buffers.bind (fun b =>
-    V.bind (fun s_end =>
+  init_buffers.flatMap (fun b =>
+    V.flatMap (fun s_end =>
       (pathsBetween M_digits V L ⟨0, b⟩ s_end).map (fun p => ⟨b, s_end, p⟩)))
 
 /-- Exact equality: the length of allStreamWalks is identically totalStreamWalkCount. -/
@@ -1591,9 +1586,9 @@ theorem trajPath_mem_pathsBetween (M : Multiplier) (W : ℕ) (hW : 2 ≤ W) (z :
       (mem_allBoundedStates_iff (carryBound M) W (traj.state (L + 1))).mpr h_bound_succ
     refine ⟨h_state_succ, ?_⟩
     dsimp [trajPath, pathsBetween]
-    rw [List.mem_bind]
+    rw [List.mem_flatMap]
     refine ⟨traj.state L, h_state_L, ?_⟩
-    rw [List.mem_bind]
+    rw [List.mem_flatMap]
     refine ⟨trajPath traj L, h_path_L, ?_⟩
     rw [List.mem_map]
     have h_pair : (traj.input L, traj.target L) ∈ validTransitionPairs M.digits (traj.state L) (traj.state (L + 1)) :=
@@ -1626,9 +1621,9 @@ theorem streamTrajectory_prefix_mem_allStreamWalks (M : Multiplier) (W : ℕ) (h
   let walk : StreamWalk := ⟨(List.range (W - 1)).map z, traj.state L, trajPath traj L⟩
   refine ⟨walk, ?_, ?_⟩
   · dsimp [allStreamWalks]
-    rw [List.mem_bind]
+    rw [List.mem_flatMap]
     refine ⟨(List.range (W - 1)).map z, h_buf_mem, ?_⟩
-    rw [List.mem_bind]
+    rw [List.mem_flatMap]
     refine ⟨traj.state L, h_end_mem, ?_⟩
     rw [List.mem_map]
     have h_p_mem' : trajPath traj L ∈ pathsBetween M.digits (allBoundedStates (carryBound M) W) L ⟨0, (List.range (W - 1)).map z⟩ (traj.state L) := by
@@ -1822,8 +1817,8 @@ theorem mem_streamAdmissiblePrefixList (M_digits : List ℕ) (W L : ℕ) (w : Li
   refine ⟨?_, ?_⟩
   · rw [mem_allBinaryBuffers_iff]
     exact ⟨hlen, hadm.1⟩
-  · rw [decide_eq_true_iff]
-    exact hadm
+  · open Classical in
+    exact decide_eq_true hadm
 
 /-- Length of any filtered list is bounded by the length of the original list. -/
 theorem list_filter_length_le {α : Type} (p : α → Bool) (l : List α) :
@@ -1898,7 +1893,7 @@ theorem length_le_of_surjective_projection {α β : Type}
   have h_sub : ∀ w ∈ prefixes, w ∈ walks.map proj := by
     intro w hw
     rcases h_surj w hw with ⟨walk, h_mem, rfl⟩
-    exact List.mem_map_of_mem proj h_mem
+    exact List.mem_map_of_mem (f := proj) h_mem
   have h_le := nodup_subset_length_le prefixes (walks.map proj) h_nd h_sub
   rw [List.length_map] at h_le
   exact h_le
@@ -1937,8 +1932,8 @@ theorem mem_admissiblePrefixList (M_digits : List ℕ) (W L : ℕ) (w : List ℕ
   refine ⟨?_, ?_⟩
   · rw [mem_allBinaryBuffers_iff]
     exact ⟨hlen, hadm.1⟩
-  · rw [decide_eq_true_iff]
-    exact hadm
+  · open Classical in
+    exact decide_eq_true hadm
 
 /-- Admissible Prefix Count Bound:
 Asserts that the actual number of stream-admissible prefixes is bounded by totalStreamWalkCount. -/

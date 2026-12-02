@@ -5,7 +5,7 @@ Authors: Ezzeldin Ashraf Mohamed Shafey Wahba
 -/
 
 import ErdosTernary.WP3_Automata.CarryAutomaton
-import Mathlib.Data.Real.Basic
+import Mathlib.Basic.Real.Basic
 import Mathlib.Analysis.SpecialFunctions.Log.Basic
 import Mathlib.Analysis.SpecialFunctions.Pow.Real
 import Mathlib.Topology.Instances.Real.Lemmas
@@ -72,7 +72,7 @@ theorem cylinderBase_lt_pow3 (w : List ℕ) (hw : ∀ z ∈ w, z ≤ 1) :
     cylinderBase w < 3 ^ w.length := by
   dsimp [cylinderBase]
   have h_lt := evalDigits3_lt_pow3 (w.map (fun z => 2 * z)) (binary_map_two_lt_three w hw)
-  have h_len : (w.map (fun z => 2 * z)).length = w.length := List.length_map _ _
+  have h_len : (w.map (fun z => 2 * z)).length = w.length := List.length_map _
   rw [h_len] at h_lt
   exact h_lt
 
@@ -240,7 +240,7 @@ theorem ratio_lt_one_of_dim_growth_lt (lambda : ℝ) (s : ℝ)
   have hlog3_pos : (0 : ℝ) < Real.log 3 := Real.log_pos (by norm_num)
   have h_dim : Real.log lambda / Real.log 3 < s := hs
   have h_log_lt : Real.log lambda < s * Real.log 3 := by
-    exact (div_lt_iff hlog3_pos).mp h_dim
+    exact (div_lt_iff₀ hlog3_pos).mp h_dim
   have h_pow_log : s * Real.log 3 = Real.log ((3 : ℝ) ^ s) := by
     rw [Real.log_rpow h3_pos]
   rw [h_pow_log] at h_log_lt
@@ -346,7 +346,7 @@ theorem terminalResidue_le (u_star c_L : ℕ) (L : ℕ) (hc : c_L ≤ u_star) :
     exact h_nat
   have hc_real : (c_L : ℝ) ≤ (u_star : ℝ) := Nat.cast_le.mpr hc
   have hu_nonneg : 0 ≤ (u_star : ℝ) := Nat.cast_nonneg u_star
-  rw [div_le_div_iff h3L_pos hL_pos]
+  rw [div_le_div_iff₀ h3L_pos hL_pos]
   have h_step1 : (c_L : ℝ) * ((L : ℝ) + 1) ≤ (u_star : ℝ) * ((L : ℝ) + 1) :=
     mul_le_mul_of_nonneg_right hc_real (le_of_lt hL_pos)
   have h_step2 : (u_star : ℝ) * ((L : ℝ) + 1) ≤ (u_star : ℝ) * (3 : ℝ) ^ L :=
@@ -369,8 +369,8 @@ theorem terminalResidue_tendsto_zero (u_star : ℕ) (c : ℕ → ℕ) (hc : ∀ 
   have h_denom : (u_star : ℝ) / ε < (L : ℝ) + 1 := by linarith
   have h_div_lt : (u_star : ℝ) / ((L : ℝ) + 1) < ε := by
     have h_pos : 0 < (L : ℝ) + 1 := by positivity
-    rw [div_lt_iff h_pos]
-    have h_mul := (div_lt_iff hε).mp h_denom
+    rw [div_lt_iff₀ h_pos]
+    have h_mul := (div_lt_iff₀ hε).mp h_denom
     linarith
   exact lt_of_le_of_lt h_bound h_div_lt
 
@@ -543,8 +543,8 @@ theorem real_multiplier_representation_approx_bound
                  (M.val : ℝ) * (x - x_L) +
                  (y_L - y) := by ring
   rw [h_split]
-  have h_tri1 := abs_add ((((M.val : ℝ) * x_L - Q_cantor) - y_L) + (M.val : ℝ) * (x - x_L)) (y_L - y)
-  have h_tri2 := abs_add (((M.val : ℝ) * x_L - Q_cantor) - y_L) ((M.val : ℝ) * (x - x_L))
+  have h_tri1 := abs_add_le ((((M.val : ℝ) * x_L - Q_cantor) - y_L) + (M.val : ℝ) * (x - x_L)) (y_L - y)
+  have h_tri2 := abs_add_le (((M.val : ℝ) * x_L - Q_cantor) - y_L) ((M.val : ℝ) * (x - x_L))
   have h_step := h_finite_step L
   have h_x := hx.2 L
   have h_y := hy.2 L
@@ -565,7 +565,7 @@ lemma evalDigits3_map_two_mul (xs : List ℕ) :
   induction xs with
   | nil => rfl
   | cons x xs ih =>
-    dsimp [evalDigits3]
+    simp only [List.map_cons, evalDigits3]
     rw [List.length_map, ih]
     ring
 
@@ -755,8 +755,8 @@ theorem real_multiplier_representation_equality_of_lookahead_bound
                    (M.val : ℝ) * (x - x_L) +
                    (y_L - y) := by ring
     rw [h_split]
-    have h_tri1 := abs_add ((((M.val : ℝ) * x_L - Q_cantor) - y_L) + (M.val : ℝ) * (x - x_L)) (y_L - y)
-    have h_tri2 := abs_add (((M.val : ℝ) * x_L - Q_cantor) - y_L) ((M.val : ℝ) * (x - x_L))
+    have h_tri1 := abs_add_le ((((M.val : ℝ) * x_L - Q_cantor) - y_L) + (M.val : ℝ) * (x - x_L)) (y_L - y)
+    have h_tri2 := abs_add_le (((M.val : ℝ) * x_L - Q_cantor) - y_L) ((M.val : ℝ) * (x - x_L))
     have h_step := real_cylinder_bound_of_fractional_tel M W z d u c R hR_nonneg hc0 h_rec h_conv L
     have h_x := hx.2 L
     have h_y := hy.2 L
