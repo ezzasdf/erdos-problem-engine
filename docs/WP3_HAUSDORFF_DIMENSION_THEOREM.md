@@ -1,6 +1,9 @@
 # Work Package 3: Certificate-Driven Hausdorff Dimension Upper Bounds via Fractional Carry Automata
 
-**Module:** `ErdosTernary/ErdosTernary/WP3_Automata/UnconditionalHausdorffBound.lean`  
+**Modules:**
+- `ErdosTernary/ErdosTernary/WP3_Automata/UnconditionalHausdorffBound.lean` (universal `h_traj`, counting bridge, general `dimH` certificate theorem, rational bounds for $M = 4, 7$)
+- `ErdosTernary/ErdosTernary/WP3_Automata/ExactGoldenMeanDimension.lean` (exact `dimH(C(1,4)) = log_3 φ`, sharp `dimH(C(1,7)) ≤ log_3 φ`, width-3 instantiation `dimH(C(1,19)) ≤ log_3(25/17)`)
+
 **Toolchain:** `leanprover/lean4:v4.36.0` (Mathlib `v4.36.0`)  
 **Axiom Footprint:** `[propext, Classical.choice, Quot.sound]` (zero `sorry`, zero custom axioms)
 
@@ -21,18 +24,21 @@ No external trajectory-existence hypothesis (`h_traj`) or covering-count assumpt
 
 ### Concrete Zero-Hypothesis Instantiations
 
-| Theorem | Multiplier $M$ | Digits | Bounded States | Certificate $(c, d, v)$ | Proved Upper Bound |
+| Theorem | Multiplier $M$ | Digits (Width) | Bounded States | Certificate / Method | Proved Mathlib `dimH` Result |
 | :--- | :--- | :--- | :---: | :--- | :--- |
-| `multiplierFour_dimH_le` | $M = 4$ (Golden Mean Shift) | `[1, 1]` | 4 | $c=3, d=5, v=[55, 34, 1, 2]$ | $\operatorname{dimH}(C(1, 4)) \le \log_3(5/3) \approx 0.4650$ |
-| `multiplierSeven_dimH_le` | $M = 7$ | `[1, 2]` | 4 | $c=3, d=5, v=[3, 2, 2, 3]$ | $\operatorname{dimH}(C(1, 7)) \le \log_3(5/3) \approx 0.4650$ |
+| `multiplierFour_dimH_le` | $M = 4$ | `[1, 1]` (2) | 4 | $c=3, d=5, v=[55, 34, 1, 2]$ | $\operatorname{dimH}(C(1, 4)) \le \log_3(5/3) \approx 0.4650$ |
+| `multiplierSeven_dimH_le` | $M = 7$ | `[1, 2]` (2) | 4 | $c=3, d=5, v=[3, 2, 2, 3]$ | $\operatorname{dimH}(C(1, 7)) \le \log_3(5/3) \approx 0.4650$ |
+| `multiplierNineteen_dimH_le` | $M = 19$ | `[1, 0, 2]` (3) | 8 | $c=17, d=25, v=[68,100,47,32,32,47,100,68]$ | $\operatorname{dimH}(C(1, 19)) \le \log_3(25/17) \approx 0.3510$ |
+| `multiplierSeven_dimH_le_goldenRatio` | $M = 7$ | `[1, 2]` (2) | 4 | Exact real PF eigenvector $v=[\phi, 1, 1, \phi]$ | $\operatorname{dimH}(C(1, 7)) \le \log_3 \phi \approx 0.4380$ |
+| **`multiplierFour_dimH_eq_goldenRatio`** | **$M = 4$** | **`[1, 1]` (2)** | **4** | **Upper: $v_\varepsilon = [\phi, 1, \varepsilon, 1]$; Lower: Parry weights on compact $G \subseteq C(1,4)$** | **$\operatorname{dimH}(C(1, 4)) = \log_3 \phi \approx 0.4380$ (EXACT)** |
 
 ---
 
 ## 2. Three Important Scope Distinctions
 
-1. **Upper bound, not exact dimension.** The theorems establish $\operatorname{dimH}(C(1, M)) \le \log_3(5/3) \approx 0.4650$. They do **not** prove equality (nor the tighter spectral threshold $\log_3 \phi \approx 0.4380$). Proving an exact Hausdorff dimension requires a matching lower bound (e.g., via a Frostman / mass-distribution measure on $C(1, M)$).
-2. **General theorem vs. concrete examples.** `unconditional_dimH_le_of_frac_int_cert` applies to every multiplier $M$ with $2 \le M.\text{width}$, while the two concrete zero-hypothesis corollaries apply specifically to $M = 4$ and $M = 7$. Other multipliers require supplying and verifying their own finite integer certificates $(v, c, d)$.
-3. **Kernel verification vs. CI verification.** Local kernel compilation and `#print axioms` verification were performed on `kali` under `leanprover/lean4:v4.36.0`. Independent GitHub Actions CI verification runs automatically via `.github/workflows/verify.yml` (`paper2-lean-package` and `python-audit`) upon opening/merging the pull request.
+1. **Exact dimension for $M = 4$; upper bounds for $M = 7$ and $M = 19$.** `multiplierFour_dimH_eq_goldenRatio` proves **exact equality** $\operatorname{dimH}(C(1, 4)) = \operatorname{ENNReal.ofReal}(\log_3 \phi)$ by combining the sharp upper bound with a matching Parry-weight / middle-thirds separation lower bound (`multiplierFour_dimH_ge_goldenRatio`). For $M = 7$ ($\le \log_3 \phi$) and $M = 19$ ($\le \log_3(25/17)$), the theorems are **upper bounds only**; matching lower bounds remain separate work.
+2. **General theorem vs. concrete examples.** `unconditional_dimH_le_of_frac_int_cert` applies to every multiplier $M$ with $2 \le M.\text{width}$, while the concrete zero-hypothesis corollaries instantiate $M = 4$, $M = 7$, and $M = 19$. Other multipliers require supplying and verifying their own finite integer certificates $(v, c, d)$.
+3. **Kernel verification vs. CI verification.** Local kernel builds (`5469/5469` jobs) and `#print axioms` checks were run on `kali` under `leanprover/lean4:v4.36.0`. Independent GitHub Actions CI verification runs automatically via `.github/workflows/verify.yml` (`paper2-lean-package` and `python-audit`) on every pull request and push to `main`.
 
 ---
 
@@ -96,13 +102,18 @@ python3 scripts/verify_wp3_certificates.py
 ```bash
 cd ErdosTernary
 lake exe cache get
-lake build ErdosTernary.WP3_Automata.UnconditionalHausdorffBound
+lake build ErdosTernary.WP3_Automata.UnconditionalHausdorffBound ErdosTernary.WP3_Automata.ExactGoldenMeanDimension
 lake env lean verify_wp3_axioms.lean
 ```
 
-Expected `#print axioms` output for `multiplierFour_dimH_le` and `multiplierSeven_dimH_le`:
+Expected `#print axioms` output for the flagship theorems:
 
 ```text
 'WP3.CarryAutomata.multiplierFour_dimH_le' depends on axioms: [propext, Classical.choice, Quot.sound]
 'WP3.CarryAutomata.multiplierSeven_dimH_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WP3.CarryAutomata.multiplierSeven_dimH_le_goldenRatio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WP3.CarryAutomata.multiplierFour_dimH_le_goldenRatio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WP3.CarryAutomata.multiplierFour_dimH_ge_goldenRatio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WP3.CarryAutomata.multiplierFour_dimH_eq_goldenRatio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WP3.CarryAutomata.multiplierNineteen_dimH_le' depends on axioms: [propext, Classical.choice, Quot.sound]
 ```

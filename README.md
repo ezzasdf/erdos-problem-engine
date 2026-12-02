@@ -91,10 +91,36 @@ erdos-problem-engine/
 │       ├── PeriodicOrbit.lean          # Recurrent component primitivity & 2b-periodic orbit
 │       ├── Lemma41Finite.lean          # 957 finite-window certificates for C(1, M)
 │       ├── WP1_LTE/                    # Work Package 1: Unit orders mod 2^n
-│       └── WP3_Automata/               # Work Package 3: Discrete carry automata & Hausdorff covers
+│       └── WP3_Automata/               # Work Package 3: Discrete carry automata & Mathlib dimH
 │           ├── CarryAutomaton.lean     # Finite/infinite carry trajectories & fractional telescoping
-│           └── CylinderCover.lean      # Big-endian cylinder bases & analytical representation equality
+│           ├── CylinderCover.lean      # Big-endian cylinder bases & analytical representation equality
+│           ├── SpectralAndRepresentationBridges.lean # Bridges 1–4 (convolution, walk lifting, CW)
+│           ├── UnconditionalHausdorffBound.lean      # Universal h_traj, counting bridge & dimH cert theorem
+│           └── ExactGoldenMeanDimension.lean         # Exact dimH(C(1,4))=log_3 φ, sharp M=7, & M=19
+│   └── verify_wp3_axioms.lean          # Automated #print axioms check for all WP3 dimH theorems
+├── docs/
+│   └── WP3_HAUSDORFF_DIMENSION_THEOREM.md # Mathematical write-up & reproduction guide for WP3
+└── scripts/
+    └── verify_wp3_certificates.py      # Zero-dependency stdlib verifier for M=4, 7, 19 certificates
 ```
+
+---
+
+## Verified Work Package Results (Lean `v4.36.0`)
+
+### WP3: Unconditional Mathlib `MeasureTheory.dimH` Theorems
+All theorems below depend strictly on standard Lean axioms (`[propext, Classical.choice, Quot.sound]`, zero `sorry`, zero custom axioms). See [`docs/WP3_HAUSDORFF_DIMENSION_THEOREM.md`](docs/WP3_HAUSDORFF_DIMENSION_THEOREM.md) for the complete mathematical write-up.
+
+| Theorem | Result | Scope |
+| :--- | :--- | :--- |
+| `unconditional_dimH_le_of_frac_int_cert` | $\operatorname{dimH}(C(1, M)) \le \operatorname{ENNReal.ofReal}(\log_3(d/c))$ | General ($2 \le M.\text{width}$, any integer fractional CW cert) |
+| **`multiplierFour_dimH_eq_goldenRatio`** | **$\operatorname{dimH}(C(1, 4)) = \operatorname{ENNReal.ofReal}(\log_3 \phi) \approx 0.438018$** | **Exact equality (upper + Parry-weight lower bound)** |
+| `multiplierSeven_dimH_le_goldenRatio` | $\operatorname{dimH}(C(1, 7)) \le \operatorname{ENNReal.ofReal}(\log_3 \phi) \approx 0.438018$ | Sharp upper bound (exact real PF eigenvector) |
+| `multiplierNineteen_dimH_le` | $\operatorname{dimH}(C(1, 19)) \le \operatorname{ENNReal.ofReal}(\log_3(25/17)) \approx 0.351045$ | Upper bound (width-3, 8-state integer cert) |
+
+### WP2: Hardened 100-Challenge Benchmark (`benchmarks/`)
+- **Dataset v2.0.0:** 100 distinct Lean 4 challenges (70 dev / 30 public held-out; 20 Tier 1 / 40 Tier 2 [20 single + 20 joint Lyapunov pairs] / 40 Tier 3 universally quantified induction families).
+- **Control Baseline Runs (900 runs = 3 controls × 100 challenges × 3 deterministic repetitions, Lean `v4.36.0`):** Random Search **20.0%**, Deterministic Two-Stage **40.0%** (Tier 3: **0.0%**), Oracle Reference-Proof Solvability Ceiling **100.0%** (not an AI model score). See [`benchmarks/BASELINE_EVALUATION_REPORT.md`](benchmarks/BASELINE_EVALUATION_REPORT.md).
 
 ---
 
@@ -112,11 +138,19 @@ Navigate to the root Lean package directory:
 ```bash
 cd ErdosTernary
 
-# Download precompiled Mathlib olean cache for commit 809c3fb3b5c8
+# Download precompiled Mathlib olean cache for v4.36.0 (fc4f59e5)
 lake exe cache get
 
 # Compile all modules and verify all proofs
 lake build
+
+# Verify WP3 #print axioms footprint ([propext, Classical.choice, Quot.sound] only)
+lake env lean verify_wp3_axioms.lean
+```
+
+### 3. Independent Integer Certificate Audit (Python stdlib, ~0.1s)
+```bash
+python3 scripts/verify_wp3_certificates.py
 ```
 
 ---
@@ -126,7 +160,7 @@ lake build
 We maintain a strict distinction between foundational mathematical proofs and computational decision procedures:
 
 ### 1. Foundational Kernel Theorems (TCB = Lean 4 Kernel)
-All core theoretical modules (`RepunitBase4.lean` through `RepunitCarryConnection.lean`, `WP3_Automata/CarryAutomaton.lean`, and `WP3_Automata/CylinderCover.lean`) depend exclusively on standard foundation axioms:
+All core theoretical modules (`RepunitBase4.lean` through `RepunitCarryConnection.lean`, `WP1_LTE/TwoAdicLTE.lean`, and the entire `WP3_Automata/` suite: `CarryAutomaton.lean`, `CylinderCover.lean`, `SpectralAndRepresentationBridges.lean`, `UnconditionalHausdorffBound.lean`, `ExactGoldenMeanDimension.lean`) depend exclusively on standard foundation axioms:
 - `propext` (Propositional Extensionality)
 - `Classical.choice` (Axiom of Choice)
 - `Quot.sound` (Quotient Soundness)
