@@ -5,7 +5,7 @@ Authors: Ezzeldin Ashraf Mohamed Shafey Wahba
 -/
 
 import Mathlib.Data.Fin.Basic
-import Mathlib.Data.Real.Basic
+import Mathlib.Basic.Real.Basic
 import Mathlib.Tactic.Ring
 
 /-!
@@ -1403,7 +1403,7 @@ lemma listSum_map_indicator_eq_zero {α : Type} [DecidableEq α] (target : α) (
     rw [List.mem_cons] at h_not
     have hz_ne : target ≠ z := by intro h; apply h_not; left; exact h
     have hzs_not : target ∉ zs := by intro h; apply h_not; right; exact h
-    rw [if_neg hz_ne]
+    simp only [hz_ne, ↓reduceIte]
     have ihz := ih hzs_not
     omega
 
@@ -1418,11 +1418,11 @@ lemma listSum_map_indicator_eq_one {α : Type} [DecidableEq α] (target : α) (l
     rw [List.nodup_cons] at h_nd
     simp only [List.map_cons, listSum]
     rcases h_mem with rfl | h_in
-    · rw [if_pos rfl]
+    · simp only [↓reduceIte]
       have h_zero := listSum_map_indicator_eq_zero target ys h_nd.1
       omega
-    · have : target ≠ y := fun h_eq => h_nd.1 (h_eq ▸ h_in)
-      rw [if_neg this]
+    · have hne : target ≠ y := fun h_eq => h_nd.1 (h_eq ▸ h_in)
+      simp only [hne, ↓reduceIte]
       have := ih h_in h_nd.2
       omega
 
@@ -1572,9 +1572,7 @@ theorem trajPath_mem_pathsBetween (M : Multiplier) (W : ℕ) (hW : 2 ≤ W) (z :
   induction L with
   | zero =>
     refine ⟨h_st0, ?_⟩
-    dsimp [pathsBetween, trajPath]
-    rw [if_pos rfl]
-    exact List.Mem.head _
+    simp [pathsBetween, trajPath]
   | succ L ih =>
     rcases ih with ⟨h_state_L, h_path_L⟩
     have htrans := traj.trans_step L

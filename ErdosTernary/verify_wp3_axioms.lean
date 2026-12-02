@@ -5,6 +5,7 @@ Authors: Ezzeldin Ashraf Mohamed Shafey Wahba
 -/
 
 import ErdosTernary.WP3_Automata.UnconditionalHausdorffBound
+import ErdosTernary.WP3_Automata.ExactGoldenMeanDimension
 
 /-!
 # WP3 Axiom Verification Check
@@ -23,3 +24,8 @@ Expected output: `[propext, Classical.choice, Quot.sound]` only (zero `sorry`, z
 #print axioms WP3.CarryAutomata.unconditional_dimH_le_of_frac_int_cert
 #print axioms WP3.CarryAutomata.multiplierFour_dimH_le
 #print axioms WP3.CarryAutomata.multiplierSeven_dimH_le
+#print axioms WP3.CarryAutomata.multiplierSeven_dimH_le_goldenRatio
+#print axioms WP3.CarryAutomata.multiplierFour_dimH_le_goldenRatio
+#print axioms WP3.CarryAutomata.multiplierFour_dimH_ge_goldenRatio
+#print axioms WP3.CarryAutomata.multiplierFour_dimH_eq_goldenRatio
+#print axioms WP3.CarryAutomata.multiplierNineteen_dimH_le

@@ -161,6 +161,22 @@ def main() -> int:
                 (1, (1,)): 3,
             },
         ),
+        (
+            "multiplierNineteen (width 3, 8 states)",
+            [1, 0, 2],
+            17,
+            25,
+            {
+                (0, (0, 0)): 68,
+                (0, (0, 1)): 100,
+                (0, (1, 0)): 47,
+                (0, (1, 1)): 32,
+                (1, (0, 0)): 32,
+                (1, (0, 1)): 47,
+                (1, (1, 0)): 100,
+                (1, (1, 1)): 68,
+            },
+        ),
     ]
 
     ok = True
@@ -171,7 +187,7 @@ def main() -> int:
         print("ERROR: One or more WP3 integer certificates failed verification.", file=sys.stderr)
         return 1
 
-    print("ALL WP3 INTEGER COLLATZ-WIELANDT CERTIFICATES VERIFIED (M=4, M=7).")
+    print("ALL WP3 INTEGER COLLATZ-WIELANDT CERTIFICATES VERIFIED (M=4, M=7, M=19).")
     return 0
 
 
