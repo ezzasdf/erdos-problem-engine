@@ -1,27 +1,24 @@
 {
   "id": "emve-tier2-006",
-  "name": "invariant_discovery_M_31",
+  "name": "invariant_discovery_single_M_34",
   "tier": 2,
   "tier_name": "invariant_discovery",
+  "subfamily": "single_matrix_cw",
   "split": "held_out",
-  "description": "Discover positive integer Collatz-Wielandt vector v for M_31 (dim 10) satisfying 5 * (A v) <= 8 * v and formalize Lean 4 kernel proof.",
+  "description": "Discover positive integer Collatz-Wielandt vector v for M=34 (dim 8) satisfying 5 * (A v) <= 8 * v and formalize Lean 4 kernel proof.",
   "matrix": [
     [
       1,
       0,
       0,
       0,
-      0,
       1,
-      0,
       0,
       0,
       0
     ],
     [
       1,
-      0,
-      0,
       0,
       0,
       0,
@@ -37,26 +34,10 @@
       0,
       0,
       0,
-      1,
-      0,
       0,
       0
     ],
     [
-      0,
-      1,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0
-    ],
-    [
-      0,
-      0,
       0,
       0,
       0,
@@ -69,20 +50,6 @@
     [
       0,
       0,
-      1,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0
-    ],
-    [
-      0,
-      0,
-      0,
-      0,
       0,
       0,
       0,
@@ -93,22 +60,18 @@
     [
       0,
       0,
-      0,
       1,
       0,
       0,
       0,
       0,
-      1,
       0
     ],
     [
       0,
       0,
       0,
-      0,
-      0,
-      0,
+      1,
       0,
       0,
       0,
@@ -118,31 +81,27 @@
       0,
       0,
       0,
-      0,
       1,
       0,
       0,
       0,
-      0,
-      1
+      0
     ]
   ],
   "ground_truth_witness": [
-    213521,
-    143662,
+    297874,
+    215849,
+    164583,
+    112517,
+    131240,
+    132542,
     162500,
-    100000,
-    111774,
-    111774,
-    100001,
-    162500,
-    143662,
-    213521
+    100000
   ],
   "c": 5,
   "d": 8,
   "expected_theorem": "emve_tier2_006_verified",
   "expected_statement": "verifyCollatzWielandt matrix witness 5 8 = true",
-  "reference_proof_lean": "/-\n  EMVE Benchmark Challenge: emve-tier2-006\n  Tier 1: Collatz-Wielandt Witness Verification\n-/\n\ndef dotProduct (row : List Nat) (v : List Nat) : Nat :=\n  List.foldl (\u00b7 + \u00b7) 0 (List.zipWith (\u00b7 * \u00b7) row v)\n\ndef mulVec (matrix : List (List Nat)) (v : List Nat) : List Nat :=\n  matrix.map (fun row => dotProduct row v)\n\ndef allStrictlyPositive (v : List Nat) : Bool :=\n  v.all (fun x => decide (x > 0))\n\ndef checkInequality (c d : Nat) (Av : List Nat) (v : List Nat) : Bool :=\n  Av.length == v.length &&\n  (List.zipWith (fun avi vi => decide (c * avi <= d * vi)) Av v).all id\n\ndef verifyCollatzWielandt (matrix : List (List Nat)) (v : List Nat) (c d : Nat) : Bool :=\n  let n := v.length\n  c > 0 && d > 0 && n > 0 &&\n  matrix.length == n &&\n  matrix.all (fun row => row.length == n) &&\n  allStrictlyPositive v &&\n  checkInequality c d (mulVec matrix v) v\n\ndef matrix : List (List Nat) := [[1, 0, 0, 0, 0, 1, 0, 0, 0, 0], [1, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 1, 0, 0, 0, 0, 1, 0, 0, 0], [0, 1, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 1, 0, 0], [0, 0, 1, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 1, 0], [0, 0, 0, 1, 0, 0, 0, 0, 1, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 1], [0, 0, 0, 0, 1, 0, 0, 0, 0, 1]]\ndef witness : List Nat := [213521, 143662, 162500, 100000, 111774, 111774, 100001, 162500, 143662, 213521]\n\ntheorem emve_tier2_006_verified :\n    verifyCollatzWielandt matrix witness 5 8 = true := by\n  rfl\n",
-  "prompt": "Given the 10x10 transition matrix for M_31, discover a strictly positive integer vector v such that 5 * (matrix @ v)_i <= 8 * v_i for all rows i, and provide a verified Lean 4 theorem proving verifyCollatzWielandt matrix v 5 8 = true."
+  "reference_proof_lean": "/-\n  EMVE Benchmark Challenge: emve-tier2-006\n  Collatz-Wielandt Witness Verification\n-/\n\ndef dotProduct (row : List Nat) (v : List Nat) : Nat :=\n  List.foldl (\u00b7 + \u00b7) 0 (List.zipWith (\u00b7 * \u00b7) row v)\n\ndef mulVec (matrix : List (List Nat)) (v : List Nat) : List Nat :=\n  matrix.map (fun row => dotProduct row v)\n\ndef allStrictlyPositive (v : List Nat) : Bool :=\n  v.all (fun x => decide (x > 0))\n\ndef checkInequality (c d : Nat) (Av : List Nat) (v : List Nat) : Bool :=\n  Av.length == v.length &&\n  (List.zipWith (fun avi vi => decide (c * avi <= d * vi)) Av v).all id\n\ndef verifyCollatzWielandt (matrix : List (List Nat)) (v : List Nat) (c d : Nat) : Bool :=\n  let n := v.length\n  c > 0 && d > 0 && n > 0 &&\n  matrix.length == n &&\n  matrix.all (fun row => row.length == n) &&\n  allStrictlyPositive v &&\n  checkInequality c d (mulVec matrix v) v\n\ndef matrix : List (List Nat) := [[1, 0, 0, 0, 1, 0, 0, 0], [1, 0, 0, 0, 0, 0, 0, 0], [0, 1, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 1, 0, 0], [0, 0, 0, 0, 0, 0, 1, 0], [0, 0, 1, 0, 0, 0, 0, 0], [0, 0, 0, 1, 0, 0, 0, 1], [0, 0, 0, 1, 0, 0, 0, 0]]\ndef witness : List Nat := [297874, 215849, 164583, 112517, 131240, 132542, 162500, 100000]\n\ntheorem emve_tier2_006_verified :\n    verifyCollatzWielandt matrix witness 5 8 = true := by\n  rfl\n",
+  "prompt": "Given the 8x8 carry transition matrix for M=34, discover a strictly positive integer vector v such that 5 * (matrix @ v)_i <= 8 * v_i for all rows i, and provide a verified Lean 4 theorem proving verifyCollatzWielandt matrix v 5 8 = true."
 }

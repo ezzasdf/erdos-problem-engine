@@ -1,0 +1,19 @@
+{
+  "id": "emve-tier3-038",
+  "name": "symbolic_induction_repunit_closed_form_6",
+  "tier": 3,
+  "tier_name": "symbolic_induction",
+  "subfamily": "repunit_closed_form",
+  "split": "train",
+  "description": "Prove closed-form base-6 repunit identity (5) * repunitRec s + 1 = 6^s for all s.",
+  "params": {
+    "kind": "repunit_closed_form",
+    "param": 6
+  },
+  "preamble": "def repunitRec : Nat \u2192 Nat\n  | 0 => 0\n  | s + 1 => 6 * repunitRec s + 1",
+  "theorem_args": "(s : Nat)",
+  "expected_theorem": "emve_tier3_038_repunit_closed",
+  "expected_statement": "5 * repunitRec s + 1 = 6 ^ s",
+  "reference_proof_lean": "def repunitRec : Nat \u2192 Nat\n  | 0 => 0\n  | s + 1 => 6 * repunitRec s + 1\n\ntheorem emve_tier3_038_repunit_closed (s : Nat) :\n    5 * repunitRec s + 1 = 6 ^ s := by\n  induction s with\n  | zero => rfl\n  | succ s ih =>\n    simp only [repunitRec, Nat.pow_succ]\n    omega\n",
+  "prompt": "In Lean 4 (no Mathlib), prove by induction on `s` that `5 * repunitRec s + 1 = 6 ^ s`."
+}

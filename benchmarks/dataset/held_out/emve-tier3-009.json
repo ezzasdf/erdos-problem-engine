@@ -1,19 +1,19 @@
 {
   "id": "emve-tier3-009",
-  "name": "symbolic_induction_lte_order_7_4",
+  "name": "symbolic_induction_eval_base_lt_pow_6",
   "tier": 3,
   "tier_name": "symbolic_induction",
+  "subfamily": "eval_base_lt_pow",
   "split": "held_out",
-  "description": "Prove order of 7 mod 2^4 divides 2^(4-2) = 4",
+  "description": "Prove base-6 big-endian evaluation upper bound evalBase xs < 6^xs.length for all valid digit lists.",
   "params": {
-    "kind": "lte_order",
-    "p1": 7,
-    "p2": 4
+    "kind": "eval_base_lt_pow",
+    "param": 6
   },
-  "preamble": "",
-  "theorem_args": "",
-  "expected_theorem": "emve_tier3_009_order",
-  "expected_statement": "(7 : Nat) ^ (2 ^ (4 - 2)) % (2 ^ 4) = 1",
-  "reference_proof_lean": "theorem emve_tier3_009_order : (7 : Nat) ^ (2 ^ (4 - 2)) % (2 ^ 4) = 1 := by\n  rfl\n",
-  "prompt": "In Lean 4, prove that 7^(2^(4-2)) % (2^4) = 1 with zero sorry and zero custom axioms."
+  "preamble": "def evalBase : List Nat \u2192 Nat\n  | [] => 0\n  | x :: xs => x * 6 ^ xs.length + evalBase xs",
+  "theorem_args": "(xs : List Nat) (h : \u2200 d \u2208 xs, d < 6)",
+  "expected_theorem": "emve_tier3_009_eval_lt_pow",
+  "expected_statement": "evalBase xs < 6 ^ xs.length",
+  "reference_proof_lean": "def evalBase : List Nat \u2192 Nat\n  | [] => 0\n  | x :: xs => x * 6 ^ xs.length + evalBase xs\n\ntheorem emve_tier3_009_eval_lt_pow (xs : List Nat) (h : \u2200 d \u2208 xs, d < 6) :\n    evalBase xs < 6 ^ xs.length := by\n  induction xs with\n  | nil => simp [evalBase]\n  | cons x xs ih =>\n    have hx : x < 6 := h x (by simp)\n    have hxs : \u2200 d \u2208 xs, d < 6 := fun d hd => h d (by simp [hd])\n    have hih := ih hxs\n    simp only [evalBase, List.length_cons, Nat.pow_succ]\n    have h1 : x * 6 ^ xs.length \u2264 5 * 6 ^ xs.length := Nat.mul_le_mul_right _ (by omega)\n    omega\n",
+  "prompt": "In Lean 4 (no Mathlib), prove that for any list `xs : List Nat` whose digits are strictly less than 6, `evalBase xs < 6 ^ xs.length`."
 }

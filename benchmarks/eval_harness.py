@@ -85,10 +85,22 @@ def evaluate_lean4_code(
     if not has_decl and ("theorem " in lean_code or "def " in lean_code):
         return False, f"Candidate code declares unknown or mismatched theorem (expected '{theorem_name}')", None, 0.0
 
+    # Anti-cheating checks: forbid custom axioms, unsafe/partial defs, or shadowing preamble defs
+    for forbidden in (r"\baxiom\s+", r"\bunsafe\s+", r"\bpartial\s+", r"\bimplemented_by\b"):
+        if re.search(forbidden, lean_code):
+            return False, f"Disallowed Lean construct matched: {forbidden}", None, 0.0
+
     # Build the trusted Lean 4 verification file
     header_parts = []
     clean_preamble = preamble.strip() if preamble else ""
     clean_prefix = prefix.strip() if prefix else ""
+
+    if clean_preamble and clean_prefix and clean_prefix not in clean_preamble and clean_preamble not in clean_prefix:
+        preamble_defs = set(re.findall(r"(?:def|abbrev|structure|inductive)\s+([A-Za-z0-9_']+)", clean_preamble))
+        prefix_defs = set(re.findall(r"(?:def|abbrev|structure|inductive)\s+([A-Za-z0-9_']+)", clean_prefix))
+        shadowed = preamble_defs & prefix_defs
+        if shadowed:
+            return False, f"Candidate prefix attempts to shadow preamble definitions: {sorted(shadowed)}", None, 0.0
 
     if clean_preamble and clean_prefix:
         if clean_prefix in clean_preamble:
@@ -295,6 +307,13 @@ def run_benchmark(dataset_dir, split="all", tier="all", trials=1, predictions_fi
                     m = challenge["matrix"]
                     w = candidate["witness"]
                     py_ok, py_msg = evaluate_python_witness(m, w, challenge["c"], challenge["d"])
+                    if py_ok and "matrix2" in challenge:
+                        py_ok2, py_msg2 = evaluate_python_witness(
+                            challenge["matrix2"], w, challenge["c"], challenge["d"]
+                        )
+                        if not py_ok2:
+                            py_ok = False
+                            py_msg = f"Secondary matrix violated: {py_msg2}"
                     witness_valid = py_ok
                     if not py_ok:
                         log_msg = f"Witness verification failed: {py_msg}"

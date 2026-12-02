@@ -1,19 +1,19 @@
 {
   "id": "emve-tier3-003",
-  "name": "symbolic_induction_lte_order_3_5",
+  "name": "symbolic_induction_eval_base_append_5",
   "tier": 3,
   "tier_name": "symbolic_induction",
+  "subfamily": "eval_base_append",
   "split": "held_out",
-  "description": "Prove order of 3 mod 2^5 divides 2^(5-2) = 8",
+  "description": "Prove base-5 big-endian concatenation identity for arbitrary digit lists xs, ys.",
   "params": {
-    "kind": "lte_order",
-    "p1": 3,
-    "p2": 5
+    "kind": "eval_base_append",
+    "param": 5
   },
-  "preamble": "",
-  "theorem_args": "",
-  "expected_theorem": "emve_tier3_003_order",
-  "expected_statement": "(3 : Nat) ^ (2 ^ (5 - 2)) % (2 ^ 5) = 1",
-  "reference_proof_lean": "theorem emve_tier3_003_order : (3 : Nat) ^ (2 ^ (5 - 2)) % (2 ^ 5) = 1 := by\n  rfl\n",
-  "prompt": "In Lean 4, prove that 3^(2^(5-2)) % (2^5) = 1 with zero sorry and zero custom axioms."
+  "preamble": "def evalBase : List Nat \u2192 Nat\n  | [] => 0\n  | x :: xs => x * 5 ^ xs.length + evalBase xs",
+  "theorem_args": "(xs ys : List Nat)",
+  "expected_theorem": "emve_tier3_003_eval_append",
+  "expected_statement": "evalBase (xs ++ ys) = evalBase xs * 5 ^ ys.length + evalBase ys",
+  "reference_proof_lean": "def evalBase : List Nat \u2192 Nat\n  | [] => 0\n  | x :: xs => x * 5 ^ xs.length + evalBase xs\n\ntheorem emve_tier3_003_eval_append (xs ys : List Nat) :\n    evalBase (xs ++ ys) = evalBase xs * 5 ^ ys.length + evalBase ys := by\n  induction xs with\n  | nil => simp [evalBase]\n  | cons x xs ih =>\n    simp [evalBase, ih, List.length_append, Nat.pow_add, Nat.add_mul, Nat.mul_assoc]\n    omega\n",
+  "prompt": "In Lean 4 (standard library only, no Mathlib), prove `evalBase (xs ++ ys) = evalBase xs * 5 ^ ys.length + evalBase ys` for all `xs ys : List Nat` using `evalBase` with zero `sorry` and zero custom axioms."
 }

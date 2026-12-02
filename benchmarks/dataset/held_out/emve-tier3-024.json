@@ -1,19 +1,19 @@
 {
   "id": "emve-tier3-024",
-  "name": "symbolic_induction_sq_mod_succ_5_2",
+  "name": "symbolic_induction_two_adic_lift_9",
   "tier": 3,
   "tier_name": "symbolic_induction",
+  "subfamily": "two_adic_lift",
   "split": "held_out",
-  "description": "Prove (1 + 2 * 2^5)^2 = 1 mod 2^6",
+  "description": "Prove universal 2-adic exponent bound 9^(2^(n-2)) \u2261 1 (mod 2^n) for all n \u2265 3.",
   "params": {
-    "kind": "sq_mod_succ",
-    "p1": 5,
-    "p2": 2
+    "kind": "two_adic_lift",
+    "param": 9
   },
   "preamble": "",
-  "theorem_args": "",
-  "expected_theorem": "emve_tier3_024_sq_mod",
-  "expected_statement": "(1 + 2 * 2^5)^2 % (2^6) = 1",
-  "reference_proof_lean": "theorem emve_tier3_024_sq_mod :\n    (1 + 2 * 2^5)^2 % (2^6) = 1 := by\n  rfl\n",
-  "prompt": "In Lean 4, prove that (1 + 2 * 2^5)^2 % (2^6) = 1."
+  "theorem_args": "(n : Nat) (hn : 3 \u2264 n)",
+  "expected_theorem": "emve_tier3_024_two_adic_order",
+  "expected_statement": "(9 ^ (2 ^ (n - 2))) % (2 ^ n) = 1",
+  "reference_proof_lean": "private theorem sq_lift_aux (c m : Nat) (hm : 3 \u2264 m) :\n    (1 + c * 2 ^ m) ^ 2 % (2 ^ (m + 1)) = 1 := by\n  have hsq : (1 + c * 2 ^ m) ^ 2 = 1 + c * 2 ^ (m + 1) + c * c * (2 ^ m * 2 ^ m) := by\n    rw [Nat.pow_two, Nat.pow_succ]\n    have h1 : (1 + c * 2 ^ m) * (1 + c * 2 ^ m) =\n        1 + 2 * (c * 2 ^ m) + (c * 2 ^ m) * (c * 2 ^ m) := by\n      rw [Nat.add_mul, Nat.mul_add, Nat.mul_add, Nat.one_mul, Nat.mul_one]\n      omega\n    rw [h1]\n    have h2 : 2 * (c * 2 ^ m) = c * (2 ^ m * 2) := by\n      rw [Nat.mul_comm (2 ^ m) 2, \u2190 Nat.mul_assoc, Nat.mul_comm 2 c, Nat.mul_assoc]\n    have h3 : (c * 2 ^ m) * (c * 2 ^ m) = c * c * (2 ^ m * 2 ^ m) := by\n      rw [Nat.mul_assoc c, \u2190 Nat.mul_assoc (2 ^ m) c, Nat.mul_comm (2 ^ m) c,\n          Nat.mul_assoc c, \u2190 Nat.mul_assoc c c]\n    rw [h2, h3]\n  rw [hsq]\n  have h2m : 2 ^ m * 2 ^ m = 2 ^ (m + 1) * 2 ^ (m - 1) := by\n    rw [\u2190 Nat.pow_add, \u2190 Nat.pow_add]\n    congr 1; omega\n  rw [h2m]\n  have hcomb : 1 + c * 2 ^ (m + 1) + c * c * (2 ^ (m + 1) * 2 ^ (m - 1)) =\n      1 + (c + c * c * 2 ^ (m - 1)) * 2 ^ (m + 1) := by\n    rw [Nat.add_mul, Nat.mul_assoc (c * c), Nat.mul_comm (2 ^ (m + 1)) (2 ^ (m - 1)),\n        \u2190 Nat.mul_assoc (c * c), Nat.add_assoc]\n  rw [hcomb, Nat.add_mul_mod_self_right]\n  have hgt : 1 < 2 ^ (m + 1) := by\n    have : 2 ^ 1 \u2264 2 ^ (m + 1) := Nat.pow_le_pow_right (by omega) (by omega)\n    omega\n  exact Nat.mod_eq_of_lt hgt\n\ntheorem emve_tier3_024_two_adic_order (n : Nat) (hn : 3 \u2264 n) :\n    (9 ^ (2 ^ (n - 2))) % (2 ^ n) = 1 := by\n  induction n with\n  | zero => omega\n  | succ m ih =>\n    cases Nat.eq_or_lt_of_le hn with\n    | inl h =>\n      have hm : m = 2 := by omega\n      subst hm; decide\n    | inr h =>\n      have hm3 : 3 \u2264 m := by omega\n      have ihm := ih hm3\n      have hsub : m + 1 - 2 = (m - 2) + 1 := by omega\n      have hpow : 9 ^ (2 ^ (m + 1 - 2)) = (9 ^ (2 ^ (m - 2))) ^ 2 := by\n        rw [hsub, Nat.pow_succ, Nat.pow_mul]\n      rw [hpow]\n      have hrep : 9 ^ (2 ^ (m - 2)) = 1 + (9 ^ (2 ^ (m - 2)) / 2 ^ m) * 2 ^ m := by\n        have hdm := (Nat.div_add_mod (9 ^ (2 ^ (m - 2))) (2 ^ m)).symm\n        rw [ihm, Nat.add_comm, Nat.mul_comm] at hdm\n        exact hdm\n      rw [hrep]\n      exact sq_lift_aux _ m hm3\n",
+  "prompt": "In Lean 4 (no Mathlib), prove by induction that for all `n : Nat` with `3 \u2264 n`, `(9 ^ (2 ^ (n - 2))) % (2 ^ n) = 1`."
 }

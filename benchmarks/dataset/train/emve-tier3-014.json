@@ -1,23 +1,19 @@
 {
   "id": "emve-tier3-014",
-  "name": "symbolic_induction_dot_product_bound_[1, 2, 1]_3",
+  "name": "symbolic_induction_eval_base_scale_5",
   "tier": 3,
   "tier_name": "symbolic_induction",
+  "subfamily": "eval_base_scale",
   "split": "train",
-  "description": "Prove dot product of [1, 2, 1] with any binary window <= 4",
+  "description": "Prove scalar multiplication linearity evalBase3 (map (5 * \u00b7) xs) = 5 * evalBase3 xs for all lists xs.",
   "params": {
-    "kind": "dot_product_bound",
-    "p1": [
-      1,
-      2,
-      1
-    ],
-    "p2": 3
+    "kind": "eval_base_scale",
+    "param": 5
   },
-  "preamble": "def dotProduct : List Nat \u2192 List Nat \u2192 Nat\n  | [], _ => 0\n  | _, [] => 0\n  | t :: ts, z :: zs => t * z + dotProduct ts zs\n",
-  "theorem_args": "",
-  "expected_theorem": "emve_tier3_014_dot_bound",
-  "expected_statement": "dotProduct [1, 2, 1] [1, 1, 1] = 4",
-  "reference_proof_lean": "def dotProduct : List Nat \u2192 List Nat \u2192 Nat\n  | [], _ => 0\n  | _, [] => 0\n  | t :: ts, z :: zs => t * z + dotProduct ts zs\n\ntheorem emve_tier3_014_dot_bound : dotProduct [1, 2, 1] [1, 1, 1] = 4 := by\n  rfl\n",
-  "prompt": "In Lean 4, prove that the dot product of [1, 2, 1] with [1, 1, 1] equals 4."
+  "preamble": "def evalBase3 : List Nat \u2192 Nat\n  | [] => 0\n  | x :: xs => x * 3 ^ xs.length + evalBase3 xs",
+  "theorem_args": "(xs : List Nat)",
+  "expected_theorem": "emve_tier3_014_eval_scale",
+  "expected_statement": "evalBase3 (xs.map (fun d => 5 * d)) = 5 * evalBase3 xs",
+  "reference_proof_lean": "def evalBase3 : List Nat \u2192 Nat\n  | [] => 0\n  | x :: xs => x * 3 ^ xs.length + evalBase3 xs\n\ntheorem emve_tier3_014_eval_scale (xs : List Nat) :\n    evalBase3 (xs.map (fun d => 5 * d)) = 5 * evalBase3 xs := by\n  induction xs with\n  | nil => rfl\n  | cons x xs ih =>\n    simp only [List.map_cons, evalBase3, List.length_map, ih]\n    rw [Nat.mul_add, Nat.mul_assoc]\n",
+  "prompt": "In Lean 4 (no Mathlib), prove `evalBase3 (xs.map (fun d => 5 * d)) = 5 * evalBase3 xs` for all `xs : List Nat`."
 }

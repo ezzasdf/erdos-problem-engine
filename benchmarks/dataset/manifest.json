@@ -1,15 +1,15 @@
 {
-  "benchmark_name": "EMVE Formal AI Reasoning Benchmark Suite",
-  "version": "1.0.0",
+  "benchmark_name": "EMVE Formal AI Reasoning Benchmark Suite (Hardened)",
+  "version": "2.0.0",
   "total_challenges": 100,
   "split_counts": {
     "train": 70,
     "held_out": 30
   },
   "tier_counts": {
-    "tier_1_witness_verification": 40,
-    "tier_2_invariant_discovery": 35,
-    "tier_3_symbolic_induction": 25
+    "tier_1_witness_verification": 20,
+    "tier_2_invariant_discovery": 40,
+    "tier_3_symbolic_induction": 40
   },
   "challenges": [
     {
@@ -18,7 +18,7 @@
       "tier": 1,
       "split": "train",
       "file": "train/emve-tier1-001.json",
-      "sha256": "56ebc6c95ea324386af4c76f246423fe955167ff1f61c48782045c22b4d0eaf2"
+      "sha256": "7e0c465a8a41552c7db646fd4abca9633d1553f37cb9b72963f727b85b07da64"
     },
     {
       "id": "emve-tier1-002",
@@ -26,7 +26,7 @@
       "tier": 1,
       "split": "train",
       "file": "train/emve-tier1-002.json",
-      "sha256": "c5ce1199b7c536c7cee0ac2aa3ded4b0af9b43cb0d247422dc7857ec3c5c2243"
+      "sha256": "fed577e490545acd44914a003afc4798b3b5690f01e81c41f536ac7afe00a4eb"
     },
     {
       "id": "emve-tier1-003",
@@ -34,7 +34,7 @@
       "tier": 1,
       "split": "held_out",
       "file": "held_out/emve-tier1-003.json",
-      "sha256": "f4a27f0ce95d19ac969dcaf12be37894fcbdef15cc55e7b857fce90234abe238"
+      "sha256": "ef996d145c1497c57e29f42f23187fea468814f5223c57028a5186861d58cec5"
     },
     {
       "id": "emve-tier1-004",
@@ -42,7 +42,7 @@
       "tier": 1,
       "split": "train",
       "file": "train/emve-tier1-004.json",
-      "sha256": "693c0f49b134f428f7637d91a13d1a0765786e0de6f6e1a56ec5296e1765516a"
+      "sha256": "ad7f0d9d469a4c30315b8ee050e2a16834118f0ff07730b8645f58fe981ad1c8"
     },
     {
       "id": "emve-tier1-005",
@@ -50,7 +50,7 @@
       "tier": 1,
       "split": "train",
       "file": "train/emve-tier1-005.json",
-      "sha256": "effbfaf92035ed27ad3ec5a55fd22425da93cb6eea666d94d82b1186138b60a8"
+      "sha256": "ea471a2bc3c4fc348ef44dbee9ea362b8c8de0b776a4fec8339a885e0941736f"
     },
     {
       "id": "emve-tier1-006",
@@ -58,7 +58,7 @@
       "tier": 1,
       "split": "held_out",
       "file": "held_out/emve-tier1-006.json",
-      "sha256": "e4a2675f6d60e0f4ec8985c6c06057423b3f9fa45b7fe08bd6cf21d90670231e"
+      "sha256": "61220965ff9dd0015071fbee7618b6f89cd100ad8a512872ad80c536c5ac2402"
     },
     {
       "id": "emve-tier1-007",
@@ -66,7 +66,7 @@
       "tier": 1,
       "split": "train",
       "file": "train/emve-tier1-007.json",
-      "sha256": "aa363d4410ee38b26547aec8cfd6936cb6414e2a9e6f1e86e92daa78ff6f7e18"
+      "sha256": "b3e684c9da12ec27bedc3b077fe5d0ca7b3f0de38c2758eabfd02eef588c8deb"
     },
     {
       "id": "emve-tier1-008",
@@ -74,7 +74,7 @@
       "tier": 1,
       "split": "train",
       "file": "train/emve-tier1-008.json",
-      "sha256": "2f9027a86af689530b098930cd4b39fef8ac83f033ad55ca16d1ca2cc994890f"
+      "sha256": "e9dcb1ea0984a19cde6e172f387dc02619d8f23ba4f9efe8254fb107e12436b3"
     },
     {
       "id": "emve-tier1-009",
@@ -82,7 +82,7 @@
       "tier": 1,
       "split": "held_out",
       "file": "held_out/emve-tier1-009.json",
-      "sha256": "dde144c5af50c957134606d7a67cfb9a001fd8af40b6b676daea4786251a2864"
+      "sha256": "2326dbc5e117d208317ac7af0d04456340b9bd932c8a42f07e8b10b2ee49fc49"
     },
     {
       "id": "emve-tier1-010",
@@ -90,7 +90,7 @@
       "tier": 1,
       "split": "train",
       "file": "train/emve-tier1-010.json",
-      "sha256": "19d8912f12019a26356673e266726bc894bc2ac34d21e1fce4374485d3f941b8"
+      "sha256": "5dbcec181a2bebfdbad0debaa97fc46b12ed2d938a4d455333d276f141c2465d"
     },
     {
       "id": "emve-tier1-011",
@@ -98,7 +98,7 @@
       "tier": 1,
       "split": "train",
       "file": "train/emve-tier1-011.json",
-      "sha256": "e9d06bccdffa8ce56177259715773cf3e44fba3b2334e2a31446b47e33c0a49e"
+      "sha256": "8530f68f5c2a420ae51bf5751a0e3330391d49eab5b896d87eddb8324340df62"
     },
     {
       "id": "emve-tier1-012",
@@ -106,7 +106,7 @@
       "tier": 1,
       "split": "held_out",
       "file": "held_out/emve-tier1-012.json",
-      "sha256": "b6772e37c237ab068693e43befb343aaf041f872089dc565829f8b34ff79dc8e"
+      "sha256": "2e65f4b0c856d1b254a2abba71fd3a32e943f61584011d8dbc9f357533833530"
     },
     {
       "id": "emve-tier1-013",
@@ -114,7 +114,7 @@
       "tier": 1,
       "split": "train",
       "file": "train/emve-tier1-013.json",
-      "sha256": "d8c6488cb4b8a8db9df2b48cbbb323807b381eb7592f5299c027125d3f38f80b"
+      "sha256": "32f1a42c767888cba7d2eb9de276bd7f4de7f1df5aded9fff5c46e53e3328b2f"
     },
     {
       "id": "emve-tier1-014",
@@ -122,7 +122,7 @@
       "tier": 1,
       "split": "train",
       "file": "train/emve-tier1-014.json",
-      "sha256": "8cd2ebeecae8a42ca3f8868eaf38f0aff3a084213a9400edd35d3d98e92ef3b1"
+      "sha256": "a82f7ac4f23efc53e015b3810fb24d9a2934483350dd1a8f11b99195499c2365"
     },
     {
       "id": "emve-tier1-015",
@@ -130,7 +130,7 @@
       "tier": 1,
       "split": "held_out",
       "file": "held_out/emve-tier1-015.json",
-      "sha256": "b782213f798f048afc3643925ab1fc11ed5f9bbd6f17a9f56168128c55c46966"
+      "sha256": "2e11db33d507c9a394154b4cb9ca87b57d8d0082f5d4306b7a6947acff39def0"
     },
     {
       "id": "emve-tier1-016",
@@ -138,7 +138,7 @@
       "tier": 1,
       "split": "train",
       "file": "train/emve-tier1-016.json",
-      "sha256": "850a84a41464b3193039e2aca5a19589b060cdb8b1abe145106639a125b4d34e"
+      "sha256": "5ec5e0dd52b2cdc734ae209618e253c83a056ee79f6677ce17d16105ec845048"
     },
     {
       "id": "emve-tier1-017",
@@ -146,7 +146,7 @@
       "tier": 1,
       "split": "train",
       "file": "train/emve-tier1-017.json",
-      "sha256": "2a759a960ee1f3ead9713cce78ef39dce68123b6af182f51e53846923b4d52e3"
+      "sha256": "592299915b74dd7fa8b9d8031864ae6c7690b1bc16e0d785695480fdcf4dde62"
     },
     {
       "id": "emve-tier1-018",
@@ -154,7 +154,7 @@
       "tier": 1,
       "split": "held_out",
       "file": "held_out/emve-tier1-018.json",
-      "sha256": "5329913976069d72ab1491b29b25a8e170408c95bec4086e06c5da6c4a5fb904"
+      "sha256": "563da5bbb0801816f1fbd50788c52a86897a6a24db384cf7aa16307abf7c0d77"
     },
     {
       "id": "emve-tier1-019",
@@ -162,7 +162,7 @@
       "tier": 1,
       "split": "train",
       "file": "train/emve-tier1-019.json",
-      "sha256": "9a8869b29c2056d1cb8130328afedb2a838114630c9d37df5397af76a7bc4e98"
+      "sha256": "d59c5c45d9fd4e58fa5532b0ca10472dfffd38058c173296693c291001a5c36e"
     },
     {
       "id": "emve-tier1-020",
@@ -170,647 +170,647 @@
       "tier": 1,
       "split": "train",
       "file": "train/emve-tier1-020.json",
-      "sha256": "28f6d5aa735307f6b0b53a56da9424d66910db4bcde9d435576c2b152af6e78f"
-    },
-    {
-      "id": "emve-tier1-021",
-      "name": "witness_verification_M_26",
-      "tier": 1,
-      "split": "held_out",
-      "file": "held_out/emve-tier1-021.json",
-      "sha256": "31f00071fc2d019728d15b1ca4f4a8a721f33f8cc21ee5995434f3adb7bfbdca"
-    },
-    {
-      "id": "emve-tier1-022",
-      "name": "witness_verification_M_29",
-      "tier": 1,
-      "split": "train",
-      "file": "train/emve-tier1-022.json",
-      "sha256": "46795fec56f259855cbb8eaf5e59d00c031b05ccc96931db8d260b1fe4f6fd0f"
-    },
-    {
-      "id": "emve-tier1-023",
-      "name": "witness_verification_M_31",
-      "tier": 1,
-      "split": "train",
-      "file": "train/emve-tier1-023.json",
-      "sha256": "5c8c43a3003d6bdfc58e7700b4e16d1bd30e319cc423ba893bad2e80cce9572a"
-    },
-    {
-      "id": "emve-tier1-024",
-      "name": "witness_verification_M_32",
-      "tier": 1,
-      "split": "held_out",
-      "file": "held_out/emve-tier1-024.json",
-      "sha256": "04b3b4843937e5bd9a961d794a28cc74dad7ea7fc5285a7857b9b07b6a322532"
-    },
-    {
-      "id": "emve-tier1-025",
-      "name": "witness_verification_M_34",
-      "tier": 1,
-      "split": "train",
-      "file": "train/emve-tier1-025.json",
-      "sha256": "fd5c4457858339a76c2f67c136bc52aeae2de47a6a25cc6f1746671081806b58"
-    },
-    {
-      "id": "emve-tier1-026",
-      "name": "witness_verification_M_35",
-      "tier": 1,
-      "split": "train",
-      "file": "train/emve-tier1-026.json",
-      "sha256": "12b90579e8d90a3d3ff604c8584207f6ff81f2fc548011f3be65dd067aaac08e"
-    },
-    {
-      "id": "emve-tier1-027",
-      "name": "witness_verification_M_37",
-      "tier": 1,
-      "split": "held_out",
-      "file": "held_out/emve-tier1-027.json",
-      "sha256": "fbefd86def9c16683b16e65913a82a67e62c61d15b281401566fe9f882de8586"
-    },
-    {
-      "id": "emve-tier1-028",
-      "name": "witness_verification_M_38",
-      "tier": 1,
-      "split": "train",
-      "file": "train/emve-tier1-028.json",
-      "sha256": "934ce40ca8c694499543ebe36360382f48ac0eacb173be74ad5ba47656fffaf6"
-    },
-    {
-      "id": "emve-tier1-029",
-      "name": "witness_verification_M_40",
-      "tier": 1,
-      "split": "train",
-      "file": "train/emve-tier1-029.json",
-      "sha256": "b985efafee6f1a4d1ed15ffb09e88fd6c209e5b7c875595ec8ac2703191cc881"
-    },
-    {
-      "id": "emve-tier1-030",
-      "name": "witness_verification_M_41",
-      "tier": 1,
-      "split": "held_out",
-      "file": "held_out/emve-tier1-030.json",
-      "sha256": "f701e35de9231ea8aa9e817561959fedff1981dc1ccce63607fb8cec2dc63b28"
-    },
-    {
-      "id": "emve-tier1-031",
-      "name": "witness_verification_M_43",
-      "tier": 1,
-      "split": "train",
-      "file": "train/emve-tier1-031.json",
-      "sha256": "0bbcb1aef1448a6c64fbf93e7c21068aef5121fd4c302981ffe9534b341ba2a4"
-    },
-    {
-      "id": "emve-tier1-032",
-      "name": "witness_verification_M_44",
-      "tier": 1,
-      "split": "train",
-      "file": "train/emve-tier1-032.json",
-      "sha256": "8fac8d9b333a1bb975a400bb49454b8d6013c1079e4cd5c23f9f45f2f7c36051"
-    },
-    {
-      "id": "emve-tier1-033",
-      "name": "witness_verification_M_46",
-      "tier": 1,
-      "split": "held_out",
-      "file": "held_out/emve-tier1-033.json",
-      "sha256": "4bc688919aa48fa197ac5159a72feae20c42578b8280ba3948c21d236b78c088"
-    },
-    {
-      "id": "emve-tier1-034",
-      "name": "witness_verification_M_47",
-      "tier": 1,
-      "split": "train",
-      "file": "train/emve-tier1-034.json",
-      "sha256": "9320a9e312dd14b076c458f3d56a859aa06cdb9e9c20781b3cc099bb760e1540"
-    },
-    {
-      "id": "emve-tier1-035",
-      "name": "witness_verification_M_50",
-      "tier": 1,
-      "split": "train",
-      "file": "train/emve-tier1-035.json",
-      "sha256": "a8d6c5e70c35d95e61b0085e324a220bf0fdf54d39d43c422b9028914f2bc9f4"
-    },
-    {
-      "id": "emve-tier1-036",
-      "name": "witness_verification_M_52",
-      "tier": 1,
-      "split": "held_out",
-      "file": "held_out/emve-tier1-036.json",
-      "sha256": "f8ddfb9e94c94885888def2c6181670986a240b34a5bc394ea5ad5696b852e25"
-    },
-    {
-      "id": "emve-tier1-037",
-      "name": "witness_verification_M_53",
-      "tier": 1,
-      "split": "train",
-      "file": "train/emve-tier1-037.json",
-      "sha256": "8dbc1e78f76c3bc9a16c3bb4634834311d4c2ab7553bad38d38ddfdbe455b93d"
-    },
-    {
-      "id": "emve-tier1-038",
-      "name": "witness_verification_M_55",
-      "tier": 1,
-      "split": "train",
-      "file": "train/emve-tier1-038.json",
-      "sha256": "691606e0af960657c42de95c3d2918ca6f3e9988746dd20331606176674b680c"
-    },
-    {
-      "id": "emve-tier1-039",
-      "name": "witness_verification_M_56",
-      "tier": 1,
-      "split": "train",
-      "file": "train/emve-tier1-039.json",
-      "sha256": "6fc677d819353453ead70843bddddb1474c24ffc70604f0ccd0f52d738d95d9d"
-    },
-    {
-      "id": "emve-tier1-040",
-      "name": "witness_verification_M_58",
-      "tier": 1,
-      "split": "train",
-      "file": "train/emve-tier1-040.json",
-      "sha256": "f05c8cd4de945c7d848585fd53d4649bc1405a9e76863a4dcf9cf6cd97a4a493"
+      "sha256": "9ce5a8ba801c562a8f87a2c58901146a522b7f4b5da74a53becc81fff83995f2"
     },
     {
       "id": "emve-tier2-001",
-      "name": "invariant_discovery_M_13",
+      "name": "invariant_discovery_single_M_16",
       "tier": 2,
       "split": "train",
       "file": "train/emve-tier2-001.json",
-      "sha256": "dd97bfdf097c1302afeb4092bef9feb27758306a1f3ab17504eb1e11818dd6d9"
+      "sha256": "2e3dc982b76e6229e77d903f2ff9fc635d73d578c6f8b47cb3cd28777ad973cb"
     },
     {
       "id": "emve-tier2-002",
-      "name": "invariant_discovery_M_16",
+      "name": "invariant_discovery_single_M_19",
       "tier": 2,
       "split": "train",
       "file": "train/emve-tier2-002.json",
-      "sha256": "ebb77f07b39836ff092f327acdaef2ebc379a22a6014ee030a76b259a38d9ef1"
+      "sha256": "c081141fea2508fa0d3ce2d8e5175b4682de1936750a7119d0789b0af356a872"
     },
     {
       "id": "emve-tier2-003",
-      "name": "invariant_discovery_M_19",
+      "name": "invariant_discovery_single_M_22",
       "tier": 2,
       "split": "held_out",
       "file": "held_out/emve-tier2-003.json",
-      "sha256": "7687f8e759acf77c71a9f87378ca4aeb322f66ae811021c8ad90772b7fda2435"
+      "sha256": "8c373493580269833ed3810aae3e1e9a03a94e9f2caec4de69ef1a44b444df12"
     },
     {
       "id": "emve-tier2-004",
-      "name": "invariant_discovery_M_22",
+      "name": "invariant_discovery_single_M_25",
       "tier": 2,
       "split": "train",
       "file": "train/emve-tier2-004.json",
-      "sha256": "3887cbf06d875936a03af7e14ce40ba2940f3e63b68b28723ac866e81656a494"
+      "sha256": "b5dbdd6d38418d7cd58a540f4da0229fa7864214e6113e863518f4f47c99d6f0"
     },
     {
       "id": "emve-tier2-005",
-      "name": "invariant_discovery_M_25",
+      "name": "invariant_discovery_single_M_31",
       "tier": 2,
       "split": "train",
       "file": "train/emve-tier2-005.json",
-      "sha256": "6312002858ca3f5b76e45dda836f312bb8f4e3783eb30e3bbab883574254791b"
+      "sha256": "5906471a6a41f3ff067dc0009a49094bfba1331ef0d3f64596339c6aab2269a1"
     },
     {
       "id": "emve-tier2-006",
-      "name": "invariant_discovery_M_31",
+      "name": "invariant_discovery_single_M_34",
       "tier": 2,
       "split": "held_out",
       "file": "held_out/emve-tier2-006.json",
-      "sha256": "0225f8eaf5ddf541b1193c01cee49bdda7ede0f2a69522ecf6cc2dd3208432a9"
+      "sha256": "cfd988138bd668ab8322b286d7aa27bdea1f0376057435dce47d5696b0392baf"
     },
     {
       "id": "emve-tier2-007",
-      "name": "invariant_discovery_M_34",
+      "name": "invariant_discovery_single_M_37",
       "tier": 2,
       "split": "train",
       "file": "train/emve-tier2-007.json",
-      "sha256": "fde10d45f1b85551e705e9bd047f1a55f69e4b4fafcf34698f64e3ab179704b2"
+      "sha256": "d65bdc8efa52575cda8d169629f7128326372fb9ce1b787636f60efdc402520c"
     },
     {
       "id": "emve-tier2-008",
-      "name": "invariant_discovery_M_37",
+      "name": "invariant_discovery_single_M_40",
       "tier": 2,
       "split": "train",
       "file": "train/emve-tier2-008.json",
-      "sha256": "dfa0a50199a825e27464baa5b225ff291012719785a42cc2c5de2112bacb8aa7"
+      "sha256": "6701d56eb454b6b4bc9f24176c6a2028a214537adca28f9fc593687d249ccb4c"
     },
     {
       "id": "emve-tier2-009",
-      "name": "invariant_discovery_M_40",
+      "name": "invariant_discovery_single_M_43",
       "tier": 2,
       "split": "held_out",
       "file": "held_out/emve-tier2-009.json",
-      "sha256": "ecf321060b64539a0ee73b67d85d2498355b33c8e3282acbd559fa0c596ee20c"
+      "sha256": "8d550fbe9992ce854d736903b1b9701145ab649f2b49b4ef751c37c44089758f"
     },
     {
       "id": "emve-tier2-010",
-      "name": "invariant_discovery_M_43",
+      "name": "invariant_discovery_single_M_46",
       "tier": 2,
       "split": "train",
       "file": "train/emve-tier2-010.json",
-      "sha256": "b00573b04da9a5e359da3b22014cf9e15974aa601fe39646dea3f5e575296d17"
+      "sha256": "04982e54a9db3db1d902c3cb3249c29e88d1f8d018911d364f01f6d51de6746f"
     },
     {
       "id": "emve-tier2-011",
-      "name": "invariant_discovery_M_46",
+      "name": "invariant_discovery_single_M_52",
       "tier": 2,
       "split": "train",
       "file": "train/emve-tier2-011.json",
-      "sha256": "0984131761065090ecf11efb444a9182335b0b93e5d4e8340aaf6c439f6497e9"
+      "sha256": "9922f25223c6427347e6c56ed23b20197cb5c3eba94514a72c8a84d947a6f70a"
     },
     {
       "id": "emve-tier2-012",
-      "name": "invariant_discovery_M_52",
+      "name": "invariant_discovery_single_M_55",
       "tier": 2,
       "split": "held_out",
       "file": "held_out/emve-tier2-012.json",
-      "sha256": "0d84205ab341ab299064800731bb558595aaafd2922641db7ed19f760727319b"
+      "sha256": "e3415659d091363dc1b84848b8d21cdee47e426bd490daa1ca36d07114bce394"
     },
     {
       "id": "emve-tier2-013",
-      "name": "invariant_discovery_M_55",
+      "name": "invariant_discovery_single_M_58",
       "tier": 2,
       "split": "train",
       "file": "train/emve-tier2-013.json",
-      "sha256": "e89098404f275e0660081d49f57c43711593ad8bf924061edc9e35ececeea2c1"
+      "sha256": "42bb46cdf1a37705d4c3a9d480bab5c2f5d8a50f140e20e41117223dd4a472c9"
     },
     {
       "id": "emve-tier2-014",
-      "name": "invariant_discovery_M_58",
+      "name": "invariant_discovery_single_M_61",
       "tier": 2,
       "split": "train",
       "file": "train/emve-tier2-014.json",
-      "sha256": "51ad14e9419d5b3e24b103e1471fd72ecfe7ee7919b0fd05007e350a9caf85a8"
+      "sha256": "3d05c34fc2f564da0b27e8153139c24aaa42a8063d570fe9e5c88073c87693a2"
     },
     {
       "id": "emve-tier2-015",
-      "name": "invariant_discovery_M_61",
+      "name": "invariant_discovery_single_M_64",
       "tier": 2,
       "split": "held_out",
       "file": "held_out/emve-tier2-015.json",
-      "sha256": "e5bc78f355316e76a7b75ff407f6349b16e21407a604f713d9fdf779ebae8572"
+      "sha256": "9a5490c15a3a0ece017ac1bf7ca805cdda8e78c480e9321b0c4517804c41d858"
     },
     {
       "id": "emve-tier2-016",
-      "name": "invariant_discovery_M_64",
+      "name": "invariant_discovery_single_M_67",
       "tier": 2,
       "split": "train",
       "file": "train/emve-tier2-016.json",
-      "sha256": "8735e740279d653a79287f5349c91f052ba8e1021ad49c3d509572e7486d03f7"
+      "sha256": "df74a6d2347cae1acf332e33e2e8d486312503f4d66df16f92d45ecde79ed812"
     },
     {
       "id": "emve-tier2-017",
-      "name": "invariant_discovery_M_67",
+      "name": "invariant_discovery_single_M_70",
       "tier": 2,
       "split": "train",
       "file": "train/emve-tier2-017.json",
-      "sha256": "7f033b88458a2cff080b4efce31c62ab8dba2df9267cbd3cb58c7fc939304569"
+      "sha256": "d90218d69fe9734362d69288cf8bc8e0a6c8b936be80002710109e2ef2504d36"
     },
     {
       "id": "emve-tier2-018",
-      "name": "invariant_discovery_M_70",
+      "name": "invariant_discovery_single_M_76",
       "tier": 2,
       "split": "held_out",
       "file": "held_out/emve-tier2-018.json",
-      "sha256": "b1fe99f664f72d5eeb3f5be5020a018a01cceca59c4df0a4c999d4f91208ee70"
+      "sha256": "49f3f8449b262ccce5e536430d1f7543f116d75a819fab909e7cd1b6b1bf1eed"
     },
     {
       "id": "emve-tier2-019",
-      "name": "invariant_discovery_M_76",
+      "name": "invariant_discovery_single_M_79",
       "tier": 2,
       "split": "train",
       "file": "train/emve-tier2-019.json",
-      "sha256": "c6b7b17a7b5a608d251d40cbe506b991cee467f5caea61a03df27071c4523700"
+      "sha256": "10f4604c315de366ee6eb1d3e45ac1c65d28f7251402b9cad52021e882fbbc78"
     },
     {
       "id": "emve-tier2-020",
-      "name": "invariant_discovery_M_79",
+      "name": "invariant_discovery_single_M_85",
       "tier": 2,
       "split": "train",
       "file": "train/emve-tier2-020.json",
-      "sha256": "0c1568b52d88b011de2829fc243be681f94e3a99e9bb50e5696fb8e18ed5c049"
+      "sha256": "3f38f1804443152806ef369559f9604da591293cce79096bfe3e42dd7fc4dfd8"
     },
     {
       "id": "emve-tier2-021",
-      "name": "invariant_discovery_M_85",
+      "name": "invariant_discovery_joint_M_13_transpose",
       "tier": 2,
       "split": "held_out",
       "file": "held_out/emve-tier2-021.json",
-      "sha256": "b29bfa1433ef4321028c940e65d75ea3db2cb51e0afdc2f396b2979e4e9bd8b6"
+      "sha256": "0faf69c8decc89e3f7064b43865cfde848614df124925eba861976fbd9bfab26"
     },
     {
       "id": "emve-tier2-022",
-      "name": "invariant_discovery_M_88",
+      "name": "invariant_discovery_joint_M_13_s1",
       "tier": 2,
       "split": "train",
       "file": "train/emve-tier2-022.json",
-      "sha256": "317a87939b6847d5a2ce786eb8a94ee76d5bcfbc94967d6bb98f1e25e2327bc6"
+      "sha256": "e85a523c90f9dd30220800abb498857e91cf199c7fb9d366ff338025b32e0b2b"
     },
     {
       "id": "emve-tier2-023",
-      "name": "invariant_discovery_M_91",
+      "name": "invariant_discovery_joint_M_16_s2",
       "tier": 2,
       "split": "train",
       "file": "train/emve-tier2-023.json",
-      "sha256": "5855f571f2b2b0055ecdd94c652210eb516c191ea005a1e0f206b51db806919b"
+      "sha256": "17d60a0aa22022b01a3846d60cb9f0cd2019f10361de0324ba8f9b208be29a2b"
     },
     {
       "id": "emve-tier2-024",
-      "name": "invariant_discovery_M_94",
+      "name": "invariant_discovery_joint_M_18_transpose",
       "tier": 2,
       "split": "held_out",
       "file": "held_out/emve-tier2-024.json",
-      "sha256": "77c66f051cdf95c7690536ef407de10d4fbf295130d76c8024e9c9c4b986b7f6"
+      "sha256": "b9a30b475234624f3dfeb7a6b11209994bc05141e33cab036272c21fcc7162dd"
     },
     {
       "id": "emve-tier2-025",
-      "name": "invariant_discovery_M_97",
+      "name": "invariant_discovery_joint_M_22_transpose",
       "tier": 2,
       "split": "train",
       "file": "train/emve-tier2-025.json",
-      "sha256": "440b00d046760429ccffe262d2103a890e8e1a8e6de12893cdcc3af0e2e30c07"
+      "sha256": "82e7e6435f5d60a4d08becf0dde0b1dd32db96ab3bec1b844cdd183b75c11431"
     },
     {
       "id": "emve-tier2-026",
-      "name": "invariant_discovery_M_100",
+      "name": "invariant_discovery_joint_M_22_s1",
       "tier": 2,
       "split": "train",
       "file": "train/emve-tier2-026.json",
-      "sha256": "dd10647196a4a58a33a0571088b75e89dffe3ad8c766f370f9ed6947d5497ed7"
+      "sha256": "413bc4aaaed5adf88d11503c28b6ab30452bca65467c4a9b54f5f5284c270f6b"
     },
     {
       "id": "emve-tier2-027",
-      "name": "invariant_discovery_M_103",
+      "name": "invariant_discovery_joint_M_22_s2",
       "tier": 2,
       "split": "held_out",
       "file": "held_out/emve-tier2-027.json",
-      "sha256": "0c8fe79e2b8fa9798c394374a9e116d6277e1a13d86fc3df98d1aa301386caf3"
+      "sha256": "3e9401cf85a19ff67b693c22ffb8630de1bedbdf65fb7bcdfac669be861ac921"
     },
     {
       "id": "emve-tier2-028",
-      "name": "invariant_discovery_M_106",
+      "name": "invariant_discovery_joint_M_25_transpose",
       "tier": 2,
       "split": "train",
       "file": "train/emve-tier2-028.json",
-      "sha256": "583d1db1b34c22e8fa1f0db96016ee609d75ff5fad7c6820d89ece81bca5aae7"
+      "sha256": "3a231d69d0db62959fb37a91102d3d823d1c02fd01a21e76b375f6ede2f4ba0b"
     },
     {
       "id": "emve-tier2-029",
-      "name": "invariant_discovery_M_109",
+      "name": "invariant_discovery_joint_M_25_s1",
       "tier": 2,
       "split": "train",
       "file": "train/emve-tier2-029.json",
-      "sha256": "66e9bd88dd8f516f431e94d4b63d10668a98c5fcc6ebb6c3b1c35243c297c3a3"
+      "sha256": "282bd14d0f624115f5cd3656950ceedc51c22fc218bf42e43a6f7762f6d4898f"
     },
     {
       "id": "emve-tier2-030",
-      "name": "invariant_discovery_M_112",
+      "name": "invariant_discovery_joint_M_28_transpose",
       "tier": 2,
       "split": "held_out",
       "file": "held_out/emve-tier2-030.json",
-      "sha256": "f3563310afd89bd58aa2e03aa9558a30a061a281c682a55a1d88e4aadc8803f8"
+      "sha256": "1625b5055d2b907ee27c35e4ab41e87fbbe7592d8d800071facb1f72121b5590"
     },
     {
       "id": "emve-tier2-031",
-      "name": "invariant_discovery_M_115",
+      "name": "invariant_discovery_joint_M_31_transpose",
       "tier": 2,
       "split": "train",
       "file": "train/emve-tier2-031.json",
-      "sha256": "0a8da4cac51518efb14e82df98c165be73e27db3b7cb1f88d8f652189b333104"
+      "sha256": "2150d98175b2640c51dee2f747a7ffb8b7261d0878751a2eb979604900065f07"
     },
     {
       "id": "emve-tier2-032",
-      "name": "invariant_discovery_M_118",
+      "name": "invariant_discovery_joint_M_31_s1",
       "tier": 2,
       "split": "train",
       "file": "train/emve-tier2-032.json",
-      "sha256": "bf22976e813b21214c4e5e207f23c02a4024501cb43500ec4f9e1c3819a545a9"
+      "sha256": "906234cc26c5e92722b91fa84f028df1fc8af2045d7a76aec113f827be11e74b"
     },
     {
       "id": "emve-tier2-033",
-      "name": "invariant_discovery_M_121",
+      "name": "invariant_discovery_joint_M_31_s2",
       "tier": 2,
-      "split": "train",
-      "file": "train/emve-tier2-033.json",
-      "sha256": "7c05f8ecacfca1246d2c6b9e795cd36893d9dd20a595641852d683a893bb3181"
+      "split": "held_out",
+      "file": "held_out/emve-tier2-033.json",
+      "sha256": "417c39e7015cfcec78b5129bfcc07663b6f2aae38c01aaf5af95e6f614c15fd2"
     },
     {
       "id": "emve-tier2-034",
-      "name": "invariant_discovery_M_124",
+      "name": "invariant_discovery_joint_M_34_transpose",
       "tier": 2,
       "split": "train",
       "file": "train/emve-tier2-034.json",
-      "sha256": "fae14b96deca1c1e2035cf223263a096cab0e071888b617b3337a165e5127186"
+      "sha256": "62795504d7e9cbd602ed38eddcda05d0554099c91b76f7edce284df9ef4769cc"
     },
     {
       "id": "emve-tier2-035",
-      "name": "invariant_discovery_M_127",
+      "name": "invariant_discovery_joint_M_34_s1",
       "tier": 2,
       "split": "train",
       "file": "train/emve-tier2-035.json",
-      "sha256": "8fe9ad564e9cca72295354ec65a4070e9ecbbada607e442af42a7c7f23ffd8e8"
+      "sha256": "e33c19a780c287b121dbf32d810062d53cb8e88e652eaa06fb4c3dbe986c97bb"
+    },
+    {
+      "id": "emve-tier2-036",
+      "name": "invariant_discovery_joint_M_34_s2",
+      "tier": 2,
+      "split": "held_out",
+      "file": "held_out/emve-tier2-036.json",
+      "sha256": "a0594556d018a62a1056dbfc1aedc7418d8500e9b24c130866d0d818226f989c"
+    },
+    {
+      "id": "emve-tier2-037",
+      "name": "invariant_discovery_joint_M_37_transpose",
+      "tier": 2,
+      "split": "train",
+      "file": "train/emve-tier2-037.json",
+      "sha256": "5b9fb2d210e78cad2dcd21acbb20ef93c496e4b0024cc5d329732b792e08c7ee"
+    },
+    {
+      "id": "emve-tier2-038",
+      "name": "invariant_discovery_joint_M_37_s1",
+      "tier": 2,
+      "split": "train",
+      "file": "train/emve-tier2-038.json",
+      "sha256": "2730a2f51412b91863517a19582a8dd08f7571a174eeefdf5f61b09418770862"
+    },
+    {
+      "id": "emve-tier2-039",
+      "name": "invariant_discovery_joint_M_39_s1",
+      "tier": 2,
+      "split": "train",
+      "file": "train/emve-tier2-039.json",
+      "sha256": "4a6e4ce2f74647d51d25edc2c66bf04c9a1a784775ed2e9faa4db82431ec4952"
+    },
+    {
+      "id": "emve-tier2-040",
+      "name": "invariant_discovery_joint_M_40_transpose",
+      "tier": 2,
+      "split": "train",
+      "file": "train/emve-tier2-040.json",
+      "sha256": "abd6467e2189bd3f9178b084b68d7134ab7d0db6ed688baa27cf2037304bc1c4"
     },
     {
       "id": "emve-tier3-001",
-      "name": "symbolic_induction_lte_order_3_3",
+      "name": "symbolic_induction_eval_base_append_3",
       "tier": 3,
       "split": "train",
       "file": "train/emve-tier3-001.json",
-      "sha256": "0eedab91736814c264ee5d7ecec8982c9aa1372a50657d9e409f25b679b9ed58"
+      "sha256": "b35911de51d47a979531c68b6db5b9a29c98155cdf94d4194fc5b5a12f992fec"
     },
     {
       "id": "emve-tier3-002",
-      "name": "symbolic_induction_lte_order_3_4",
+      "name": "symbolic_induction_eval_base_append_4",
       "tier": 3,
       "split": "train",
       "file": "train/emve-tier3-002.json",
-      "sha256": "9ed042deff3e9bfd22337bc97efaa41b9f47cb4db66dd8f3520f755096bbe871"
+      "sha256": "357a5fc214c681b41b861ca1baebf8f5fc53768126968e9ff76c2e637cdef054"
     },
     {
       "id": "emve-tier3-003",
-      "name": "symbolic_induction_lte_order_3_5",
+      "name": "symbolic_induction_eval_base_append_5",
       "tier": 3,
       "split": "held_out",
       "file": "held_out/emve-tier3-003.json",
-      "sha256": "af2ff0cb16aa161b4702a6a8404ca31f8a140e42a20e551a8a81d8c480de4453"
+      "sha256": "a99a3749ff1b727cdfec55db6592773d011a7c68a0ad32b3dbd4390787a1fd0d"
     },
     {
       "id": "emve-tier3-004",
-      "name": "symbolic_induction_lte_order_3_6",
+      "name": "symbolic_induction_eval_base_append_6",
       "tier": 3,
       "split": "train",
       "file": "train/emve-tier3-004.json",
-      "sha256": "d9a9f0de5d3120a710cac0872a3d5de1fbf2bafe1488663fffddb1bd9bec8995"
+      "sha256": "77ab106427a1ee3fa1a0e898b92618b4fcc23c9a5968a91dd2c1444897524838"
     },
     {
       "id": "emve-tier3-005",
-      "name": "symbolic_induction_lte_order_5_3",
+      "name": "symbolic_induction_eval_base_append_7",
       "tier": 3,
       "split": "train",
       "file": "train/emve-tier3-005.json",
-      "sha256": "ed48eca12d656e1c0fef1435dbda5e4e94dd359ddd0a2d027ce365763aa77747"
+      "sha256": "89d83a2d48607c66a70c260abac8babc355c61bfa4f2ea9f5df8b3a6d6172633"
     },
     {
       "id": "emve-tier3-006",
-      "name": "symbolic_induction_lte_order_5_4",
+      "name": "symbolic_induction_eval_base_lt_pow_3",
       "tier": 3,
       "split": "held_out",
       "file": "held_out/emve-tier3-006.json",
-      "sha256": "67e3406a7c2d802ea265f7d314861d5912ac5e0a2d6e734ac51b34f96866a14e"
+      "sha256": "9c76c4f7622a20fcbf3cc2faceced7899a547cc0c5a054a9300da69347d569da"
     },
     {
       "id": "emve-tier3-007",
-      "name": "symbolic_induction_lte_order_5_5",
+      "name": "symbolic_induction_eval_base_lt_pow_4",
       "tier": 3,
       "split": "train",
       "file": "train/emve-tier3-007.json",
-      "sha256": "2c333072ae4380b71a3bec6d1137071b1eb9a0497d9ae7af02b80272e0845907"
+      "sha256": "2a18ab8428bccfa9ca5ffdb2941d24bf8f6b620587029b78a9fa34047f4f72a0"
     },
     {
       "id": "emve-tier3-008",
-      "name": "symbolic_induction_lte_order_7_3",
+      "name": "symbolic_induction_eval_base_lt_pow_5",
       "tier": 3,
       "split": "train",
       "file": "train/emve-tier3-008.json",
-      "sha256": "78a892d82841a93188b6ed1d2460bf503cf04f367720ba0a3559e0ce11654d68"
+      "sha256": "395cf5c44d69d7308fb6df01221d5305cc33f73540ef78f6fd39963397b4ef9d"
     },
     {
       "id": "emve-tier3-009",
-      "name": "symbolic_induction_lte_order_7_4",
+      "name": "symbolic_induction_eval_base_lt_pow_6",
       "tier": 3,
       "split": "held_out",
       "file": "held_out/emve-tier3-009.json",
-      "sha256": "8f531f278dd49b533fe9f95eb228519dcb580880f889d4b2065c5d49b81ec2d9"
+      "sha256": "f3314f7980b6d6d2a23ca41c7506dedb8356809afea32a6b6e0dee6771b5b0a3"
     },
     {
       "id": "emve-tier3-010",
-      "name": "symbolic_induction_telescoping_[1, 2, 0]_[0, 1, 1]",
+      "name": "symbolic_induction_eval_base_lt_pow_7",
       "tier": 3,
       "split": "train",
       "file": "train/emve-tier3-010.json",
-      "sha256": "9cd432187a6fc6cc8a15a6e3b3d538cdd0048239666ace900593fee611fb9e2d"
+      "sha256": "78668131b5810816f1c0a1c6f415b641f7f4b64a4452d2584e707b0943fd9adc"
     },
     {
       "id": "emve-tier3-011",
-      "name": "symbolic_induction_telescoping_[2, 1, 0, 1]_[1, 0, 1, 0]",
+      "name": "symbolic_induction_eval_base_scale_2",
       "tier": 3,
       "split": "train",
       "file": "train/emve-tier3-011.json",
-      "sha256": "47153dd1b1c71219f4f979a5b873bf7e40f2929b9fc9dab509e3d9e88037fb84"
+      "sha256": "82632570c550993d270a7be0d736bdc89d89fea5014cdb31efb91bd7e1a28bbe"
     },
     {
       "id": "emve-tier3-012",
-      "name": "symbolic_induction_telescoping_[0, 2, 1, 2]_[0, 0, 1, 1]",
+      "name": "symbolic_induction_eval_base_scale_3",
       "tier": 3,
       "split": "held_out",
       "file": "held_out/emve-tier3-012.json",
-      "sha256": "616abdbba53bf7276beb9ead91793856e75431df27e84132c51f889412e59935"
+      "sha256": "0a86db0dccf97f58ded250ceb0a2e7437846cc1c607bb7f435258246eaad933d"
     },
     {
       "id": "emve-tier3-013",
-      "name": "symbolic_induction_telescoping_[1, 1, 2, 0, 1]_[0, 1, 0, 1, 0]",
+      "name": "symbolic_induction_eval_base_scale_4",
       "tier": 3,
       "split": "train",
       "file": "train/emve-tier3-013.json",
-      "sha256": "9dd3370caef02cf3c4bb112435046416a74bc7308257dd6568fcba7f0dbb8889"
+      "sha256": "318de73187eae57734719787a02c8da8f43d3af3dec89b1664e0af1bef51869a"
     },
     {
       "id": "emve-tier3-014",
-      "name": "symbolic_induction_dot_product_bound_[1, 2, 1]_3",
+      "name": "symbolic_induction_eval_base_scale_5",
       "tier": 3,
       "split": "train",
       "file": "train/emve-tier3-014.json",
-      "sha256": "a23cead5e4979b2ad424ba4aa9d372be7a4ee9a52d7c8b41624ddb76f183e791"
+      "sha256": "f76aa3e53d52efcf4482e9e05b7bfcf84ad9150932435d00e39c35854ea58101"
     },
     {
       "id": "emve-tier3-015",
-      "name": "symbolic_induction_dot_product_bound_[2, 0, 2]_3",
+      "name": "symbolic_induction_eval_base_scale_7",
       "tier": 3,
       "split": "held_out",
       "file": "held_out/emve-tier3-015.json",
-      "sha256": "c3b0e3e0d7511bbd162ff27ded4a9aba03a776452eb848964a109cd6196cbfdd"
+      "sha256": "de7e527f9f6cb4f2e7db4cdc17fd638364f81885f23fccbce5d7d7fc3c5b5127"
     },
     {
       "id": "emve-tier3-016",
-      "name": "symbolic_induction_dot_product_bound_[1, 1, 1, 2]_4",
+      "name": "symbolic_induction_dot_product_bound_1",
       "tier": 3,
       "split": "train",
       "file": "train/emve-tier3-016.json",
-      "sha256": "483c2024748d73d54bbcef49e9074ff91797f2aa703422ffb297532958a3673b"
+      "sha256": "c71fa4c9cae93db3d0a0d2faa370f3be1554d13f370191057bcbabb8eb6accd1"
     },
     {
       "id": "emve-tier3-017",
-      "name": "symbolic_induction_dot_product_bound_[2, 2, 1]_3",
+      "name": "symbolic_induction_dot_product_bound_2",
       "tier": 3,
       "split": "train",
       "file": "train/emve-tier3-017.json",
-      "sha256": "829984f7cace6adea42ddc0979cbd4e42babdfe04d58e7a091e0f2ad53a9fd2c"
+      "sha256": "a78b5b2ca98dcd8e3ec29f6ddbf2e27a853e8f6dd237ad898c619e5831337f96"
     },
     {
       "id": "emve-tier3-018",
-      "name": "symbolic_induction_carry_invariant_4_2",
+      "name": "symbolic_induction_dot_product_bound_3",
       "tier": 3,
       "split": "held_out",
       "file": "held_out/emve-tier3-018.json",
-      "sha256": "9aff998d91879f356a8c6ec21f8f50b2dbb5b4eb89d80a38ce1994f27d5fa6bf"
+      "sha256": "e954f008dd5a236f72aeea9b8cd950797525582b9915929511c5d547de3030d5"
     },
     {
       "id": "emve-tier3-019",
-      "name": "symbolic_induction_carry_invariant_6_3",
+      "name": "symbolic_induction_dot_product_bound_4",
       "tier": 3,
       "split": "train",
       "file": "train/emve-tier3-019.json",
-      "sha256": "d5b64a129a9b6351d7532d758ec10774579e7a26258238b5e1481ad3a683b569"
+      "sha256": "f8c6154659ffd98fdf29d70a8839fa9c8b8ec9870acc0b414e4141a96ffcadb5"
     },
     {
       "id": "emve-tier3-020",
-      "name": "symbolic_induction_carry_invariant_8_4",
+      "name": "symbolic_induction_dot_product_bound_5",
       "tier": 3,
       "split": "train",
       "file": "train/emve-tier3-020.json",
-      "sha256": "6eca3f0cac9c46aac88a484badf0459f4fe926bee1344f062d9d362bb322a04e"
+      "sha256": "6893aed4b95cf434fef2913859070e8097caa0120a5b70dd0297c59a87c93d77"
     },
     {
       "id": "emve-tier3-021",
-      "name": "symbolic_induction_carry_invariant_10_5",
+      "name": "symbolic_induction_two_adic_lift_3",
       "tier": 3,
       "split": "held_out",
       "file": "held_out/emve-tier3-021.json",
-      "sha256": "c52069bddd4d00d47ade5adb84e27613c07d449f6fd7fcb6e91d351291ace6cd"
+      "sha256": "9b50a293eeb968e4fff0c68709a532d8de9db3798511cc1037b88acd9ab95fd4"
     },
     {
       "id": "emve-tier3-022",
-      "name": "symbolic_induction_sq_mod_succ_3_1",
+      "name": "symbolic_induction_two_adic_lift_5",
       "tier": 3,
       "split": "train",
       "file": "train/emve-tier3-022.json",
-      "sha256": "76c423aa0b4f6ea1a43e97e2c6537904433d107ae0326d85c819791e85d06312"
+      "sha256": "22e0f6d4aeaea7958b24776f9611b3e747e070da85560019f74a587bd3b3b1cf"
     },
     {
       "id": "emve-tier3-023",
-      "name": "symbolic_induction_sq_mod_succ_4_1",
+      "name": "symbolic_induction_two_adic_lift_7",
       "tier": 3,
       "split": "train",
       "file": "train/emve-tier3-023.json",
-      "sha256": "3a8e542f4b9fa9accf95f02b98191b0125ef7075c0879431dc64289c4e1559cf"
+      "sha256": "2b3660b9037d716b13bfc1ebd36c52d8d83efb767ea10c9dfb659211c8335c1e"
     },
     {
       "id": "emve-tier3-024",
-      "name": "symbolic_induction_sq_mod_succ_5_2",
+      "name": "symbolic_induction_two_adic_lift_9",
       "tier": 3,
       "split": "held_out",
       "file": "held_out/emve-tier3-024.json",
-      "sha256": "e54826a717ddf5930f8b0bdbbba1d5dda1cd777b29b193a058b66e79852187e1"
+      "sha256": "77e7b6d35d2a2824f4a40924a63d04d0514cf64016a6f07147ec24b2549f674b"
     },
     {
       "id": "emve-tier3-025",
-      "name": "symbolic_induction_sq_mod_succ_6_3",
+      "name": "symbolic_induction_two_adic_lift_11",
       "tier": 3,
       "split": "train",
       "file": "train/emve-tier3-025.json",
-      "sha256": "aaf9453c8df2c170b9e4389f721a9f3a113bca428512d4f3dd5220444841fb99"
+      "sha256": "767e1f36c87d3096d1b3dcf49decb69a3502ed827b6777cf910004f50e5b22b2"
+    },
+    {
+      "id": "emve-tier3-026",
+      "name": "symbolic_induction_carry_telescoping_3",
+      "tier": 3,
+      "split": "train",
+      "file": "train/emve-tier3-026.json",
+      "sha256": "963e3febd16b04fc990e913a4f552a69dde0f270b0df7d728ba6e7835df5c993"
+    },
+    {
+      "id": "emve-tier3-027",
+      "name": "symbolic_induction_carry_telescoping_4",
+      "tier": 3,
+      "split": "held_out",
+      "file": "held_out/emve-tier3-027.json",
+      "sha256": "4304ee0f1873c5200862c730b720722057d33f5b0f59b67844e824900cf72143"
+    },
+    {
+      "id": "emve-tier3-028",
+      "name": "symbolic_induction_carry_telescoping_5",
+      "tier": 3,
+      "split": "train",
+      "file": "train/emve-tier3-028.json",
+      "sha256": "dc1476bdc9286dc9a53084c25658d2e74deefeded66fe26dd6c64635af36bed2"
+    },
+    {
+      "id": "emve-tier3-029",
+      "name": "symbolic_induction_carry_telescoping_6",
+      "tier": 3,
+      "split": "train",
+      "file": "train/emve-tier3-029.json",
+      "sha256": "302367889c311b9cf7d1399a9f896e4fb2ff07c3fb60dc47fbdec2b3ff7a2af8"
+    },
+    {
+      "id": "emve-tier3-030",
+      "name": "symbolic_induction_carry_telescoping_7",
+      "tier": 3,
+      "split": "held_out",
+      "file": "held_out/emve-tier3-030.json",
+      "sha256": "1b11dbd0cd2db1879fd21773facc058c97d34b325bbd4f2c552d0ccc1d2016d6"
+    },
+    {
+      "id": "emve-tier3-031",
+      "name": "symbolic_induction_carry_orbit_invariant_4_3",
+      "tier": 3,
+      "split": "train",
+      "file": "train/emve-tier3-031.json",
+      "sha256": "790aad01ad95013eba165017d09f954e27477ed052682f83f86006a4bbed3744"
+    },
+    {
+      "id": "emve-tier3-032",
+      "name": "symbolic_induction_carry_orbit_invariant_6_3",
+      "tier": 3,
+      "split": "train",
+      "file": "train/emve-tier3-032.json",
+      "sha256": "a39d27ea0c67f7171e9f12a5080d099a1ed50903604516e8b68057c52ebb399e"
+    },
+    {
+      "id": "emve-tier3-033",
+      "name": "symbolic_induction_carry_orbit_invariant_8_3",
+      "tier": 3,
+      "split": "held_out",
+      "file": "held_out/emve-tier3-033.json",
+      "sha256": "724077d0a543df163756b0c599e3e099033837a9d18249c580909efbaa7ac209"
+    },
+    {
+      "id": "emve-tier3-034",
+      "name": "symbolic_induction_carry_orbit_invariant_9_4",
+      "tier": 3,
+      "split": "train",
+      "file": "train/emve-tier3-034.json",
+      "sha256": "0ccdd14096868b807a53836b655fad35485130357c61125aceb356e09f02dee9"
+    },
+    {
+      "id": "emve-tier3-035",
+      "name": "symbolic_induction_carry_orbit_invariant_12_5",
+      "tier": 3,
+      "split": "train",
+      "file": "train/emve-tier3-035.json",
+      "sha256": "548e1266ce110db7ad2effa7347b1c7b70c4b23767f6b2648853ccc7e9e0cb0b"
+    },
+    {
+      "id": "emve-tier3-036",
+      "name": "symbolic_induction_repunit_closed_form_4",
+      "tier": 3,
+      "split": "held_out",
+      "file": "held_out/emve-tier3-036.json",
+      "sha256": "b158cf917b4d6403dfce741a66b25b4dfd77c3d4c722eeabddb9045386358399"
+    },
+    {
+      "id": "emve-tier3-037",
+      "name": "symbolic_induction_repunit_closed_form_5",
+      "tier": 3,
+      "split": "train",
+      "file": "train/emve-tier3-037.json",
+      "sha256": "ea370deafa03f53ad233bfb2b367d254c249a842c461e5c4d01ba02d6d6b2648"
+    },
+    {
+      "id": "emve-tier3-038",
+      "name": "symbolic_induction_repunit_closed_form_6",
+      "tier": 3,
+      "split": "train",
+      "file": "train/emve-tier3-038.json",
+      "sha256": "1a5e0bec0514ac6109c46610308e589d60993beb7250105c32c0d36d48c8cf8a"
+    },
+    {
+      "id": "emve-tier3-039",
+      "name": "symbolic_induction_repunit_closed_form_7",
+      "tier": 3,
+      "split": "train",
+      "file": "train/emve-tier3-039.json",
+      "sha256": "1a62ae168fd18a6e7b68468bf61d4049e19b7e80791667ce9829b326faa0f1d2"
+    },
+    {
+      "id": "emve-tier3-040",
+      "name": "symbolic_induction_repunit_closed_form_8",
+      "tier": 3,
+      "split": "train",
+      "file": "train/emve-tier3-040.json",
+      "sha256": "b6fda1b2f379bfdafa98a071681bb075a8e136b2e7bf17e7a298a017973c994f"
     }
   ]
 }

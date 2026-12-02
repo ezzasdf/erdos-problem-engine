@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-11-29T02:49:31Z",
+  "timestamp": "2026-12-02T05:17:45Z",
   "total_evaluated": 100,
   "split": "all",
   "tier_filter": "all",
@@ -7,6 +7,15 @@
   "overall_pass@3": 1.0,
   "tier_breakdown": {
     "1": {
+      "total": 20,
+      "pass1": 20,
+      "pass3": 20,
+      "witness_pass1": 20,
+      "witness_pass3": 20,
+      "lean_pass1": 20,
+      "lean_pass3": 20
+    },
+    "2": {
       "total": 40,
       "pass1": 40,
       "pass3": 40,
@@ -15,23 +24,14 @@
       "lean_pass1": 40,
       "lean_pass3": 40
     },
-    "2": {
-      "total": 35,
-      "pass1": 35,
-      "pass3": 35,
-      "witness_pass1": 35,
-      "witness_pass3": 35,
-      "lean_pass1": 35,
-      "lean_pass3": 35
-    },
     "3": {
-      "total": 25,
-      "pass1": 25,
-      "pass3": 25,
+      "total": 40,
+      "pass1": 40,
+      "pass3": 40,
       "witness_pass1": 0,
       "witness_pass3": 0,
-      "lean_pass1": 25,
-      "lean_pass3": 25
+      "lean_pass1": 40,
+      "lean_pass3": 40
     }
   },
   "results": [
@@ -456,428 +456,8 @@
       ]
     },
     {
-      "id": "emve-tier1-021",
-      "name": "witness_verification_M_26",
-      "tier": 1,
-      "split": "held_out",
-      "trials": 3,
-      "successes": 3,
-      "pass@1": 1.0,
-      "pass@k": 1.0,
-      "witness_successes": 3,
-      "pass@1_witness": 1.0,
-      "pass@k_witness": 1.0,
-      "lean_successes": 3,
-      "pass@1_lean": 1.0,
-      "pass@k_lean": 1.0,
-      "logs": [
-        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))",
-        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))",
-        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))"
-      ]
-    },
-    {
-      "id": "emve-tier1-022",
-      "name": "witness_verification_M_29",
-      "tier": 1,
-      "split": "train",
-      "trials": 3,
-      "successes": 3,
-      "pass@1": 1.0,
-      "pass@k": 1.0,
-      "witness_successes": 3,
-      "pass@1_witness": 1.0,
-      "pass@k_witness": 1.0,
-      "lean_successes": 3,
-      "pass@1_lean": 1.0,
-      "pass@k_lean": 1.0,
-      "logs": [
-        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))",
-        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))",
-        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))"
-      ]
-    },
-    {
-      "id": "emve-tier1-023",
-      "name": "witness_verification_M_31",
-      "tier": 1,
-      "split": "train",
-      "trials": 3,
-      "successes": 3,
-      "pass@1": 1.0,
-      "pass@k": 1.0,
-      "witness_successes": 3,
-      "pass@1_witness": 1.0,
-      "pass@k_witness": 1.0,
-      "lean_successes": 3,
-      "pass@1_lean": 1.0,
-      "pass@k_lean": 1.0,
-      "logs": [
-        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))",
-        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))",
-        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))"
-      ]
-    },
-    {
-      "id": "emve-tier1-024",
-      "name": "witness_verification_M_32",
-      "tier": 1,
-      "split": "held_out",
-      "trials": 3,
-      "successes": 3,
-      "pass@1": 1.0,
-      "pass@k": 1.0,
-      "witness_successes": 3,
-      "pass@1_witness": 1.0,
-      "pass@k_witness": 1.0,
-      "lean_successes": 3,
-      "pass@1_lean": 1.0,
-      "pass@k_lean": 1.0,
-      "logs": [
-        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))",
-        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))",
-        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))"
-      ]
-    },
-    {
-      "id": "emve-tier1-025",
-      "name": "witness_verification_M_34",
-      "tier": 1,
-      "split": "train",
-      "trials": 3,
-      "successes": 3,
-      "pass@1": 1.0,
-      "pass@k": 1.0,
-      "witness_successes": 3,
-      "pass@1_witness": 1.0,
-      "pass@k_witness": 1.0,
-      "lean_successes": 3,
-      "pass@1_lean": 1.0,
-      "pass@k_lean": 1.0,
-      "logs": [
-        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))",
-        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))",
-        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))"
-      ]
-    },
-    {
-      "id": "emve-tier1-026",
-      "name": "witness_verification_M_35",
-      "tier": 1,
-      "split": "train",
-      "trials": 3,
-      "successes": 3,
-      "pass@1": 1.0,
-      "pass@k": 1.0,
-      "witness_successes": 3,
-      "pass@1_witness": 1.0,
-      "pass@k_witness": 1.0,
-      "lean_successes": 3,
-      "pass@1_lean": 1.0,
-      "pass@k_lean": 1.0,
-      "logs": [
-        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))",
-        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))",
-        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))"
-      ]
-    },
-    {
-      "id": "emve-tier1-027",
-      "name": "witness_verification_M_37",
-      "tier": 1,
-      "split": "held_out",
-      "trials": 3,
-      "successes": 3,
-      "pass@1": 1.0,
-      "pass@k": 1.0,
-      "witness_successes": 3,
-      "pass@1_witness": 1.0,
-      "pass@k_witness": 1.0,
-      "lean_successes": 3,
-      "pass@1_lean": 1.0,
-      "pass@k_lean": 1.0,
-      "logs": [
-        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))",
-        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))",
-        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))"
-      ]
-    },
-    {
-      "id": "emve-tier1-028",
-      "name": "witness_verification_M_38",
-      "tier": 1,
-      "split": "train",
-      "trials": 3,
-      "successes": 3,
-      "pass@1": 1.0,
-      "pass@k": 1.0,
-      "witness_successes": 3,
-      "pass@1_witness": 1.0,
-      "pass@k_witness": 1.0,
-      "lean_successes": 3,
-      "pass@1_lean": 1.0,
-      "pass@k_lean": 1.0,
-      "logs": [
-        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))",
-        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))",
-        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))"
-      ]
-    },
-    {
-      "id": "emve-tier1-029",
-      "name": "witness_verification_M_40",
-      "tier": 1,
-      "split": "train",
-      "trials": 3,
-      "successes": 3,
-      "pass@1": 1.0,
-      "pass@k": 1.0,
-      "witness_successes": 3,
-      "pass@1_witness": 1.0,
-      "pass@k_witness": 1.0,
-      "lean_successes": 3,
-      "pass@1_lean": 1.0,
-      "pass@k_lean": 1.0,
-      "logs": [
-        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))",
-        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))",
-        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))"
-      ]
-    },
-    {
-      "id": "emve-tier1-030",
-      "name": "witness_verification_M_41",
-      "tier": 1,
-      "split": "held_out",
-      "trials": 3,
-      "successes": 3,
-      "pass@1": 1.0,
-      "pass@k": 1.0,
-      "witness_successes": 3,
-      "pass@1_witness": 1.0,
-      "pass@k_witness": 1.0,
-      "lean_successes": 3,
-      "pass@1_lean": 1.0,
-      "pass@k_lean": 1.0,
-      "logs": [
-        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))",
-        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))",
-        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))"
-      ]
-    },
-    {
-      "id": "emve-tier1-031",
-      "name": "witness_verification_M_43",
-      "tier": 1,
-      "split": "train",
-      "trials": 3,
-      "successes": 3,
-      "pass@1": 1.0,
-      "pass@k": 1.0,
-      "witness_successes": 3,
-      "pass@1_witness": 1.0,
-      "pass@k_witness": 1.0,
-      "lean_successes": 3,
-      "pass@1_lean": 1.0,
-      "pass@k_lean": 1.0,
-      "logs": [
-        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))",
-        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))",
-        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))"
-      ]
-    },
-    {
-      "id": "emve-tier1-032",
-      "name": "witness_verification_M_44",
-      "tier": 1,
-      "split": "train",
-      "trials": 3,
-      "successes": 3,
-      "pass@1": 1.0,
-      "pass@k": 1.0,
-      "witness_successes": 3,
-      "pass@1_witness": 1.0,
-      "pass@k_witness": 1.0,
-      "lean_successes": 3,
-      "pass@1_lean": 1.0,
-      "pass@k_lean": 1.0,
-      "logs": [
-        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))",
-        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))",
-        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))"
-      ]
-    },
-    {
-      "id": "emve-tier1-033",
-      "name": "witness_verification_M_46",
-      "tier": 1,
-      "split": "held_out",
-      "trials": 3,
-      "successes": 3,
-      "pass@1": 1.0,
-      "pass@k": 1.0,
-      "witness_successes": 3,
-      "pass@1_witness": 1.0,
-      "pass@k_witness": 1.0,
-      "lean_successes": 3,
-      "pass@1_lean": 1.0,
-      "pass@k_lean": 1.0,
-      "logs": [
-        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))",
-        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))",
-        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))"
-      ]
-    },
-    {
-      "id": "emve-tier1-034",
-      "name": "witness_verification_M_47",
-      "tier": 1,
-      "split": "train",
-      "trials": 3,
-      "successes": 3,
-      "pass@1": 1.0,
-      "pass@k": 1.0,
-      "witness_successes": 3,
-      "pass@1_witness": 1.0,
-      "pass@k_witness": 1.0,
-      "lean_successes": 3,
-      "pass@1_lean": 1.0,
-      "pass@k_lean": 1.0,
-      "logs": [
-        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))",
-        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))",
-        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))"
-      ]
-    },
-    {
-      "id": "emve-tier1-035",
-      "name": "witness_verification_M_50",
-      "tier": 1,
-      "split": "train",
-      "trials": 3,
-      "successes": 3,
-      "pass@1": 1.0,
-      "pass@k": 1.0,
-      "witness_successes": 3,
-      "pass@1_witness": 1.0,
-      "pass@k_witness": 1.0,
-      "lean_successes": 3,
-      "pass@1_lean": 1.0,
-      "pass@k_lean": 1.0,
-      "logs": [
-        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))",
-        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))",
-        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))"
-      ]
-    },
-    {
-      "id": "emve-tier1-036",
-      "name": "witness_verification_M_52",
-      "tier": 1,
-      "split": "held_out",
-      "trials": 3,
-      "successes": 3,
-      "pass@1": 1.0,
-      "pass@k": 1.0,
-      "witness_successes": 3,
-      "pass@1_witness": 1.0,
-      "pass@k_witness": 1.0,
-      "lean_successes": 3,
-      "pass@1_lean": 1.0,
-      "pass@k_lean": 1.0,
-      "logs": [
-        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))",
-        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))",
-        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))"
-      ]
-    },
-    {
-      "id": "emve-tier1-037",
-      "name": "witness_verification_M_53",
-      "tier": 1,
-      "split": "train",
-      "trials": 3,
-      "successes": 3,
-      "pass@1": 1.0,
-      "pass@k": 1.0,
-      "witness_successes": 3,
-      "pass@1_witness": 1.0,
-      "pass@k_witness": 1.0,
-      "lean_successes": 3,
-      "pass@1_lean": 1.0,
-      "pass@k_lean": 1.0,
-      "logs": [
-        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))",
-        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))",
-        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))"
-      ]
-    },
-    {
-      "id": "emve-tier1-038",
-      "name": "witness_verification_M_55",
-      "tier": 1,
-      "split": "train",
-      "trials": 3,
-      "successes": 3,
-      "pass@1": 1.0,
-      "pass@k": 1.0,
-      "witness_successes": 3,
-      "pass@1_witness": 1.0,
-      "pass@k_witness": 1.0,
-      "lean_successes": 3,
-      "pass@1_lean": 1.0,
-      "pass@k_lean": 1.0,
-      "logs": [
-        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))",
-        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))",
-        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))"
-      ]
-    },
-    {
-      "id": "emve-tier1-039",
-      "name": "witness_verification_M_56",
-      "tier": 1,
-      "split": "train",
-      "trials": 3,
-      "successes": 3,
-      "pass@1": 1.0,
-      "pass@k": 1.0,
-      "witness_successes": 3,
-      "pass@1_witness": 1.0,
-      "pass@k_witness": 1.0,
-      "lean_successes": 3,
-      "pass@1_lean": 1.0,
-      "pass@k_lean": 1.0,
-      "logs": [
-        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))",
-        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))",
-        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))"
-      ]
-    },
-    {
-      "id": "emve-tier1-040",
-      "name": "witness_verification_M_58",
-      "tier": 1,
-      "split": "train",
-      "trials": 3,
-      "successes": 3,
-      "pass@1": 1.0,
-      "pass@k": 1.0,
-      "witness_successes": 3,
-      "pass@1_witness": 1.0,
-      "pass@k_witness": 1.0,
-      "lean_successes": 3,
-      "pass@1_lean": 1.0,
-      "pass@k_lean": 1.0,
-      "logs": [
-        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))",
-        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))",
-        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))"
-      ]
-    },
-    {
       "id": "emve-tier2-001",
-      "name": "invariant_discovery_M_13",
+      "name": "invariant_discovery_single_M_16",
       "tier": 2,
       "split": "train",
       "trials": 3,
@@ -898,7 +478,7 @@
     },
     {
       "id": "emve-tier2-002",
-      "name": "invariant_discovery_M_16",
+      "name": "invariant_discovery_single_M_19",
       "tier": 2,
       "split": "train",
       "trials": 3,
@@ -919,7 +499,7 @@
     },
     {
       "id": "emve-tier2-003",
-      "name": "invariant_discovery_M_19",
+      "name": "invariant_discovery_single_M_22",
       "tier": 2,
       "split": "held_out",
       "trials": 3,
@@ -940,7 +520,7 @@
     },
     {
       "id": "emve-tier2-004",
-      "name": "invariant_discovery_M_22",
+      "name": "invariant_discovery_single_M_25",
       "tier": 2,
       "split": "train",
       "trials": 3,
@@ -961,7 +541,7 @@
     },
     {
       "id": "emve-tier2-005",
-      "name": "invariant_discovery_M_25",
+      "name": "invariant_discovery_single_M_31",
       "tier": 2,
       "split": "train",
       "trials": 3,
@@ -982,7 +562,7 @@
     },
     {
       "id": "emve-tier2-006",
-      "name": "invariant_discovery_M_31",
+      "name": "invariant_discovery_single_M_34",
       "tier": 2,
       "split": "held_out",
       "trials": 3,
@@ -1003,7 +583,7 @@
     },
     {
       "id": "emve-tier2-007",
-      "name": "invariant_discovery_M_34",
+      "name": "invariant_discovery_single_M_37",
       "tier": 2,
       "split": "train",
       "trials": 3,
@@ -1024,7 +604,7 @@
     },
     {
       "id": "emve-tier2-008",
-      "name": "invariant_discovery_M_37",
+      "name": "invariant_discovery_single_M_40",
       "tier": 2,
       "split": "train",
       "trials": 3,
@@ -1045,7 +625,7 @@
     },
     {
       "id": "emve-tier2-009",
-      "name": "invariant_discovery_M_40",
+      "name": "invariant_discovery_single_M_43",
       "tier": 2,
       "split": "held_out",
       "trials": 3,
@@ -1066,7 +646,7 @@
     },
     {
       "id": "emve-tier2-010",
-      "name": "invariant_discovery_M_43",
+      "name": "invariant_discovery_single_M_46",
       "tier": 2,
       "split": "train",
       "trials": 3,
@@ -1087,7 +667,7 @@
     },
     {
       "id": "emve-tier2-011",
-      "name": "invariant_discovery_M_46",
+      "name": "invariant_discovery_single_M_52",
       "tier": 2,
       "split": "train",
       "trials": 3,
@@ -1108,7 +688,7 @@
     },
     {
       "id": "emve-tier2-012",
-      "name": "invariant_discovery_M_52",
+      "name": "invariant_discovery_single_M_55",
       "tier": 2,
       "split": "held_out",
       "trials": 3,
@@ -1129,7 +709,7 @@
     },
     {
       "id": "emve-tier2-013",
-      "name": "invariant_discovery_M_55",
+      "name": "invariant_discovery_single_M_58",
       "tier": 2,
       "split": "train",
       "trials": 3,
@@ -1150,7 +730,7 @@
     },
     {
       "id": "emve-tier2-014",
-      "name": "invariant_discovery_M_58",
+      "name": "invariant_discovery_single_M_61",
       "tier": 2,
       "split": "train",
       "trials": 3,
@@ -1171,7 +751,7 @@
     },
     {
       "id": "emve-tier2-015",
-      "name": "invariant_discovery_M_61",
+      "name": "invariant_discovery_single_M_64",
       "tier": 2,
       "split": "held_out",
       "trials": 3,
@@ -1192,7 +772,7 @@
     },
     {
       "id": "emve-tier2-016",
-      "name": "invariant_discovery_M_64",
+      "name": "invariant_discovery_single_M_67",
       "tier": 2,
       "split": "train",
       "trials": 3,
@@ -1213,7 +793,7 @@
     },
     {
       "id": "emve-tier2-017",
-      "name": "invariant_discovery_M_67",
+      "name": "invariant_discovery_single_M_70",
       "tier": 2,
       "split": "train",
       "trials": 3,
@@ -1234,7 +814,7 @@
     },
     {
       "id": "emve-tier2-018",
-      "name": "invariant_discovery_M_70",
+      "name": "invariant_discovery_single_M_76",
       "tier": 2,
       "split": "held_out",
       "trials": 3,
@@ -1255,7 +835,7 @@
     },
     {
       "id": "emve-tier2-019",
-      "name": "invariant_discovery_M_76",
+      "name": "invariant_discovery_single_M_79",
       "tier": 2,
       "split": "train",
       "trials": 3,
@@ -1276,7 +856,7 @@
     },
     {
       "id": "emve-tier2-020",
-      "name": "invariant_discovery_M_79",
+      "name": "invariant_discovery_single_M_85",
       "tier": 2,
       "split": "train",
       "trials": 3,
@@ -1297,7 +877,7 @@
     },
     {
       "id": "emve-tier2-021",
-      "name": "invariant_discovery_M_85",
+      "name": "invariant_discovery_joint_M_13_transpose",
       "tier": 2,
       "split": "held_out",
       "trials": 3,
@@ -1318,7 +898,7 @@
     },
     {
       "id": "emve-tier2-022",
-      "name": "invariant_discovery_M_88",
+      "name": "invariant_discovery_joint_M_13_s1",
       "tier": 2,
       "split": "train",
       "trials": 3,
@@ -1339,7 +919,7 @@
     },
     {
       "id": "emve-tier2-023",
-      "name": "invariant_discovery_M_91",
+      "name": "invariant_discovery_joint_M_16_s2",
       "tier": 2,
       "split": "train",
       "trials": 3,
@@ -1360,7 +940,7 @@
     },
     {
       "id": "emve-tier2-024",
-      "name": "invariant_discovery_M_94",
+      "name": "invariant_discovery_joint_M_18_transpose",
       "tier": 2,
       "split": "held_out",
       "trials": 3,
@@ -1381,7 +961,7 @@
     },
     {
       "id": "emve-tier2-025",
-      "name": "invariant_discovery_M_97",
+      "name": "invariant_discovery_joint_M_22_transpose",
       "tier": 2,
       "split": "train",
       "trials": 3,
@@ -1402,7 +982,7 @@
     },
     {
       "id": "emve-tier2-026",
-      "name": "invariant_discovery_M_100",
+      "name": "invariant_discovery_joint_M_22_s1",
       "tier": 2,
       "split": "train",
       "trials": 3,
@@ -1423,7 +1003,7 @@
     },
     {
       "id": "emve-tier2-027",
-      "name": "invariant_discovery_M_103",
+      "name": "invariant_discovery_joint_M_22_s2",
       "tier": 2,
       "split": "held_out",
       "trials": 3,
@@ -1444,7 +1024,7 @@
     },
     {
       "id": "emve-tier2-028",
-      "name": "invariant_discovery_M_106",
+      "name": "invariant_discovery_joint_M_25_transpose",
       "tier": 2,
       "split": "train",
       "trials": 3,
@@ -1465,7 +1045,7 @@
     },
     {
       "id": "emve-tier2-029",
-      "name": "invariant_discovery_M_109",
+      "name": "invariant_discovery_joint_M_25_s1",
       "tier": 2,
       "split": "train",
       "trials": 3,
@@ -1486,7 +1066,7 @@
     },
     {
       "id": "emve-tier2-030",
-      "name": "invariant_discovery_M_112",
+      "name": "invariant_discovery_joint_M_28_transpose",
       "tier": 2,
       "split": "held_out",
       "trials": 3,
@@ -1507,7 +1087,7 @@
     },
     {
       "id": "emve-tier2-031",
-      "name": "invariant_discovery_M_115",
+      "name": "invariant_discovery_joint_M_31_transpose",
       "tier": 2,
       "split": "train",
       "trials": 3,
@@ -1528,7 +1108,7 @@
     },
     {
       "id": "emve-tier2-032",
-      "name": "invariant_discovery_M_118",
+      "name": "invariant_discovery_joint_M_31_s1",
       "tier": 2,
       "split": "train",
       "trials": 3,
@@ -1549,9 +1129,9 @@
     },
     {
       "id": "emve-tier2-033",
-      "name": "invariant_discovery_M_121",
+      "name": "invariant_discovery_joint_M_31_s2",
       "tier": 2,
-      "split": "train",
+      "split": "held_out",
       "trials": 3,
       "successes": 3,
       "pass@1": 1.0,
@@ -1570,7 +1150,7 @@
     },
     {
       "id": "emve-tier2-034",
-      "name": "invariant_discovery_M_124",
+      "name": "invariant_discovery_joint_M_34_transpose",
       "tier": 2,
       "split": "train",
       "trials": 3,
@@ -1591,7 +1171,112 @@
     },
     {
       "id": "emve-tier2-035",
-      "name": "invariant_discovery_M_127",
+      "name": "invariant_discovery_joint_M_34_s1",
+      "tier": 2,
+      "split": "train",
+      "trials": 3,
+      "successes": 3,
+      "pass@1": 1.0,
+      "pass@k": 1.0,
+      "witness_successes": 3,
+      "pass@1_witness": 1.0,
+      "pass@k_witness": 1.0,
+      "lean_successes": 3,
+      "pass@1_lean": 1.0,
+      "pass@k_lean": 1.0,
+      "logs": [
+        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))",
+        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))",
+        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))"
+      ]
+    },
+    {
+      "id": "emve-tier2-036",
+      "name": "invariant_discovery_joint_M_34_s2",
+      "tier": 2,
+      "split": "held_out",
+      "trials": 3,
+      "successes": 3,
+      "pass@1": 1.0,
+      "pass@k": 1.0,
+      "witness_successes": 3,
+      "pass@1_witness": 1.0,
+      "pass@k_witness": 1.0,
+      "lean_successes": 3,
+      "pass@1_lean": 1.0,
+      "pass@k_lean": 1.0,
+      "logs": [
+        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))",
+        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))",
+        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))"
+      ]
+    },
+    {
+      "id": "emve-tier2-037",
+      "name": "invariant_discovery_joint_M_37_transpose",
+      "tier": 2,
+      "split": "train",
+      "trials": 3,
+      "successes": 3,
+      "pass@1": 1.0,
+      "pass@k": 1.0,
+      "witness_successes": 3,
+      "pass@1_witness": 1.0,
+      "pass@k_witness": 1.0,
+      "lean_successes": 3,
+      "pass@1_lean": 1.0,
+      "pass@k_lean": 1.0,
+      "logs": [
+        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))",
+        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))",
+        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))"
+      ]
+    },
+    {
+      "id": "emve-tier2-038",
+      "name": "invariant_discovery_joint_M_37_s1",
+      "tier": 2,
+      "split": "train",
+      "trials": 3,
+      "successes": 3,
+      "pass@1": 1.0,
+      "pass@k": 1.0,
+      "witness_successes": 3,
+      "pass@1_witness": 1.0,
+      "pass@k_witness": 1.0,
+      "lean_successes": 3,
+      "pass@1_lean": 1.0,
+      "pass@k_lean": 1.0,
+      "logs": [
+        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))",
+        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))",
+        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))"
+      ]
+    },
+    {
+      "id": "emve-tier2-039",
+      "name": "invariant_discovery_joint_M_39_s1",
+      "tier": 2,
+      "split": "train",
+      "trials": 3,
+      "successes": 3,
+      "pass@1": 1.0,
+      "pass@k": 1.0,
+      "witness_successes": 3,
+      "pass@1_witness": 1.0,
+      "pass@k_witness": 1.0,
+      "lean_successes": 3,
+      "pass@1_lean": 1.0,
+      "pass@k_lean": 1.0,
+      "logs": [
+        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))",
+        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))",
+        "Both witness and Lean proof verified (Verified (0 sorry, kernel accepted))"
+      ]
+    },
+    {
+      "id": "emve-tier2-040",
+      "name": "invariant_discovery_joint_M_40_transpose",
       "tier": 2,
       "split": "train",
       "trials": 3,
@@ -1612,7 +1297,7 @@
     },
     {
       "id": "emve-tier3-001",
-      "name": "symbolic_induction_lte_order_3_3",
+      "name": "symbolic_induction_eval_base_append_3",
       "tier": 3,
       "split": "train",
       "trials": 3,
@@ -1633,7 +1318,7 @@
     },
     {
       "id": "emve-tier3-002",
-      "name": "symbolic_induction_lte_order_3_4",
+      "name": "symbolic_induction_eval_base_append_4",
       "tier": 3,
       "split": "train",
       "trials": 3,
@@ -1654,7 +1339,7 @@
     },
     {
       "id": "emve-tier3-003",
-      "name": "symbolic_induction_lte_order_3_5",
+      "name": "symbolic_induction_eval_base_append_5",
       "tier": 3,
       "split": "held_out",
       "trials": 3,
@@ -1675,7 +1360,7 @@
     },
     {
       "id": "emve-tier3-004",
-      "name": "symbolic_induction_lte_order_3_6",
+      "name": "symbolic_induction_eval_base_append_6",
       "tier": 3,
       "split": "train",
       "trials": 3,
@@ -1696,7 +1381,7 @@
     },
     {
       "id": "emve-tier3-005",
-      "name": "symbolic_induction_lte_order_5_3",
+      "name": "symbolic_induction_eval_base_append_7",
       "tier": 3,
       "split": "train",
       "trials": 3,
@@ -1717,7 +1402,7 @@
     },
     {
       "id": "emve-tier3-006",
-      "name": "symbolic_induction_lte_order_5_4",
+      "name": "symbolic_induction_eval_base_lt_pow_3",
       "tier": 3,
       "split": "held_out",
       "trials": 3,
@@ -1738,7 +1423,7 @@
     },
     {
       "id": "emve-tier3-007",
-      "name": "symbolic_induction_lte_order_5_5",
+      "name": "symbolic_induction_eval_base_lt_pow_4",
       "tier": 3,
       "split": "train",
       "trials": 3,
@@ -1759,7 +1444,7 @@
     },
     {
       "id": "emve-tier3-008",
-      "name": "symbolic_induction_lte_order_7_3",
+      "name": "symbolic_induction_eval_base_lt_pow_5",
       "tier": 3,
       "split": "train",
       "trials": 3,
@@ -1780,7 +1465,7 @@
     },
     {
       "id": "emve-tier3-009",
-      "name": "symbolic_induction_lte_order_7_4",
+      "name": "symbolic_induction_eval_base_lt_pow_6",
       "tier": 3,
       "split": "held_out",
       "trials": 3,
@@ -1801,7 +1486,7 @@
     },
     {
       "id": "emve-tier3-010",
-      "name": "symbolic_induction_telescoping_[1, 2, 0]_[0, 1, 1]",
+      "name": "symbolic_induction_eval_base_lt_pow_7",
       "tier": 3,
       "split": "train",
       "trials": 3,
@@ -1822,7 +1507,7 @@
     },
     {
       "id": "emve-tier3-011",
-      "name": "symbolic_induction_telescoping_[2, 1, 0, 1]_[1, 0, 1, 0]",
+      "name": "symbolic_induction_eval_base_scale_2",
       "tier": 3,
       "split": "train",
       "trials": 3,
@@ -1843,7 +1528,7 @@
     },
     {
       "id": "emve-tier3-012",
-      "name": "symbolic_induction_telescoping_[0, 2, 1, 2]_[0, 0, 1, 1]",
+      "name": "symbolic_induction_eval_base_scale_3",
       "tier": 3,
       "split": "held_out",
       "trials": 3,
@@ -1864,7 +1549,7 @@
     },
     {
       "id": "emve-tier3-013",
-      "name": "symbolic_induction_telescoping_[1, 1, 2, 0, 1]_[0, 1, 0, 1, 0]",
+      "name": "symbolic_induction_eval_base_scale_4",
       "tier": 3,
       "split": "train",
       "trials": 3,
@@ -1885,7 +1570,7 @@
     },
     {
       "id": "emve-tier3-014",
-      "name": "symbolic_induction_dot_product_bound_[1, 2, 1]_3",
+      "name": "symbolic_induction_eval_base_scale_5",
       "tier": 3,
       "split": "train",
       "trials": 3,
@@ -1906,7 +1591,7 @@
     },
     {
       "id": "emve-tier3-015",
-      "name": "symbolic_induction_dot_product_bound_[2, 0, 2]_3",
+      "name": "symbolic_induction_eval_base_scale_7",
       "tier": 3,
       "split": "held_out",
       "trials": 3,
@@ -1927,7 +1612,7 @@
     },
     {
       "id": "emve-tier3-016",
-      "name": "symbolic_induction_dot_product_bound_[1, 1, 1, 2]_4",
+      "name": "symbolic_induction_dot_product_bound_1",
       "tier": 3,
       "split": "train",
       "trials": 3,
@@ -1948,7 +1633,7 @@
     },
     {
       "id": "emve-tier3-017",
-      "name": "symbolic_induction_dot_product_bound_[2, 2, 1]_3",
+      "name": "symbolic_induction_dot_product_bound_2",
       "tier": 3,
       "split": "train",
       "trials": 3,
@@ -1969,7 +1654,7 @@
     },
     {
       "id": "emve-tier3-018",
-      "name": "symbolic_induction_carry_invariant_4_2",
+      "name": "symbolic_induction_dot_product_bound_3",
       "tier": 3,
       "split": "held_out",
       "trials": 3,
@@ -1990,7 +1675,7 @@
     },
     {
       "id": "emve-tier3-019",
-      "name": "symbolic_induction_carry_invariant_6_3",
+      "name": "symbolic_induction_dot_product_bound_4",
       "tier": 3,
       "split": "train",
       "trials": 3,
@@ -2011,7 +1696,7 @@
     },
     {
       "id": "emve-tier3-020",
-      "name": "symbolic_induction_carry_invariant_8_4",
+      "name": "symbolic_induction_dot_product_bound_5",
       "tier": 3,
       "split": "train",
       "trials": 3,
@@ -2032,7 +1717,7 @@
     },
     {
       "id": "emve-tier3-021",
-      "name": "symbolic_induction_carry_invariant_10_5",
+      "name": "symbolic_induction_two_adic_lift_3",
       "tier": 3,
       "split": "held_out",
       "trials": 3,
@@ -2053,7 +1738,7 @@
     },
     {
       "id": "emve-tier3-022",
-      "name": "symbolic_induction_sq_mod_succ_3_1",
+      "name": "symbolic_induction_two_adic_lift_5",
       "tier": 3,
       "split": "train",
       "trials": 3,
@@ -2074,7 +1759,7 @@
     },
     {
       "id": "emve-tier3-023",
-      "name": "symbolic_induction_sq_mod_succ_4_1",
+      "name": "symbolic_induction_two_adic_lift_7",
       "tier": 3,
       "split": "train",
       "trials": 3,
@@ -2095,7 +1780,7 @@
     },
     {
       "id": "emve-tier3-024",
-      "name": "symbolic_induction_sq_mod_succ_5_2",
+      "name": "symbolic_induction_two_adic_lift_9",
       "tier": 3,
       "split": "held_out",
       "trials": 3,
@@ -2116,7 +1801,322 @@
     },
     {
       "id": "emve-tier3-025",
-      "name": "symbolic_induction_sq_mod_succ_6_3",
+      "name": "symbolic_induction_two_adic_lift_11",
+      "tier": 3,
+      "split": "train",
+      "trials": 3,
+      "successes": 3,
+      "pass@1": 1.0,
+      "pass@k": 1.0,
+      "witness_successes": 0,
+      "pass@1_witness": 0.0,
+      "pass@k_witness": null,
+      "lean_successes": 3,
+      "pass@1_lean": 1.0,
+      "pass@k_lean": 1.0,
+      "logs": [
+        "Verified (0 sorry, kernel accepted)",
+        "Verified (0 sorry, kernel accepted)",
+        "Verified (0 sorry, kernel accepted)"
+      ]
+    },
+    {
+      "id": "emve-tier3-026",
+      "name": "symbolic_induction_carry_telescoping_3",
+      "tier": 3,
+      "split": "train",
+      "trials": 3,
+      "successes": 3,
+      "pass@1": 1.0,
+      "pass@k": 1.0,
+      "witness_successes": 0,
+      "pass@1_witness": 0.0,
+      "pass@k_witness": null,
+      "lean_successes": 3,
+      "pass@1_lean": 1.0,
+      "pass@k_lean": 1.0,
+      "logs": [
+        "Verified (0 sorry, kernel accepted)",
+        "Verified (0 sorry, kernel accepted)",
+        "Verified (0 sorry, kernel accepted)"
+      ]
+    },
+    {
+      "id": "emve-tier3-027",
+      "name": "symbolic_induction_carry_telescoping_4",
+      "tier": 3,
+      "split": "held_out",
+      "trials": 3,
+      "successes": 3,
+      "pass@1": 1.0,
+      "pass@k": 1.0,
+      "witness_successes": 0,
+      "pass@1_witness": 0.0,
+      "pass@k_witness": null,
+      "lean_successes": 3,
+      "pass@1_lean": 1.0,
+      "pass@k_lean": 1.0,
+      "logs": [
+        "Verified (0 sorry, kernel accepted)",
+        "Verified (0 sorry, kernel accepted)",
+        "Verified (0 sorry, kernel accepted)"
+      ]
+    },
+    {
+      "id": "emve-tier3-028",
+      "name": "symbolic_induction_carry_telescoping_5",
+      "tier": 3,
+      "split": "train",
+      "trials": 3,
+      "successes": 3,
+      "pass@1": 1.0,
+      "pass@k": 1.0,
+      "witness_successes": 0,
+      "pass@1_witness": 0.0,
+      "pass@k_witness": null,
+      "lean_successes": 3,
+      "pass@1_lean": 1.0,
+      "pass@k_lean": 1.0,
+      "logs": [
+        "Verified (0 sorry, kernel accepted)",
+        "Verified (0 sorry, kernel accepted)",
+        "Verified (0 sorry, kernel accepted)"
+      ]
+    },
+    {
+      "id": "emve-tier3-029",
+      "name": "symbolic_induction_carry_telescoping_6",
+      "tier": 3,
+      "split": "train",
+      "trials": 3,
+      "successes": 3,
+      "pass@1": 1.0,
+      "pass@k": 1.0,
+      "witness_successes": 0,
+      "pass@1_witness": 0.0,
+      "pass@k_witness": null,
+      "lean_successes": 3,
+      "pass@1_lean": 1.0,
+      "pass@k_lean": 1.0,
+      "logs": [
+        "Verified (0 sorry, kernel accepted)",
+        "Verified (0 sorry, kernel accepted)",
+        "Verified (0 sorry, kernel accepted)"
+      ]
+    },
+    {
+      "id": "emve-tier3-030",
+      "name": "symbolic_induction_carry_telescoping_7",
+      "tier": 3,
+      "split": "held_out",
+      "trials": 3,
+      "successes": 3,
+      "pass@1": 1.0,
+      "pass@k": 1.0,
+      "witness_successes": 0,
+      "pass@1_witness": 0.0,
+      "pass@k_witness": null,
+      "lean_successes": 3,
+      "pass@1_lean": 1.0,
+      "pass@k_lean": 1.0,
+      "logs": [
+        "Verified (0 sorry, kernel accepted)",
+        "Verified (0 sorry, kernel accepted)",
+        "Verified (0 sorry, kernel accepted)"
+      ]
+    },
+    {
+      "id": "emve-tier3-031",
+      "name": "symbolic_induction_carry_orbit_invariant_4_3",
+      "tier": 3,
+      "split": "train",
+      "trials": 3,
+      "successes": 3,
+      "pass@1": 1.0,
+      "pass@k": 1.0,
+      "witness_successes": 0,
+      "pass@1_witness": 0.0,
+      "pass@k_witness": null,
+      "lean_successes": 3,
+      "pass@1_lean": 1.0,
+      "pass@k_lean": 1.0,
+      "logs": [
+        "Verified (0 sorry, kernel accepted)",
+        "Verified (0 sorry, kernel accepted)",
+        "Verified (0 sorry, kernel accepted)"
+      ]
+    },
+    {
+      "id": "emve-tier3-032",
+      "name": "symbolic_induction_carry_orbit_invariant_6_3",
+      "tier": 3,
+      "split": "train",
+      "trials": 3,
+      "successes": 3,
+      "pass@1": 1.0,
+      "pass@k": 1.0,
+      "witness_successes": 0,
+      "pass@1_witness": 0.0,
+      "pass@k_witness": null,
+      "lean_successes": 3,
+      "pass@1_lean": 1.0,
+      "pass@k_lean": 1.0,
+      "logs": [
+        "Verified (0 sorry, kernel accepted)",
+        "Verified (0 sorry, kernel accepted)",
+        "Verified (0 sorry, kernel accepted)"
+      ]
+    },
+    {
+      "id": "emve-tier3-033",
+      "name": "symbolic_induction_carry_orbit_invariant_8_3",
+      "tier": 3,
+      "split": "held_out",
+      "trials": 3,
+      "successes": 3,
+      "pass@1": 1.0,
+      "pass@k": 1.0,
+      "witness_successes": 0,
+      "pass@1_witness": 0.0,
+      "pass@k_witness": null,
+      "lean_successes": 3,
+      "pass@1_lean": 1.0,
+      "pass@k_lean": 1.0,
+      "logs": [
+        "Verified (0 sorry, kernel accepted)",
+        "Verified (0 sorry, kernel accepted)",
+        "Verified (0 sorry, kernel accepted)"
+      ]
+    },
+    {
+      "id": "emve-tier3-034",
+      "name": "symbolic_induction_carry_orbit_invariant_9_4",
+      "tier": 3,
+      "split": "train",
+      "trials": 3,
+      "successes": 3,
+      "pass@1": 1.0,
+      "pass@k": 1.0,
+      "witness_successes": 0,
+      "pass@1_witness": 0.0,
+      "pass@k_witness": null,
+      "lean_successes": 3,
+      "pass@1_lean": 1.0,
+      "pass@k_lean": 1.0,
+      "logs": [
+        "Verified (0 sorry, kernel accepted)",
+        "Verified (0 sorry, kernel accepted)",
+        "Verified (0 sorry, kernel accepted)"
+      ]
+    },
+    {
+      "id": "emve-tier3-035",
+      "name": "symbolic_induction_carry_orbit_invariant_12_5",
+      "tier": 3,
+      "split": "train",
+      "trials": 3,
+      "successes": 3,
+      "pass@1": 1.0,
+      "pass@k": 1.0,
+      "witness_successes": 0,
+      "pass@1_witness": 0.0,
+      "pass@k_witness": null,
+      "lean_successes": 3,
+      "pass@1_lean": 1.0,
+      "pass@k_lean": 1.0,
+      "logs": [
+        "Verified (0 sorry, kernel accepted)",
+        "Verified (0 sorry, kernel accepted)",
+        "Verified (0 sorry, kernel accepted)"
+      ]
+    },
+    {
+      "id": "emve-tier3-036",
+      "name": "symbolic_induction_repunit_closed_form_4",
+      "tier": 3,
+      "split": "held_out",
+      "trials": 3,
+      "successes": 3,
+      "pass@1": 1.0,
+      "pass@k": 1.0,
+      "witness_successes": 0,
+      "pass@1_witness": 0.0,
+      "pass@k_witness": null,
+      "lean_successes": 3,
+      "pass@1_lean": 1.0,
+      "pass@k_lean": 1.0,
+      "logs": [
+        "Verified (0 sorry, kernel accepted)",
+        "Verified (0 sorry, kernel accepted)",
+        "Verified (0 sorry, kernel accepted)"
+      ]
+    },
+    {
+      "id": "emve-tier3-037",
+      "name": "symbolic_induction_repunit_closed_form_5",
+      "tier": 3,
+      "split": "train",
+      "trials": 3,
+      "successes": 3,
+      "pass@1": 1.0,
+      "pass@k": 1.0,
+      "witness_successes": 0,
+      "pass@1_witness": 0.0,
+      "pass@k_witness": null,
+      "lean_successes": 3,
+      "pass@1_lean": 1.0,
+      "pass@k_lean": 1.0,
+      "logs": [
+        "Verified (0 sorry, kernel accepted)",
+        "Verified (0 sorry, kernel accepted)",
+        "Verified (0 sorry, kernel accepted)"
+      ]
+    },
+    {
+      "id": "emve-tier3-038",
+      "name": "symbolic_induction_repunit_closed_form_6",
+      "tier": 3,
+      "split": "train",
+      "trials": 3,
+      "successes": 3,
+      "pass@1": 1.0,
+      "pass@k": 1.0,
+      "witness_successes": 0,
+      "pass@1_witness": 0.0,
+      "pass@k_witness": null,
+      "lean_successes": 3,
+      "pass@1_lean": 1.0,
+      "pass@k_lean": 1.0,
+      "logs": [
+        "Verified (0 sorry, kernel accepted)",
+        "Verified (0 sorry, kernel accepted)",
+        "Verified (0 sorry, kernel accepted)"
+      ]
+    },
+    {
+      "id": "emve-tier3-039",
+      "name": "symbolic_induction_repunit_closed_form_7",
+      "tier": 3,
+      "split": "train",
+      "trials": 3,
+      "successes": 3,
+      "pass@1": 1.0,
+      "pass@k": 1.0,
+      "witness_successes": 0,
+      "pass@1_witness": 0.0,
+      "pass@k_witness": null,
+      "lean_successes": 3,
+      "pass@1_lean": 1.0,
+      "pass@k_lean": 1.0,
+      "logs": [
+        "Verified (0 sorry, kernel accepted)",
+        "Verified (0 sorry, kernel accepted)",
+        "Verified (0 sorry, kernel accepted)"
+      ]
+    },
+    {
+      "id": "emve-tier3-040",
+      "name": "symbolic_induction_repunit_closed_form_8",
       "tier": 3,
       "split": "train",
       "trials": 3,
