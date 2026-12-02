@@ -3,7 +3,7 @@ Copyright (c) 2026 The ErdosTernary Contributors. All rights reserved.
 Released under the PolyForm Strict License 1.0.0 as described in the file LICENSE-CODE.
 Authors: The ErdosTernary Contributors
 -/
-import Mathlib
+import Mathlib.Tactic
 import ErdosTernary.RepunitCarryPacket
 
 /-!
@@ -245,7 +245,7 @@ theorem pow3_orbit_surj :
     ∀ (n : ℕ), 3 ≤ n → ∀ (x : ℕ), x < 2 ^ n → isCoset13 x → ∃ k, 3 ^ k % 2 ^ n = x := by
   intro n
   induction n using Nat.strong_induction_on with
-  | h n ih =>
+  | ind n ih =>
     intro hn x hx hcoset
     rcases eq_or_lt_of_le hn with rfl | hn_gt
     · dsimp [isCoset13] at hcoset

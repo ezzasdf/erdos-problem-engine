@@ -63,8 +63,7 @@ theorem B_zero (K : ℕ) (hK : K ≥ 1) : B K 0 := by
   have hge1 : i ≥ 1 := by omega
   have h3i : 3 ^ i ≥ 3 := Nat.pow_le_pow_right (by omega : 3 > 0) hge1
   have hdiv : 1 / 3 ^ i = 0 := by
-    rw [Nat.div_eq_zero_iff (by positivity : 0 < 3 ^ i)]
-    omega
+    exact Nat.div_eq_of_lt (by omega)
   rw [hdiv]; simp
 
 /-- B_K(2): 2^2 = 4 = 11_3 has no digit 2. -/
@@ -79,8 +78,7 @@ theorem B_two (K : ℕ) (hK : K ≥ 2) : B K 2 := by
   have hge2 : i ≥ 2 := by omega
   have h3i : 3 ^ i ≥ 9 := Nat.pow_le_pow_right (by omega : 3 > 0) hge2
   have hdiv : 4 / 3 ^ i = 0 := by
-    rw [Nat.div_eq_zero_iff (by positivity : 0 < 3 ^ i)]
-    omega
+    exact Nat.div_eq_of_lt (by omega)
   rw [hdiv]; simp
 
 /-- B_K(8): 2^8 = 256 = 100111_3, no digit 2 in positions 0..5.
@@ -104,8 +102,7 @@ theorem B_eight (K : ℕ) (hK : K ≥ 6) : B K 8 := by
     have hge6 : i ≥ 6 := by omega
     have h3i : 3 ^ i ≥ 3 ^ 6 := Nat.pow_le_pow_right (by omega : 3 > 0) hge6
     have hdiv : 256 / 3 ^ i = 0 := by
-      rw [Nat.div_eq_zero_iff (by positivity : 0 < 3 ^ i)]
-      omega
+      exact Nat.div_eq_of_lt (by omega)
     rw [hdiv]; simp
 
 /-! ## Part 2: Quantitative bridge bound -/

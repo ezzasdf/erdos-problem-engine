@@ -128,7 +128,7 @@ private lemma digit_saye (k r j : Nat) (hk : k ≥ 1) (hr : r ≤ 2) :
 private lemma card_mod3_nine (Q : Nat → Prop) [DecidablePred Q] :
     ((Finset.range 9).filter (fun i => Q (i % 3))).card = 3 * ((Finset.range 3).filter Q).card := by
   have hsigma : ((Finset.range 3).sigma (fun _ : Nat => (Finset.range 3).filter Q)).card
-      = ∑ x in Finset.range 3, ((Finset.range 3).filter Q).card :=
+      = ∑ x ∈ Finset.range 3, ((Finset.range 3).filter Q).card :=
     Finset.card_sigma _ _
   have hbij : ((Finset.range 3).sigma (fun _ : Nat => (Finset.range 3).filter Q)).card
       = ((Finset.range 9).filter (fun i => Q (i % 3))).card := by
@@ -190,7 +190,7 @@ private lemma inner_count (k a : Nat) (hk : k ≥ 1) :
     rw [digit_mod3_reduce k i a hk]
   have hcard : ((Finset.range 9).filter (fun i => digit₃ (2 ^ (i * u k + a)) k = 2)).card
       = ((Finset.range 9).filter (fun i => Q (i % 3))).card := by
-    apply Finset.card_congr (fun x hx => x)
+    apply Finset.card_bij (fun x _ => x)
     · intro x hx
       have hx1 : x < 9 := by simpa using (Finset.mem_filter.mp hx).1
       have hx2 : digit₃ (2 ^ (x * u k + a)) k = 2 := (Finset.mem_filter.mp hx).2
@@ -225,7 +225,7 @@ private lemma inner_count (k a : Nat) (hk : k ≥ 1) :
     have hset2 : {i : Nat | i < 3 ∧ (digit₃ (2 ^ a) k + i * d1 a) % 3 = 2}
         = ↑((Finset.range 3).filter (fun r => (digit₃ (2 ^ a) k + r * d1 a) % 3 = 2)) := by
       ext r; simp
-    rw [← Set.ncard_coe_Finset]
+    rw [← Set.ncard_coe_finset]
     rw [← hset2]
     exact h
   rw [hcard, card_mod3_nine Q, hq1]
@@ -286,7 +286,7 @@ private lemma fiber_card (k a : Nat) (hk : k ≥ 1) (ha : a < u k) :
 -- total count over the window [0, 9·u_k)
 private lemma count_window_eq_sum (k : Nat) (hk : k ≥ 1) :
     ((Finset.range (9 * u k)).filter (fun n => digit₃ (2 ^ n) k = 2)).card
-    = ∑ a in Finset.range (u k),
+    = ∑ a ∈ Finset.range (u k),
         ((Finset.range 9).filter (fun i => digit₃ (2 ^ (i * u k + a)) k = 2)).card := by
   have huk : 0 < u k := by unfold u; positivity
   have hfw := Finset.card_eq_sum_card_fiberwise
@@ -317,7 +317,7 @@ theorem count_digit2_in_period (k : ℕ) (hk : k ≥ 1) :
       ring]
     ring]
   rw [count_window_eq_sum k hk]
-  rw [show (∑ a in Finset.range (u k),
+  rw [show (∑ a ∈ Finset.range (u k),
         ((Finset.range 9).filter (fun i => digit₃ (2 ^ (i * u k + a)) k = 2)).card) = 3 * u k from by
     rw [Finset.sum_const_nat (m := 3) (by intro a ha; exact inner_count k a hk)]
     simp [Nat.mul_comm]]
@@ -363,7 +363,7 @@ private lemma period_filter_split (p : Nat → Prop) [DecidablePred p] {P : Nat}
     ext n
     constructor
     · intro hn
-      rcases lt_or_le n P with hnp | hpn
+      rcases lt_or_ge n P with hnp | hpn
       · exact Finset.mem_union.mpr (Or.inl (Finset.mem_range.mpr hnp))
       · have hnm : n - P < M - P := Nat.sub_lt_sub_right hpn (Finset.mem_range.mp hn)
         have hmem : n ∈ (Finset.range (M - P)).image (fun m => P + m) := by
@@ -419,7 +419,7 @@ private lemma period_count_bounds (p : Nat → Prop) [DecidablePred p] {P : Nat}
       (N / P) * c ≤ ((Finset.range N).filter p).card := by
     intro N
     induction N using Nat.strong_induction_on with
-    | h N ih =>
+    | ind N ih =>
       by_cases hNP : P ≤ N
       · have hsp := hsplit N hNP
         have hdiv : N / P = (N - P) / P + 1 := by
@@ -532,7 +532,6 @@ theorem density_digit2_eq_third (k : ℕ) (hk : k ≥ 1) :
       calc
         (A : ℝ) / (N : ℝ) - (1 : ℝ) / 3 = (3 * (A : ℝ) - (N : ℝ)) / (3 * (N : ℝ)) := by
           field_simp [hNne]
-          ring
         _ ≤ (P : ℝ) / (N : ℝ) := by
           rw [div_le_iff₀' h3Npos]
           have hP : (3 * (N : ℝ) : ℝ) * ((P : ℝ) / (N : ℝ)) = 3 * (P : ℝ) := by
@@ -584,7 +583,7 @@ theorem density_digit2_eq_third (k : ℕ) (hk : k ≥ 1) :
   have hmainN := hmain N hN1
   have hbound : (P : ℝ) / (N : ℝ) < ε := by
     have hPεN : (P : ℝ) / ε < (N : ℝ) := lt_of_lt_of_le hbig (by exact_mod_cast hN)
-    rw [div_lt_iff hNpos]
+    rw [div_lt_iff₀ hNpos]
     have hm := mul_lt_mul_of_pos_right hPεN hε
     rw [div_mul_cancel₀ (P : ℝ) hε.ne'] at hm
     nlinarith [hm]
@@ -673,7 +672,7 @@ private lemma card_ne_two_mod3 (base d : Nat) (hd : d % 3 ≠ 0) :
     have hset2 : {i : Nat | i < 3 ∧ (base + i * d) % 3 = 2}
         = ↑((Finset.range 3).filter (fun q => (base + q * d) % 3 = 2)) := by
       ext i; simp
-    rw [← Set.ncard_coe_Finset]
+    rw [← Set.ncard_coe_finset]
     rw [← hset2]
     exact h
   have hB : ((Finset.range 3).filter (fun q => (base + q * d) % 3 ≠ 2)).card +
@@ -801,8 +800,8 @@ private lemma period_count (K : Nat) :
                   exact (hsplit b j hj hb1).mpr ⟨hgood, hb2'⟩
               · exact hmod
           rw [hbij, hB j hj]
-        · simp [hgood]
-          rw [Finset.filter_eq_empty_iff]
+        · simp only [hgood, ite_false]
+          rw [Finset.card_eq_zero, Finset.filter_eq_empty_iff]
           intro n hn hnmod
           rcases Finset.mem_filter.mp hn with ⟨hnr, hnno⟩
           have hq : n / P < 3 := (Nat.div_lt_iff_lt_mul hPpos).mpr (by simpa using hnr)
@@ -870,7 +869,7 @@ theorem joint_density_bound (K : Nat) (hK : K ≥ 1) :
     have hNpos : (0 : ℝ) < (N : ℝ) := by positivity
     have hd : (((Finset.range N).filter (fun n => no_two K n)).card : ℝ) / (N : ℝ)
         ≤ (((N / P : ℕ) : ℝ) * (c : ℝ) + (P : ℝ)) / (N : ℝ) := by
-      exact div_le_div_of_le (le_of_lt hNpos) hbR
+      exact div_le_div_of_nonneg_right hbR (le_of_lt hNpos)
     have hsplit : (((N / P : ℕ) : ℝ) * (c : ℝ) + (P : ℝ)) / (N : ℝ)
         = ((N / P : ℕ) : ℝ) * (c : ℝ) / (N : ℝ) + (P : ℝ) / (N : ℝ) := by
       rw [add_div]
@@ -883,7 +882,6 @@ theorem joint_density_bound (K : Nat) (hK : K ≥ 1) :
       have hrew : ((N / P : ℕ) : ℝ) * (c : ℝ) / (N : ℝ)
           = ((N / P : ℕ) : ℝ) * (P : ℝ) / (N : ℝ) * ((c : ℝ) / (P : ℝ)) := by
         field_simp [hNne, hPne]
-        ring
       rw [hrew]
       have hc0 : (0 : ℝ) ≤ (c : ℝ) / (P : ℝ) := by positivity
       simpa using (mul_le_mul_of_nonneg_right hqPdiv hc0)
@@ -893,7 +891,7 @@ theorem joint_density_bound (K : Nat) (hK : K ≥ 1) :
         rw [← hsplit]
         exact hd
       _ ≤ (c : ℝ) / (P : ℝ) + (P : ℝ) / (N : ℝ) := by
-        exact add_le_add_right hq ((P : ℝ) / (N : ℝ))
+        linarith [hq]
   have hcP : (c : ℝ) / (P : ℝ) ≤ (2/3 : ℝ) ^ K := by
     have hP : P = 2 * 3 ^ K := by
       rw [show P = u (K + 1) from rfl]
@@ -922,7 +920,7 @@ theorem joint_density_bound (K : Nat) (hK : K ≥ 1) :
   have hbound : (c : ℝ) / (P : ℝ) + (P : ℝ) / (N : ℝ) < (2/3 : ℝ) ^ K + ε := by
     have hPεN : (P : ℝ) / ε < (N : ℝ) := lt_of_lt_of_le hbig (by exact_mod_cast hN)
     have hPN : (P : ℝ) / (N : ℝ) < ε := by
-      rw [div_lt_iff hNpos]
+      rw [div_lt_iff₀ hNpos]
       have hm := mul_lt_mul_of_pos_right hPεN hε
       rw [div_mul_cancel₀ (P : ℝ) hε.ne'] at hm
       nlinarith [hm]
@@ -938,7 +936,7 @@ private lemma digit₃_small_pow_lt (n k : Nat) (hk : n < k) : digit₃ (2 ^ n) 
     by_cases hn0 : n = 0
     · subst hn0
       have hk1 : k ≠ 0 := by omega
-      exact one_lt_pow (by norm_num : (1 : ℕ) < 3) hk1
+      exact one_lt_pow₀ (by norm_num : (1 : ℕ) < 3) hk1
     · have hn1 : n ≠ 0 := hn0
       have h1 : 2 ^ n < 3 ^ n := Nat.pow_lt_pow_left (by norm_num : (2 : ℕ) < 3) hn1
       have h2 : 3 ^ n ≤ 3 ^ k := Nat.pow_le_pow_right (by norm_num : (3 : ℕ) > 0) (by omega : n ≤ k)
@@ -956,8 +954,7 @@ theorem density_zero :
         rw [abs_of_pos (by norm_num : (0 : ℝ) < 2 / 3)]
         norm_num)
     have hev : ∀ᶠ K in Filter.atTop, (2/3 : ℝ) ^ K < ε := by
-      have hmem : ∀ᶠ y : ℝ in nhds (0 : ℝ), y < ε := by
-        simpa [Set.mem_Iio] using (Iio_mem_nhds hε : Set.Iio ε ∈ nhds (0 : ℝ))
+      have hmem : ∀ᶠ y : ℝ in nhds (0 : ℝ), y < ε := Iio_mem_nhds hε
       exact h.eventually hmem
     rcases hev.exists with ⟨K, hK⟩
     exact ⟨K, hK⟩

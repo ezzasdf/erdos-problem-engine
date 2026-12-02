@@ -47,7 +47,7 @@ lemma evalTernary_append_singleton (ds : List Nat) (c : Nat) :
   induction ds with
   | nil => simp [evalTernary]
   | cons d ds ih =>
-      simp only [evalTernary, List.append_cons, List.length_cons]
+      simp only [evalTernary, List.cons_append, List.length_cons]
       change d + 3 * evalTernary (ds ++ [c]) = d + 3 * evalTernary ds + c * 3 ^ (ds.length + 1)
       rw [ih, pow_succ]
       ring

@@ -47,7 +47,7 @@ Authors: Ezzeldin Ashraf Mohamed Shafey Wahba
   - ErdosTernary.LagariasHausdorff
 -/
 
-import Mathlib
+import Mathlib.Tactic
 import ErdosTernary.LagariasHausdorff
 
 namespace ErdosTernary.CantorMultiplier
@@ -187,7 +187,7 @@ lemma log3phi_pos : 0 < log3phi := by
 lemma log3phi_lt_half : log3phi < 1 / 2 := by
   dsimp [log3phi, dim_growth]
   have h3 : 0 < Real.log 3 := Real.log_pos (by norm_num)
-  rw [div_lt_iff h3]
+  rw [div_lt_iff₀ h3]
   have : phi < Real.sqrt 3 := by
     dsimp [phi]
     have h5 : Real.sqrt 5 < (224 / 100 : ℝ) := by

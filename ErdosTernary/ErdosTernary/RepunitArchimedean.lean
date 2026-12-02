@@ -3,7 +3,7 @@ Copyright (c) 2026. All rights reserved.
 Released under the PolyForm Strict License 1.0.0 as described in the file LICENSE-CODE.
 Authors: Mathematical Research Handoff
 -/
-import Mathlib
+import Mathlib.Tactic
 import ErdosTernary.Narkiewicz
 import ErdosTernary.RepunitBase4
 
@@ -48,7 +48,7 @@ theorem repunit4_ge_three_pow (s : ℕ) (hs : 5 ≤ s) : 3 ^ s ≤ repunit4 s :=
 theorem repunit4_div_three_pow_pos (s : ℕ) (hs : 5 ≤ s) : 0 < repunit4 s / 3 ^ s := by
   have h_ge := repunit4_ge_three_pow s hs
   have h_ne : 3 ^ s ≠ 0 := by positivity
-  exact (Nat.div_pos_iff h_ne).mpr h_ge
+  exact Nat.div_pos h_ge (by positivity)
 
 /-- Decoupling lemma: A natural number n belongs to the Cantor set iff
     its first s ternary digits omit 2 AND the high-order quotient n / 3^s belongs to the Cantor set. -/
@@ -106,7 +106,7 @@ theorem four_pow_four_mem_cantor : memCantorNat (4 ^ 4) := by
       have : 3 ^ 6 ≤ 3 ^ (k + 6) := Nat.pow_le_pow_right (by omega) (by omega)
       have : 3 ^ 6 = 729 := by decide
       omega
-    have h_div : 256 / 3 ^ (k + 6) = 0 := (Nat.div_eq_zero_iff (Nat.pow_pos (by omega))).mpr h_pow
+    have h_div : 256 / 3 ^ (k + 6) = 0 := Nat.div_eq_of_lt h_pow
     rw [h_div]
     decide
 

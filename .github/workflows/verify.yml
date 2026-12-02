@@ -71,7 +71,7 @@ jobs:
 
       - name: Install Lean 4 via elan
         run: |
-          curl https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -sSf | sh -s -- -y --default-toolchain leanprover/lean4:v4.12.0
+          curl https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -sSf | sh -s -- -y --default-toolchain leanprover/lean4:v4.36.0
           echo "$HOME/.elan/bin" >> $GITHUB_PATH
 
       - name: Verify CertCheck.lean (Kernel Reflexivity & 6 Negative Theorems)
@@ -88,7 +88,7 @@ jobs:
 
       - name: Install Lean 4 via elan
         run: |
-          curl https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -sSf | sh -s -- -y --default-toolchain leanprover/lean4:v4.12.0
+          curl https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -sSf | sh -s -- -y --default-toolchain leanprover/lean4:v4.36.0
           echo "$HOME/.elan/bin" >> $GITHUB_PATH
 
       - name: Fetch Mathlib Olean Cache
@@ -96,7 +96,7 @@ jobs:
           cd ErdosTernary
           $HOME/.elan/bin/lake exe cache get
 
-      - name: Build ErdosTernary Package (Core Theory & Bridge Suite through K=18)
+      - name: Build ErdosTernary Package (Core Theory, WP1_LTE, & Bridge Suite through K=18)
         run: |
           cd ErdosTernary
-          $HOME/.elan/bin/lake build ErdosTernary
+          $HOME/.elan/bin/lake build ErdosTernary ErdosTernary.WP1_LTE.TwoAdicLTE ErdosTernary.WP3_Automata.CarryAutomaton ErdosTernary.WP3_Automata.CylinderCover

@@ -26,7 +26,7 @@ import ErdosTernary.Narkiewicz
 import Mathlib.NumberTheory.Padics.PadicIntegers
 import Mathlib.Topology.MetricSpace.HausdorffDimension
 import Mathlib.Topology.Instances.CantorSet
-import Mathlib.Data.ENNReal.Basic
+import Mathlib.Basic.ENNReal.Basic
 import Mathlib.MeasureTheory.Constructions.BorelSpace.Basic
 
 open scoped ENNReal NNReal
@@ -133,7 +133,7 @@ theorem memEk_mono {k lam} (h : memEk (k + 1) lam) : memEk k lam := by
     exact Finset.card_pos.mp (by omega)
   let e := s.min' hne
   refine ⟨s.erase e, ?_, ?_⟩
-  · simp [hcard, Finset.card_erase_of_mem (Finset.min'_mem s hne)]
+  · rw [Finset.card_erase_of_mem (Finset.min'_mem s hne), hcard]; omega
   · intro m hm
     exact hmem m (Finset.mem_of_mem_erase hm)
 
