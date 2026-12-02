@@ -103,7 +103,7 @@ jobs:
       - name: Build ErdosTernary Package (Core Theory, WP1_LTE, & Bridge Suite through K=18)
         run: |
           cd ErdosTernary
-          $HOME/.elan/bin/lake build ErdosTernary ErdosTernary.WP1_LTE.TwoAdicLTE ErdosTernary.WP3_Automata.CarryAutomaton ErdosTernary.WP3_Automata.CylinderCover ErdosTernary.WP3_Automata.SpectralAndRepresentationBridges ErdosTernary.WP3_Automata.UnconditionalHausdorffBound ErdosTernary.WP3_Automata.ExactGoldenMeanDimension
+          $HOME/.elan/bin/lake build ErdosTernary ErdosTernary.WP1_LTE.TwoAdicLTE ErdosTernary.WP3_Automata.CarryAutomaton ErdosTernary.WP3_Automata.CylinderCover ErdosTernary.WP3_Automata.SpectralAndRepresentationBridges ErdosTernary.WP3_Automata.UnconditionalHausdorffBound ErdosTernary.WP3_Automata.ExactGoldenMeanDimension ErdosTernary.WP3_Automata.ExactSevenDimension
 
       - name: Verify WP3 Axiom Dependencies (#print axioms)
         run: |

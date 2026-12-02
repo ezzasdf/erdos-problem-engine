@@ -96,7 +96,8 @@ erdos-problem-engine/
 │           ├── CylinderCover.lean      # Big-endian cylinder bases & analytical representation equality
 │           ├── SpectralAndRepresentationBridges.lean # Bridges 1–4 (convolution, walk lifting, CW)
 │           ├── UnconditionalHausdorffBound.lean      # Universal h_traj, counting bridge & dimH cert theorem
-│           └── ExactGoldenMeanDimension.lean         # Exact dimH(C(1,4))=log_3 φ, sharp M=7, & M=19
+│           ├── ExactGoldenMeanDimension.lean         # Exact dimH(C(1,4))=log_3 φ, sharp M=7, & M=19
+│           └── ExactSevenDimension.lean              # Exact dimH(C(1,7))=log_3 φ (run-length ≥ 2 shift)
 │   └── verify_wp3_axioms.lean          # Automated #print axioms check for all WP3 dimH theorems
 ├── docs/
 │   └── WP3_HAUSDORFF_DIMENSION_THEOREM.md # Mathematical write-up & reproduction guide for WP3
@@ -115,7 +116,7 @@ All theorems below depend strictly on standard Lean axioms (`[propext, Classical
 | :--- | :--- | :--- |
 | `unconditional_dimH_le_of_frac_int_cert` | $\operatorname{dimH}(C(1, M)) \le \operatorname{ENNReal.ofReal}(\log_3(d/c))$ | General ($2 \le M.\text{width}$, any integer fractional CW cert) |
 | **`multiplierFour_dimH_eq_goldenRatio`** | **$\operatorname{dimH}(C(1, 4)) = \operatorname{ENNReal.ofReal}(\log_3 \phi) \approx 0.438018$** | **Exact equality (upper + Parry-weight lower bound)** |
-| `multiplierSeven_dimH_le_goldenRatio` | $\operatorname{dimH}(C(1, 7)) \le \operatorname{ENNReal.ofReal}(\log_3 \phi) \approx 0.438018$ | Sharp upper bound (exact real PF eigenvector) |
+| **`multiplierSeven_dimH_eq_goldenRatio`** | **$\operatorname{dimH}(C(1, 7)) = \operatorname{ENNReal.ofReal}(\log_3 \phi) \approx 0.438018$** | **Exact equality (real PF upper + run-length-$\ge$-2 lower bound)** |
 | `multiplierNineteen_dimH_le` | $\operatorname{dimH}(C(1, 19)) \le \operatorname{ENNReal.ofReal}(\log_3(25/17)) \approx 0.351045$ | Upper bound (width-3, 8-state integer cert) |
 
 ### WP2: Hardened 100-Challenge Benchmark (`benchmarks/`)
@@ -160,7 +161,7 @@ python3 scripts/verify_wp3_certificates.py
 We maintain a strict distinction between foundational mathematical proofs and computational decision procedures:
 
 ### 1. Foundational Kernel Theorems (TCB = Lean 4 Kernel)
-All core theoretical modules (`RepunitBase4.lean` through `RepunitCarryConnection.lean`, `WP1_LTE/TwoAdicLTE.lean`, and the entire `WP3_Automata/` suite: `CarryAutomaton.lean`, `CylinderCover.lean`, `SpectralAndRepresentationBridges.lean`, `UnconditionalHausdorffBound.lean`, `ExactGoldenMeanDimension.lean`) depend exclusively on standard foundation axioms:
+All core theoretical modules (`RepunitBase4.lean` through `RepunitCarryConnection.lean`, `WP1_LTE/TwoAdicLTE.lean`, and the entire `WP3_Automata/` suite: `CarryAutomaton.lean`, `CylinderCover.lean`, `SpectralAndRepresentationBridges.lean`, `UnconditionalHausdorffBound.lean`, `ExactGoldenMeanDimension.lean`, `ExactSevenDimension.lean`) depend exclusively on standard foundation axioms:
 - `propext` (Propositional Extensionality)
 - `Classical.choice` (Axiom of Choice)
 - `Quot.sound` (Quotient Soundness)
