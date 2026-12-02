@@ -11,7 +11,8 @@
 
 **Author:** Ezzeldin Ashraf Mohamed Shafey Wahba  
 **Email:** [ezzeldinashraf.web@gmail.com](mailto:ezzeldinashraf.web@gmail.com)  
-**Repository:** [https://github.com/ezzasdf/erdos-problem-engine](https://github.com/ezzasdf/erdos-problem-engine)
+**Repository:** [https://github.com/ezzasdf/erdos-problem-engine](https://github.com/ezzasdf/erdos-problem-engine)  
+**Latest Verified Release:** [`v2.1.0`](https://github.com/ezzasdf/erdos-problem-engine/releases/tag/v2.1.0)
 
 ---
 
@@ -114,10 +115,10 @@ All theorems below depend strictly on standard Lean axioms (`[propext, Classical
 
 | Theorem | Result | Scope |
 | :--- | :--- | :--- |
-| `unconditional_dimH_le_of_frac_int_cert` | $\operatorname{dimH}(C(1, M)) \le \operatorname{ENNReal.ofReal}(\log_3(d/c))$ | General ($2 \le M.\text{width}$, any integer fractional CW cert) |
-| **`multiplierFour_dimH_eq_goldenRatio`** | **$\operatorname{dimH}(C(1, 4)) = \operatorname{ENNReal.ofReal}(\log_3 \phi) \approx 0.438018$** | **Exact equality (upper + Parry-weight lower bound)** |
-| **`multiplierSeven_dimH_eq_goldenRatio`** | **$\operatorname{dimH}(C(1, 7)) = \operatorname{ENNReal.ofReal}(\log_3 \phi) \approx 0.438018$** | **Exact equality (real PF upper + run-length-$\ge$-2 lower bound)** |
-| `multiplierNineteen_dimH_le` | $\operatorname{dimH}(C(1, 19)) \le \operatorname{ENNReal.ofReal}(\log_3(25/17)) \approx 0.351045$ | Upper bound (width-3, 8-state integer cert) |
+| [`unconditional_dimH_le_of_frac_int_cert`](ErdosTernary/ErdosTernary/WP3_Automata/UnconditionalHausdorffBound.lean) | $\operatorname{dimH}(C(1, M)) \le \operatorname{ENNReal.ofReal}(\log_3(d/c))$ | General ($2 \le M.\text{width}$, any integer fractional CW cert) |
+| **[`multiplierFour_dimH_eq_goldenRatio`](ErdosTernary/ErdosTernary/WP3_Automata/ExactGoldenMeanDimension.lean)** | **$\operatorname{dimH}(C(1, 4)) = \operatorname{ENNReal.ofReal}(\log_3 \phi) \approx 0.438018$** | **Exact equality (upper + Parry-weight lower bound)** |
+| **[`multiplierSeven_dimH_eq_goldenRatio`](ErdosTernary/ErdosTernary/WP3_Automata/ExactSevenDimension.lean)** | **$\operatorname{dimH}(C(1, 7)) = \operatorname{ENNReal.ofReal}(\log_3 \phi) \approx 0.438018$** | **Exact equality (real PF upper + run-length-$\ge$-2 lower bound)** |
+| [`multiplierNineteen_dimH_le`](ErdosTernary/ErdosTernary/WP3_Automata/ExactGoldenMeanDimension.lean) | $\operatorname{dimH}(C(1, 19)) \le \operatorname{ENNReal.ofReal}(\log_3(25/17)) \approx 0.351045$ | Upper bound (width-3, 8-state integer cert) |
 
 ### EMVE Formal Verification Benchmark — Pilot Controls (`benchmarks/`)
 - **Dataset v2.0.0:** 100 distinct Lean 4 challenges (70 dev / 30 public held-out; 20 Tier 1 / 40 Tier 2 [20 single + 20 joint Lyapunov pairs] / 40 Tier 3 universally quantified induction families).
