@@ -1,5 +1,5 @@
 # Copyright (c) 2026 Ezzeldin Ashraf Mohamed Shafey Wahba. All rights reserved.
-# Released under the PolyForm Strict License 1.0.0 as described in the file LICENSE-CODE.
+# Released under Apache 2.0 license as described in the file LICENSE.
 # Authors: Ezzeldin Ashraf Mohamed Shafey Wahba
 """Lemma 4.1: test the double-flip injection psi: (c_{j-1},c_j)=(0,0) -> (1,1).
 

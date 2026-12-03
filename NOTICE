@@ -8,9 +8,9 @@ Copyright (c) 2026 Ezzeldin Ashraf Mohamed Shafey Wahba. All rights reserved.
 
 | Path | License |
 | --- | --- |
-| `ErdosTernary/`, `scripts/`, `verify_*.py`, other source code | PolyForm Strict License 1.0.0 (`LICENSE-CODE`) |
-| `verify_erdos_rs/`, `verify_middle/` (Rust crates) | PolyForm Strict License 1.0.0 (`LICENSE-CODE`) |
-| `*.csv`, `*.txt`, JSON manifests and other recorded outputs | PolyForm Strict License 1.0.0 (`LICENSE-CODE`) |
+| `ErdosTernary/`, `scripts/`, `verify_*.py`, `benchmarks/`, other source code | Apache License 2.0 |
+| `verify_erdos_rs/`, `verify_middle/` (Rust crates) | Apache License 2.0 |
+| `*.csv`, `*.txt`, JSON manifests and other recorded outputs | Apache License 2.0 |
 | `paper/cantor_multiplier_dimension.*` (Paper 1) | CC BY 4.0 |
 | `paper/erdos_ternary_repunit.*` (Paper 2) | CC BY 4.0 |
 | Other manuscripts in `paper/` | All rights reserved |
@@ -18,38 +18,33 @@ Copyright (c) 2026 Ezzeldin Ashraf Mohamed Shafey Wahba. All rights reserved.
 | `contrib/formal-conjectures/**` | Apache License 2.0, as required by the upstream project |
 | `mathlib_upstream/**` | Apache License 2.0, as required by Mathlib |
 
-Commercial use of the software is available only under a separate paid
-license; see `COMMERCIAL.md`.
-
-All 261 tracked source files carry a header naming PolyForm Strict 1.0.0: 133
-Lean, 118 Python, and 10 Rust. Every one of them is first-party. None carries a
+All 261 tracked source files carry the header
+`Released under Apache 2.0 license as described in the file LICENSE.`: 133 Lean,
+118 Python, and 10 Rust. Every one of them is first-party. None carries a
 third-party or Mathlib copyright line, Mathlib enters only as an imported
-dependency, and the two Rust crates declare `publish = false` with
-`license-file = "../LICENSE-CODE"` rather than an SPDX identifier, because
-PolyForm is not an SPDX license. That manifest field is an internal reference
-for crates that are never packaged; it is not a statement that either crate is
-ready for independent distribution.
+dependency, and the two Rust crates declare `publish = false`. The two Rust
+crates declare `license = "Apache-2.0"` as an SPDX identifier.
 
 Copyright in the recorded outputs reaches only their selection, arrangement, and
 original expression, if any. Numerical values and mathematical facts are not
-copyrightable and are not claimed here. The terms offered for those files are an
-intent, and should be reviewed with the code terms by counsel.
+copyrightable and are not claimed here.
 
-## Previously released versions
+## License history
 
-The repository up to and including commit
-`6d68a98d8a5bdbbef982cd07b5789094e9800450` (2026-11-27) was released under the
-Apache License, Version 2.0, and every Lean source file in it carried the
-header `Released under Apache 2.0 license as described in the file LICENSE.`
+The repository was released under the Apache License, Version 2.0 up to and
+including commit `6d68a98d8a5bdbbef982cd07b5789094e9800450` (2026-11-27). It was
+then briefly relicensed under the PolyForm Strict License 1.0.0 (commit
+`731bfa7`), and returned to the Apache License, Version 2.0 in commit
+`a61a643` (2026-11-29), which removed the commercial licensing documents. The
+current tree is Apache License 2.0 throughout, as declared in `LICENSE`.
 
-Those grants are irrevocable. Anyone who obtained a copy of the code under
-Apache-2.0 keeps that license for that copy, and may continue to use, modify,
-and redistribute it under Apache-2.0 terms. The archived source-preservation
-copies, including the commit submitted to the Palomar registry as
+Grants made under the Apache License, Version 2.0 are irrevocable. Anyone who
+obtained a copy of the code under Apache-2.0 keeps that license for that copy,
+and may continue to use, modify, and redistribute it under Apache-2.0 terms.
+Copies distributed during the PolyForm interlude remain subject to the terms
+they were distributed under. The archived source-preservation copies,
+including the commit submitted to the Palomar registry as
 `ezzasdf/erdos-ternary-carry-packet`, remain Apache-2.0.
-
-PolyForm Strict License 1.0.0 applies to versions released after that commit.
-It does not withdraw, narrow, or substitute for any earlier Apache-2.0 grant.
 
 ## Third-party components
 

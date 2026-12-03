@@ -1,5 +1,5 @@
 # Copyright (c) 2026 Ezzeldin Ashraf Mohamed Shafey Wahba. All rights reserved.
-# Released under the PolyForm Strict License 1.0.0 as described in the file LICENSE-CODE.
+# Released under Apache 2.0 license as described in the file LICENSE.
 # Authors: Ezzeldin Ashraf Mohamed Shafey Wahba
 def main():
     print("Verifying Erdős conjecture: 2^n contains digit 2 in ternary for n > 8\n")

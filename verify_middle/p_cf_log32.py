@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # Copyright (c) 2026 Ezzeldin Ashraf Mohamed Shafey Wahba. All rights reserved.
-# Released under the PolyForm Strict License 1.0.0 as described in the file LICENSE-CODE.
+# Released under Apache 2.0 license as described in the file LICENSE.
 # Authors: Ezzeldin Ashraf Mohamed Shafey Wahba
 """Continued fraction of log_3(2) and the probability -> pointwise connection.
 
