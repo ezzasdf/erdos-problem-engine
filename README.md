@@ -1,6 +1,7 @@
 # The Erdős Ternary Conjecture & Cantor Multiplier Intersections
 
 [![CI](https://github.com/ezzasdf/erdos-problem-engine/actions/workflows/verify.yml/badge.svg)](https://github.com/ezzasdf/erdos-problem-engine/actions/workflows/verify.yml)
+[![Palomar Registry](https://img.shields.io/badge/Palomar-PALOMAR--2026--12--04--000011-brightgreen.svg)](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-04-000011&version=1)
 [![Paper 1 DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24595630.svg)](https://doi.org/10.5281/zenodo.24595630)
 [![Paper 2 DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24609634.svg)](https://doi.org/10.5281/zenodo.24609634)
 [![Software DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24609575.svg)](https://doi.org/10.5281/zenodo.24609575)
@@ -12,7 +13,8 @@
 **Author:** Ezzeldin Ashraf Mohamed Shafey Wahba  
 **Email:** [ezzeldinashraf.web@gmail.com](mailto:ezzeldinashraf.web@gmail.com)  
 **Repository:** [https://github.com/ezzasdf/erdos-problem-engine](https://github.com/ezzasdf/erdos-problem-engine)  
-**Latest Verified Release:** [`v2.1.0`](https://github.com/ezzasdf/erdos-problem-engine/releases/tag/v2.1.0)
+**Latest Verified Release:** [`v2.1.0`](https://github.com/ezzasdf/erdos-problem-engine/releases/tag/v2.1.0)  
+**Palomar Registry (Dual-Kernel Verified):** [`PALOMAR-2026-12-04-000011` (v1)](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-04-000011&version=1) *(Lean 4 default + NanoDa kernels; zero blocking problems)*
 
 ---
 
