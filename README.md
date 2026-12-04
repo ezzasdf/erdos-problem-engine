@@ -1,8 +1,8 @@
 # The Erdős Ternary Conjecture & Cantor Multiplier Intersections
 
 [![CI](https://github.com/ezzasdf/erdos-problem-engine/actions/workflows/verify.yml/badge.svg)](https://github.com/ezzasdf/erdos-problem-engine/actions/workflows/verify.yml)
-[![Paper 1 DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24595631.svg)](https://doi.org/10.5281/zenodo.24595631)
-[![Paper 2 DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24609635.svg)](https://doi.org/10.5281/zenodo.24609635)
+[![Paper 1 DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24595630.svg)](https://doi.org/10.5281/zenodo.24595630)
+[![Paper 2 DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24609634.svg)](https://doi.org/10.5281/zenodo.24609634)
 [![Software DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24609575.svg)](https://doi.org/10.5281/zenodo.24609575)
 [![Lean 4.36.0](https://img.shields.io/badge/Lean-4.36.0-blue.svg)](https://github.com/leanprover/lean4)
 [![Mathlib 4](https://img.shields.io/badge/Mathlib-v4.36.0-green.svg)](https://github.com/leanprover-community/mathlib4/tree/v4.36.0)
