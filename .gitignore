@@ -47,3 +47,7 @@ contrib/
 
 # Commercial archives (sequestered from open-science repo)
 commercial_archive/
+
+# Local credential exports — never commit
+cookies no enter.md
+cookies*.md
